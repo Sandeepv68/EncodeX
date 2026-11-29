@@ -1807,7 +1807,6 @@
     "clear": "Borrar historial",
     "remove": "Eliminar",
     "details": "Detalles",
-    "noSelection": "Seleccione una operación para ver sus detalles.",
     "count": "{{count}} operaciones",
     "filteredCount": "{{count}} de {{total}} operaciones",
     "status": "Estado",

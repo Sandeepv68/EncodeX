@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} von {{total}} Vorgängen",
   "history.input": "Eingabe",
   "history.metadata": "Metadaten",
-  "history.noSelection": "Wählen Sie einen Vorgang aus, um dessen Details anzuzeigen.",
   "history.outputs": "Ausgaben",
   "history.refresh": "Aktualisieren",
   "history.remove": "Entfernen",

@@ -1807,7 +1807,6 @@
     "clear": "हिस्ट्री साफ़ करें",
     "remove": "हटाएँ",
     "details": "विवरण",
-    "noSelection": "इसके विवरण देखने के लिए कोई ऑपरेशन चुनें।",
     "count": "{{count}} ऑपरेशन",
     "filteredCount": "{{total}} में से {{count}} ऑपरेशन",
     "status": "स्टेटस",

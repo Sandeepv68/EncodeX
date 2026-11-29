@@ -338,7 +338,6 @@
   "history.filteredCount": "การดำเนินการ {{count}} จาก {{total}} รายการ",
   "history.input": "อินพุต",
   "history.metadata": "ข้อมูลเมตา",
-  "history.noSelection": "เลือกการดำเนินการเพื่อดูรายละเอียด",
   "history.outputs": "เอาท์พุต",
   "history.refresh": "รีเฟรช",
   "history.remove": "ลบ",

@@ -1,5 +1,10 @@
 import { alpha, styled } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 import { Box, Button, ButtonBase, IconButton, Paper, Select, TextField, Typography } from '@mui/material';
+import { SHADOWS } from '../../shared/theme/colors';
+
+const softTextShadow = (theme: Theme) =>
+  `0 ${theme.typography.pxToRem(1)} ${theme.typography.pxToRem(2)} ${alpha(theme.palette.common.black, theme.palette.mode === 'dark' ? 0.4 : 0.15)}`;
 
 export const HistoryRoot = styled(Box)({
   display: 'flex',
@@ -12,17 +17,37 @@ export const HistoryRoot = styled(Box)({
 export const HistoryToolbar = styled(Paper)(({ theme }) => ({
   display: 'flex',
   flexWrap: 'wrap',
-  alignItems: 'center',
+  alignItems: 'flex-end',
   gap: theme.spacing(1),
   marginBottom: theme.spacing(1),
   padding: theme.spacing(1.25),
   flexShrink: 0,
+  boxShadow: theme.palette.mode === 'dark' ? SHADOWS(theme).SOFT_DARK : SHADOWS(theme).SOFT_LIGHT,
 }));
 
-export const HistorySearchField = styled(TextField)(({ theme }) => ({
+export const HistoryField = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(0.5),
+  minWidth: theme.typography.pxToRem(120),
+}));
+
+export const HistorySearchFieldControl = styled(HistoryField)(({ theme }) => ({
   flex: '1 1 auto',
   minWidth: theme.typography.pxToRem(180),
   maxWidth: theme.typography.pxToRem(360),
+}));
+
+export const HistoryFieldLabel = styled('label')(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  fontSize: theme.typography.pxToRem(12),
+  fontWeight: theme.typography.fontWeightBold,
+  lineHeight: 1.2,
+  whiteSpace: 'nowrap',
+}));
+
+export const HistorySearchField = styled(TextField)(({ theme }) => ({
+  width: '100%',
   '& .MuiInputBase-root': {
     height: theme.typography.pxToRem(34),
     fontSize: theme.typography.pxToRem(13),
@@ -33,7 +58,7 @@ export const HistorySearchField = styled(TextField)(({ theme }) => ({
 }));
 
 export const HistorySelect = styled(Select)(({ theme }) => ({
-  minWidth: theme.typography.pxToRem(120),
+  width: '100%',
   height: theme.typography.pxToRem(34),
   fontSize: theme.typography.pxToRem(13),
 }));
@@ -42,12 +67,17 @@ export const HistoryCountText = styled(Typography)(({ theme }) => ({
   marginInlineStart: 'auto',
   color: theme.palette.text.secondary,
   fontSize: theme.typography.pxToRem(12),
+  fontWeight: theme.typography.fontWeightBold,
+  textShadow: softTextShadow(theme),
   whiteSpace: 'nowrap',
 }));
 
 export const HistoryActionButton = styled(Button)(({ theme }) => ({
-  minWidth: theme.typography.pxToRem(72),
+  minWidth: theme.typography.pxToRem(34),
+  width: theme.typography.pxToRem(34),
   height: theme.typography.pxToRem(34),
+  padding: 0,
+  borderRadius: theme.shape.borderRadius,
   fontSize: theme.typography.pxToRem(12),
 }));
 
@@ -163,6 +193,7 @@ export const HistoryEmptyText = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.secondary,
   padding: theme.spacing(3),
   textAlign: 'center',
+  textShadow: softTextShadow(theme),
 }));
 
 export const HistoryErrorText = styled(Typography)(({ theme }) => ({

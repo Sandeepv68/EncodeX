@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} 个操作，共 {{total}} 个操作",
   "history.input": "输入",
   "history.metadata": "元数据",
-  "history.noSelection": "选择一个操作以查看其详细信息。",
   "history.outputs": "输出",
   "history.refresh": "刷新",
   "history.remove": "删除",

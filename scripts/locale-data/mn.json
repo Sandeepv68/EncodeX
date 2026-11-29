@@ -338,7 +338,6 @@
   "history.filteredCount": "{{total}} үйлдлийн {{count}}",
   "history.input": "Оруулах",
   "history.metadata": "Мета өгөгдөл",
-  "history.noSelection": "Дэлгэрэнгүйг харахын тулд үйлдлийг сонгоно уу.",
   "history.outputs": "Гаралт",
   "history.refresh": "Сэргээх",
   "history.remove": "Устгах",

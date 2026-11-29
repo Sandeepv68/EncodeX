@@ -338,7 +338,6 @@
   "history.filteredCount": "{{total}}件中{{count}}件のオペレーション",
   "history.input": "入力",
   "history.metadata": "メタデータ",
-  "history.noSelection": "操作を選択して詳細を表示します。",
   "history.outputs": "出力",
   "history.refresh": "更新",
   "history.remove": "削除",

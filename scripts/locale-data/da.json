@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} ud af {{total}} operationer",
   "history.input": "Indgang",
   "history.metadata": "Metadata",
-  "history.noSelection": "Vælg en handling for at se dens oplysninger.",
   "history.outputs": "Output",
   "history.refresh": "Opdater",
   "history.remove": "Fjern",

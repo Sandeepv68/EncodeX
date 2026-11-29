@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} daripada {{total}} operasi",
   "history.input": "Input",
   "history.metadata": "Metadata",
-  "history.noSelection": "Pilih operasi untuk melihat butirannya.",
   "history.outputs": "Keluaran",
   "history.refresh": "Segarkan semula",
   "history.remove": "Alih keluar",

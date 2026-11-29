@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} ng {{total}} na pagpapatakbo",
   "history.input": "Input",
   "history.metadata": "Metadata",
-  "history.noSelection": "Pumili ng isang operasyon upang tingnan ang mga detalye nito.",
   "history.outputs": "Mga output",
   "history.refresh": "I-refresh",
   "history.remove": "Alisin",

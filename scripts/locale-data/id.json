@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} dari {{total}} operasi",
   "history.input": "Daya Masuk",
   "history.metadata": "Metadata",
-  "history.noSelection": "Pilih operasi untuk melihat detailnya.",
   "history.outputs": "Output",
   "history.refresh": "Muat ulang",
   "history.remove": "Hapus",

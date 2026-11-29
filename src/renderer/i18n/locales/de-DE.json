@@ -1807,7 +1807,6 @@
     "clear": "Verlauf löschen",
     "remove": "Entfernen",
     "details": "Einzelheiten",
-    "noSelection": "Wählen Sie einen Vorgang aus, um dessen Details anzuzeigen.",
     "count": "{{count}} Vorgänge",
     "filteredCount": "{{count}} von {{total}} Vorgängen",
     "status": "Status",

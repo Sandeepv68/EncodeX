@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} as {{total}} oibríocht",
   "history.input": "Inchur",
   "history.metadata": "Meiteashonraí",
-  "history.noSelection": "Roghnaigh oibríocht chun a sonraí a fheiceáil.",
   "history.outputs": "Aschuir",
   "history.refresh": "Athnuaigh",
   "history.remove": "Bain",

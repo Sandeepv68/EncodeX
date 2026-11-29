@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} sa {{total}} operasyon",
   "history.input": "Pansinin",
   "history.metadata": "Metadata",
-  "history.noSelection": "Pumili ng operasyon para makita ang mga detalye nito.",
   "history.outputs": "Mga Output",
   "history.refresh": "I-refresh",
   "history.remove": "Alisin",

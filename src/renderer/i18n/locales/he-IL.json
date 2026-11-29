@@ -1807,7 +1807,6 @@
     "clear": "ניקוי היסטוריה",
     "remove": "הסרה",
     "details": "פרטים",
-    "noSelection": "יש לבחור פעולה כדי להציג את הפרטים שלה.",
     "count": "{{count}} פעולות",
     "filteredCount": "{{count}} מתוך {{total}} פעולות",
     "status": "סטטוס",

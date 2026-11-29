@@ -1101,7 +1101,6 @@
     "clear": "Clear history",
     "remove": "Remove",
     "details": "Details",
-    "noSelection": "Select an operation to view its details.",
     "count": "{{count}} operations",
     "filteredCount": "{{count}} of {{total}} operations",
     "status": "Status",

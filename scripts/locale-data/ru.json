@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} из {{total}} операций",
   "history.input": "Ввод",
   "history.metadata": "Метаданные",
-  "history.noSelection": "Выберите операцию, чтобы просмотреть ее сведения.",
   "history.outputs": "Выходы",
   "history.refresh": "Обновить",
   "history.remove": "Удалить",

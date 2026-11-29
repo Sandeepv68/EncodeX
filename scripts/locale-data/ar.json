@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} من {{total}} عملية (عمليات)",
   "history.input": "المدخلات",
   "history.metadata": "البيانات الوصفية",
-  "history.noSelection": "حدد عملية لعرض تفاصيلها.",
   "history.outputs": "المخرجات",
   "history.refresh": "تحديث",
   "history.remove": "إزالة",

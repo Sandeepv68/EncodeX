@@ -10,6 +10,15 @@ import { ControlsPaper, ToolbarRow } from '../styles/BatchControls.styles';
 import { EncodingPaper } from '../styles/BatchEncodingPanel.styles';
 import { CardBody, CardContent, CardHeaderRow, JobCard, ThumbWrap } from '../styles/QueueJobCard.styles';
 import { LogsBody, LogsHeader, LogsRoot } from '../styles/Logs.styles';
+import {
+  HistoryList as HistoryListBox,
+  HistoryRoot,
+  HistoryRowBody,
+  HistoryRowCard,
+  HistoryRowTop,
+  HistoryThumbnailFrame,
+  HistoryToolbar as HistoryToolbarPaper,
+} from '../styles/History.styles';
 import { ModeSettingsSection, SettingsHeader, SettingsRoot, SettingsSection, SettingsTitle } from '../styles/Settings.styles';
 import { ThemeSettingsSection } from '../styles/settings/ThemeSettingsSection.styles';
 import { InfoPaper } from '../styles/MediaInfo.styles';
@@ -26,6 +35,11 @@ import {
   SkeletonField,
   SkeletonFieldGrid,
   SkeletonFilePathRow,
+  SkeletonHistoryButton,
+  SkeletonHistoryRemove,
+  SkeletonHistoryRowInner,
+  SkeletonHistorySearchField,
+  SkeletonHistorySelect,
   SkeletonIconButton,
   SkeletonIconButtonSmall,
   SkeletonInput,
@@ -484,26 +498,45 @@ export function LogsSkeleton() {
 export function HistorySkeleton() {
   return (
     <SkeletonStatus>
-      <LogsRoot>
-        <PageHeaderSkeleton />
-        <LogsHeader>
-          <SkeletonSearchField variant="rounded" />
-          <Bone width={110} height={28} />
-          <Bone width={110} height={28} />
-          <Bone width={100} height={28} />
-          <Bone width={90} height={28} />
-          <SkeletonIconButtonSmall variant="rounded" />
-        </LogsHeader>
-        <LogsBody>
-          {Array.from({ length: 8 }, (_, index) => (
-            <SkeletonLogRow key={`history-row-${index}`}>
-              <Bone width={52} height={44} />
-              <Bone width="60%" height={12} />
-              <Bone width={80} height={12} />
-            </SkeletonLogRow>
-          ))}
-        </LogsBody>
-      </LogsRoot>
+      <PageRoot $hasAside={false}>
+        <PageBody>
+          <PageHeaderSkeleton />
+          <HistoryRoot>
+            <HistoryToolbarPaper data-testid="history-skeleton-toolbar">
+              <SkeletonHistorySearchField variant="rounded" />
+              {Array.from({ length: 4 }, (_, index) => (
+                <SkeletonHistorySelect key={`history-filter-${index}`} variant="rounded" />
+              ))}
+              <SkeletonHistoryButton variant="rounded" />
+              <SkeletonHistoryButton variant="rounded" />
+              <SkeletonPushEnd>
+                <Bone width={80} height={12} />
+              </SkeletonPushEnd>
+            </HistoryToolbarPaper>
+            <HistoryListBox data-testid="history-skeleton-list">
+              {Array.from({ length: 8 }, (_, index) => (
+                <HistoryRowCard key={`history-skeleton-row-${index}`} data-testid="history-skeleton-row">
+                  <SkeletonHistoryRowInner>
+                    <HistoryThumbnailFrame>
+                      <Bone width="100%" height="100%" />
+                    </HistoryThumbnailFrame>
+                    <HistoryRowBody>
+                      <HistoryRowTop>
+                        <Bone width={54} height={18} />
+                        <Bone width={96} height={12} />
+                        <Bone width={72} height={12} />
+                      </HistoryRowTop>
+                      <Bone width="58%" height={13} />
+                      <Bone width={140} height={12} />
+                    </HistoryRowBody>
+                  </SkeletonHistoryRowInner>
+                  <SkeletonHistoryRemove variant="rounded" />
+                </HistoryRowCard>
+              ))}
+            </HistoryListBox>
+          </HistoryRoot>
+        </PageBody>
+      </PageRoot>
     </SkeletonStatus>
   );
 }

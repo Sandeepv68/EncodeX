@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} opérations sur {{total}}",
   "history.input": "Entrée",
   "history.metadata": "Les métadonnées",
-  "history.noSelection": "Sélectionnez une opération pour afficher ses détails.",
   "history.outputs": "Sorties",
   "history.refresh": "Actualiser",
   "history.remove": "Supprimer",

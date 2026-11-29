@@ -1807,7 +1807,6 @@
     "clear": "Xóa lịch sử",
     "remove": "Xóa",
     "details": "Chi tiết",
-    "noSelection": "Chọn một thao tác để xem chi tiết của nó.",
     "count": "{{count}} thao tác",
     "filteredCount": "{{count}} trong tổng số {{total}} hoạt động",
     "status": "Trạng thái",

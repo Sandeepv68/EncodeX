@@ -172,9 +172,9 @@ describe('history components', () => {
     expect(screen.getByTestId('history-thumbnail-empty-a')).toBeInTheDocument();
   });
 
-  it('renders a no-selection message without a dialog', () => {
-    render(<HistoryDetails entry={null} thumbnail={undefined} onClose={vi.fn()} onRemove={vi.fn()} />);
-    expect(screen.getByText('history.noSelection')).toBeInTheDocument();
+  it('renders nothing when no entry is selected', () => {
+    const { container } = render(<HistoryDetails entry={null} thumbnail={undefined} onClose={vi.fn()} onRemove={vi.fn()} />);
+    expect(container).toBeEmptyDOMElement();
     expect(screen.queryByTestId('history-details-dialog')).not.toBeInTheDocument();
   });
 

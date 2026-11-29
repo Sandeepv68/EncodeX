@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} van {{total}} bewerkingen",
   "history.input": "Invoer",
   "history.metadata": "Metagegevens",
-  "history.noSelection": "Selecteer een bewerking om de details ervan te bekijken.",
   "history.outputs": "Uitgangen",
   "history.refresh": "Vernieuwen",
   "history.remove": "Verwijderen",

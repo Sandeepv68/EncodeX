@@ -1807,7 +1807,6 @@
     "clear": "Vee geskiedenis uit",
     "remove": "Verwyder",
     "details": "Besonderhede",
-    "noSelection": "Kies 'n handeling om die besonderhede daarvan te sien.",
     "count": "{{count}} bedrywighede",
     "filteredCount": "{{count}} van {{total}} operasies",
     "status": "Status",

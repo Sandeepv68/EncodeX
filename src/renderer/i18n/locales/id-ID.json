@@ -1807,7 +1807,6 @@
     "clear": "Hapus riwayat",
     "remove": "Hapus",
     "details": "Detail",
-    "noSelection": "Pilih operasi untuk melihat detailnya.",
     "count": "{{count}} operasi",
     "filteredCount": "{{count}} dari {{total}} operasi",
     "status": "Status",

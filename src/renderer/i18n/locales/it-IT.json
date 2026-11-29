@@ -1807,7 +1807,6 @@
     "clear": "Cancella cronologia",
     "remove": "Rimuovi",
     "details": "Dettagli",
-    "noSelection": "Seleziona un'operazione per visualizzarne i dettagli.",
     "count": "{{count}} operazioni",
     "filteredCount": "{{count}} di {{total}} operazioni",
     "status": "Stato",

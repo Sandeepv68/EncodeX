@@ -1807,7 +1807,6 @@
     "clear": "Geschiedenis wissen",
     "remove": "Verwijderen",
     "details": "Details",
-    "noSelection": "Selecteer een bewerking om de details ervan te bekijken.",
     "count": "{{count}} bewerkingen",
     "filteredCount": "{{count}} van {{total}} bewerkingen",
     "status": "Status",

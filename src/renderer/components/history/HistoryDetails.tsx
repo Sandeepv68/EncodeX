@@ -17,7 +17,7 @@ import HistoryThumbnail from './HistoryThumbnail';
 export default function HistoryDetails({ entry, thumbnail, onClose, onRemove }: HistoryDetailsProps) {
   const { t } = useTranslation();
 
-  if (!entry) return <HistoryDetailValue variant="body2">{t('history.noSelection')}</HistoryDetailValue>;
+  if (!entry) return null;
 
   return (
     <AppDialog

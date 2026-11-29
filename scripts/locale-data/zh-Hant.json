@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} 個運算，共 {{total}} 個運算",
   "history.input": "輸入",
   "history.metadata": "元數據",
-  "history.noSelection": "選擇一個操作以查看其詳細資訊。",
   "history.outputs": "輸出",
   "history.refresh": "重新整理",
   "history.remove": "刪除",

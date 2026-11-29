@@ -338,7 +338,6 @@
   "history.filteredCount": "{{total}} में से {{count}} ऑपरेशन",
   "history.input": "इनपुट",
   "history.metadata": "मेटाडाटा",
-  "history.noSelection": "इसके विवरण देखने के लिए कोई ऑपरेशन चुनें।",
   "history.outputs": "आउटपुट",
   "history.refresh": "रीफ़्रेश करें",
   "history.remove": "हटाएँ",

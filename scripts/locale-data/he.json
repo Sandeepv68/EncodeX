@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} מתוך {{total}} פעולות",
   "history.input": "קלט",
   "history.metadata": "נתוני על",
-  "history.noSelection": "יש לבחור פעולה כדי להציג את הפרטים שלה.",
   "history.outputs": "פלטים",
   "history.refresh": "רענן",
   "history.remove": "הסרה",

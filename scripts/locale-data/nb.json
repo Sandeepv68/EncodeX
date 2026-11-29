@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} av {{total}} operasjoner",
   "history.input": "Inndata",
   "history.metadata": "Metadata",
-  "history.noSelection": "Velg en operasjon for å se detaljene.",
   "history.outputs": "Utganger",
   "history.refresh": "Oppdater",
   "history.remove": "Fjern",

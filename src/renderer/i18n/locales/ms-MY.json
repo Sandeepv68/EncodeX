@@ -1807,7 +1807,6 @@
     "clear": "Kosongkan sejarah",
     "remove": "Alih keluar",
     "details": "Butiran",
-    "noSelection": "Pilih operasi untuk melihat butirannya.",
     "count": "{{count}} operasi",
     "filteredCount": "{{count}} daripada {{total}} operasi",
     "status": "Status",

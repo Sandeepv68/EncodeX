@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} ຂອງ {{total}} ການດໍາເນີນງານ",
   "history.input": "ປ້ອນຂໍ້ມູນ",
   "history.metadata": "ເມຕາເດຕາ",
-  "history.noSelection": "ເລືອກການດໍາເນີນການເພື່ອເບິ່ງລາຍລະອຽດຂອງມັນ.",
   "history.outputs": "ຜົນໄດ້ຮັບ",
   "history.refresh": "ໂຫຼດຂໍ້ມູນຄືນໃໝ່",
   "history.remove": "ເອົາອອກ",
