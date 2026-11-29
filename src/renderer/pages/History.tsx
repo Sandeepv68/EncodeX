@@ -55,7 +55,7 @@ export default function History() {
   };
 
   return (
-    <PageContainer title={t('history.title')} icon={pageIcons['/history']} paper={false}>
+    <PageContainer title={t('history.title')} icon={pageIcons['/history']} paper={false} fill>
       <HistoryToolbar
         query={query}
         resultCount={visibleEntries.length}

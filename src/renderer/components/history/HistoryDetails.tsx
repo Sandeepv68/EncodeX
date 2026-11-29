@@ -10,6 +10,7 @@ import {
   HistoryMetadataItem,
   HistoryPathItem,
   HistoryPathList,
+  HistoryStatusChip,
 } from '../../styles/History.styles';
 import { formatHistoryDuration, historyFamilyLabelKey, historySourceLabelKey, historyStatusLabelKey } from '../../utils/history';
 import HistoryThumbnail from './HistoryThumbnail';
@@ -41,7 +42,9 @@ export default function HistoryDetails({ entry, thumbnail, onClose, onRemove }: 
     >
       <HistoryDetailGrid>
         <HistoryDetailLabel variant="body2">{t('history.status')}</HistoryDetailLabel>
-        <HistoryDetailValue variant="body2">{t(historyStatusLabelKey(entry.status))}</HistoryDetailValue>
+        <HistoryDetailValue variant="body2">
+          <HistoryStatusChip $status={entry.status}>{t(historyStatusLabelKey(entry.status))}</HistoryStatusChip>
+        </HistoryDetailValue>
         <HistoryDetailLabel variant="body2">{t('history.family')}</HistoryDetailLabel>
         <HistoryDetailValue variant="body2">{t(historyFamilyLabelKey(entry.family))}</HistoryDetailValue>
         <HistoryDetailLabel variant="body2">{t('history.source')}</HistoryDetailLabel>

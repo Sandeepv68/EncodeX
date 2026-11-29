@@ -34,7 +34,7 @@ export const PageBody = styled(Box, {
 })<{ $fill?: boolean }>(({ $fill }) => ({
   flex: 1,
   minWidth: 0,
-  ...($fill ? { display: 'flex', flexDirection: 'column', minHeight: 0 } : {}),
+  ...($fill ? { display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' } : {}),
 }));
 
 export const PageTitle = styled(Typography)<{ component?: ElementType }>(({ theme }) => ({

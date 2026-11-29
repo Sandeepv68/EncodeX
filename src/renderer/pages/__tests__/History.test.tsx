@@ -42,7 +42,7 @@ describe('History', () => {
     await waitFor(() => expect(screen.getByTestId('history-row-a')).toBeInTheDocument());
     expect(screen.getByTestId('history-row-b')).toBeInTheDocument();
     expect(screen.getByText('history.familyLabels.convert')).toBeInTheDocument();
-    expect(screen.getByText('boom')).toBeInTheDocument();
+    expect(screen.getByTestId('history-row-b')).toHaveTextContent('boom');
   });
 
   it('filters entries by search text', async () => {

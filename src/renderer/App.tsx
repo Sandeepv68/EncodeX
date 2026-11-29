@@ -414,7 +414,11 @@ function AppLayout() {
           </PermanentDrawer>
         )}
         <ColumnLayout>
-          <MainContent ref={mainContentRef} $flush={location.pathname === '/copilot' || location.pathname === '/automations'}>
+          <MainContent
+            ref={mainContentRef}
+            $flush={location.pathname === '/copilot' || location.pathname === '/automations'}
+            $scroll={location.pathname !== '/history'}
+          >
             {isMobile && !detached && (
               <MobileMenuButton onClick={() => setMobileOpen(true)} aria-label={t('app.menu')} data-testid="mobile-menu-button">
                 <FontAwesomeIcon icon={faBars} />
