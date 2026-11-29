@@ -208,6 +208,11 @@ describe('NAV_ITEMS', () => {
     expect(NAV_ITEMS.some((n) => n.to === '/settings')).toBe(true);
   });
 
+  it('places History directly after Media Info', () => {
+    const routes = NAV_ITEMS.map((n) => n.to);
+    expect(routes[routes.indexOf('/media-info') + 1]).toBe('/history');
+  });
+
   it('all routes start with /', () => {
     for (const n of NAV_ITEMS) {
       expect(n.to).toMatch(/^\//);

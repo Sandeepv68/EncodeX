@@ -137,8 +137,8 @@ export const NAV_ITEMS = [
   { to: '/batch', label: 'Batch Queue' },
   { to: '/automations', label: 'Automations' },
   { to: '/media-info', label: 'Media Info' },
+  { to: '/history', label: 'History' },
   { to: '/settings', label: 'Settings' },
   { to: '/about', label: 'About' },
   { to: '/logs', label: 'Logs' },
-  { to: '/history', label: 'History' },
 ] as const;
