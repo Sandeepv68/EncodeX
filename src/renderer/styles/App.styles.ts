@@ -79,7 +79,14 @@ export const MobileMenuButton = styled(IconButton)(({ theme }) => ({
   alignSelf: 'flex-start',
 }));
 
-export const RouteContent = styled(Box)({ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' });
+export const RouteContent = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$scroll',
+})<{ $scroll?: boolean }>(({ $scroll = true }) => ({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  minHeight: $scroll ? 'min-content' : 0,
+}));
 
 export const PageFallback = styled(Box)(({ theme }) => ({
   display: 'flex',

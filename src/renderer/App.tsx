@@ -425,7 +425,7 @@ function AppLayout() {
               </MobileMenuButton>
             )}
             <ErrorBoundary>
-              <RouteContent>
+              <RouteContent $scroll={location.pathname !== '/history'}>
                 <Routes>
                   {routes.map(({ path, element }) => (
                     <Route key={path} path={path} element={<ErrorBoundary>{element}</ErrorBoundary>} />
