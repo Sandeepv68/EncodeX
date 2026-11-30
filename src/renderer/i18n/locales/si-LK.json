@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "අලාභයෙන් තොර පිටපත් අක්‍රීය කරන්න",
     "filtersCopyWarning": "අලාභයෙන් තොර පිටපත් මාදිලිය සක්‍රීයයි, එබැවින් වීඩියෝ පෙරහන් නොසලකා හැරේ. පෙරහන් යෙදීමට අලාභයෙන් තොර පිටපත් අක්‍රීය කරන්න.",
     "chainPreview": "පෙරදසුන: -vf {{chain}}",
-    "filtersInvalid": "වලංගු නොවන පෙරහන: {{error}}"
+    "filtersInvalid": "වලංගු නොවන පෙරහන: {{error}}",
+    "conversionSettings": "පරිවර්තන සැකසුම්",
+    "resetLayout": "පිරිසැලසුම නැවත සකසන්න",
+    "dragPanel": "{{panel}} පැනලය අදින්න",
+    "resizePanel": "{{panel}} පැනලයේ ප්‍රමාණය වෙනස් කරන්න ({{edge}})"
   },
   "mediaInfo": {
     "title": "මාධ්‍ය තොරතුරු",

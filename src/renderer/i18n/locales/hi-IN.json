@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "लॉसलेस कॉपी बंद करें",
     "filtersCopyWarning": "लॉसलेस कॉपी मोड चालू है, इसलिए वीडियो फ़िल्टर अनदेखे रहेंगे। फ़िल्टर लागू करने के लिए लॉसलेस कॉपी बंद करें।",
     "chainPreview": "पूर्वावलोकन: -vf {{chain}}",
-    "filtersInvalid": "अमान्य फ़िल्टर: {{error}}"
+    "filtersInvalid": "अमान्य फ़िल्टर: {{error}}",
+    "conversionSettings": "रूपांतरण सेटिंग्स",
+    "resetLayout": "लेआउट रीसेट करें",
+    "dragPanel": "{{panel}} पैनल को खींचें",
+    "resizePanel": "{{panel}} पैनल का आकार बदलें ({{edge}})"
   },
   "mediaInfo": {
     "title": "मीडिया जानकारी",

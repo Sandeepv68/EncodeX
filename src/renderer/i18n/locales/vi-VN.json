@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Tắt sao chép không tổn thất",
     "filtersCopyWarning": "Chế độ sao chép không tổn thất đang bật nên bộ lọc video sẽ bị bỏ qua. Hãy tắt sao chép không tổn thất để áp dụng bộ lọc.",
     "chainPreview": "Xem trước: -vf {{chain}}",
-    "filtersInvalid": "Bộ lọc không hợp lệ: {{error}}"
+    "filtersInvalid": "Bộ lọc không hợp lệ: {{error}}",
+    "conversionSettings": "Cài đặt chuyển đổi",
+    "resetLayout": "Đặt lại bố cục",
+    "dragPanel": "Kéo bảng {{panel}}",
+    "resizePanel": "Đổi kích thước bảng {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Thông tin phương tiện",

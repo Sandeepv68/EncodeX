@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "무손실 복사 끄기",
     "filtersCopyWarning": "무손실 복사 모드가 켜져 있어 비디오 필터가 무시됩니다. 필터를 적용하려면 무손실 복사를 끄세요.",
     "chainPreview": "미리보기: -vf {{chain}}",
-    "filtersInvalid": "잘못된 필터: {{error}}"
+    "filtersInvalid": "잘못된 필터: {{error}}",
+    "conversionSettings": "변환 설정",
+    "resetLayout": "레이아웃 초기화",
+    "dragPanel": "{{panel}} 패널 끌기",
+    "resizePanel": "{{panel}} 패널 크기 조정 ({{edge}})"
   },
   "mediaInfo": {
     "title": "미디어 정보",

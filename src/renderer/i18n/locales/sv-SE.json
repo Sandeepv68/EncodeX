@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Stäng av förlustfri kopiering",
     "filtersCopyWarning": "Förlustfritt kopieringsläge är på, så videofiltren skulle ignoreras. Stäng av förlustfri kopiering för att tillämpa filter.",
     "chainPreview": "Förhandsvisning: -vf {{chain}}",
-    "filtersInvalid": "Ogiltigt filter: {{error}}"
+    "filtersInvalid": "Ogiltigt filter: {{error}}",
+    "conversionSettings": "Konverteringsinställningar",
+    "resetLayout": "Återställ layout",
+    "dragPanel": "Dra {{panel}}-panelen",
+    "resizePanel": "Ändra storlek på {{panel}}-panelen ({{edge}})"
   },
   "mediaInfo": {
     "title": "Mediainformation",

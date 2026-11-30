@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Slå tabsfri kopiering fra",
     "filtersCopyWarning": "Tabsfri kopiering er slået til, så videofiltre ignoreres. Slå tabsfri kopiering fra for at anvende filtre.",
     "chainPreview": "Forhåndsvisning: -vf {{chain}}",
-    "filtersInvalid": "Ugyldigt filter: {{error}}"
+    "filtersInvalid": "Ugyldigt filter: {{error}}",
+    "conversionSettings": "Konverteringsindstillinger",
+    "resetLayout": "Nulstil layout",
+    "dragPanel": "Træk {{panel}}-panelet",
+    "resizePanel": "Justér størrelsen på {{panel}}-panelet ({{edge}})"
   },
   "mediaInfo": {
     "title": "Medieoplysninger",

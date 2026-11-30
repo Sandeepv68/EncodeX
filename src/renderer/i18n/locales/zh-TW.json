@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "關閉無損複製",
     "filtersCopyWarning": "目前已啟動無損複製模式，影片篩選器將被忽略。請關閉無損複製以套用篩選器。",
     "chainPreview": "預覽：-vf {{chain}}",
-    "filtersInvalid": "無效的篩選器：{{error}}"
+    "filtersInvalid": "無效的篩選器：{{error}}",
+    "conversionSettings": "轉換設定",
+    "resetLayout": "重設版面配置",
+    "dragPanel": "拖曳 {{panel}} 面板",
+    "resizePanel": "調整 {{panel}} 面板大小 ({{edge}})"
   },
   "mediaInfo": {
     "title": "媒體資訊",

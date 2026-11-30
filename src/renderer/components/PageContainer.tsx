@@ -20,7 +20,7 @@
  */
 
 import type { PageContainerProps } from './types';
-import { PageRoot, PageBody, PageTitle, TitleIcon, ContentPaper } from '../styles/PageContainer.styles';
+import { PageRoot, PageBody, PageHeader, PageHeaderActions, PageTitle, TitleIcon, ContentPaper } from '../styles/PageContainer.styles';
 
 /**
  * Renders the standard page layout container.
@@ -45,15 +45,20 @@ import { PageRoot, PageBody, PageTitle, TitleIcon, ContentPaper } from '../style
  * @param {React.ReactNode} props.children - The page body content.
  * @returns {JSX.Element} The page scaffold.
  */
-export default function PageContainer({ title, icon, aside, paper = true, fill = false, children }: PageContainerProps) {
+export default function PageContainer({ title, icon, aside, paper = true, fill = false, headerActions, children }: PageContainerProps) {
   return (
     <PageRoot $hasAside={!!aside} $fill={fill}>
       <PageBody $fill={fill}>
-        {title ? (
-          <PageTitle variant="h5" component="h1">
-            {icon && <TitleIcon>{icon}</TitleIcon>}
-            {title}
-          </PageTitle>
+        {title || headerActions ? (
+          <PageHeader>
+            {title ? (
+              <PageTitle variant="h5" component="h1">
+                {icon && <TitleIcon>{icon}</TitleIcon>}
+                {title}
+              </PageTitle>
+            ) : null}
+            {headerActions ? <PageHeaderActions>{headerActions}</PageHeaderActions> : null}
+          </PageHeader>
         ) : null}
         {paper ? <ContentPaper>{children}</ContentPaper> : children}
       </PageBody>

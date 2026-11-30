@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Wyłącz kopiowanie bezstratne",
     "filtersCopyWarning": "Tryb kopiowania bezstratnego jest włączony, więc filtry wideo zostałyby zignorowane. Wyłącz kopiowanie bezstratne, aby zastosować filtry.",
     "chainPreview": "Podgląd: -vf {{chain}}",
-    "filtersInvalid": "Nieprawidłowy filtr: {{error}}"
+    "filtersInvalid": "Nieprawidłowy filtr: {{error}}",
+    "conversionSettings": "Ustawienia konwersji",
+    "resetLayout": "Zresetuj układ",
+    "dragPanel": "Przeciągnij panel {{panel}}",
+    "resizePanel": "Zmień rozmiar panelu {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informacje o multimediach",

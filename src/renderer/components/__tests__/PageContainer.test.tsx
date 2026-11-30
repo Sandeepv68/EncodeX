@@ -30,6 +30,16 @@ describe('PageContainer', () => {
     expect(body).toBeNull();
   });
 
+  it('renders header actions to the right of the title', () => {
+    render(
+      <PageContainer title="Dashboard" headerActions={<button type="button">Action</button>}>
+        <p>content</p>
+      </PageContainer>,
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Action' })).toBeInTheDocument();
+  });
+
   it('does not render error UI when there is a current error', () => {
     useErrorStore.getState().showErrorMessage(ErrorCode.CONVERSION_FAILED, 'boom');
     render(

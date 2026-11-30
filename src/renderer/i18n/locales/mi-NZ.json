@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Whakaweto te tārua kore-ngaro",
     "filtersCopyWarning": "Kua whakahohe te aratau tārua kore-ngaro, nō reira ka warewarehia ngā tātari ataata. Whakaweto te tārua kore-ngaro ki te whakamahi i ngā tātari.",
     "chainPreview": "Tirohanga: -vf {{chain}}",
-    "filtersInvalid": "Tātari hē: {{error}}"
+    "filtersInvalid": "Tātari hē: {{error}}",
+    "conversionSettings": "Tautuhinga Tahuritanga",
+    "resetLayout": "Tautuhi anō i te whakatakotoranga",
+    "dragPanel": "Tōia te paewhiri {{panel}}",
+    "resizePanel": "Hurihia te rahi o te paewhiri {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Pārongo Pāpāho",

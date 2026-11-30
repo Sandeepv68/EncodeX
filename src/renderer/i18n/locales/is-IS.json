@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Slökkva á taplausri afritun",
     "filtersCopyWarning": "Taplaus afritun er í gangi svo myndarsíurnar verða hunsaðar. Slökktu á taplausri afritun til að beita síunum.",
     "chainPreview": "Forskoðun: -vf {{chain}}",
-    "filtersInvalid": "Ógild sí: {{error}}"
+    "filtersInvalid": "Ógild sí: {{error}}",
+    "conversionSettings": "Umbreytingarstillingar",
+    "resetLayout": "Endurstilla skipulag",
+    "dragPanel": "Drag {{panel}}-spjaldið",
+    "resizePanel": "Breyta stærð {{panel}}-spjaldsins ({{edge}})"
   },
   "mediaInfo": {
     "title": "Miðlaupplýsingar",

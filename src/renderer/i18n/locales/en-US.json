@@ -503,7 +503,11 @@
     "showPreview": "Show Preview",
     "closePreview": "Close Preview",
     "viewMore": "View More",
-    "viewLess": "View Less"
+    "viewLess": "View Less",
+    "conversionSettings": "Conversion Settings",
+    "resetLayout": "Reset Layout",
+    "dragPanel": "Drag {{panel}} panel",
+    "resizePanel": "Resize {{panel}} panel ({{edge}})"
   },
   "mediaInfo": {
     "title": "Media Information",

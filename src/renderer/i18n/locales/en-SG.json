@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Turn off lossless copy",
     "filtersCopyWarning": "Lossless copy mode is on, so video filters would be ignored. Turn off lossless copy to apply filters.",
     "chainPreview": "Preview: -vf {{chain}}",
-    "filtersInvalid": "Invalid filter: {{error}}"
+    "filtersInvalid": "Invalid filter: {{error}}",
+    "conversionSettings": "Conversion Settings",
+    "resetLayout": "Reset Layout",
+    "dragPanel": "Drag {{panel}} panel",
+    "resizePanel": "Resize {{panel}} panel ({{edge}})"
   },
   "mediaInfo": {
     "title": "Media Information",

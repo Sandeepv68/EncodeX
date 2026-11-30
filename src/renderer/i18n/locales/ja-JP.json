@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "無損失コピーを無効にする",
     "filtersCopyWarning": "無損失コピーモードが有効なため、ビデオフィルターは無視されます。フィルターを適用するには無損失コピーを無効にしてください。",
     "chainPreview": "プレビュー: -vf {{chain}}",
-    "filtersInvalid": "無効なフィルター: {{error}}"
+    "filtersInvalid": "無効なフィルター: {{error}}",
+    "conversionSettings": "変換設定",
+    "resetLayout": "レイアウトをリセット",
+    "dragPanel": "{{panel}}パネルをドラッグ",
+    "resizePanel": "{{panel}}パネルのサイズを変更 ({{edge}})"
   },
   "mediaInfo": {
     "title": "メディア情報",

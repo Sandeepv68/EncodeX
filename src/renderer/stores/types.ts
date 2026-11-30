@@ -1209,3 +1209,20 @@ export interface HistoryState {
   select: (id: string | null) => void;
   reset: () => void;
 }
+
+export type ConvertPanelId = 'form' | 'preview';
+
+export type ConvertPanelWidths = Record<ConvertPanelId, number>;
+
+export interface ConvertLayoutSnapshot {
+  widths: ConvertPanelWidths;
+  order: ConvertPanelId[];
+  activePanel: ConvertPanelId | null;
+}
+
+export interface ConvertLayoutState extends ConvertLayoutSnapshot {
+  setPanelWidths: (widths: ConvertPanelWidths) => void;
+  reorderPanels: (id: ConvertPanelId, overId: ConvertPanelId) => void;
+  focusPanel: (id: ConvertPanelId) => void;
+  resetLayout: () => void;
+}

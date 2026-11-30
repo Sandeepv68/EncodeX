@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "បិទការចម្លងដោយមិនបាត់បង់",
     "filtersCopyWarning": "របៀបចម្លងដោយមិនបាត់បង់ត្រូវបានបើក ដូច្នេះតម្រងវីដេអូនឹងត្រូវបានមិនអើពើ។ បិទការចម្លងដោយមិនបាត់បង់ដើម្បីអនុវត្តតម្រង។",
     "chainPreview": "មើលជាមុន: -vf {{chain}}",
-    "filtersInvalid": "តម្រងមិនត្រឹមត្រូវ: {{error}}"
+    "filtersInvalid": "តម្រងមិនត្រឹមត្រូវ: {{error}}",
+    "conversionSettings": "ការកំណត់ការបម្លែង",
+    "resetLayout": "កំណត់ប្លង់ឡើងវិញ",
+    "dragPanel": "អូសបន្ទះ {{panel}}",
+    "resizePanel": "ប្តូរទំហំបន្ទះ {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "ព័ត៌មានមេឌៀ",

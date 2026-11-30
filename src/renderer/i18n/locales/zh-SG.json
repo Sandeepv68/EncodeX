@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "关闭无损复制",
     "filtersCopyWarning": "当前启用了无损复制模式，视频滤镜将被忽略。请关闭无损复制以应用滤镜。",
     "chainPreview": "预览：-vf {{chain}}",
-    "filtersInvalid": "滤镜无效：{{error}}"
+    "filtersInvalid": "滤镜无效：{{error}}",
+    "conversionSettings": "转换设置",
+    "resetLayout": "重置布局",
+    "dragPanel": "拖动 {{panel}} 面板",
+    "resizePanel": "调整 {{panel}} 面板大小 ({{edge}})"
   },
   "mediaInfo": {
     "title": "媒体信息",

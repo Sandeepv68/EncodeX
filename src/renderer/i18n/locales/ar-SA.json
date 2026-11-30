@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "تعطيل النسخ بلا فقدان",
     "filtersCopyWarning": "وضع النسخ بلا فقدان مفعّل، لذا ستُتجاهل مرشّحات الفيديو. عطّل النسخ بلا فقدان لتطبيق المرشّحات.",
     "chainPreview": "معاينة: -vf {{chain}}",
-    "filtersInvalid": "مرشّح غير صالح: {{error}}"
+    "filtersInvalid": "مرشّح غير صالح: {{error}}",
+    "conversionSettings": "إعدادات التحويل",
+    "resetLayout": "إعادة تعيين التخطيط",
+    "dragPanel": "اسحب لوحة {{panel}}",
+    "resizePanel": "غيّر حجم لوحة {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "معلومات الوسائط",

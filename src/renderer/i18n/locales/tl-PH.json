@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "I-off ang lossless copy",
     "filtersCopyWarning": "Naka-on ang lossless copy mode, kaya hindi papansinin ang mga filter ng video. I-off ang lossless copy para mailapat ang mga filter.",
     "chainPreview": "Paunang tingin: -vf {{chain}}",
-    "filtersInvalid": "Hindi balidong filter: {{error}}"
+    "filtersInvalid": "Hindi balidong filter: {{error}}",
+    "conversionSettings": "Mga Setting ng Conversion",
+    "resetLayout": "I-reset ang layout",
+    "dragPanel": "I-drag ang panel na {{panel}}",
+    "resizePanel": "Baguhin ang laki ng panel na {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Impormasyon ng Media",

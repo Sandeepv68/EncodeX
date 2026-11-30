@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Nonaktifkan salin lossless",
     "filtersCopyWarning": "Mode salin lossless aktif, sehingga filter video akan diabaikan. Nonaktifkan salin lossless untuk menerapkan filter.",
     "chainPreview": "Pratinjau: -vf {{chain}}",
-    "filtersInvalid": "Filter tidak valid: {{error}}"
+    "filtersInvalid": "Filter tidak valid: {{error}}",
+    "conversionSettings": "Pengaturan konversi",
+    "resetLayout": "Atur ulang tata letak",
+    "dragPanel": "Seret panel {{panel}}",
+    "resizePanel": "Ubah ukuran panel {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informasi Media",

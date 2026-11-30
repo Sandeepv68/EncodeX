@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Kytke häviötön kopiointi pois päältä",
     "filtersCopyWarning": "Häviötön kopiointi on käytössä, joten videosuodattimet ohitetaan. Kytke häviötön kopiointi pois päältä ottaaksesi suodattimet käyttöön.",
     "chainPreview": "Esikatselu: -vf {{chain}}",
-    "filtersInvalid": "Virheellinen suodatin: {{error}}"
+    "filtersInvalid": "Virheellinen suodatin: {{error}}",
+    "conversionSettings": "Muunnosasetukset",
+    "resetLayout": "Palauta asettelu",
+    "dragPanel": "Vedä {{panel}}-paneli",
+    "resizePanel": "Muuta {{panel}}-panelin kokoa ({{edge}})"
   },
   "mediaInfo": {
     "title": "Mediatiedot",

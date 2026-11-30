@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "כבי העתקה ללא אובדנים",
     "filtersCopyWarning": "מצב העתקה ללא אובדנים פעיל, ולכן מסנני וידאו יתעלמו. כבה את ההעתקה ללא אובדנים כדי להחיל את המסננים.",
     "chainPreview": "תצוגה מקדימה: -vf {{chain}}",
-    "filtersInvalid": "מסנן שגוי: {{error}}"
+    "filtersInvalid": "מסנן שגוי: {{error}}",
+    "conversionSettings": "הגדרות המרה",
+    "resetLayout": "איפוס פריסה",
+    "dragPanel": "גרור את לוח {{panel}}",
+    "resizePanel": "שנה את גודל לוח {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "מידע מדיה",

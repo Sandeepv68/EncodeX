@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Múch an chóipeáil gan chailliúint",
     "filtersCopyWarning": "Tá mód cóipeála gan chailliúint ar siúl, mar sin déanfar neamhaird de scagairí físeáin. Múch an chóipeáil gan chailliúint chun na scagairí a chur i bhfeidhm.",
     "chainPreview": "Réamhamharc: -vf {{chain}}",
-    "filtersInvalid": "Scagaire neamhbhailí: {{error}}"
+    "filtersInvalid": "Scagaire neamhbhailí: {{error}}",
+    "conversionSettings": "Socruithe comhshó",
+    "resetLayout": "Athshocraigh an leagan amach",
+    "dragPanel": "Tarraing painéal {{panel}}",
+    "resizePanel": "Athmhéadaigh painéal {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Faisnéis Meán",

@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Désactiver la copie sans perte",
     "filtersCopyWarning": "Le mode de copie sans perte est actif, les filtres vidéo seraient donc ignorés. Désactivez la copie sans perte pour appliquer les filtres.",
     "chainPreview": "Aperçu : -vf {{chain}}",
-    "filtersInvalid": "Filtre invalide : {{error}}"
+    "filtersInvalid": "Filtre invalide : {{error}}",
+    "conversionSettings": "Paramètres de conversion",
+    "resetLayout": "Réinitialiser la disposition",
+    "dragPanel": "Faire glisser le panneau {{panel}}",
+    "resizePanel": "Redimensionner le panneau {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informations Média",

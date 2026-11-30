@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Verlustfreies Kopieren ausschalten",
     "filtersCopyWarning": "Der verlustfreie Kopiermodus ist aktiv, daher würden Videofilter ignoriert. Schalten Sie das verlustfreie Kopieren aus, um Filter anzuwenden.",
     "chainPreview": "Vorschau: -vf {{chain}}",
-    "filtersInvalid": "Ungültiger Filter: {{error}}"
+    "filtersInvalid": "Ungültiger Filter: {{error}}",
+    "conversionSettings": "Konvertierungseinstellungen",
+    "resetLayout": "Layout zurücksetzen",
+    "dragPanel": "{{panel}}-Panel ziehen",
+    "resizePanel": "Größe des {{panel}}-Panels ändern ({{edge}})"
   },
   "mediaInfo": {
     "title": "Medieninformationen",

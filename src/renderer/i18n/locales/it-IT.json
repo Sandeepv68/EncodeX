@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Disattiva la copia senza perdita",
     "filtersCopyWarning": "La modalità di copia senza perdita è attiva, quindi i filtri video verrebbero ignorati. Disattiva la copia senza perdita per applicare i filtri.",
     "chainPreview": "Anteprima: -vf {{chain}}",
-    "filtersInvalid": "Filtro non valido: {{error}}"
+    "filtersInvalid": "Filtro non valido: {{error}}",
+    "conversionSettings": "Impostazioni di conversione",
+    "resetLayout": "Reimposta layout",
+    "dragPanel": "Trascina il pannello {{panel}}",
+    "resizePanel": "Ridimensiona il pannello {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informazioni file",

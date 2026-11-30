@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "हानिरहित प्रतिलिपि बन्द गर्नुहोस्",
     "filtersCopyWarning": "हानिरहित प्रतिलिपि मोड सक्रिय छ, त्यसैले भिडियो फिल्टरहरू बेवास्ता गरिनेछ। फिल्टर प्रयोग गर्न हानिरहित प्रतिलिपि बन्द गर्नुहोस्।",
     "chainPreview": "पूर्वावलोकन: -vf {{chain}}",
-    "filtersInvalid": "अमान्य फिल्टर: {{error}}"
+    "filtersInvalid": "अमान्य फिल्टर: {{error}}",
+    "conversionSettings": "रूपान्तरण सेटिङहरू",
+    "resetLayout": "लेआउट रिसेट गर्नुहोस्",
+    "dragPanel": "{{panel}} प्यानल तान्नुहोस्",
+    "resizePanel": "{{panel}} प्यानलको आकार परिवर्तन गर्नुहोस् ({{edge}})"
   },
   "mediaInfo": {
     "title": "मिडिया जानकारी",

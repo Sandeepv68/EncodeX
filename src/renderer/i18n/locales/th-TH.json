@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "ปิดการคัดลอกแบบไม่สูญเสีย",
     "filtersCopyWarning": "เปิดโหมดคัดลอกแบบไม่สูญเสียอยู่ ตัวกรองวิดีโอจะถูกข้าม ปิดการคัดลอกแบบไม่สูญเสียเพื่อใช้ตัวกรอง",
     "chainPreview": "ตัวอย่าง: -vf {{chain}}",
-    "filtersInvalid": "ตัวกรองไม่ถูกต้อง: {{error}}"
+    "filtersInvalid": "ตัวกรองไม่ถูกต้อง: {{error}}",
+    "conversionSettings": "การตั้งค่าการแปลง",
+    "resetLayout": "รีเซ็ตเค้าโครง",
+    "dragPanel": "ลากแผง {{panel}}",
+    "resizePanel": "เปลี่ยนขนาดแผง {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "ข้อมูลสื่อ",

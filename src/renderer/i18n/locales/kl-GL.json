@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Lossless-copy nuttersuk",
     "filtersCopyWarning": "Lossless-copy-mode siorluneqarsimavoq, taamaalilluni video-filterit atatoginassanngillat. Filterit atatseq patsiornissaat lossless-copy nuttersuk.",
     "chainPreview": "Takussaanera: -vf {{chain}}",
-    "filtersInvalid": "Filteriginnarneqanngilaq: {{error}}"
+    "filtersInvalid": "Filteriginnarneqanngilaq: {{error}}",
+    "conversionSettings": "Allanngortitsinermi inissiissutit",
+    "resetLayout": "Aaqqissuussineq taqqorigit",
+    "dragPanel": "Nuussikuk {{panel}} paneeli",
+    "resizePanel": "Paneelip {{panel}} annertussusia allanngoruk ({{edge}})"
   },
   "mediaInfo": {
     "title": "Mediami Pissusianik",

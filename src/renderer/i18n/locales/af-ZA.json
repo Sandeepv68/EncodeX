@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Skakel verliesvry kopieer uit",
     "filtersCopyWarning": "Verliesvrye kopieermodus is aan, so videofilters sal geïgnoreer word. Skakel verliesvry kopieer uit om filters toe te pas.",
     "chainPreview": "Voorskou: -vf {{chain}}",
-    "filtersInvalid": "Ongeldige filter: {{error}}"
+    "filtersInvalid": "Ongeldige filter: {{error}}",
+    "conversionSettings": "Omskakelingsinstellings",
+    "resetLayout": "Herstel uitleg",
+    "dragPanel": "Sleep {{panel}}-paneel",
+    "resizePanel": "Verander grootte van {{panel}}-paneel ({{edge}})"
   },
   "mediaInfo": {
     "title": "Media-inligting",

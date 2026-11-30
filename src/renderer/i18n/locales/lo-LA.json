@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "ປິດການສຳເນົາແບບບໍ່ເສຍຄຸນນະພາບ",
     "filtersCopyWarning": "ໂໝດສຳເນົາແບບບໍ່ເສຍຄຸນນະພາບຖືກເປີດຢູ່, ດັ່ງນັ້ນຟິດເຕີວິດີໂອຈະຖືກບໍ່ສົນໃຈ. ປິດການສຳເນົາແບບບໍ່ເສຍຄຸນນະພາບເພື່ອນຳໃຊ້ຟິດເຕີ.",
     "chainPreview": "ເບິ່ງຕົວຢ່າງ: -vf {{chain}}",
-    "filtersInvalid": "ຟິດເຕີບໍ່ຖືກຕ້ອງ: {{error}}"
+    "filtersInvalid": "ຟິດເຕີບໍ່ຖືກຕ້ອງ: {{error}}",
+    "conversionSettings": "ການຕັ້ງຄ່າການປ່ຽນຮູບແບບ",
+    "resetLayout": "ຕັ້ງຄ່າການຈັດວາງໃໝ່",
+    "dragPanel": "ລາກແຜງ {{panel}}",
+    "resizePanel": "ປ່ຽນຂະໜາດແຜງ {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "ຂໍ້ມູນສື່",

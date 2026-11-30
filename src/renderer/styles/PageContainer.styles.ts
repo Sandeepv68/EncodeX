@@ -37,12 +37,27 @@ export const PageBody = styled(Box, {
   ...($fill ? { display: 'flex', flexDirection: 'column', minHeight: 0 } : {}),
 }));
 
-export const PageTitle = styled(Typography)<{ component?: ElementType }>(({ theme }) => ({
+export const PageHeader = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'flex-start',
+  justifyContent: 'space-between',
+  gap: theme.spacing(2),
+  marginBottom: theme.spacing(2),
+}));
+
+export const PageHeaderActions = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  marginInlineStart: 'auto',
+  flexShrink: 0,
+}));
+
+export const PageTitle = styled(Typography)<{ component?: ElementType }>({
   display: 'flex',
   alignItems: 'center',
   fontWeight: 600,
-  marginBottom: theme.spacing(2),
-}));
+});
 
 export const TitleIcon = styled('span')(({ theme }) => ({
   display: 'inline-flex',

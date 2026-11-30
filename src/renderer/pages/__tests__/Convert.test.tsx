@@ -6,6 +6,7 @@ import { useSettingsStore } from '../../stores/settingsStore';
 import { useErrorStore } from '../../stores/errorStore';
 import { useToastStore } from '../../stores/toastStore';
 import { useDismissedAlertsStore, DISMISSED_ALERT_KEYS } from '../../stores/dismissedAlertsStore';
+import { useConvertLayoutStore } from '../../stores/convertLayoutStore';
 import { assertNoAxeViolations } from '../../../test-utils/axe';
 import { expectAppLog } from '../../../test-utils/crash-tripwire';
 
@@ -108,6 +109,17 @@ describe('Convert', () => {
     expect(screen.getByText('convert.transcoderCore')).toBeInTheDocument();
     expect(screen.getByText('convert.startConversion')).toBeInTheDocument();
     expect(screen.getByRole('spinbutton')).toHaveValue(23);
+  });
+
+  it('resets the panel layout from the page header', () => {
+    useConvertLayoutStore.getState().setPanelWidths({ form: 45, preview: 55 });
+    useConvertLayoutStore.getState().reorderPanels('preview', 'form');
+    renderPage();
+    expect(useConvertLayoutStore.getState().widths.form).toBe(45);
+    expect(useConvertLayoutStore.getState().order).toEqual(['preview', 'form']);
+    fireEvent.click(screen.getByTestId('convert-reset-layout'));
+    expect(useConvertLayoutStore.getState().widths).toEqual({ form: 64, preview: 36 });
+    expect(useConvertLayoutStore.getState().order).toEqual(['form', 'preview']);
   });
 
   it('shows the placeholder in every select whose value is empty', () => {

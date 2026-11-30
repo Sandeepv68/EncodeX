@@ -185,7 +185,11 @@
     "filtersTurnOffCopy": "Lumpuhkan salinan tanpa-rugi",
     "filtersCopyWarning": "Mod salinan tanpa-rugi didayakan, jadi penapis video akan diabaikan. Lumpuhkan salinan tanpa-rugi untuk menggunakan penapis.",
     "chainPreview": "Pratonton: -vf {{chain}}",
-    "filtersInvalid": "Penapis tidak sah: {{error}}"
+    "filtersInvalid": "Penapis tidak sah: {{error}}",
+    "conversionSettings": "Tetapan Penukaran",
+    "resetLayout": "Tetapkan semula susun atur",
+    "dragPanel": "Seret panel {{panel}}",
+    "resizePanel": "Ubah saiz panel {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Maklumat Media",
