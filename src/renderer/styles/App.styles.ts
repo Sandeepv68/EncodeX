@@ -52,13 +52,14 @@ export const ColumnLayout = styled(Box)({ display: 'flex', flexDirection: 'colum
 /**
  * Main content area around the routed page. `$flush` removes the bottom padding
  * and gap above the footer so a page (the Copilot) can sit on the footer edge;
- * it then owns its own bottom spacing.
+ * it then owns its own bottom spacing. `$scroll` keeps the default page scroll;
+ * disable it for pages that own an internal scroller.
  */
 export const MainContent = styled('main', {
-  shouldForwardProp: (prop) => prop !== '$flush',
-})<{ $flush?: boolean }>(({ theme, $flush }) => ({
+  shouldForwardProp: (prop) => prop !== '$flush' && prop !== '$scroll',
+})<{ $flush?: boolean; $scroll?: boolean }>(({ theme, $flush, $scroll = true }) => ({
   flex: 1,
-  overflow: 'auto',
+  overflow: $scroll ? 'auto' : 'hidden',
   padding: theme.spacing(2),
   paddingBottom: $flush ? 0 : theme.spacing(2),
   [theme.breakpoints.up('sm')]: {
@@ -69,6 +70,7 @@ export const MainContent = styled('main', {
   display: 'flex',
   flexDirection: 'column',
   marginBottom: $flush ? 0 : theme.spacing(2),
+  minHeight: 0,
 }));
 
 export const MobileMenuButton = styled(IconButton)(({ theme }) => ({
@@ -77,7 +79,14 @@ export const MobileMenuButton = styled(IconButton)(({ theme }) => ({
   alignSelf: 'flex-start',
 }));
 
-export const RouteContent = styled(Box)({ flex: 1, minHeight: 0 });
+export const RouteContent = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$scroll',
+})<{ $scroll?: boolean }>(({ $scroll = true }) => ({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  minHeight: $scroll ? 'min-content' : 0,
+}));
 
 export const PageFallback = styled(Box)(({ theme }) => ({
   display: 'flex',

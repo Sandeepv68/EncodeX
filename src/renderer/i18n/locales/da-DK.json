@@ -1807,7 +1807,6 @@
     "clear": "Ryd historik",
     "remove": "Fjern",
     "details": "Oplysninger",
-    "noSelection": "Vælg en handling for at se dens oplysninger.",
     "count": "{{count}} operationer",
     "filteredCount": "{{count}} ud af {{total}} operationer",
     "status": "Status",

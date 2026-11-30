@@ -1807,7 +1807,6 @@
     "clear": "Rensa historik",
     "remove": "Ta bort",
     "details": "Detaljer",
-    "noSelection": "Välj en operation för att se dess detaljer.",
     "count": "{{count}} operationer",
     "filteredCount": "{{count}} av {{total}} operationer",
     "status": "Status",

@@ -1807,7 +1807,6 @@
     "clear": "Tyhjennä historia",
     "remove": "Poista",
     "details": "Tiedot",
-    "noSelection": "Valitse toiminto nähdäksesi sen tiedot.",
     "count": "{{count}} toimintoa",
     "filteredCount": "{{count}} / {{total}} toimintoa",
     "status": "Tila",

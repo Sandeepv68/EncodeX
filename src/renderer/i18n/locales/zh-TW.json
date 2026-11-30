@@ -1807,7 +1807,6 @@
     "clear": "清除歷史記錄",
     "remove": "刪除",
     "details": "詳情",
-    "noSelection": "選擇一個操作以查看其詳細資訊。",
     "count": "{{count}} 次運算",
     "filteredCount": "{{count}} 個運算，共 {{total}} 個運算",
     "status": "狀態",

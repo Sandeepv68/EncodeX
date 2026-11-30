@@ -1807,7 +1807,6 @@
     "clear": "مسح السجل",
     "remove": "إزالة",
     "details": "التفاصيل",
-    "noSelection": "حدد عملية لعرض تفاصيلها.",
     "count": "{{count}} عملية (عمليات)",
     "filteredCount": "{{count}} من {{total}} عملية (عمليات)",
     "status": "الحالة",

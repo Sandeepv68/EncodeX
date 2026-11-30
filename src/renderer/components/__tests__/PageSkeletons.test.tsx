@@ -53,4 +53,14 @@ describe('PageSkeletons', () => {
     expect(region).toHaveAttribute('aria-busy', 'true');
     expect(container.querySelectorAll('.MuiSkeleton-root').length).toBeGreaterThan(0);
   });
+
+  it('HistorySkeleton renders a history toolbar and card rows', () => {
+    const { container } = render(
+      <ColorModeProvider>
+        <HistorySkeleton />
+      </ColorModeProvider>,
+    );
+    expect(container.querySelector('[data-testid="history-skeleton-toolbar"]')).not.toBeNull();
+    expect(container.querySelectorAll('[data-testid="history-skeleton-row"]')).toHaveLength(8);
+  });
 });

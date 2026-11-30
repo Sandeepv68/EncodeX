@@ -496,6 +496,8 @@ export const TITLE_BAR_HEIGHT = 36;
  */
 export const LOG_MAX_ENTRIES = 2000;
 
+export const LOG_MAX_TEXT_CHARS = 2000;
+
 /**
  * Filename prefix used when exporting logs to a file.
  * @const {string} LOG_EXPORT_FILENAME_PREFIX

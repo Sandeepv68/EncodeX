@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} із {{total}} операцій",
   "history.input": "Введення",
   "history.metadata": "Метадані",
-  "history.noSelection": "Виберіть операцію, щоб переглянути її деталі.",
   "history.outputs": "Виходи",
   "history.refresh": "Оновити",
   "history.remove": "видалити",

@@ -1807,7 +1807,6 @@
     "clear": "기록 지우기",
     "remove": "제거",
     "details": "세부정보",
-    "noSelection": "세부정보를 보려면 작업을 선택하세요.",
     "count": "{{count}} 작업",
     "filteredCount": "{{total}} 작업 중 {{count}}",
     "status": "상태",

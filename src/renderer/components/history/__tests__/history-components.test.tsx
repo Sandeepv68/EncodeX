@@ -151,6 +151,7 @@ describe('history components', () => {
     const onRemove = vi.fn();
     render(<HistoryDetails entry={makeEntry({ metadata: { codec: 'h264' } })} thumbnail={null} onClose={onClose} onRemove={onRemove} />);
 
+    expect(screen.getByText('history.statusLabels.succeeded')).toBeInTheDocument();
     expect(screen.getByTestId('history-metadata-codec')).toHaveTextContent('h264');
     fireEvent.click(screen.getByTestId('history-details-remove'));
     fireEvent.click(screen.getByTestId('history-details-close'));
@@ -172,9 +173,9 @@ describe('history components', () => {
     expect(screen.getByTestId('history-thumbnail-empty-a')).toBeInTheDocument();
   });
 
-  it('renders a no-selection message without a dialog', () => {
-    render(<HistoryDetails entry={null} thumbnail={undefined} onClose={vi.fn()} onRemove={vi.fn()} />);
-    expect(screen.getByText('history.noSelection')).toBeInTheDocument();
+  it('renders nothing when no entry is selected', () => {
+    const { container } = render(<HistoryDetails entry={null} thumbnail={undefined} onClose={vi.fn()} onRemove={vi.fn()} />);
+    expect(container).toBeEmptyDOMElement();
     expect(screen.queryByTestId('history-details-dialog')).not.toBeInTheDocument();
   });
 
@@ -183,10 +184,18 @@ describe('history components', () => {
     const onRemove = vi.fn();
     const thumbnail = 'data:image/png;base64,YWJj';
     render(
-      <HistoryRow entry={makeEntry()} selected thumbnail={thumbnail} onSelect={onSelect} onRemove={onRemove} onLoadThumbnail={vi.fn()} />,
+      <HistoryRow
+        entry={makeEntry({ error: { message: 'boom' } })}
+        selected
+        thumbnail={thumbnail}
+        onSelect={onSelect}
+        onRemove={onRemove}
+        onLoadThumbnail={vi.fn()}
+      />,
     );
 
     expect(screen.getByTestId('history-thumbnail-a')).toBeInTheDocument();
+    expect(screen.getByTestId('history-select-a')).toHaveTextContent('boom');
     fireEvent.click(screen.getByTestId('history-select-a'));
     fireEvent.click(screen.getByTestId('history-remove-a'));
     expect(onSelect).toHaveBeenCalledWith('a');
@@ -215,5 +224,38 @@ describe('history components', () => {
     expect(onLoadThumbnail).toHaveBeenCalledWith(entry);
     rerender(<HistoryThumbnail entry={entry} thumbnail="data:image/png;base64,YWJj" onLoadThumbnail={onLoadThumbnail} />);
     expect(screen.getByTestId('history-thumbnail-a')).toBeInTheDocument();
+  });
+
+  it('uses one fixed row height and matching square thumbnails', () => {
+    const entries = [
+      makeEntry({ id: 'a' }),
+      makeEntry({ id: 'b', status: 'failed', error: { message: 'Invalid data found when processing input.' } }),
+    ];
+    render(
+      <div>
+        {entries.map((entry) => (
+          <HistoryRow
+            key={entry.id}
+            entry={entry}
+            selected={false}
+            thumbnail={undefined}
+            onSelect={vi.fn()}
+            onRemove={vi.fn()}
+            onLoadThumbnail={vi.fn()}
+          />
+        ))}
+      </div>,
+    );
+
+    const firstRowStyle = window.getComputedStyle(screen.getByTestId('history-row-a'));
+    const rowHeight = firstRowStyle.height;
+    expect(rowHeight).not.toBe('');
+    expect(firstRowStyle.boxSizing).toBe('content-box');
+    expect(window.getComputedStyle(screen.getByTestId('history-row-b')).height).toBe(rowHeight);
+    for (const id of ['a', 'b']) {
+      const thumbnailStyle = window.getComputedStyle(screen.getByTestId(`history-thumbnail-empty-${id}`));
+      expect(thumbnailStyle.width).toBe(rowHeight);
+      expect(thumbnailStyle.height).toBe('100%');
+    }
   });
 });

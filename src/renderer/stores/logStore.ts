@@ -16,8 +16,9 @@
  */
 
 import { create } from 'zustand';
-import { LOG_MAX_ENTRIES } from '../../shared/constants';
+import { LOG_MAX_ENTRIES, LOG_MAX_TEXT_CHARS } from '../../shared/constants';
 import type { LogState } from './types';
+import type { LogEntry } from '../../shared/types';
 
 /**
  * Zustand store for application log state.
@@ -27,6 +28,11 @@ import type { LogState } from './types';
  * useLogStore.getState().addEntry(...).
  * @const {UseBoundStore<StoreApi<LogState>>} useLogStore
  */
+function boundLogEntry(entry: LogEntry): LogEntry {
+  if (entry.text.length <= LOG_MAX_TEXT_CHARS) return entry;
+  return { ...entry, text: `${entry.text.slice(0, LOG_MAX_TEXT_CHARS)}…` };
+}
+
 export const useLogStore = create<LogState>((set) => ({
   entries: [],
   /**
@@ -36,7 +42,7 @@ export const useLogStore = create<LogState>((set) => ({
    */
   addEntry: (entry) =>
     set((state) => ({
-      entries: [...state.entries.slice(-(LOG_MAX_ENTRIES - 1)), entry],
+      entries: [...state.entries.slice(-(LOG_MAX_ENTRIES - 1)), boundLogEntry(entry)],
     })),
   /**
    * Empties the log.
@@ -51,5 +57,5 @@ export const useLogStore = create<LogState>((set) => ({
    * LOG_MAX_ENTRIES is trimmed from the front, oldest first.
    * @param {LogEntry[]} entries - The entries the store should hold.
    */
-  replaceEntries: (entries) => set({ entries: entries.slice(-LOG_MAX_ENTRIES) }),
+  replaceEntries: (entries) => set({ entries: entries.slice(-LOG_MAX_ENTRIES).map(boundLogEntry) }),
 }));

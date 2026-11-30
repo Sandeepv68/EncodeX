@@ -1807,7 +1807,6 @@
     "clear": "履歴を消去",
     "remove": "削除",
     "details": "詳細",
-    "noSelection": "操作を選択して詳細を表示します。",
     "count": "{{count}}件の操作",
     "filteredCount": "{{total}}件中{{count}}件のオペレーション",
     "status": "ステータス",

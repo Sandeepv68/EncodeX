@@ -1807,7 +1807,6 @@
     "clear": "Glan an stair",
     "remove": "Bain",
     "details": "Sonraí",
-    "noSelection": "Roghnaigh oibríocht chun a sonraí a fheiceáil.",
     "count": "{{count}} oibríocht",
     "filteredCount": "{{count}} as {{total}} oibríocht",
     "status": "Stádas",

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { LogHub } from '../log-hub';
-import { LOG_MAX_ENTRIES } from '../../../shared/constants';
+import { LOG_MAX_ENTRIES, LOG_MAX_TEXT_CHARS } from '../../../shared/constants';
 import type { LogEntry } from '../../../shared/types';
 
 function entry(text: string, source: 'main' | 'renderer' = 'main'): LogEntry {
@@ -124,5 +124,16 @@ describe('LogHub', () => {
     const history = hub.snapshot();
     expect(history).toHaveLength(LOG_MAX_ENTRIES);
     expect(history[history.length - 1].text).toBe(`entry-${LOG_MAX_ENTRIES + 9}`);
+  });
+
+  it('bounds oversized text in history without changing the broadcast', () => {
+    const sub = subscriber(1);
+    hub.subscribe(sub);
+    const text = 'x'.repeat(LOG_MAX_TEXT_CHARS + 100);
+    const published = hub.publish(entry(text));
+    expect(published.text).toBe(text);
+    expect(hub.snapshot()[0].text).toHaveLength(LOG_MAX_TEXT_CHARS + 1);
+    expect(hub.snapshot()[0].text.endsWith('…')).toBe(true);
+    expect(sub.send).toHaveBeenCalledWith(published);
   });
 });

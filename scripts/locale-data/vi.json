@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} trong tổng số {{total}} hoạt động",
   "history.input": "đầu vào",
   "history.metadata": "Siêu dữ liệu",
-  "history.noSelection": "Chọn một thao tác để xem chi tiết của nó.",
   "history.outputs": "đầu ra",
   "history.refresh": "Làm mới",
   "history.remove": "Xóa",

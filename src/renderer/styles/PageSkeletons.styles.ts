@@ -195,6 +195,45 @@ export const SkeletonSearchField = styled(Skeleton)(({ theme }) => ({
   borderRadius: theme.typography.pxToRem(6),
 }));
 
+export const SkeletonHistorySearchField = styled(Skeleton)(({ theme }) => ({
+  flex: '1 1 auto',
+  minWidth: theme.typography.pxToRem(180),
+  maxWidth: theme.typography.pxToRem(360),
+  height: theme.typography.pxToRem(34),
+  borderRadius: theme.typography.pxToRem(6),
+}));
+
+export const SkeletonHistorySelect = styled(Skeleton)(({ theme }) => ({
+  width: theme.typography.pxToRem(120),
+  height: theme.typography.pxToRem(34),
+  borderRadius: theme.typography.pxToRem(6),
+  flexShrink: 0,
+}));
+
+export const SkeletonHistoryButton = styled(Skeleton)(({ theme }) => ({
+  minWidth: theme.typography.pxToRem(72),
+  height: theme.typography.pxToRem(34),
+  borderRadius: theme.typography.pxToRem(6),
+  flexShrink: 0,
+}));
+
+export const SkeletonHistoryRowInner = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1.5),
+  flex: 1,
+  minWidth: 0,
+  padding: theme.spacing(1),
+}));
+
+export const SkeletonHistoryRemove = styled(Skeleton)(({ theme }) => ({
+  width: theme.typography.pxToRem(30),
+  height: theme.typography.pxToRem(30),
+  borderRadius: '50%',
+  flexShrink: 0,
+  marginInlineEnd: theme.spacing(1),
+}));
+
 export const SkeletonCopilotLayout = styled(Box)({
   display: 'flex',
   flexDirection: 'column',

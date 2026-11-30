@@ -338,7 +338,6 @@
   "history.filteredCount": "{{total}} 작업 중 {{count}}",
   "history.input": "입력",
   "history.metadata": "메타데이터",
-  "history.noSelection": "세부정보를 보려면 작업을 선택하세요.",
   "history.outputs": "출력",
   "history.refresh": "새로고침",
   "history.remove": "제거",

@@ -1807,7 +1807,6 @@
     "clear": "Tøm historikk",
     "remove": "Fjern",
     "details": "Detaljer",
-    "noSelection": "Velg en operasjon for å se detaljene.",
     "count": "{{count}} operasjoner",
     "filteredCount": "{{count}} av {{total}} operasjoner",
     "status": "Status",

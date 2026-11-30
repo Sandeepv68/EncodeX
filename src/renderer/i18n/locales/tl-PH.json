@@ -1807,7 +1807,6 @@
     "clear": "I-clear ang kasaysayan",
     "remove": "Alisin",
     "details": "Mga Detalye",
-    "noSelection": "Pumili ng isang operasyon upang tingnan ang mga detalye nito.",
     "count": "{{count}} na mga operasyon",
     "filteredCount": "{{count}} ng {{total}} na pagpapatakbo",
     "status": "Katayuan",

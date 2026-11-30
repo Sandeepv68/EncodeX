@@ -1807,7 +1807,6 @@
     "clear": "Hreinsa feril",
     "remove": "Fjarlægja",
     "details": "Upplýsingar",
-    "noSelection": "Veldu aðgerð til að skoða upplýsingar um hana.",
     "count": "{{count}} aðgerðir",
     "filteredCount": "{{count}} af {{total}} aðgerðum",
     "status": "Staða",

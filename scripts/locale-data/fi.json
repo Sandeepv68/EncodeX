@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} / {{total}} toimintoa",
   "history.input": "Sisääntulo",
   "history.metadata": "Metatiedot",
-  "history.noSelection": "Valitse toiminto nähdäksesi sen tiedot.",
   "history.outputs": "Tulosteet",
   "history.refresh": "Päivitä",
   "history.remove": "Poista",

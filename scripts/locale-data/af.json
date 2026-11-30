@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} van {{total}} operasies",
   "history.input": "Toevoer",
   "history.metadata": "Metadata",
-  "history.noSelection": "Kies 'n handeling om die besonderhede daarvan te sien.",
   "history.outputs": "Uitsette",
   "history.refresh": "Verfris",
   "history.remove": "Verwyder",

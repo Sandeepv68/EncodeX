@@ -338,7 +338,6 @@
   "history.filteredCount": "{{count}} af {{total}} aðgerðum",
   "history.input": "Inntak",
   "history.metadata": "Lýsigögn",
-  "history.noSelection": "Veldu aðgerð til að skoða upplýsingar um hana.",
   "history.outputs": "Úttök",
   "history.refresh": "Hreinsa",
   "history.remove": "Fjarlægja",

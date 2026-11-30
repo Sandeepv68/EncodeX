@@ -338,7 +338,6 @@
   "history.filteredCount": "{{total}} को {{count}} कार्यहरू",
   "history.input": "इनपुट",
   "history.metadata": "मेटाडेटा",
-  "history.noSelection": "यसको विवरणहरू हेर्नको लागि अपरेशन चयन गर्नुहोस्।",
   "history.outputs": "आउटपुटहरू",
   "history.refresh": "रिफ्रेस गर्नुहोस्",
   "history.remove": "हटाउनुहोस्",

@@ -39,9 +39,10 @@ export default function HistoryRow({ entry, selected, thumbnail, onSelect, onRem
           </HistoryRowTop>
           {title ? <HistoryRowTitle variant="body2">{title}</HistoryRowTitle> : null}
           <HistoryRowMeta variant="caption">
-            {new Date(entry.startedAt).toLocaleString()} · {formatHistoryDuration(entry.durationMs)}
+            {[new Date(entry.startedAt).toLocaleString(), formatHistoryDuration(entry.durationMs), entry.error?.message]
+              .filter((value): value is string => Boolean(value))
+              .join(' · ')}
           </HistoryRowMeta>
-          {entry.error?.message ? <HistoryRowMeta variant="caption">{entry.error.message}</HistoryRowMeta> : null}
         </HistoryRowBody>
       </HistoryRowButton>
       <Tooltip title={t('history.remove')}>

@@ -1807,7 +1807,6 @@
     "clear": "清除历史记录",
     "remove": "删除",
     "details": "详情",
-    "noSelection": "选择一个操作以查看其详细信息。",
     "count": "{{count}} 次操作",
     "filteredCount": "{{count}} 个操作，共 {{total}} 个操作",
     "status": "状态",
