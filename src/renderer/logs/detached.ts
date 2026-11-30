@@ -177,6 +177,18 @@ export function subscribeSharedLogFeed(): () => void {
     useLogStore.getState().replaceEntries([...bySeq.values()].sort(compareBySeq));
   };
 
+  let flushScheduled = false;
+  let stopped = false;
+
+  const scheduleFlush = (): void => {
+    if (flushScheduled || stopped) return;
+    flushScheduled = true;
+    queueMicrotask(() => {
+      flushScheduled = false;
+      if (!stopped) flush();
+    });
+  };
+
   /**
    * Records one entry and republishes the merged list.
    * @param {LogEntry} entry - The entry to record.
@@ -185,7 +197,7 @@ export function subscribeSharedLogFeed(): () => void {
   const record = (entry: LogEntry): void => {
     if (entry.seq === undefined) return;
     bySeq.set(entry.seq, entry);
-    flush();
+    scheduleFlush();
   };
 
   /**
@@ -216,13 +228,17 @@ export function subscribeSharedLogFeed(): () => void {
   void bridgePromise(() => window.electronAPI!.logsGetHistory!())
     .then((history) => {
       if (requestGeneration !== generation) return;
-      for (const entry of history ?? []) record(entry);
+      for (const entry of history ?? []) {
+        if (entry.seq !== undefined) bySeq.set(entry.seq, entry);
+      }
+      scheduleFlush();
     })
     .catch(() => {
       /* The history is a best-effort seed; the live stream still works. */
     });
 
   return () => {
+    stopped = true;
     unsubscribe?.();
     unsubscribeCleared?.();
   };

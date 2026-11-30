@@ -234,6 +234,7 @@ function AppLayout() {
   const { navigate } = useNavigationGuard();
   const { themeId, setTheme } = useColorMode();
   const location = useLocation();
+  const ownsInternalScroll = location.pathname === '/history' || location.pathname === '/copilot';
   const mainContentRef = useRef<HTMLElement>(null);
   const automationsEnabled = useFeatureFlag('automations_page', import.meta.env.DEV);
   // The guarded navigation is held in a ref so the effects that use it do not
@@ -417,7 +418,7 @@ function AppLayout() {
           <MainContent
             ref={mainContentRef}
             $flush={location.pathname === '/copilot' || location.pathname === '/automations'}
-            $scroll={location.pathname !== '/history'}
+            $scroll={!ownsInternalScroll}
           >
             {isMobile && !detached && (
               <MobileMenuButton onClick={() => setMobileOpen(true)} aria-label={t('app.menu')} data-testid="mobile-menu-button">
@@ -425,7 +426,7 @@ function AppLayout() {
               </MobileMenuButton>
             )}
             <ErrorBoundary>
-              <RouteContent $scroll={location.pathname !== '/history'}>
+              <RouteContent $scroll={!ownsInternalScroll}>
                 <Routes>
                   {routes.map(({ path, element }) => (
                     <Route key={path} path={path} element={<ErrorBoundary>{element}</ErrorBoundary>} />

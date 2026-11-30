@@ -35,6 +35,17 @@ function renderApp(initialEntries = ['/']) {
   );
 }
 
+function styleFor(element: HTMLElement): string {
+  const classes = element.className.split(/\s+/).filter(Boolean);
+  const css = Array.from(document.querySelectorAll('style'))
+    .map((tag) => tag.textContent ?? '')
+    .join('\n');
+  return css
+    .split('}')
+    .filter((rule) => classes.some((name) => rule.includes(`.${name}`)))
+    .join('\n');
+}
+
 function createMatchMedia(matches: boolean) {
   return (query: string) => ({
     matches,
@@ -203,6 +214,20 @@ describe('App', () => {
     expect(main.scrollLeft).toBe(0);
   }, 30000);
 
+  it('lets the copilot own its scroll container', async () => {
+    renderApp(['/copilot']);
+    await screen.findByTestId('copilot-conversation', {}, { timeout: 20000 });
+    const main = document.querySelector('main')!;
+    expect(styleFor(main)).toMatch(/overflow:\s*hidden/);
+  }, 30000);
+
+  it('lets history own its scroll container', async () => {
+    renderApp(['/history']);
+    expect(await screen.findByText('history.title', {}, { timeout: 20000 })).toBeInTheDocument();
+    const main = document.querySelector('main')!;
+    expect(styleFor(main)).toMatch(/overflow:\s*hidden/);
+  }, 30000);
+
   it('opens the permanent drawer condensed with icon-only nav rows', async () => {
     renderApp();
     await screen.findByText('dashboard.welcome 👋', {}, { timeout: 10000 });
@@ -239,7 +264,7 @@ describe('App', () => {
       seq: 1,
     };
     callback(entry);
-    expect(useLogStore.getState().entries).toContainEqual(entry);
+    await waitFor(() => expect(useLogStore.getState().entries).toContainEqual(entry));
   });
 
   it('stores audit entries received from the main process', async () => {
