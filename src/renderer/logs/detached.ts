@@ -22,6 +22,7 @@
 
 import { useLogStore } from '../stores/logStore';
 import { bridgePromise, callBridgeVoid, fireAndForgetBridge } from '../utils/bridge-call';
+import { LOG_MAX_ENTRIES } from '../../shared/constants';
 import type { LogEntry } from '../../shared/types';
 
 /**
@@ -174,19 +175,24 @@ export function subscribeSharedLogFeed(): () => void {
    * @returns {void}
    */
   const flush = (): void => {
-    useLogStore.getState().replaceEntries([...bySeq.values()].sort(compareBySeq));
+    const entries = [...bySeq.values()].sort(compareBySeq).slice(-LOG_MAX_ENTRIES);
+    const current = useLogStore.getState().entries;
+    if (current.length === entries.length && current.every((entry, index) => entry === entries[index])) return;
+    useLogStore.getState().replaceEntries(entries);
   };
 
   let flushScheduled = false;
   let stopped = false;
+  let feedFlushTimer: number | undefined;
 
   const scheduleFlush = (): void => {
     if (flushScheduled || stopped) return;
     flushScheduled = true;
-    queueMicrotask(() => {
+    feedFlushTimer = window.setTimeout(() => {
       flushScheduled = false;
+      feedFlushTimer = undefined;
       if (!stopped) flush();
-    });
+    }, 0);
   };
 
   /**
@@ -214,7 +220,7 @@ export function subscribeSharedLogFeed(): () => void {
     generation += 1;
     bySeq.clear();
     discardPendingMirroredEntries();
-    flush();
+    scheduleFlush();
   };
 
   let unsubscribe: (() => void) | undefined;
@@ -239,6 +245,10 @@ export function subscribeSharedLogFeed(): () => void {
 
   return () => {
     stopped = true;
+    if (feedFlushTimer !== undefined) {
+      clearTimeout(feedFlushTimer);
+      feedFlushTimer = undefined;
+    }
     unsubscribe?.();
     unsubscribeCleared?.();
   };

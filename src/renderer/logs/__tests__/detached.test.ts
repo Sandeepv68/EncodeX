@@ -167,7 +167,7 @@ describe('detached log bridge', () => {
     await vi.waitFor(() => expect(useLogStore.getState().entries).toHaveLength(1));
 
     cleared?.();
-    expect(useLogStore.getState().entries).toHaveLength(0);
+    await vi.waitFor(() => expect(useLogStore.getState().entries).toHaveLength(0));
 
     live?.(makeEntry('after clear', 2));
     await vi.waitFor(() => expect(useLogStore.getState().entries.map((e) => e.text)).toEqual(['after clear']));
@@ -221,6 +221,33 @@ describe('detached log bridge', () => {
 
     for (let index = 101; index <= 110; index += 1) live?.(makeEntry(`live ${index}`, index));
     await vi.waitFor(() => expect(useLogStore.getState().entries).toHaveLength(110));
+    expect(updates).toBe(2);
+
+    unsubscribeStore();
+    stop();
+  });
+
+  it('coalesces repeated clear notifications into one store update', async () => {
+    let cleared: (() => void) | undefined;
+    window.electronAPI.onLogMessage = vi.fn(() => () => {});
+    window.electronAPI.onLogsCleared = vi.fn((cb: () => void) => {
+      cleared = cb;
+      return () => {};
+    });
+    window.electronAPI.logsGetHistory = vi.fn().mockResolvedValue([makeEntry('history', 1)]);
+
+    let updates = 0;
+    const unsubscribeStore = useLogStore.subscribe(() => {
+      updates += 1;
+    });
+    const { subscribeSharedLogFeed } = await import('../detached');
+    const stop = subscribeSharedLogFeed();
+
+    await vi.waitFor(() => expect(useLogStore.getState().entries).toHaveLength(1));
+    expect(updates).toBe(1);
+
+    for (let index = 0; index < 100; index += 1) cleared?.();
+    await vi.waitFor(() => expect(useLogStore.getState().entries).toHaveLength(0));
     expect(updates).toBe(2);
 
     unsubscribeStore();

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { MainContent, RouteContent } from '../App.styles';
+import { PageBody } from '../PageContainer.styles';
 
 const theme = createTheme();
 
@@ -70,5 +71,18 @@ describe('page scroll', () => {
     const route = container.querySelector('main + div') as HTMLElement;
     expect(styleFor(main)).toMatch(/overflow:\s*hidden/);
     expect(styleFor(route)).toMatch(/min-height:\s*0(?:px)?/);
+  });
+});
+
+describe('PageBody $fill', () => {
+  it('does not clip pages that extend into the route padding', () => {
+    const { container } = render(
+      <ThemeProvider theme={theme}>
+        <PageBody $fill />
+      </ThemeProvider>,
+    );
+    const el = container.firstElementChild as HTMLElement;
+    expect(styleFor(el)).toMatch(/min-height:\s*0(?:px)?/);
+    expect(styleFor(el)).not.toMatch(/overflow:\s*hidden/);
   });
 });
