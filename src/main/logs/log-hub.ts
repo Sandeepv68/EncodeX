@@ -20,7 +20,7 @@
  * @module main/logs/log-hub
  */
 
-import { LOG_MAX_ENTRIES } from '../../shared/constants';
+import { LOG_MAX_ENTRIES, LOG_MAX_TEXT_CHARS } from '../../shared/constants';
 import type { LogEntry } from '../../shared/types';
 import type { LogObserver, LogSubscriber } from './log-hub.types';
 
@@ -32,6 +32,10 @@ import type { LogObserver, LogSubscriber } from './log-hub.types';
  * sides of the app hold a comparable amount of history.
  */
 export class LogHub {
+  private boundText(text: string): string {
+    return text.length <= LOG_MAX_TEXT_CHARS ? text : `${text.slice(0, LOG_MAX_TEXT_CHARS)}…`;
+  }
+
   /** The buffered entries, oldest first. @type {LogEntry[]} */
   private entries: LogEntry[] = [];
 
@@ -64,7 +68,7 @@ export class LogHub {
   publish(entry: LogEntry, originId?: number): LogEntry {
     const published: LogEntry = { ...entry, seq: this.nextSeq };
     this.nextSeq += 1;
-    this.entries.push(published);
+    this.entries.push({ ...published, text: this.boundText(published.text) });
     if (this.entries.length > LOG_MAX_ENTRIES) {
       this.entries.splice(0, this.entries.length - LOG_MAX_ENTRIES);
     }

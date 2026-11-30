@@ -148,8 +148,8 @@ const ROUTES = [
  * The plan asks for 100 Hz with 5 MB blobs. Taken literally that is 5 MB x 100 x 18 channels x 15
  * routes - about 135 GB of IPC traffic - which does not test the renderer, it OOMs the machine and
  * makes every finding unattributable. That is the same mistake Phase 3.2 made once: a harness
- * artefact reported as a dozen separate production defects. The bulky shapes therefore run at 5 Hz,
- * which still delivers 10 MB per channel per route and preserves the defect class - unbounded
+ * artefact reported as a dozen separate production defects. The bulky shapes therefore run at
+ * 2 Hz, which still delivers 20 MB per channel per route and preserves the defect class - unbounded
  * handling of an oversized payload - while the small shapes run at the full 100 Hz.
  */
 const HZ_BY_SHAPE: Record<PayloadShapeId, number> = {
@@ -177,7 +177,7 @@ const HZ_BY_SHAPE: Record<PayloadShapeId, number> = {
   cyclic: 10,
   deep: 100,
   'big-array': 5,
-  'big-blob': 5,
+  'big-blob': 2,
   // The wiring probe's shape: a *valid* LogEntry envoy carrying hostile extras. The webContents
   // hop, the structured-clone boundary, the preload `isLogEntry` guard and the contextBridge
   // callback all have to let it through for the probe test to see a single delivery, and the

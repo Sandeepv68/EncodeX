@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useLogStore } from '../logStore';
+import { LOG_MAX_TEXT_CHARS } from '../../../shared/constants';
 import type { LogEntry } from '../../../shared/types';
 
 function makeEntry(text: string): LogEntry {
@@ -49,5 +50,19 @@ describe('logStore', () => {
     const entries = useLogStore.getState().entries;
     expect(entries).toHaveLength(2000);
     expect(entries[0].text).toBe('entry-100');
+  });
+
+  it('bounds oversized entry text', () => {
+    useLogStore.getState().addEntry(makeEntry('x'.repeat(LOG_MAX_TEXT_CHARS + 100)));
+    const text = useLogStore.getState().entries[0].text;
+    expect(text).toHaveLength(LOG_MAX_TEXT_CHARS + 1);
+    expect(text.endsWith('…')).toBe(true);
+  });
+
+  it('bounds oversized seeded history text', () => {
+    useLogStore.getState().replaceEntries([makeEntry('y'.repeat(LOG_MAX_TEXT_CHARS + 100))]);
+    const text = useLogStore.getState().entries[0].text;
+    expect(text).toHaveLength(LOG_MAX_TEXT_CHARS + 1);
+    expect(text.endsWith('…')).toBe(true);
   });
 });
