@@ -68,6 +68,40 @@ describe('settingsStore', () => {
     await vi.waitFor(() => expect(useSettingsStore.getState().outputFolder).toBe('/media/Movies/EncodeX'));
   });
 
+  it('falls back locally when the output-folder bridge is unavailable', () => {
+    const electronAPI = window.electronAPI;
+    Object.defineProperty(window, 'electronAPI', { value: {}, writable: true });
+    useSettingsStore.setState({ defaultOutputFolder: '/default/EncodeX', outputFolder: '/previous' });
+    useSettingsStore.getState().setOutputFolder('/custom');
+    expect(useSettingsStore.getState().outputFolder).toBe('/custom');
+    Object.defineProperty(window, 'electronAPI', { value: electronAPI, writable: true });
+  });
+
+  it('keeps the previous output folder when persistence fails', async () => {
+    expectAppLog('warn', 'renderer/stores/settingsStore');
+    useSettingsStore.setState({ outputFolder: '/previous', defaultOutputFolder: '/default/EncodeX' });
+    vi.mocked(window.electronAPI.setOutputFolder).mockRejectedValue(new Error('boom'));
+    useSettingsStore.getState().setOutputFolder('/custom');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(useSettingsStore.getState().outputFolder).toBe('/previous');
+  });
+
+  it('tolerates output-folder hydration rejection', async () => {
+    expectAppLog('warn', 'renderer/stores/settingsStore');
+    const originalElectronAPI = window.electronAPI;
+    vi.resetModules();
+    const electronAPI = {
+      ...originalElectronAPI,
+      getOutputFolder: vi.fn().mockRejectedValue(new Error('boom')),
+      getDefaultOutputFolder: vi.fn().mockResolvedValue('/default/EncodeX'),
+    };
+    Object.defineProperty(window, 'electronAPI', { value: electronAPI, writable: true });
+    const mod = await import('../settingsStore');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(mod.useSettingsStore.getState().defaultOutputFolder).toBe('');
+    Object.defineProperty(window, 'electronAPI', { value: originalElectronAPI, writable: true });
+  });
+
   it('defaults transcoder to the first type', () => {
     expect(useSettingsStore.getState().transcoder).toBe(TRANSCODER_TYPES[0]);
   });

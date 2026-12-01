@@ -58,6 +58,20 @@ describe('global output folder', () => {
     expect(readStoredOutputFolder(userDataDir)).toBe('');
   });
 
+  it('logs instead of throwing when ensureOutputFolder cannot create a folder', () => {
+    expectAppLog('warn', 'main/output-folder');
+    const file = join(userDataDir, 'file.txt');
+    writeFileSync(file, 'x');
+    expect(() => ensureOutputFolder(join(file, 'out'))).not.toThrow();
+  });
+
+  it('logs instead of throwing when writeStoredOutputFolder cannot persist', () => {
+    expectAppLog('warn', 'main/output-folder');
+    const file = join(userDataDir, 'file.txt');
+    writeFileSync(file, 'x');
+    expect(() => writeStoredOutputFolder(file, '/out')).not.toThrow();
+  });
+
   it('creates the saved folder on demand and tolerates repeated calls', () => {
     const custom = join(userDataDir, 'nested', 'outputs');
     ensureOutputFolder(custom);

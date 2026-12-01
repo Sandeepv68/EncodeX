@@ -16,11 +16,13 @@ import type { Page } from 'playwright';
 import { launchApp, closeApp, ensureLiveSession, reloadSession, AppSession } from '../fixtures/app';
 import { mockApi, emitQueueStatusChange } from '../mocks/control';
 import type { QueueJob } from '../../src/shared/types';
+import { homedir } from 'os';
+import { join } from 'path';
 
 const IS_E2E = process.env.E2E === 'true' || !!process.env.CI;
 
 const INPUT = '/media/video.mp4';
-const OUTPUT = '/media/video_encodex_converted.mp4';
+const OUTPUT = join(homedir(), process.platform === 'darwin' ? 'Movies' : 'Videos', 'EncodeX', 'video_encodex_converted.mp4');
 
 /** Every drawer row, keyed by its `data-testid` suffix and English label. */
 const NAV_ROWS: { id: string; label: string }[] = [
