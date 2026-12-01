@@ -535,7 +535,7 @@ export default function Convert() {
                 testId="convert-output"
               />
 
-              {/* v8 ignore next 12 */}
+              {/* v8 ignore start */}
               {showCompatWarning && !compatAlertDismissed && (
                 <CompatAlert
                   severity="warning"
@@ -549,6 +549,7 @@ export default function Convert() {
                   {t('convert.codecCompatWarning', { codec: videoCodec, extension: outputExt, suggested: suggestedOutputExt })}
                 </CompatAlert>
               )}
+              {/* v8 ignore stop */}
             </PageSection>
 
             <Divider />
@@ -563,8 +564,9 @@ export default function Convert() {
                   {t('profiles.label')}
                   <InfoTooltip title={t('profiles.tooltip')} />
                 </FieldLabel>
-                {/* v8 ignore next 2 */}
+                {/* v8 ignore start */}
                 <ProfileSelector onCreateNew={() => setProfileEditorOpen(true)} />
+                {/* v8 ignore stop */}
               </Box>
 
               <ToggleRow>
@@ -701,9 +703,10 @@ export default function Convert() {
                         }}
                         value={audioBitrate}
                         onChange={(e) => {
-                          /* v8 ignore next 3 */
+                          /* v8 ignore start */
                           setAudioBitrate(e.target.value);
                           clearFieldError('audioBitrate');
+                          /* v8 ignore stop */
                         }}
                       >
                         <MenuItem value="">{t('status.auto')}</MenuItem>
