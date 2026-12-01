@@ -761,12 +761,12 @@
       "advanced": "Avançado",
       "ai": "IA"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Pasta de saída",
+    "outputFolderHint": "Pasta padrão para todos os trabalhos e operações. Você ainda pode escolher outra pasta para cada trabalho; deixe este campo vazio para usar a pasta Vídeos do sistema.",
+    "outputFolderPlaceholder": "Pasta Vídeos do sistema",
+    "outputFolderBrowse": "Procurar",
+    "outputFolderReset": "Usar o padrão do sistema",
+    "outputFolderDefault": "Padrão: {{folder}}"
   },
   "shortcuts": {
     "title": "Atalhos de teclado",

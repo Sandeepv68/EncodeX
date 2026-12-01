@@ -761,12 +761,12 @@
       "advanced": "Avansert",
       "ai": "KI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Utmappe",
+    "outputFolderHint": "Standardmappe for alle jobber og operasjoner. Du kan fortsatt velge en annen mappe for hver jobb. La feltet stå tomt for å bruke systemmappen Videoer.",
+    "outputFolderPlaceholder": "Systemmappen Videoer",
+    "outputFolderBrowse": "Bla gjennom",
+    "outputFolderReset": "Bruk systemstandard",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Tastatursnarveier",

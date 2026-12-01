@@ -761,12 +761,12 @@
       "advanced": "Ítarlegt",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Úttaksmappa",
+    "outputFolderHint": "Sjálfgefin mappa fyrir öll verk og aðgerðir. Þú getur samt valið aðra möppu fyrir hvert verk; skildu þetta reit eftir auttan til að nota Myndbönd-möppu kerfisins.",
+    "outputFolderPlaceholder": "Myndbönd-mappa kerfisins",
+    "outputFolderBrowse": "Vafra",
+    "outputFolderReset": "Nota sjálfgefið gildi kerfisins",
+    "outputFolderDefault": "Sjálfgefið: {{folder}}"
   },
   "shortcuts": {
     "title": "Flýtilyklar",

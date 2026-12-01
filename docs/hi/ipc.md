@@ -14,6 +14,9 @@ Renderer -> main, `ipcRenderer.invoke` के माध्यम से; handler
 | `select-folder-files` | — | `string[]` |
 | `select-save-file` | `{ defaultName?, filters? }` | Path or `null` |
 | `expand-paths` | `paths` | `string[]` |
+| `output-folder-get` | — | `string` (प्रभावी वैश्विक आउटपुट फ़ोल्डर) |
+| `output-folder-default` | — | `string` (प्लेटफ़ॉर्म मीडिया फ़ोल्डर और `EncodeX`) |
+| `output-folder-set` | `folder` (`''` डिफ़ॉल्ट बहाल करता है) | `string` (साफ़ किया गया सहेजा हुआ फ़ोल्डर) |
 | `convert-file` | `(input, output, ConversionOptions, TranscoderType?)` | `{ success, error? }` |
 | `get-media-info` | `(path)` | `MediaInfo` |
 | `probe-media` | `(path)` | `MediaInfo` (CLI parity) |

@@ -761,12 +761,12 @@
       "advanced": "Avancerat",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Utdatamapp",
+    "outputFolderHint": "Standardmapp för alla jobb och åtgärder. Du kan fortfarande välja en annan mapp för varje jobb. Lämna fältet tomt för att använda systemmappen Videor.",
+    "outputFolderPlaceholder": "Systemmappen Videor",
+    "outputFolderBrowse": "Bläddra",
+    "outputFolderReset": "Använd systemstandard",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Kortkommandon",

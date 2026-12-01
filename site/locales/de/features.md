@@ -11,6 +11,11 @@ Es läuft auf Windows, Mac und Linux, ist vollständig kostenlos und seine Oberf
 
 ---
 
+## Neu in 1.0.0-beta.11
+
+- **Ein Ausgabeordner für alles** — legen Sie unter Einstellungen → Allgemein fest, wo EncodeX konvertierte Videos, extrahierte Audiodateien, komprimierte Bilder, remuxte Dateien und Batch-Ergebnisse speichert. Standardmäßig sind dies `Videos\EncodeX` unter Windows und Linux bzw. `Movies/EncodeX` unter macOS.
+- **Keine zusätzliche Einrichtung** — EncodeX schlägt den Pfad vor und erstellt den Ordner, wenn Sie die Einstellung speichern oder einen Job ausführen. Für jeden Job können Sie weiterhin einen anderen Speicherort wählen.
+
 ## Neu in 1.0.0-beta.10
 
 - **Updater-Fix** — das Update-Cache-Verzeichnis wird jetzt vor dem Download erstellt, sodass Updates unter Windows nicht mehr mit `ENOENT` fehlschlagen.

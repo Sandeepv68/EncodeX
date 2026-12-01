@@ -39,6 +39,8 @@ describe('settingsStore', () => {
       alwaysOnTop: false,
       drawerCondensed: DEFAULT_DRAWER_CONDENSED,
       launchAtLogin: false,
+      outputFolder: '',
+      defaultOutputFolder: '',
       desktopNotificationsEnabled: false,
       monitoringEnabled: true,
       analyticsEnabled: true,
@@ -48,6 +50,22 @@ describe('settingsStore', () => {
       mcpPort: 8765,
       mcpToken: '',
     });
+  });
+
+  it('persists a trimmed global output folder through the bridge', async () => {
+    useSettingsStore.setState({ defaultOutputFolder: '/media/Videos/EncodeX' });
+    const setOutputFolder = vi.mocked(window.electronAPI.setOutputFolder);
+    setOutputFolder.mockResolvedValue('/out/EncodeX');
+    useSettingsStore.getState().setOutputFolder('  /out/EncodeX  ');
+    await vi.waitFor(() => expect(useSettingsStore.getState().outputFolder).toBe('/out/EncodeX'));
+    expect(setOutputFolder).toHaveBeenCalledWith('/out/EncodeX');
+  });
+
+  it('falls back to the OS default when the global output folder is cleared', async () => {
+    useSettingsStore.setState({ defaultOutputFolder: '/media/Movies/EncodeX' });
+    vi.mocked(window.electronAPI.setOutputFolder).mockResolvedValue('');
+    useSettingsStore.getState().setOutputFolder('');
+    await vi.waitFor(() => expect(useSettingsStore.getState().outputFolder).toBe('/media/Movies/EncodeX'));
   });
 
   it('defaults transcoder to the first type', () => {

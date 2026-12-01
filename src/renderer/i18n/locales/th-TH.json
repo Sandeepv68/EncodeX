@@ -761,12 +761,12 @@
       "advanced": "ขั้นสูง",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "โฟลเดอร์เอาต์พุต",
+    "outputFolderHint": "โฟลเดอร์เริ่มต้นสำหรับทุกงานและการดำเนินการ คุณยังสามารถเลือกโฟลเดอร์อื่นสำหรับแต่ละงานได้ เว้นช่องนี้ว่างไว้เพื่อใช้โฟลเดอร์วิดีโอของระบบ",
+    "outputFolderPlaceholder": "โฟลเดอร์วิดีโอของระบบ",
+    "outputFolderBrowse": "เรียกดู",
+    "outputFolderReset": "ใช้ค่าเริ่มต้นของระบบ",
+    "outputFolderDefault": "ค่าเริ่มต้น: {{folder}}"
   },
   "shortcuts": {
     "title": "แป้นพิมพ์ลัด",

@@ -66,6 +66,22 @@ export function readStoredOutputFolder(userDataDir: string): string {
  * @param {unknown} folder - The folder to store ('' restores the OS default).
  * @returns {string} The sanitized folder that was stored.
  */
+/**
+ * Creates an output directory on demand. Folder resolution and startup
+ * hydration stay read-only; this is called only when a folder is saved or a job
+ * is about to run.
+ * @param {string} folder - Directory to create when non-empty.
+ * @returns {void}
+ */
+export function ensureOutputFolder(folder: string): void {
+  if (!folder.trim()) return;
+  try {
+    fs.mkdirSync(folder, { recursive: true });
+  } catch (err) {
+    log.warn(LOG_FAILED_TO_PERSIST_OUTPUT_FOLDER, err);
+  }
+}
+
 export function writeStoredOutputFolder(userDataDir: string, folder: unknown): string {
   const sanitized = sanitizeOutputFolder(folder);
   try {

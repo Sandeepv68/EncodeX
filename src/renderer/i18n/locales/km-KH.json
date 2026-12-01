@@ -761,12 +761,12 @@
       "advanced": "កម្រិតខ្ពស់",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "ថតលទ្ធផល",
+    "outputFolderHint": "ថតលំនាំដើមសម្រាប់រាល់ការងារ និងប្រតិបត្តិការ។ អ្នកនៅតែអាចជ្រើសរើសថតផ្សេងសម្រាប់ការងារនីមួយៗបាន ទុកវាលនេះឱ្យទទេ ដើម្បីប្រើថតវីដេអូរបស់ប្រព័ន្ធ។",
+    "outputFolderPlaceholder": "ថតវីដេអូរបស់ប្រព័ន្ធ",
+    "outputFolderBrowse": "រកមើល",
+    "outputFolderReset": "ប្រើលំនាំដើមរបស់ប្រព័ន្ធ",
+    "outputFolderDefault": "លំនាំដើម៖ {{folder}}"
   },
   "shortcuts": {
     "title": "ផ្លូវកាត់ក្តារចុច",

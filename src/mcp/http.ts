@@ -304,7 +304,13 @@ export function createMcpHttpHandler(options: McpHttpServerOptions = {}): http.R
         transport.onclose = () => {
           if (transport.sessionId) sessions.delete(transport.sessionId);
         };
-        const server = createMcpServer({ name: options.name ?? APP_NAME, version: options.version, transcoderFactory, jobManager });
+        const server = createMcpServer({
+          name: options.name ?? APP_NAME,
+          version: options.version,
+          transcoderFactory,
+          jobManager,
+          outputDir: options.outputDir,
+        });
         await server.connect(transport);
         await transport.handleRequest(req, res, payload);
         // The transport assigns the session id during the initialize request; if

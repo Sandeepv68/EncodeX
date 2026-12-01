@@ -761,12 +761,12 @@
       "advanced": "ຂັ້ນສູງ",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "ໂຟນເດີຜົນລັບ",
+    "outputFolderHint": "ໂຟນເດີເລີ່ມຕົ້ນສຳລັບທຸກວຽກ ແລະ ການດຳເນີນງານ. ທ່ານຍັງສາມາດເລືອກໂຟນເດີອື່ນສຳລັບແຕ່ລະວຽກໄດ້; ປະຖິ້ມຊ່ອງນີ້ໃຫ້ຫວ່າງເພື່ອໃຊ້ໂຟນເດີວິດີໂອຂອງລະບົບ.",
+    "outputFolderPlaceholder": "ໂຟນເດີວິດີໂອຂອງລະບົບ",
+    "outputFolderBrowse": "ຊອກຫາ",
+    "outputFolderReset": "ໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ",
+    "outputFolderDefault": "ຄ່າເລີ່ມຕົ້ນ: {{folder}}"
   },
   "shortcuts": {
     "title": "ປຸ່ມລັດແປ້ນພິມ",

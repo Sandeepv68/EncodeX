@@ -761,12 +761,12 @@
       "advanced": "متقدم",
       "ai": "الذكاء الاصطناعي"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "مجلد الإخراج",
+    "outputFolderHint": "المجلد الافتراضي لجميع المهام والعمليات. لا يزال بإمكانك اختيار مجلد مختلف لكل مهمة؛ اترك هذا الحقل فارغًا لاستخدام مجلد «الفيديوهات» الخاص بالنظام.",
+    "outputFolderPlaceholder": "مجلد «الفيديوهات» الخاص بالنظام",
+    "outputFolderBrowse": "استعراض",
+    "outputFolderReset": "استخدام الإعداد الافتراضي للنظام",
+    "outputFolderDefault": "الافتراضي: {{folder}}"
   },
   "shortcuts": {
     "title": "اختصارات لوحة المفاتيح",

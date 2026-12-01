@@ -761,12 +761,12 @@
       "advanced": "詳細設定",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "出力フォルダー",
+    "outputFolderHint": "すべてのジョブと操作の既定フォルダーです。ジョブごとに別のフォルダーを選択することもできます。システムの「ビデオ」フォルダーを使用するには、空欄のままにしてください。",
+    "outputFolderPlaceholder": "システムの「ビデオ」フォルダー",
+    "outputFolderBrowse": "参照",
+    "outputFolderReset": "システムの既定値を使用",
+    "outputFolderDefault": "既定: {{folder}}"
   },
   "shortcuts": {
     "title": "キーボードショートカット",

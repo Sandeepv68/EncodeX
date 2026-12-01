@@ -761,12 +761,12 @@
       "advanced": "Nâng cao",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Thư mục đầu ra",
+    "outputFolderHint": "Thư mục mặc định cho mọi tác vụ và thao tác. Bạn vẫn có thể chọn thư mục khác cho từng tác vụ; hãy để trống trường này để sử dụng thư mục Video của hệ thống.",
+    "outputFolderPlaceholder": "Thư mục Video của hệ thống",
+    "outputFolderBrowse": "Duyệt",
+    "outputFolderReset": "Sử dụng mặc định của hệ thống",
+    "outputFolderDefault": "Mặc định: {{folder}}"
   },
   "shortcuts": {
     "title": "Phím tắt",

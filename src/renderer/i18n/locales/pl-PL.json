@@ -761,12 +761,12 @@
       "advanced": "Zaawansowane",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Folder wyjściowy",
+    "outputFolderHint": "Domyślny folder dla wszystkich zadań i operacji. Nadal możesz wybrać inny folder dla każdego zadania; pozostaw to pole puste, aby użyć systemowego folderu Wideo.",
+    "outputFolderPlaceholder": "Systemowy folder Wideo",
+    "outputFolderBrowse": "Przeglądaj",
+    "outputFolderReset": "Użyj domyślnego folderu systemowego",
+    "outputFolderDefault": "Domyślny: {{folder}}"
   },
   "shortcuts": {
     "title": "Skróty klawiszowe",

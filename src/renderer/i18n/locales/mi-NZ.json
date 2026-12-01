@@ -761,12 +761,12 @@
       "advanced": "Aro nui",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Kōpaki whakaputa",
+    "outputFolderHint": "Ko te kōpaki taunoa mō ia mahi, ia whakahaere. Ka taea tonu e koe te kōwhiri i tētahi kōpaki kē mō ia mahi; waiho tēnei āpure kia noho wātea hei whakamahi i te kōpaki Ataata o te pūnaha.",
+    "outputFolderPlaceholder": "Kōpaki Ataata o te pūnaha",
+    "outputFolderBrowse": "Tirotiro",
+    "outputFolderReset": "Whakamahia te taunoa o te pūnaha",
+    "outputFolderDefault": "Taunoa: {{folder}}"
   },
   "shortcuts": {
     "title": "Ngā Poto Aratohu Papapātuhi",

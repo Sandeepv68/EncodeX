@@ -19,7 +19,7 @@ import {
   LOG_IPC_SET_LAUNCH_AT_LOGIN,
 } from '../../shared/log-constants';
 import { coerceOsString } from '../../shared/validation';
-import { resolveOutputFolder, writeStoredOutputFolder } from '../output-folder';
+import { ensureOutputFolder, resolveOutputFolder, writeStoredOutputFolder } from '../output-folder';
 
 const log = new Logger('main/ipc/system');
 
@@ -86,6 +86,9 @@ export function registerSystemHandlers(win: BrowserWindow): void {
   /** Persists a new global output folder; '' restores the OS default. */
   ipcMain.handle(IPC.OUTPUT_FOLDER_SET, async (_event, folder: unknown) => {
     log.debug(LOG_IPC_OUTPUT_FOLDER_SET, folder);
-    return writeStoredOutputFolder(app.getPath('userData'), folder);
+    const userDataDir = app.getPath('userData');
+    const stored = writeStoredOutputFolder(userDataDir, folder);
+    ensureOutputFolder(stored || resolveOutputFolder(userDataDir, app.getPath('videos')));
+    return stored;
   });
 }

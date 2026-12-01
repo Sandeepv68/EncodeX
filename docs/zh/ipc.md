@@ -13,6 +13,9 @@
 | `select-folder-files` | —                                        | `string[]`                    |
 | `select-output`       | —                                        | `string \| null`              |
 | `select-directory`    | —                                        | `string \| null`              |
+| `output-folder-get`   | —                                        | `string`（生效的全局输出文件夹） |
+| `output-folder-default` | —                                      | `string`（平台媒体文件夹加 `EncodeX`） |
+| `output-folder-set`   | `folder`（`''` 恢复默认值）              | `string`（清理并持久化的文件夹） |
 | `expand-paths`        | `paths`                                  | `string[]`                    |
 | `get-media-info`      | `filePath, transcoderType`               | `MediaInfo`                   |
 | `get-image-info`      | `filePath`                               | `ImageExifData \| null`       |

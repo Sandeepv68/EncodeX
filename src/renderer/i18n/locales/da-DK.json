@@ -761,12 +761,12 @@
       "advanced": "Avanceret",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Outputmappe",
+    "outputFolderHint": "Standardmappe for alle job og handlinger. Du kan stadig vælge en anden mappe for hvert job. Lad feltet være tomt for at bruge systemmappen Videoer.",
+    "outputFolderPlaceholder": "Systemmappen Videoer",
+    "outputFolderBrowse": "Gennemse",
+    "outputFolderReset": "Brug systemstandard",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Tastaturgenveje",

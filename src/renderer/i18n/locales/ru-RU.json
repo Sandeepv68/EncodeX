@@ -761,12 +761,12 @@
       "advanced": "Дополнительно",
       "ai": "ИИ"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Папка вывода",
+    "outputFolderHint": "Папка по умолчанию для всех заданий и операций. Для каждого задания по-прежнему можно выбрать другую папку; оставьте поле пустым, чтобы использовать системную папку «Видео».",
+    "outputFolderPlaceholder": "Системная папка «Видео»",
+    "outputFolderBrowse": "Обзор",
+    "outputFolderReset": "Использовать системную папку по умолчанию",
+    "outputFolderDefault": "По умолчанию: {{folder}}"
   },
   "shortcuts": {
     "title": "Горячие клавиши",

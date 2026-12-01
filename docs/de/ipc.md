@@ -13,6 +13,9 @@ Alle Kanalnamen sind in `src/shared/ipc-channels.ts` zentralisiert.
 | `select-folder-files` | —                                        | `string[]`                    |
 | `select-output`       | —                                        | `string \| null`              |
 | `select-directory`    | —                                        | `string \| null`              |
+| `output-folder-get`   | —                                        | `string` (effektiver globaler Ausgabeordner) |
+| `output-folder-default` | —                                      | `string` (Medienordner der Plattform plus `EncodeX`) |
+| `output-folder-set`   | `folder` (`''` setzt den Standard zurück) | `string` (bereinigter persistenter Ordner) |
 | `expand-paths`        | `paths`                                  | `string[]`                    |
 | `get-media-info`      | `filePath, transcoderType`               | `MediaInfo`                   |
 | `get-image-info`      | `filePath`                               | `ImageExifData \| null`       |

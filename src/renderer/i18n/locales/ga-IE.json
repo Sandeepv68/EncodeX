@@ -761,12 +761,12 @@
       "advanced": "Ardghnéithe",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Fillteán aschuir",
+    "outputFolderHint": "An fillteán réamhshocraithe do gach post agus oibríocht. Is féidir leat fillteán eile a roghnú fós do gach post; fág an réimse seo folamh chun fillteán Físeáin an chórais a úsáid.",
+    "outputFolderPlaceholder": "Fillteán Físeáin an chórais",
+    "outputFolderBrowse": "Brabhsáil",
+    "outputFolderReset": "Bain úsáid as réamhshocrú an chórais",
+    "outputFolderDefault": "Réamhshocrú: {{folder}}"
   },
   "shortcuts": {
     "title": "Aicearraí Méarchláir",

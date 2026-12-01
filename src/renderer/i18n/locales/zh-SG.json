@@ -761,12 +761,12 @@
       "advanced": "高级",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "输出文件夹",
+    "outputFolderHint": "所有任务和操作的默认文件夹。你仍可为每个任务选择其他文件夹；将此字段留空可使用系统的“视频”文件夹。",
+    "outputFolderPlaceholder": "系统“视频”文件夹",
+    "outputFolderBrowse": "浏览",
+    "outputFolderReset": "使用系统默认值",
+    "outputFolderDefault": "默认：{{folder}}"
   },
   "shortcuts": {
     "title": "键盘快捷键",

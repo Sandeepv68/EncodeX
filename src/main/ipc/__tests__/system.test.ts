@@ -20,7 +20,15 @@ const { ipcMainMock, getHandleHandlers, getOnHandlers } = vi.hoisted(() => {
 const { shellMock } = vi.hoisted(() => ({ shellMock: { showItemInFolder: vi.fn() } }));
 
 const { appMock } = vi.hoisted(() => ({
-  appMock: { getLoginItemSettings: vi.fn(), setLoginItemSettings: vi.fn() },
+  appMock: {
+    getLoginItemSettings: vi.fn(),
+    setLoginItemSettings: vi.fn(),
+    getPath: vi.fn((name: string) =>
+      name === 'videos'
+        ? require('path').join(require('os').tmpdir(), 'encodex-system-videos')
+        : require('path').join(require('os').tmpdir(), 'encodex-system-userdata'),
+    ),
+  },
 }));
 
 vi.mock('electron', () => ({ ipcMain: ipcMainMock, shell: shellMock, app: appMock, BrowserWindow: class {} }));
@@ -75,6 +83,33 @@ describe('registerSystemHandlers', () => {
     vi.clearAllMocks();
     await expect(getHandleHandlers()[IPC.REVEAL_FILE]({}, 'x'.repeat(1024 * 1024))).resolves.toBeUndefined();
     expect(shellMock.showItemInFolder).not.toHaveBeenCalled();
+  });
+
+  it('OUTPUT_FOLDER_DEFAULT returns the OS media folder plus EncodeX', async () => {
+    registerSystemHandlers({} as never);
+    const result = await getHandleHandlers()[IPC.OUTPUT_FOLDER_DEFAULT]({});
+    expect(result).toBe(require('path').join(appMock.getPath('videos'), 'EncodeX'));
+  });
+
+  it('OUTPUT_FOLDER_SET persists the folder and creates it on save', async () => {
+    const fs = require('fs');
+    const path = require('path');
+    const folder = path.join(appMock.getPath('userData'), 'saved-output');
+    registerSystemHandlers({} as never);
+    await expect(getHandleHandlers()[IPC.OUTPUT_FOLDER_SET]({}, folder)).resolves.toBe(folder);
+    expect(fs.existsSync(folder)).toBe(true);
+    await expect(getHandleHandlers()[IPC.OUTPUT_FOLDER_GET]({})).resolves.toBe(folder);
+    fs.rmSync(folder, { recursive: true, force: true });
+  });
+
+  it('OUTPUT_FOLDER_SET empty restores and creates the platform default', async () => {
+    const fs = require('fs');
+    const path = require('path');
+    const folder = path.join(appMock.getPath('videos'), 'EncodeX');
+    registerSystemHandlers({} as never);
+    await expect(getHandleHandlers()[IPC.OUTPUT_FOLDER_SET]({}, '')).resolves.toBe('');
+    expect(fs.existsSync(folder)).toBe(true);
+    fs.rmSync(folder, { recursive: true, force: true });
   });
 
   it('registers the SET_LAUNCH_AT_LOGIN handler', () => {

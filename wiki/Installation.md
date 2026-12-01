@@ -13,6 +13,10 @@ npm install
 
 This installs all dependencies including `ffmpeg-static` and `ffprobe-static`, which download platform-specific binaries during their postinstall scripts. The `prepare` hook also runs `npm run gen:sentry-config`, `npm run gen:aptabase-config`, and `npm run gen:posthog-config`, which bake the Sentry DSN and any configured Aptabase/PostHog credentials (if present in `.env`) into git-ignored files under `src/main/generated/`.
 
+## 📁 Output files
+
+EncodeX suggests output paths in a shared folder: `C:\Users\<username>\Videos\EncodeX\` on Windows, `/home/<username>/Videos/EncodeX/` on Linux, and `/Users/<username>/Movies/EncodeX/` on macOS. Change it in **Settings → General → Output folder**; each job or batch can override it. The folder is created when you save the setting or first run a job that needs it.
+
 ## 🧑‍💻 Development
 
 ```bash

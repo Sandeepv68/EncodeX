@@ -43,6 +43,8 @@ encodex --mcp
 
 Legacy flat usage (`encodex in.mp4 out.mp4`) is shimmed into the matching subcommand automatically once CLI mode is active. `encodex --info in.mp4` has only one positional argument, so it does not enter CLI mode by itself — use `encodex info in.mp4` or add `--cli`.
 
+The global output folder in **Settings → General** applies to desktop and app-launched MCP operations, not CLI subcommands. Without an explicit output or `--output-dir`, CLI output remains next to each input.
+
 To make `encodex` available globally, run `npm link` from the project root (or `npm install -g .`). The raw `npx electron . --cli ...` form still works as an alternative.
 
 ## 📋 Subcommands

@@ -761,12 +761,12 @@
       "advanced": "Avancé",
       "ai": "IA"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Dossier de sortie",
+    "outputFolderHint": "Dossier par défaut pour toutes les tâches et opérations. Vous pouvez toujours choisir un autre dossier pour chaque tâche ; laissez ce champ vide pour utiliser le dossier Vidéos du système.",
+    "outputFolderPlaceholder": "Dossier Vidéos du système",
+    "outputFolderBrowse": "Parcourir",
+    "outputFolderReset": "Utiliser le dossier système par défaut",
+    "outputFolderDefault": "Par défaut : {{folder}}"
   },
   "shortcuts": {
     "title": "Raccourcis clavier",

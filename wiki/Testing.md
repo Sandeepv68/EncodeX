@@ -46,6 +46,8 @@ Coverage reports are generated in `coverage/`:
 
 The suite is run by Vitest 4 across **386 test/spec files** in `src/`. <!-- drift:test-files=411 --> Coverage uses the v8 provider.
 
+Output-folder coverage includes per-OS defaults, persistence and creation in `src/main/__tests__/output-folder.test.ts`, IPC handlers in `src/main/ipc/__tests__/system.test.ts`, renderer path suggestions and settings hydration, MCP planner overrides, and the Settings/Convert E2E specs.
+
 | Area                                      | What's Covered                                                                                                                                                                                             |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Shared (57 files)**                     | Error normalization, constants, codec/container mapping, validation, types, logger, IPC channel registry, estimation, progress, math, AI/copilot contracts, video filters, remux utilities, audit          |

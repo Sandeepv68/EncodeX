@@ -154,7 +154,7 @@ function seedAiSettingsFromUserData() {
 seedAiSettingsFromUserData();
 
 /** Videos folder used as the OS default by the mock main process. */
-const OS_VIDEOS_FOLDER = require('path').join(require('os').homedir(), 'Videos', 'EncodeX');
+const OS_VIDEOS_FOLDER = require('path').join(require('os').homedir(), process.platform === 'darwin' ? 'Movies' : 'Videos', 'EncodeX');
 
 /** @returns {string|null} Absolute path of the mock output-folder document. */
 function outputFolderFile() {

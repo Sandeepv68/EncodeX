@@ -63,6 +63,20 @@ describe.runIf(IS_E2E)('Settings page', () => {
     await expect.poll(() => page.locator('[data-testid="settings-encoder-type"] input').inputValue()).toBe('auto');
   });
 
+  it('sets and resets the global output folder', async () => {
+    const { page } = session;
+    const output = page.locator('[data-testid="settings-output-folder"] input');
+    await expect.poll(() => output.inputValue()).toContain('EncodeX');
+    await mockApi.setSelectDirectory(page, '/custom/EncodeX-output');
+    await page.locator('[data-testid="settings-output-folder"] button').click();
+    await expect.poll(() => output.inputValue()).toBe('/custom/EncodeX-output');
+    session = await reloadSession(session);
+    await gotoSettings(page);
+    await expect.poll(() => output.inputValue()).toBe('/custom/EncodeX-output');
+    await page.locator('[data-testid="settings-output-folder-reset"]').click();
+    await expect.poll(() => output.inputValue()).toContain('EncodeX');
+  });
+
   it('switches the active theme card', async () => {
     const { page } = session;
     await page.locator('[data-testid="settings-theme-forest"]').click();

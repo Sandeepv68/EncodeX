@@ -761,12 +761,12 @@
       "advanced": "Lanjutan",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Folder output",
+    "outputFolderHint": "Folder lalai untuk setiap tugas dan operasi. Anda masih boleh memilih folder lain untuk setiap tugas; biarkan medan ini kosong untuk menggunakan folder Video sistem.",
+    "outputFolderPlaceholder": "Folder Video sistem",
+    "outputFolderBrowse": "Semak imbas",
+    "outputFolderReset": "Gunakan lalai sistem",
+    "outputFolderDefault": "Lalai: {{folder}}"
   },
   "shortcuts": {
     "title": "Pintasan Papan Kekunci",

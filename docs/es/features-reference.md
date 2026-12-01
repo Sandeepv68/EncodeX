@@ -4,6 +4,11 @@
 
 EncodeX es una herramienta multiplataforma de conversión multimedia que lleva la potencia de FFmpeg a una interfaz de escritorio moderna e intuitiva. Construida con Electron, React y TypeScript, permite convertir medios entre formatos, extraer audio, cortar vídeos y comprimir imágenes — todo mediante una UI limpia y receptiva con cola por lotes, aceleración por hardware, modo CLI e internacionalización completa.
 
+## Novedades en 1.0.0-beta.11
+
+- **Carpeta de salida global** — elige una carpeta predeterminada compartida para todas las operaciones en Configuración → General. La ubicación inicial es `Videos\EncodeX` en Windows y Linux, o `Movies/EncodeX` en macOS, y se crea automáticamente al guardar la configuración o cuando se necesita por primera vez. Cada operación puede seguir utilizando una carpeta diferente.
+- **Sugerencias coherentes** — las rutas de salida se completan automáticamente en Convertir, Extraer audio, Comprimir imágenes, Cortar vídeo, Remux, Demux, la Cola por lotes y las operaciones MCP.
+
 ## Novedades en 1.0.0-beta.10
 
 - **Corrección del actualizador** — el directorio de caché de actualizaciones ahora se crea antes de la descarga, por lo que las actualizaciones ya no fallan con `ENOENT` en Windows.

@@ -761,12 +761,12 @@
       "advanced": "מתקדם",
       "ai": "בינה מלאכותית"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "תיקיית פלט",
+    "outputFolderHint": "תיקיית ברירת המחדל לכל המשימות והפעולות. עדיין אפשר לבחור תיקייה אחרת לכל משימה; יש להשאיר שדה זה ריק כדי להשתמש בתיקיית „סרטונים” של המערכת.",
+    "outputFolderPlaceholder": "תיקיית „סרטונים” של המערכת",
+    "outputFolderBrowse": "עיון",
+    "outputFolderReset": "שימוש בברירת המחדל של המערכת",
+    "outputFolderDefault": "ברירת מחדל: {{folder}}"
   },
   "shortcuts": {
     "title": "קיצורי מקלדת",

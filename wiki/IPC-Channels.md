@@ -11,6 +11,9 @@ All channel names are centralized in `src/shared/ipc-channels.ts` (128 channels)
 | `select-folder-files` | —                                        | `string[]` (media files)      |
 | `select-output`       | —                                        | `string \| null`              |
 | `select-directory`    | —                                        | `string \| null`              |
+| `output-folder-get`   | —                                        | `string`                      |
+| `output-folder-default` | —                                      | `string`                      |
+| `output-folder-set`   | `folder` (`''` restores the default)     | `string`                      |
 | `expand-paths`        | `paths[]` (files + directories)          | `string[]` (media files)      |
 | `get-media-info`      | `filePath, transcoderType`               | `MediaInfo`                   |
 | `get-image-info`      | `filePath`                               | `ImageExifData \| null`       |

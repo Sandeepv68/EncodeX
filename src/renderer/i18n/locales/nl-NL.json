@@ -761,12 +761,12 @@
       "advanced": "Geavanceerd",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Uitvoermap",
+    "outputFolderHint": "Standaardmap voor alle taken en bewerkingen. Je kunt nog steeds een andere map per taak kiezen; laat dit veld leeg om de systeemmap Video's te gebruiken.",
+    "outputFolderPlaceholder": "Systeemmap Video's",
+    "outputFolderBrowse": "Bladeren",
+    "outputFolderReset": "Systeemstandaard gebruiken",
+    "outputFolderDefault": "Standaard: {{folder}}"
   },
   "shortcuts": {
     "title": "Sneltoetsen",

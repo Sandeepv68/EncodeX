@@ -761,12 +761,12 @@
       "advanced": "උසස්",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "ප්‍රතිදාන ෆෝල්ඩරය",
+    "outputFolderHint": "සියලු කාර්ය සහ මෙහෙයුම් සඳහා පෙරනිමි ෆෝල්ඩරය. ඔබට තවමත් එක් එක් කාර්යය සඳහා වෙනත් ෆෝල්ඩරයක් තෝරා ගත හැක; පද්ධතියේ වීඩියෝ ෆෝල්ඩරය භාවිත කිරීමට මෙය හිස්ව තබන්න.",
+    "outputFolderPlaceholder": "පද්ධතියේ වීඩියෝ ෆෝල්ඩරය",
+    "outputFolderBrowse": "බ්‍රවුස් කරන්න",
+    "outputFolderReset": "පද්ධති පෙරනිමිය භාවිත කරන්න",
+    "outputFolderDefault": "පෙරනිමි: {{folder}}"
   },
   "shortcuts": {
     "title": "යතුරුපුවරු කෙටිමං",

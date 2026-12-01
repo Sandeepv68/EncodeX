@@ -761,12 +761,12 @@
       "advanced": "Erweitert",
       "ai": "KI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Ausgabeordner",
+    "outputFolderHint": "Standardordner für alle Aufträge und Vorgänge. Du kannst weiterhin für jeden Auftrag einen anderen Ordner auswählen. Lasse dieses Feld leer, um den Systemordner „Videos“ zu verwenden.",
+    "outputFolderPlaceholder": "Systemordner „Videos“",
+    "outputFolderBrowse": "Durchsuchen",
+    "outputFolderReset": "Systemstandard verwenden",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Tastenkombinationen",

@@ -761,12 +761,12 @@
       "advanced": "進階",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "輸出資料夾",
+    "outputFolderHint": "所有工作與作業的預設資料夾。你仍可為每個工作選擇其他資料夾；將此欄位留空即可使用系統的「影片」資料夾。",
+    "outputFolderPlaceholder": "系統「影片」資料夾",
+    "outputFolderBrowse": "瀏覽",
+    "outputFolderReset": "使用系統預設值",
+    "outputFolderDefault": "預設：{{folder}}"
   },
   "shortcuts": {
     "title": "鍵盤快速鍵",

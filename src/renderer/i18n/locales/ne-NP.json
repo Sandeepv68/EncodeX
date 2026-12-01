@@ -761,12 +761,12 @@
       "advanced": "उन्नत",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "आउटपुट फोल्डर",
+    "outputFolderHint": "सबै कार्य र सञ्चालनका लागि पूर्वनिर्धारित फोल्डर। तपाईं अझै पनि प्रत्येक कार्यका लागि फरक फोल्डर छान्न सक्नुहुन्छ; प्रणालीको भिडियो फोल्डर प्रयोग गर्न यो खाली छोड्नुहोस्।",
+    "outputFolderPlaceholder": "प्रणालीको भिडियो फोल्डर",
+    "outputFolderBrowse": "ब्राउज गर्नुहोस्",
+    "outputFolderReset": "प्रणालीको पूर्वनिर्धारित प्रयोग गर्नुहोस्",
+    "outputFolderDefault": "पूर्वनिर्धारित: {{folder}}"
   },
   "shortcuts": {
     "title": "किबोर्ड सर्टकट",

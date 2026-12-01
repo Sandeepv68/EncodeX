@@ -761,12 +761,12 @@
       "advanced": "Gevorderd",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Uitvoervouer",
+    "outputFolderHint": "Verstekvouer vir elke taak en bewerking. Jy kan steeds 'n ander vouer per taak kies; los hierdie veld leeg om die stelsel se Video's-vouer te gebruik.",
+    "outputFolderPlaceholder": "Stelsel se Video's-vouer",
+    "outputFolderBrowse": "Blaai",
+    "outputFolderReset": "Gebruik stelselverstek",
+    "outputFolderDefault": "Verstek: {{folder}}"
   },
   "shortcuts": {
     "title": "Sleutelbordkortpaaie",

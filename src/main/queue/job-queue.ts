@@ -24,6 +24,7 @@ import { QUEUE_STATUS } from '../../shared/media-options';
 import { COMPLETED_PROGRESS } from '../../shared/transcoder-constants';
 import { clampConcurrency } from './queue-utils';
 import { batchOutputClaims } from './output-claims';
+import { ensureOutputDirectory } from '../fs/ensure-output-dir';
 import { QUEUE_STATE_VERSION } from './persistence';
 import type { QueuePersistence } from './persistence';
 import type { JobQueueOptions } from './types';
@@ -728,6 +729,7 @@ export class JobQueue extends EventEmitter {
     );
 
     try {
+      ensureOutputDirectory(nextJob.output);
       const transcoder = this.transcoderFactory(nextJob.transcoder);
       this.activeJobs.set(nextJob.id, transcoder);
       const emitter = transcoder.convert(nextJob.input, nextJob.output, nextJob.options);

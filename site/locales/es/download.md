@@ -77,6 +77,10 @@ Nada especial — si tu computadora es de los últimos años, estás bien:
 
 EncodeX incluye el motor FFmpeg, así que no instalas FFmpeg ni códecs por separado. Cada conversión ocurre [localmente en tu ordenador](/es/features).
 
+## Dónde se guardan tus archivos
+
+EncodeX sugiere una carpeta de salida compartida para los archivos convertidos y extraídos: `C:\Users\<username>\Videos\EncodeX\` en Windows, `/home/<username>/Videos/EncodeX/` en Linux y `/Users/<username>/Movies/EncodeX/` en macOS. Cámbiala en **Ajustes → General → Carpeta de salida** o elige otra ubicación para un trabajo o lote concreto. La carpeta se crea al guardar el ajuste o al ejecutar por primera vez un trabajo que la necesite.
+
 ## Mantenerlo actualizado
 
 Cuando sale una versión nueva, EncodeX consulta las versiones de GitHub y te avisa dentro de la app. Tú eliges si descargarla e instalarla, o instalarla en el próximo reinicio. Las actualizaciones no se instalan automáticamente, así que no hace falta volver a esta página.

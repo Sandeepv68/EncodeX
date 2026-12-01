@@ -5,8 +5,17 @@
     <link>https://encodex.in/blog/</link>
     <description>Release announcements, guides, and updates about EncodeX — the free, open-source video converter.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 25 Nov 2026 15:15:20 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 09:39:45 GMT</lastBuildDate>
     <atom:link href="https://encodex.in/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>EncodeX V1.0.0-beta.11</title>
+      <link>https://encodex.in/blog/releases/1.0.0-beta.11/</link>
+      <guid isPermaLink="true">https://encodex.in/blog/releases/1.0.0-beta.11/</guid>
+      <description>A new global output folder for every operation, with sensible defaults for Windows, macOS, and Linux.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>release</category>
+      <category>1.0.0-beta.11</category>
+    </item>
     <item>
       <title>EncodeX V1.0.0-beta.10</title>
       <link>https://encodex.in/blog/releases/1.0.0-beta.10/</link>

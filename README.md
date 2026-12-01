@@ -95,7 +95,7 @@ Conversion runs **locally on your computer** — no accounts, no media uploads, 
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the full feature breakdown, supported formats, and codec lists.
 
-> **New in `1.0.0-beta.10`:** updater fix — the update cache directory is now created before downloading, so updates no longer fail with `ENOENT` on Windows. For the beta.9 PostHog rollout and beta.8 updater fix, see `1.0.0-beta.9` and `1.0.0-beta.8`.
+> **New in `1.0.0-beta.11`:** set one default output folder for all operations in Settings → General. It defaults to `Videos\EncodeX` on Windows and Linux, or `Movies/EncodeX` on macOS, with per-job overrides still available. For the beta.10 updater fix and earlier changes, see `1.0.0-beta.10` and `1.0.0-beta.9`.
 
 ## 📸 Screenshots
 

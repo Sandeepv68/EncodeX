@@ -761,12 +761,12 @@
       "advanced": "Avanzate",
       "ai": "IA"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolder": "Cartella di output",
+    "outputFolderHint": "Cartella predefinita per tutti i processi e le operazioni. Puoi comunque scegliere una cartella diversa per ogni processo; lascia questo campo vuoto per usare la cartella Video di sistema.",
+    "outputFolderPlaceholder": "Cartella Video di sistema",
+    "outputFolderBrowse": "Sfoglia",
+    "outputFolderReset": "Usa la cartella predefinita di sistema",
+    "outputFolderDefault": "Predefinita: {{folder}}"
   },
   "shortcuts": {
     "title": "Scorciatoie da tastiera",

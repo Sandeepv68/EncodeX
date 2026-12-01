@@ -76,6 +76,10 @@ Nada de especial — se o computador tiver alguns anos no máximo, está tudo be
 > **Por que o EncodeX tem cerca de 400 MB?**
 > O EncodeX já vem com o motor FFmpeg e todos os componentes compatíveis, então você nunca instala FFmpeg, codecs ou qualquer outra coisa separadamente — e também nunca baixa extras depois. Nada é enviado e nada roda na nuvem: cada conversão acontece [localmente no seu computador](/pt/features).
 
+## Para onde vão seus arquivos
+
+O EncodeX sugere uma pasta de saída compartilhada para arquivos convertidos e extraídos: `C:\Users\<username>\Videos\EncodeX\` no Windows, `/home/<username>/Videos/EncodeX/` no Linux e `/Users/<username>/Movies/EncodeX/` no macOS. Altere-a em **Configurações → Geral → Pasta de saída** ou escolha outro local para uma tarefa ou lote específico. A pasta é criada quando você salva a configuração ou executa pela primeira vez uma tarefa que precise dela.
+
 ## Mantendo tudo atualizado
 
 Quando sai uma versão nova, o EncodeX avisa dentro do app e pode baixar e iniciar a atualização por você — sem precisar voltar a esta página.

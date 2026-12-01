@@ -11,6 +11,7 @@
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
 import { Logger } from '../shared/logger';
 import { createMcpServer } from './server';
+import type { CreateMcpServerOptions } from './types';
 import { createStdinInput } from './stdin';
 import { createStdout } from './stdout';
 
@@ -23,9 +24,9 @@ const log = new Logger('mcp/run');
  * @returns {Promise<void>} Resolves when the transport session closes.
  * @throws {Error} Re-throws registration/connection failures to the caller.
  */
-export async function runMcpServer(): Promise<void> {
+export async function runMcpServer(options: CreateMcpServerOptions = {}): Promise<void> {
   log.info('Starting EncodeX MCP server over stdio');
-  const server = createMcpServer();
+  const server = createMcpServer(options);
   const transport = new StdioServerTransport(createStdinInput(Boolean(process.versions.electron)), createStdout());
   await server.connect(transport);
   await new Promise<void>((resolve) => {

@@ -77,6 +77,10 @@ Rien de spécial — si votre machine a quelques années au plus, tout va bien :
 
 EncodeX embarque le moteur FFmpeg : vous n'installez donc ni FFmpeg ni de codecs séparément. Chaque conversion se fait [localement sur votre ordinateur](/fr/features).
 
+## Destination de vos fichiers
+
+EncodeX propose un dossier de sortie commun pour les fichiers convertis et extraits : `C:\Users\<username>\Videos\EncodeX\` sous Windows, `/home/<username>/Videos/EncodeX/` sous Linux et `/Users/<username>/Movies/EncodeX/` sous macOS. Modifiez-le dans **Réglages → Général → Dossier de sortie**, ou choisissez un autre emplacement pour une tâche ou un lot donné. Le dossier est créé lorsque vous enregistrez le réglage ou lors de la première tâche qui en a besoin.
+
 ## Rester à jour
 
 Quand une nouvelle version sort, EncodeX consulte GitHub Releases et vous prévient dans l'appli. Vous choisissez de télécharger et d'installer la mise à jour, ou de l'installer au prochain redémarrage. Les mises à jour ne sont jamais installées automatiquement : inutile de revenir sur cette page.

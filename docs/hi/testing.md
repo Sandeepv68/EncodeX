@@ -21,6 +21,8 @@ npm run typecheck     # tsc --noEmit across projects
 
 Unit tests `src/` के बगल में colocated हैं (`*.test.ts` / `*.test.tsx`) और shared logic — validation utilities, codec lists, IPC channel registry, error formatting, queue job state transitions, waveform bucket math — cover करते हैं, साथ ही main-process modules (transcoder cores, binary resolution, timeline media, image info, Copilot/AI, analytics, monitoring, security और embedded MCP) के integration-style tests।
 
+आउटपुट फ़ोल्डर कवरेज में `src/main/__tests__/output-folder.test.ts` में प्रति-OS डिफ़ॉल्ट, persistence और creation, `src/main/ipc/__tests__/system.test.ts` में IPC handlers, renderer path suggestions और settings hydration, MCP planner overrides, तथा Settings/Convert E2E specs शामिल हैं।
+
 ## Test setup
 
 `src/test-setup.ts`:

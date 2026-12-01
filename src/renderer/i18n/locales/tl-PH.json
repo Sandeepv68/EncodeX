@@ -761,11 +761,11 @@
       "advanced": "Makabago",
       "ai": "AI"
     },
-    "outputFolder": "Output folder",
-    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
-    "outputFolderPlaceholder": "System Videos folder",
-    "outputFolderBrowse": "Browse",
-    "outputFolderReset": "Use system default",
+    "outputFolder": "Folder ng output",
+    "outputFolderHint": "Default na folder para sa bawat trabaho at operasyon. Maaari ka pa ring pumili ng ibang folder para sa bawat trabaho; iwang walang laman ang field na ito upang gamitin ang folder na Videos ng system.",
+    "outputFolderPlaceholder": "Folder na Videos ng system",
+    "outputFolderBrowse": "Mag-browse",
+    "outputFolderReset": "Gamitin ang default ng system",
     "outputFolderDefault": "Default: {{folder}}"
   },
   "shortcuts": {
