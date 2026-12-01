@@ -48,11 +48,6 @@
     "descDemux": "បំបែកស្ទ្រីមរបស់ឯកសារទៅជាឯកសារលទ្ធផលដាច់ដោយឡែក",
     "descCopilot": "រៀបចំផែនការបំប្លែងដោយពិពណ៌នាគោលដៅមួយ",
     "descAutomations": "??????????????????????????????????????????????????????????",
-    "actions": {
-      "viewSwitcher": "ជ្រើសរើសទិដ្ឋភាព",
-      "dashboard": "ផ្ទាំងគ្រប់គ្រង",
-      "quickLinks": "តំណភ្ជាប់រហ័ស"
-    },
     "edit": {
       "edit": "កែសម្រួល",
       "done": "បានបញ្ចប់",
@@ -65,12 +60,10 @@
       "rename": "ប្តូរឈ្មោះ",
       "delete": "លុប",
       "resetLayout": "កំណត់ប្លង់ឡើងវិញ",
-      "groups": "ក្រុមទាំងឡាយ",
       "newGroupTitle": "បង្កើតក្រុម",
       "renameGroupTitle": "ប្តូរឈ្មោះក្រុម",
       "deleteGroupTitle": "លុបក្រុម",
       "deleteGroupMessage": "កាតនៅក្នុងក្រុមនេះនឹងត្រូវដកចេញពីក្រុម។",
-      "cardCount": "{{count}} កាត",
       "cancel": "បោះបង់"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "បិទការចម្លងដោយមិនបាត់បង់",
     "filtersCopyWarning": "របៀបចម្លងដោយមិនបាត់បង់ត្រូវបានបើក ដូច្នេះតម្រងវីដេអូនឹងត្រូវបានមិនអើពើ។ បិទការចម្លងដោយមិនបាត់បង់ដើម្បីអនុវត្តតម្រង។",
     "chainPreview": "មើលជាមុន: -vf {{chain}}",
-    "filtersInvalid": "តម្រងមិនត្រឹមត្រូវ: {{error}}"
+    "filtersInvalid": "តម្រងមិនត្រឹមត្រូវ: {{error}}",
+    "conversionSettings": "ការកំណត់ការបម្លែង",
+    "resetLayout": "កំណត់ប្លង់ឡើងវិញ",
+    "dragPanel": "អូសបន្ទះ {{panel}}",
+    "resizePanel": "ប្តូរទំហំបន្ទះ {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "ព័ត៌មានមេឌៀ",
@@ -763,7 +760,13 @@
       "general": "ទូទៅ",
       "advanced": "កម្រិតខ្ពស់",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "ថតលទ្ធផល",
+    "outputFolderHint": "ថតលំនាំដើមសម្រាប់រាល់ការងារ និងប្រតិបត្តិការ។ អ្នកនៅតែអាចជ្រើសរើសថតផ្សេងសម្រាប់ការងារនីមួយៗបាន ទុកវាលនេះឱ្យទទេ ដើម្បីប្រើថតវីដេអូរបស់ប្រព័ន្ធ។",
+    "outputFolderPlaceholder": "ថតវីដេអូរបស់ប្រព័ន្ធ",
+    "outputFolderBrowse": "រកមើល",
+    "outputFolderReset": "ប្រើលំនាំដើមរបស់ប្រព័ន្ធ",
+    "outputFolderDefault": "លំនាំដើម៖ {{folder}}"
   },
   "shortcuts": {
     "title": "ផ្លូវកាត់ក្តារចុច",

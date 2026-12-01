@@ -48,11 +48,6 @@
     "descDemux": "파일의 스트림을 개별 출력 파일로 분리합니다",
     "descCopilot": "목표를 설명하여 변환 계획 세우기",
     "descAutomations": "시각적 캔버스에서 재사용 가능한 변환 파이프라인을 만드세요",
-    "actions": {
-      "viewSwitcher": "보기 선택",
-      "dashboard": "대시보드",
-      "quickLinks": "빠른 링크"
-    },
     "edit": {
       "edit": "편집",
       "done": "완료",
@@ -65,12 +60,10 @@
       "rename": "이름 바꾸기",
       "delete": "삭제",
       "resetLayout": "레이아웃 초기화",
-      "groups": "그룹",
       "newGroupTitle": "그룹 만들기",
       "renameGroupTitle": "그룹 이름 바꾸기",
       "deleteGroupTitle": "그룹 삭제",
       "deleteGroupMessage": "이 그룹의 카드는 그룹에서 해제됩니다.",
-      "cardCount": "카드 {{count}}개",
       "cancel": "취소"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "무손실 복사 끄기",
     "filtersCopyWarning": "무손실 복사 모드가 켜져 있어 비디오 필터가 무시됩니다. 필터를 적용하려면 무손실 복사를 끄세요.",
     "chainPreview": "미리보기: -vf {{chain}}",
-    "filtersInvalid": "잘못된 필터: {{error}}"
+    "filtersInvalid": "잘못된 필터: {{error}}",
+    "conversionSettings": "변환 설정",
+    "resetLayout": "레이아웃 초기화",
+    "dragPanel": "{{panel}} 패널 끌기",
+    "resizePanel": "{{panel}} 패널 크기 조정 ({{edge}})"
   },
   "mediaInfo": {
     "title": "미디어 정보",
@@ -763,7 +760,13 @@
       "general": "일반",
       "advanced": "고급",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "출력 폴더",
+    "outputFolderHint": "모든 작업 및 작업 실행에 사용할 기본 폴더입니다. 작업별로 다른 폴더를 선택할 수도 있습니다. 시스템의 비디오 폴더를 사용하려면 비워 두세요.",
+    "outputFolderPlaceholder": "시스템 비디오 폴더",
+    "outputFolderBrowse": "찾아보기",
+    "outputFolderReset": "시스템 기본값 사용",
+    "outputFolderDefault": "기본값: {{folder}}"
   },
   "shortcuts": {
     "title": "키보드 단축키",

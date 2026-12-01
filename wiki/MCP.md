@@ -13,6 +13,8 @@ There are two launch modes that share one tool/resource/prompt catalogue:
 
 Related pages: [[CLI-Usage]], [[IPC-Channels]], [[Architecture]].
 
+**Output folder:** Embedded sessions and Electron `--mcp` inherit the global folder from **Settings → General**; explicit `output` / `outputDir` arguments take priority. Standalone Node sessions without an application settings directory retain source-adjacent defaults.
+
 ---
 
 ## 🚀 Quick start

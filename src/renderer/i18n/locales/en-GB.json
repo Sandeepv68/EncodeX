@@ -48,11 +48,6 @@
     "descDemux": "Split a file's streams into separate output files",
     "descCopilot": "Plan conversions by describing a goal",
     "descAutomations": "Build reusable conversion pipelines on a visual canvas",
-    "actions": {
-      "viewSwitcher": "Choose a view",
-      "dashboard": "Dashboard",
-      "quickLinks": "Quick Links"
-    },
     "edit": {
       "edit": "Edit",
       "done": "Done",
@@ -65,12 +60,10 @@
       "rename": "Rename",
       "delete": "Delete",
       "resetLayout": "Reset layout",
-      "groups": "Groups",
       "newGroupTitle": "Create a group",
       "renameGroupTitle": "Rename group",
       "deleteGroupTitle": "Delete group",
       "deleteGroupMessage": "Cards in this group will become ungrouped.",
-      "cardCount": "{{count}} cards",
       "cancel": "Cancel"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Turn off lossless copy",
     "filtersCopyWarning": "Lossless copy mode is on, so video filters would be ignored. Turn off lossless copy to apply filters.",
     "chainPreview": "Preview: -vf {{chain}}",
-    "filtersInvalid": "Invalid filter: {{error}}"
+    "filtersInvalid": "Invalid filter: {{error}}",
+    "conversionSettings": "Conversion Settings",
+    "resetLayout": "Reset Layout",
+    "dragPanel": "Drag {{panel}} panel",
+    "resizePanel": "Resize {{panel}} panel ({{edge}})"
   },
   "mediaInfo": {
     "title": "Media Information",
@@ -763,7 +760,13 @@
       "general": "General",
       "advanced": "Advanced",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Output folder",
+    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
+    "outputFolderPlaceholder": "System Videos folder",
+    "outputFolderBrowse": "Browse",
+    "outputFolderReset": "Use system default",
+    "outputFolderDefault": "Default: {{folder}}"
   },
   "shortcuts": {
     "title": "Keyboard Shortcuts",

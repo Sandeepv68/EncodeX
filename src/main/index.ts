@@ -41,6 +41,7 @@ import { isDevMode } from './ipc/dev';
 import { runCli, mapCliErrorToExitCode, cliErrorMessage } from './cli/cli';
 import { cliConfig, error as printCliError } from './cli/cli-ui';
 import { runMcpServer } from '../mcp/run';
+import { resolveOutputFolder } from './output-folder';
 import { createMcpServer } from '../mcp/server';
 import { MCPJobManager } from '../mcp/jobs/manager';
 import { registerGuiTools } from './mcp/gui-tools';
@@ -310,7 +311,7 @@ if (process.argv.includes('--mcp')) {
   }
   app.whenReady().then(async () => {
     try {
-      await runMcpServer();
+      await runMcpServer({ outputDir: resolveOutputFolder(app.getPath('userData'), app.getPath('videos')) });
       log.info('MCP server session ended, exiting');
       await closeMonitoring();
       await closeAnalytics();
@@ -407,6 +408,7 @@ if (process.argv.includes('--mcp')) {
     }
     const server = createMcpServer({
       jobManager: mcpJobManager,
+      outputDir: resolveOutputFolder(app.getPath('userData'), app.getPath('videos')),
       onAudit: (entry) => {
         if (mainWindow && !mainWindow.isDestroyed()) {
           mainWindow.webContents.send(IPC.AUDIT_ENTRY, entry);

@@ -14,6 +14,11 @@ EncodeX is a free app for your computer that fixes common file problems in a few
 
 It works on Windows, Mac, and Linux, it's completely free, and its interface is available in 56 locales.
 
+## New in 1.0.0-beta.11
+
+- **One output folder for everything** — choose where EncodeX saves converted videos, extracted audio, compressed images, remuxed files, and batch results in Settings → General. Defaults are `Videos\EncodeX` on Windows and Linux, or `Movies/EncodeX` on macOS.
+- **No extra setup** — EncodeX suggests the path and creates the folder when you save the setting or run a job. You can still choose a different location for any job.
+
 ## New in 1.0.0-beta.10
 
 - **Updater fix** — the update cache directory is now created before downloading, so updates no longer fail with `ENOENT` on Windows.

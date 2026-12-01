@@ -58,6 +58,8 @@ import type { MediaInfo } from '../../shared/types';
 import { useMediaTask } from '../hooks/useMediaTask';
 import { timeToSeconds, formatClockTime as secondsToTime } from '../utils/formatters';
 import { basename } from '../utils/path-utils';
+import { defaultOutputPath } from '../utils/output-path';
+import { getExtension } from '../../shared/codec-containers';
 import { useFormErrors } from '../hooks/useFormErrors';
 import { useHotkeys } from '../hooks/useHotkeys';
 import { SHORTCUT_BY_ID, shortcutHint } from '../constants/shortcuts';
@@ -489,6 +491,7 @@ export default function VideoCut() {
     setWaveformLoading(false);
     setThumbnailsLoading(false);
     if (path) {
+      if (!output.trim()) setOutput(defaultOutputPath(path, getExtension(path) || 'mp4', '_cut'));
       recordAnalyticsEvent(createAnalyticsEvent('cut_input_selected', { source: 'dialog' }));
     }
   };

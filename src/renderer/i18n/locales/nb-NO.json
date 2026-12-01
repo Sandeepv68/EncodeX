@@ -48,11 +48,6 @@
     "descDemux": "Deler strømmene i en fil i separate utdatafiler",
     "descCopilot": "Planlegg konverteringer ved å beskrive et mål",
     "descAutomations": "Bygg gjenbrukbare konverteringspipelines på et visuelt lerret",
-    "actions": {
-      "viewSwitcher": "Velg en visning",
-      "dashboard": "Startside",
-      "quickLinks": "Hurtiglenker"
-    },
     "edit": {
       "edit": "Rediger",
       "done": "Ferdig",
@@ -65,12 +60,10 @@
       "rename": "Endre navn",
       "delete": "Slett",
       "resetLayout": "Nullstill oppsett",
-      "groups": "Grupper",
       "newGroupTitle": "Opprett en gruppe",
       "renameGroupTitle": "Endre navn på gruppe",
       "deleteGroupTitle": "Slett gruppe",
       "deleteGroupMessage": "Kort i denne gruppen blir ugruppert.",
-      "cardCount": "{{count}} kort",
       "cancel": "Avbryt"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Slå av tapsfri kopiering",
     "filtersCopyWarning": "Tapsfri kopiering er på, så videofiltrene blir ignorert. Slå av tapsfri kopiering for å bruke filtre.",
     "chainPreview": "Forhåndsvisning: -vf {{chain}}",
-    "filtersInvalid": "Ugyldig filter: {{error}}"
+    "filtersInvalid": "Ugyldig filter: {{error}}",
+    "conversionSettings": "Konverteringsinnstillinger",
+    "resetLayout": "Nullstill oppsett",
+    "dragPanel": "Dra {{panel}}-panelet",
+    "resizePanel": "Endre størrelsen på {{panel}}-panelet ({{edge}})"
   },
   "mediaInfo": {
     "title": "Mediainformasjon",
@@ -763,7 +760,13 @@
       "general": "Generelt",
       "advanced": "Avansert",
       "ai": "KI"
-    }
+    },
+    "outputFolder": "Utmappe",
+    "outputFolderHint": "Standardmappe for alle jobber og operasjoner. Du kan fortsatt velge en annen mappe for hver jobb. La feltet stå tomt for å bruke systemmappen Videoer.",
+    "outputFolderPlaceholder": "Systemmappen Videoer",
+    "outputFolderBrowse": "Bla gjennom",
+    "outputFolderReset": "Bruk systemstandard",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Tastatursnarveier",

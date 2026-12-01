@@ -48,11 +48,6 @@
     "descDemux": "Dzieli strumienie pliku na osobne pliki wyjściowe",
     "descCopilot": "Planuj konwersje, opisując cel",
     "descAutomations": "Twórz wielokrotnego użytku potoki konwersji na wizualnym obszarze roboczym",
-    "actions": {
-      "viewSwitcher": "Wybierz widok",
-      "dashboard": "Pulpit",
-      "quickLinks": "Szybkie linki"
-    },
     "edit": {
       "edit": "Edytuj",
       "done": "Gotowe",
@@ -65,12 +60,10 @@
       "rename": "Zmień nazwę",
       "delete": "Usuń",
       "resetLayout": "Zresetuj układ",
-      "groups": "Grupy",
       "newGroupTitle": "Utwórz grupę",
       "renameGroupTitle": "Zmień nazwę grupy",
       "deleteGroupTitle": "Usuń grupę",
       "deleteGroupMessage": "Karty w tej grupie zostaną usunięte z grupy.",
-      "cardCount": "Liczba kart: {{count}}",
       "cancel": "Anuluj"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Wyłącz kopiowanie bezstratne",
     "filtersCopyWarning": "Tryb kopiowania bezstratnego jest włączony, więc filtry wideo zostałyby zignorowane. Wyłącz kopiowanie bezstratne, aby zastosować filtry.",
     "chainPreview": "Podgląd: -vf {{chain}}",
-    "filtersInvalid": "Nieprawidłowy filtr: {{error}}"
+    "filtersInvalid": "Nieprawidłowy filtr: {{error}}",
+    "conversionSettings": "Ustawienia konwersji",
+    "resetLayout": "Zresetuj układ",
+    "dragPanel": "Przeciągnij panel {{panel}}",
+    "resizePanel": "Zmień rozmiar panelu {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informacje o multimediach",
@@ -763,7 +760,13 @@
       "general": "Ogólne",
       "advanced": "Zaawansowane",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Folder wyjściowy",
+    "outputFolderHint": "Domyślny folder dla wszystkich zadań i operacji. Nadal możesz wybrać inny folder dla każdego zadania; pozostaw to pole puste, aby użyć systemowego folderu Wideo.",
+    "outputFolderPlaceholder": "Systemowy folder Wideo",
+    "outputFolderBrowse": "Przeglądaj",
+    "outputFolderReset": "Użyj domyślnego folderu systemowego",
+    "outputFolderDefault": "Domyślny: {{folder}}"
   },
   "shortcuts": {
     "title": "Skróty klawiszowe",

@@ -48,11 +48,6 @@
     "descDemux": "Divide os fluxos de um ficheiro em ficheiros de saída separados",
     "descCopilot": "Planeie conversões descrevendo uma meta",
     "descAutomations": "Crie pipelines de conversão reutilizáveis num canvas visual",
-    "actions": {
-      "viewSwitcher": "Escolher uma vista",
-      "dashboard": "Painel",
-      "quickLinks": "Ligações rápidas"
-    },
     "edit": {
       "edit": "Editar",
       "done": "Concluir",
@@ -65,12 +60,10 @@
       "rename": "Renomear",
       "delete": "Eliminar",
       "resetLayout": "Repor a disposição",
-      "groups": "Grupos",
       "newGroupTitle": "Criar um grupo",
       "renameGroupTitle": "Renomear grupo",
       "deleteGroupTitle": "Eliminar grupo",
       "deleteGroupMessage": "Os cartões deste grupo ficarão sem grupo.",
-      "cardCount": "Número de cartões: {{count}}",
       "cancel": "Cancelar"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Desativar cópia sem perdas",
     "filtersCopyWarning": "O modo de cópia sem perdas está ativo, pelo que os filtros de vídeo seriam ignorados. Desative a cópia sem perdas para aplicar os filtros.",
     "chainPreview": "Pré-visualização: -vf {{chain}}",
-    "filtersInvalid": "Filtro inválido: {{error}}"
+    "filtersInvalid": "Filtro inválido: {{error}}",
+    "conversionSettings": "Definições de conversão",
+    "resetLayout": "Repor a disposição",
+    "dragPanel": "Arrastar o painel {{panel}}",
+    "resizePanel": "Redimensionar o painel {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informações da Mídia",
@@ -763,7 +760,13 @@
       "general": "Geral",
       "advanced": "Avançado",
       "ai": "IA"
-    }
+    },
+    "outputFolder": "Pasta de saída",
+    "outputFolderHint": "Pasta predefinida para todas as tarefas e operações. Pode continuar a escolher outra pasta para cada tarefa; deixe este campo vazio para utilizar a pasta Vídeos do sistema.",
+    "outputFolderPlaceholder": "Pasta Vídeos do sistema",
+    "outputFolderBrowse": "Procurar",
+    "outputFolderReset": "Utilizar a predefinição do sistema",
+    "outputFolderDefault": "Predefinição: {{folder}}"
   },
   "shortcuts": {
     "title": "Atalhos de teclado",

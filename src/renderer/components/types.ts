@@ -27,7 +27,7 @@ import type {
 import type { AIProviderId } from '../../shared/ai/types';
 import type { OnboardingGoal } from '../../shared/analytics/events';
 import type { HistoryEntry } from '../../shared/history/types';
-import type { HistoryLoadState, HistoryQuery } from '../stores/types';
+import type { ConvertPanelId, ConvertPanelWidths, HistoryLoadState, HistoryQuery } from '../stores/types';
 import type { TooltipProps } from '@mui/material/Tooltip';
 import type { BatchEncodingValues } from '../utils/types';
 import type { DashboardCardSpec } from '../pages/types';
@@ -568,6 +568,7 @@ export interface PageContainerProps {
    * inner scroller owns the overflow and the composer stays pinned.
    */
   fill?: boolean;
+  headerActions?: ReactNode;
   children: ReactNode;
 }
 
@@ -937,4 +938,26 @@ export interface HistoryThumbnailProps {
   entry: HistoryEntry;
   thumbnail: string | null | undefined;
   onLoadThumbnail: (entry: HistoryEntry) => void;
+}
+
+export type ConvertResizeEdge = 'e' | 'w';
+
+export type ConvertPanelInteractionMode = 'move' | ConvertResizeEdge;
+
+export interface ConvertPanelInteraction {
+  pointerId: number;
+  panel: ConvertPanelId;
+  mode: ConvertPanelInteractionMode;
+  originX: number;
+  originY: number;
+  widths: ConvertPanelWidths;
+}
+
+export interface ConvertWorkspaceProps {
+  formTitle: string;
+  previewTitle: string;
+  formContent: ReactNode;
+  previewContent: ReactNode;
+  previewActions?: ReactNode;
+  showPreview?: boolean;
 }

@@ -48,11 +48,6 @@
     "descDemux": "מפצל את זרמי קובץ לקובצי פלט נפרדים",
     "descCopilot": "תכנן המרות על ידי תיאור מטרה",
     "descAutomations": "????? ?????? ???? ?????? ???? ?? ??? ???? ?????",
-    "actions": {
-      "viewSwitcher": "בחירת תצוגה",
-      "dashboard": "לוח בקרה",
-      "quickLinks": "קישורים מהירים"
-    },
     "edit": {
       "edit": "עריכה",
       "done": "סיום",
@@ -65,12 +60,10 @@
       "rename": "שינוי שם",
       "delete": "מחיקה",
       "resetLayout": "איפוס הפריסה",
-      "groups": "קבוצות",
       "newGroupTitle": "יצירת קבוצה",
       "renameGroupTitle": "שינוי שם הקבוצה",
       "deleteGroupTitle": "מחיקת קבוצה",
       "deleteGroupMessage": "כרטיסים בקבוצה זו יהפכו ללא קבוצה.",
-      "cardCount": "{{count}} כרטיסים",
       "cancel": "ביטול"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "כבי העתקה ללא אובדנים",
     "filtersCopyWarning": "מצב העתקה ללא אובדנים פעיל, ולכן מסנני וידאו יתעלמו. כבה את ההעתקה ללא אובדנים כדי להחיל את המסננים.",
     "chainPreview": "תצוגה מקדימה: -vf {{chain}}",
-    "filtersInvalid": "מסנן שגוי: {{error}}"
+    "filtersInvalid": "מסנן שגוי: {{error}}",
+    "conversionSettings": "הגדרות המרה",
+    "resetLayout": "איפוס פריסה",
+    "dragPanel": "גרור את לוח {{panel}}",
+    "resizePanel": "שנה את גודל לוח {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "מידע מדיה",
@@ -763,7 +760,13 @@
       "general": "כללי",
       "advanced": "מתקדם",
       "ai": "בינה מלאכותית"
-    }
+    },
+    "outputFolder": "תיקיית פלט",
+    "outputFolderHint": "תיקיית ברירת המחדל לכל המשימות והפעולות. עדיין אפשר לבחור תיקייה אחרת לכל משימה; יש להשאיר שדה זה ריק כדי להשתמש בתיקיית „סרטונים” של המערכת.",
+    "outputFolderPlaceholder": "תיקיית „סרטונים” של המערכת",
+    "outputFolderBrowse": "עיון",
+    "outputFolderReset": "שימוש בברירת המחדל של המערכת",
+    "outputFolderDefault": "ברירת מחדל: {{folder}}"
   },
   "shortcuts": {
     "title": "קיצורי מקלדת",

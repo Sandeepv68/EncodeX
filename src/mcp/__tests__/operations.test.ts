@@ -97,6 +97,13 @@ describe('buildCutPlan', () => {
     expect(plan.output).toBe(path.join(path.dirname(input), 'clip_cut.mp4'));
   });
 
+  it('uses the global output folder but keeps an explicit output override', () => {
+    const input = tempMedia('mp4');
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'global-out-'));
+    expect(buildCutPlan(input, {}, outDir).output).toBe(path.join(outDir, 'clip_cut.mp4'));
+    expect(buildCutPlan(input, { output: 'custom/result.mp4' }, outDir).output).toBe('custom/result.mp4');
+  });
+
   it('honors duration, audio exclusion, and re-encode mode', () => {
     const input = tempMedia('mkv');
     const plan = buildCutPlan(input, { duration: '30', copy: false, audio: false });

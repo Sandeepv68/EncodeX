@@ -842,6 +842,17 @@ function assertMcpAuxiliaryInputsExist(files: string[]): void {
 export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer {
   const transcoderFactory = options.transcoderFactory ?? createTranscoder;
   const jobManager = options.jobManager ?? new MCPJobManager({ transcoderFactory });
+  const defaultOutputDir = options.outputDir ?? '';
+
+  /**
+   * Moves a derived output into the global folder when no per-call override was
+   * supplied, preserving its basename and leaving explicit outputs untouched.
+   * @param {string} output - Already-derived output path.
+   * @returns {string} The output path to use.
+   */
+  function applyDefaultOutputDir(output: string): string {
+    return defaultOutputDir ? path.join(defaultOutputDir, path.basename(output)) : output;
+  }
 
   const server = new McpServer(
     {
@@ -1101,8 +1112,8 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
   }
 
   /**
-   * Derives a per-platform clip output path next to the source (or inside
-   * `outputDir`), suffixed with the platform id.
+   * Derives a per-platform clip output path inside the per-call `outputDir`, the
+   * global folder, or next to the source, suffixed with the platform id.
    * @param {string} input - Source file path.
    * @param {SocialClip} clip - The planned clip.
    * @param {string} [outputDir] - Optional output directory.
@@ -1112,12 +1123,13 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
     const suffix = `_${clip.platform}`;
     return outputDir
       ? path.join(outputDir, `${path.parse(input).name}${suffix}.${clip.container}`)
-      : suffixedOutput(input, suffix, clip.container);
+      : applyDefaultOutputDir(suffixedOutput(input, suffix, clip.container));
   }
 
   /**
-   * Derives an agent action output path next to the source (or inside
-   * `outputDir`), suffixed per index so multiple files never collide.
+   * Derives an agent action output path inside the per-call `outputDir`, the
+   * global folder, or next to the source, suffixed per index so multiple files
+   * never collide.
    * @param {string} input - Source file path.
    * @param {number} index - The action index.
    * @param {string} [outputDir] - Optional output directory.
@@ -1126,7 +1138,9 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
   function agentOutputPath(input: string, index: number, outputDir?: string): string {
     const suffix = index === 0 ? '_optimized' : `_optimized_${index + 1}`;
     const ext = getInputExtension(input);
-    return outputDir ? path.join(outputDir, `${path.parse(input).name}${suffix}.${ext}`) : suffixedOutput(input, suffix, ext);
+    return outputDir
+      ? path.join(outputDir, `${path.parse(input).name}${suffix}.${ext}`)
+      : applyDefaultOutputDir(suffixedOutput(input, suffix, ext));
   }
 
   /**
@@ -1218,7 +1232,8 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       let chosen: Record<string, unknown> | undefined;
 
       for (const candidate of plan.candidates) {
-        const output = suffixedOutput(base, `_target_${candidate.videoBitrateKbps}k`, ext);
+        const derived = suffixedOutput(base, `_target_${candidate.videoBitrateKbps}k`, ext);
+        const output = args.output ? derived : applyDefaultOutputDir(derived);
         const fields: MCPConversionFields = { videoCodec, videoBitrate: `${candidate.videoBitrateKbps}k` };
         if (facts.hasAudio) {
           fields.audioCodec = audioCodec;
@@ -1396,7 +1411,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       }
       const fields: MCPConversionFields = { ...args };
       const options = buildConversionOptions(fields);
-      const output = args.output ?? resolveOutputPath(args.input, fields, options);
+      const output = args.output ?? resolveOutputPath(args.input, fields, options, defaultOutputDir);
       if (confirm) {
         return confirmationResult({
           operation: 'convert_media',
@@ -1444,7 +1459,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
         throw createError(ErrorCode.FILE_NOT_FOUND, `Input file not found: ${args.input}`);
       }
       const fields: MCPCompressFields = { ...args };
-      const plan = buildCompressPlan(args.input, fields);
+      const plan = buildCompressPlan(args.input, fields, defaultOutputDir);
       const transcoder = (args.transcoder as TranscoderType | undefined) ?? 'FFMPEG';
       if (confirm) {
         return confirmationResult({
@@ -1486,7 +1501,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
         throw createError(ErrorCode.FILE_NOT_FOUND, `Input file not found: ${args.input}`);
       }
       const fields: MCPExtractAudioFields = { ...args };
-      const plan = buildExtractAudioPlan(args.input, fields);
+      const plan = buildExtractAudioPlan(args.input, fields, defaultOutputDir);
       const transcoder = (args.transcoder as TranscoderType | undefined) ?? 'FFMPEG';
       if (confirm) {
         return confirmationResult({
@@ -1528,7 +1543,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
         throw createError(ErrorCode.FILE_NOT_FOUND, `Input file not found: ${args.input}`);
       }
       const fields: MCPCutFields = { ...args };
-      const plan = buildCutPlan(args.input, fields);
+      const plan = buildCutPlan(args.input, fields, defaultOutputDir);
       const transcoder = (args.transcoder as TranscoderType | undefined) ?? 'FFMPEG';
       if (confirm) {
         return confirmationResult({
@@ -1565,7 +1580,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       const approved = batchApprovedEnvelope(raw);
       const args = batchSchema.parse(raw);
       const fields: MCPConversionFields = { ...args };
-      const { jobs } = buildBatchPlan(args.inputs, fields, args.outputDir, args.suffix);
+      const { jobs } = buildBatchPlan(args.inputs, fields, args.outputDir, args.suffix, defaultOutputDir);
       if (jobs.length === 0) {
         throw createError(ErrorCode.FILE_NOT_FOUND, `No input files matched: ${args.inputs.join(', ')}`);
       }
@@ -1647,7 +1662,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       const transcoder = (args.transcoder as TranscoderType | undefined) ?? 'FFMPEG';
       const fields: MCPRemuxFields = { ...args };
       const info = await transcoderFactory(transcoder).getInfo(args.input);
-      const plan = buildRemuxPlan(args.input, fields, info.streams ?? []);
+      const plan = buildRemuxPlan(args.input, fields, info.streams ?? [], defaultOutputDir);
       const warnings = plan.warnings.map((finding) => finding.code ?? finding.message);
       if (confirm) {
         return confirmationResult({
@@ -1695,7 +1710,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       const transcoder = (args.transcoder as TranscoderType | undefined) ?? 'FFMPEG';
       const fields: MCPDemuxFields = { ...args };
       const info = await transcoderFactory(transcoder).getInfo(args.input);
-      const plan = buildDemuxPlan(args.input, fields, info.streams ?? []);
+      const plan = buildDemuxPlan(args.input, fields, info.streams ?? [], defaultOutputDir);
       const warnings = plan.warnings.map((finding) => finding.code ?? finding.message);
       if (confirm) {
         return confirmationResult({
@@ -1769,13 +1784,13 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
         input = parsed.input;
         const fields: MCPConversionFields = { ...parsed };
         options = buildConversionOptions(fields);
-        output = parsed.output ?? resolveOutputPath(input, fields, options);
+        output = parsed.output ?? resolveOutputPath(input, fields, options, defaultOutputDir);
         break;
       }
       case 'compress_image': {
         const parsed = compressSchema.parse(args);
         input = parsed.input;
-        const plan = buildCompressPlan(input, { ...parsed });
+        const plan = buildCompressPlan(input, { ...parsed }, defaultOutputDir);
         output = plan.output;
         options = plan.options;
         break;
@@ -1783,7 +1798,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       case 'extract_audio': {
         const parsed = extractSchema.parse(args);
         input = parsed.input;
-        const plan = buildExtractAudioPlan(input, { ...parsed });
+        const plan = buildExtractAudioPlan(input, { ...parsed }, defaultOutputDir);
         output = plan.output;
         options = plan.options;
         break;
@@ -1791,7 +1806,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       case 'cut_video': {
         const parsed = cutSchema.parse(args);
         input = parsed.input;
-        const plan = buildCutPlan(input, { ...parsed });
+        const plan = buildCutPlan(input, { ...parsed }, defaultOutputDir);
         output = plan.output;
         options = plan.options;
         break;
@@ -1807,7 +1822,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
           ...(chaptersFile ? [chaptersFile] : []),
         ]);
         const info = await transcoderFactory(transcoder).getInfo(input);
-        const plan = buildRemuxPlan(input, { ...parsed }, info.streams ?? []);
+        const plan = buildRemuxPlan(input, { ...parsed }, info.streams ?? [], defaultOutputDir);
         output = plan.output;
         options = plan.options;
         break;
@@ -2227,7 +2242,7 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
         if (transcript.language) transcription.language = transcript.language;
         if (args.format) {
           transcription.subtitles = formatSubtitles(transcript.segments, args.format as SubtitleFormat);
-          transcription.suggestedOutput = deriveSubtitlePath(args.input, args.format as SubtitleFormat);
+          transcription.suggestedOutput = applyDefaultOutputDir(deriveSubtitlePath(args.input, args.format as SubtitleFormat));
         }
         return ok(JSON.stringify(transcription), { transcription });
       } catch (err) {

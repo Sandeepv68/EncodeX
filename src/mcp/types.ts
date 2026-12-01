@@ -370,6 +370,7 @@ export interface BatchEnvelope {
  * @property {string} [bearerToken] - When set, every request must authenticate with it.
  * @property {number} [maxBodyBytes] - Request body cap (default 10 MB).
  * @property {number} [maxSessions] - Session table cap (default 64).
+ * @property {string} [outputDir] - Global output folder forwarded to each MCP session.
  */
 export interface McpHttpServerOptions {
   name?: string;
@@ -382,6 +383,7 @@ export interface McpHttpServerOptions {
   bearerToken?: string;
   maxBodyBytes?: number;
   maxSessions?: number;
+  outputDir?: string;
 }
 
 /** One open MCP session: its transport plus the McpServer bound to it. */
@@ -430,6 +432,9 @@ export interface HttpLocalModelClientOptions {
  * @property {LocalModelClient} [localModelClient] - Local model transport used
  *   by translation (and available to the AI provider layer). Defaults to the
  *   HTTP adapter when `ENCODEX_LOCAL_MODEL_URL` is set.
+ * @property {string} [outputDir] - Global output folder from Settings, used when
+ *   a tool does not supply its own output/override. Empty keeps source-adjacent
+ *   defaults (standalone MCP sessions).
  */
 export interface CreateMcpServerOptions {
   name?: string;
@@ -441,6 +446,7 @@ export interface CreateMcpServerOptions {
   sttEngine?: SttEngine;
   translator?: TranslationProvider;
   localModelClient?: LocalModelClient;
+  outputDir?: string;
   /**
    * The MCP App view bundle to serve. When omitted, the built bundle is read
    * from disk on the first `resources/read`; the test suite passes a fixture so

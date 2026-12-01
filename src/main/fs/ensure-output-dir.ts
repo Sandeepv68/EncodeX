@@ -9,7 +9,7 @@
  */
 
 import { mkdirSync } from 'fs';
-import { dirname } from 'path';
+import { dirname, parse } from 'path';
 import { Logger } from '../../shared/logger';
 
 const log = new Logger('main/fs/ensure-output-dir');
@@ -25,7 +25,7 @@ const log = new Logger('main/fs/ensure-output-dir');
 export function ensureOutputDirectory(output: string): void {
   if (!output) return;
   const dir = dirname(output);
-  if (!dir || dir === '.') return;
+  if (!dir || dir === '.' || parse(dir).root === dir) return;
   try {
     mkdirSync(dir, { recursive: true });
   } catch (err: unknown) {

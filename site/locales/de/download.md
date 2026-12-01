@@ -77,6 +77,10 @@ Nichts Besonderes — wenn Ihr Rechner einige Jahre jung ist, sind Sie fein:
 
 EncodeX bündelt die FFmpeg-Engine, sodass Sie FFmpeg oder Codecs nicht separat installieren müssen. Jede Konvertierung findet [lokal auf Ihrem Computer](/de/features#privat-von-grund-auf) statt.
 
+## Speicherort Ihrer Dateien
+
+EncodeX schlägt einen gemeinsamen Ausgabeordner für konvertierte und extrahierte Dateien vor: `C:\Users\<username>\Videos\EncodeX\` unter Windows, `/home/<username>/Videos/EncodeX/` unter Linux und `/Users/<username>/Movies/EncodeX/` unter macOS. Ändern Sie ihn unter **Einstellungen → Allgemein → Ausgabeordner** oder wählen Sie für einen einzelnen Auftrag oder Stapel einen anderen Ort. Der Ordner wird erstellt, wenn Sie die Einstellung speichern oder erstmals einen Auftrag ausführen, der ihn benötigt.
+
 ## Immer auf dem neuesten Stand
 
 Wenn eine neue Version erscheint, prüft EncodeX die GitHub Releases und meldet sich in der App. Sie entscheiden, ob Sie sie herunterladen und installieren oder beim nächsten Neustart installieren. Updates werden nicht automatisch installiert — Sie müssen also nicht wieder hierher kommen.

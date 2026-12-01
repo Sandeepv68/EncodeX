@@ -123,6 +123,18 @@ describe('App', () => {
     }
   });
 
+  it('disables page scroll on the Logs route', async () => {
+    const restoreScrollIntoView = stubScrollIntoView();
+    try {
+      renderApp(['/logs']);
+      await screen.findByTestId('logs-body', {}, { timeout: 10000 });
+      const main = document.querySelector('main') as HTMLElement;
+      expect(styleFor(main)).toMatch(/overflow:\s*hidden/);
+    } finally {
+      restoreScrollIntoView();
+    }
+  });
+
   it('navigates to the batch page when a queue notification is clicked', async () => {
     const original = window.electronAPI.onNotificationClicked;
     let click: ((payload: { target?: string }) => void) | undefined;

@@ -48,11 +48,6 @@
     "descDemux": "ファイルのストリームを個別の出力ファイルに分割します",
     "descCopilot": "目標を説明して変換を計画する",
     "descAutomations": "ビジュアルキャンバスで再利用可能な変換パイプラインを構築",
-    "actions": {
-      "viewSwitcher": "表示を選択",
-      "dashboard": "ダッシュボード",
-      "quickLinks": "クイックリンク"
-    },
     "edit": {
       "edit": "編集",
       "done": "完了",
@@ -65,12 +60,10 @@
       "rename": "名前を変更",
       "delete": "削除",
       "resetLayout": "レイアウトをリセット",
-      "groups": "グループ",
       "newGroupTitle": "グループを作成",
       "renameGroupTitle": "グループの名前を変更",
       "deleteGroupTitle": "グループを削除",
       "deleteGroupMessage": "このグループのカードはグループから解除されます。",
-      "cardCount": "{{count}} 枚のカード",
       "cancel": "キャンセル"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "無損失コピーを無効にする",
     "filtersCopyWarning": "無損失コピーモードが有効なため、ビデオフィルターは無視されます。フィルターを適用するには無損失コピーを無効にしてください。",
     "chainPreview": "プレビュー: -vf {{chain}}",
-    "filtersInvalid": "無効なフィルター: {{error}}"
+    "filtersInvalid": "無効なフィルター: {{error}}",
+    "conversionSettings": "変換設定",
+    "resetLayout": "レイアウトをリセット",
+    "dragPanel": "{{panel}}パネルをドラッグ",
+    "resizePanel": "{{panel}}パネルのサイズを変更 ({{edge}})"
   },
   "mediaInfo": {
     "title": "メディア情報",
@@ -763,7 +760,13 @@
       "general": "一般",
       "advanced": "詳細設定",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "出力フォルダー",
+    "outputFolderHint": "すべてのジョブと操作の既定フォルダーです。ジョブごとに別のフォルダーを選択することもできます。システムの「ビデオ」フォルダーを使用するには、空欄のままにしてください。",
+    "outputFolderPlaceholder": "システムの「ビデオ」フォルダー",
+    "outputFolderBrowse": "参照",
+    "outputFolderReset": "システムの既定値を使用",
+    "outputFolderDefault": "既定: {{folder}}"
   },
   "shortcuts": {
     "title": "キーボードショートカット",

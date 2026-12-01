@@ -85,6 +85,10 @@ Nothing special — if your computer is from the last several years, you're fine
 
 EncodeX bundles the FFmpeg engine, so you don't install FFmpeg or codecs separately. Every conversion happens [locally on your computer](/features#private-by-design).
 
+## Where Your Files Go
+
+EncodeX suggests a shared output folder for converted and extracted files: `C:\Users\<username>\Videos\EncodeX\` on Windows, `/home/<username>/Videos/EncodeX/` on Linux, and `/Users/<username>/Movies/EncodeX/` on macOS. Change it in **Settings → General → Output folder**, or choose a different location for an individual job or batch. The folder is created when you save the setting or first run a job that needs it.
+
 ## Keeping It Up to Date
 
 When a new version comes out, EncodeX checks GitHub Releases and lets you know inside the app. You choose whether to download and install it, or install it on the next restart. Updates are not installed automatically, so there's no need to revisit this page.

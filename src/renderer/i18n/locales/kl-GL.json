@@ -48,11 +48,6 @@
     "descDemux": "Fileup stream-it annilarutinut immikkoortinnaveersaarpaa",
     "descCopilot": "Plaaneri tassaaneq allaqillugu allanngortitaasunik",
     "descAutomations": "Nutsikkat allanngortitsinermut aqumusseqatigiissutit takuneqarsinnaasut sanaakkit",
-    "actions": {
-      "viewSwitcher": "Toqqaruk takussutissiaq",
-      "dashboard": "Oqarfigissaaneq",
-      "quickLinks": "Attaveqaat akikkaartut"
-    },
     "edit": {
       "edit": "Allanngoruk",
       "done": "Naammassineqartoq",
@@ -65,12 +60,10 @@
       "rename": "Ateq allanngoruk",
       "delete": "Peeruk",
       "resetLayout": "Aaqqissuussineq taqqorigit",
-      "groups": "Gruppit",
       "newGroupTitle": "Gruppi uggunnaaruk",
       "renameGroupTitle": "Gruppi ateq allanngoruk",
       "deleteGroupTitle": "Gruppi peeruk",
       "deleteGroupMessage": "Kortit gruppimiittut gruppeqanngiartut.",
-      "cardCount": "{{count}} kortit",
       "cancel": "Piumasuunngit"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Lossless-copy nuttersuk",
     "filtersCopyWarning": "Lossless-copy-mode siorluneqarsimavoq, taamaalilluni video-filterit atatoginassanngillat. Filterit atatseq patsiornissaat lossless-copy nuttersuk.",
     "chainPreview": "Takussaanera: -vf {{chain}}",
-    "filtersInvalid": "Filteriginnarneqanngilaq: {{error}}"
+    "filtersInvalid": "Filteriginnarneqanngilaq: {{error}}",
+    "conversionSettings": "Allanngortitsinermi inissiissutit",
+    "resetLayout": "Aaqqissuussineq taqqorigit",
+    "dragPanel": "Nuussikuk {{panel}} paneeli",
+    "resizePanel": "Paneelip {{panel}} annertussusia allanngoruk ({{edge}})"
   },
   "mediaInfo": {
     "title": "Mediami Pissusianik",
@@ -763,7 +760,13 @@
       "general": "Tamarmik",
       "advanced": "Qaffasissumik",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Anniaat mappi",
+    "outputFolderHint": "Anniaat mappi suliassanut operation-inullu tamalaanun default-aavoq. Suliassatut mappi alla toqqaasinnaavutit; systemip Videos-mappia atorlugu toqunagu.",
+    "outputFolderPlaceholder": "Systemip Videos-mappia",
+    "outputFolderBrowse": "Sallugu",
+    "outputFolderReset": "Systemip default-aa atorlugu",
+    "outputFolderDefault": "Default-aavoq: {{folder}}"
   },
   "shortcuts": {
     "title": "Tastaturimi aaliangersagat",

@@ -334,12 +334,12 @@ export default function Logs() {
   ]);
 
   return (
-    <LogsRoot>
+    <LogsRoot data-testid="logs-root">
       <PageTitle variant="h5" component="h1">
         <TitleIcon>{pageIcons['/logs']}</TitleIcon>
         {t('nav.logs')}
       </PageTitle>
-      <LogsHeader>
+      <LogsHeader data-testid="logs-controls">
         <FilterSelect
           size="small"
           value={filter}

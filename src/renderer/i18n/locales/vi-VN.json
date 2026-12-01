@@ -48,11 +48,6 @@
     "descDemux": "Tách các luồng của một tệp thành những tệp đầu riêng biệt",
     "descCopilot": "Lên kế hoạch chuyển đổi bằng cách mô tả một mục tiêu",
     "descAutomations": "Xây dựng quy trình chuyển đổi có thể tái sử dụng trên canvas trực quan",
-    "actions": {
-      "viewSwitcher": "Chọn chế độ xem",
-      "dashboard": "Bảng điều khiển",
-      "quickLinks": "Liên kết nhanh"
-    },
     "edit": {
       "edit": "Sửa",
       "done": "Hoàn thành",
@@ -65,12 +60,10 @@
       "rename": "Đổi tên",
       "delete": "Xóa",
       "resetLayout": "Đặt lại bố cục",
-      "groups": "Các nhóm",
       "newGroupTitle": "Tạo nhóm",
       "renameGroupTitle": "Đổi tên nhóm",
       "deleteGroupTitle": "Xóa nhóm",
       "deleteGroupMessage": "Các thẻ trong nhóm này sẽ được bỏ nhóm.",
-      "cardCount": "{{count}} thẻ",
       "cancel": "Hủy"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Tắt sao chép không tổn thất",
     "filtersCopyWarning": "Chế độ sao chép không tổn thất đang bật nên bộ lọc video sẽ bị bỏ qua. Hãy tắt sao chép không tổn thất để áp dụng bộ lọc.",
     "chainPreview": "Xem trước: -vf {{chain}}",
-    "filtersInvalid": "Bộ lọc không hợp lệ: {{error}}"
+    "filtersInvalid": "Bộ lọc không hợp lệ: {{error}}",
+    "conversionSettings": "Cài đặt chuyển đổi",
+    "resetLayout": "Đặt lại bố cục",
+    "dragPanel": "Kéo bảng {{panel}}",
+    "resizePanel": "Đổi kích thước bảng {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Thông tin phương tiện",
@@ -763,7 +760,13 @@
       "general": "Chung",
       "advanced": "Nâng cao",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Thư mục đầu ra",
+    "outputFolderHint": "Thư mục mặc định cho mọi tác vụ và thao tác. Bạn vẫn có thể chọn thư mục khác cho từng tác vụ; hãy để trống trường này để sử dụng thư mục Video của hệ thống.",
+    "outputFolderPlaceholder": "Thư mục Video của hệ thống",
+    "outputFolderBrowse": "Duyệt",
+    "outputFolderReset": "Sử dụng mặc định của hệ thống",
+    "outputFolderDefault": "Mặc định: {{folder}}"
   },
   "shortcuts": {
     "title": "Phím tắt",

@@ -48,11 +48,6 @@
     "descDemux": "Hinahati ang mga stream ng isang file sa magkakahiwalay na output na file",
     "descCopilot": "Magplano ng mga conversion sa pamamagitan ng paglalarawan ng layunin",
     "descAutomations": "Bumuo ng mga magagamit muli na pipeline ng conversion sa isang visual na canvas",
-    "actions": {
-      "viewSwitcher": "Pumili ng view",
-      "dashboard": "Dashboard",
-      "quickLinks": "Mga Mabilisang Link"
-    },
     "edit": {
       "edit": "I-edit",
       "done": "Tapos",
@@ -65,12 +60,10 @@
       "rename": "Palitan ang pangalan",
       "delete": "Tanggalin",
       "resetLayout": "I-reset ang layout",
-      "groups": "Mga grupo",
       "newGroupTitle": "Lumikha ng grupo",
       "renameGroupTitle": "Palitan ang pangalan ng grupo",
       "deleteGroupTitle": "Tanggalin ang grupo",
       "deleteGroupMessage": "Mawawalan ng grupo ang mga card sa grupong ito.",
-      "cardCount": "{{count}} na card",
       "cancel": "Kanselahin"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "I-off ang lossless copy",
     "filtersCopyWarning": "Naka-on ang lossless copy mode, kaya hindi papansinin ang mga video filter. I-off ang lossless copy upang mailapat ang mga filter.",
     "chainPreview": "Paunang tingin: -vf {{chain}}",
-    "filtersInvalid": "Hindi balidong filter: {{error}}"
+    "filtersInvalid": "Hindi balidong filter: {{error}}",
+    "conversionSettings": "Mga Setting ng Conversion",
+    "resetLayout": "I-reset ang Layout",
+    "dragPanel": "I-drag ang panel na {{panel}}",
+    "resizePanel": "Baguhin ang laki ng panel na {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Impormasyon ng Media",
@@ -763,7 +760,13 @@
       "general": "Pangkalahatan",
       "advanced": "Makabago",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Folder ng output",
+    "outputFolderHint": "Default na folder para sa bawat trabaho at operasyon. Maaari ka pa ring pumili ng ibang folder para sa bawat trabaho; iwang walang laman ang field na ito upang gamitin ang folder na Videos ng system.",
+    "outputFolderPlaceholder": "Folder na Videos ng system",
+    "outputFolderBrowse": "Mag-browse",
+    "outputFolderReset": "Gamitin ang default ng system",
+    "outputFolderDefault": "Default: {{folder}}"
   },
   "shortcuts": {
     "title": "Mga Keyboard Shortcut",

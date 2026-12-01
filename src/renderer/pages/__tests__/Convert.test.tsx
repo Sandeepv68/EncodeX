@@ -6,6 +6,7 @@ import { useSettingsStore } from '../../stores/settingsStore';
 import { useErrorStore } from '../../stores/errorStore';
 import { useToastStore } from '../../stores/toastStore';
 import { useDismissedAlertsStore, DISMISSED_ALERT_KEYS } from '../../stores/dismissedAlertsStore';
+import { useConvertLayoutStore } from '../../stores/convertLayoutStore';
 import { assertNoAxeViolations } from '../../../test-utils/axe';
 import { expectAppLog } from '../../../test-utils/crash-tripwire';
 
@@ -108,6 +109,17 @@ describe('Convert', () => {
     expect(screen.getByText('convert.transcoderCore')).toBeInTheDocument();
     expect(screen.getByText('convert.startConversion')).toBeInTheDocument();
     expect(screen.getByRole('spinbutton')).toHaveValue(23);
+  });
+
+  it('resets the panel layout from the page header', () => {
+    useConvertLayoutStore.getState().setPanelWidths({ form: 45, preview: 55 });
+    useConvertLayoutStore.getState().reorderPanels('preview', 'form');
+    renderPage();
+    expect(useConvertLayoutStore.getState().widths.form).toBe(45);
+    expect(useConvertLayoutStore.getState().order).toEqual(['preview', 'form']);
+    fireEvent.click(screen.getByTestId('convert-reset-layout'));
+    expect(useConvertLayoutStore.getState().widths).toEqual({ form: 64, preview: 36 });
+    expect(useConvertLayoutStore.getState().order).toEqual(['form', 'preview']);
   });
 
   it('shows the placeholder in every select whose value is empty', () => {
@@ -581,6 +593,23 @@ describe('Convert', () => {
     await waitFor(() => expect(window.electronAPI.getBmfStatus).toHaveBeenCalled());
     expect(screen.getByTestId('convert-bmf-notice')).toBeInTheDocument();
     expect(screen.queryByTestId('convert-bmf-missing')).toBeNull();
+  });
+
+  it('applies the suggested extension from the compatibility warning', async () => {
+    useConversionStore.setState({ inputFile: '/in/video.mp4', outputFile: '/in/video.webm', outputUserSet: true });
+    renderPage();
+    const outputInput = screen.getByPlaceholderText('convert.noOutput');
+    await waitFor(() => expect(outputInput).toHaveValue('/in/video.webm'));
+    const button = await screen.findByRole('button', { name: 'convert.applySuggestedExt' });
+    fireEvent.click(button);
+    await waitFor(() => expect(outputInput).toHaveValue('/in/video.mp4'));
+  });
+
+  it('stores an audio bitrate selection', async () => {
+    renderPage();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'convert.audioBitrate' }));
+    fireEvent.click(screen.getByRole('option', { name: '192k' }));
+    expect(useConversionStore.getState().audioBitrate).toBe('192k');
   });
 
   it('stores codec, bitrate, scale and mirror changes', async () => {

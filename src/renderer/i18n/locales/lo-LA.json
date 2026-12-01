@@ -48,11 +48,6 @@
     "descDemux": "ແຍກສະຣີມຂອງໄຟລ໌ອອກເປັນໄຟລ໌ຜົນລັບແຍກຕ່າງຫາກ",
     "descCopilot": "ວາງແຜນການແປງໂດຍການອະທິບາຍເປົ້າໝາຍ",
     "descAutomations": "?????????????????????????????????????????????????????",
-    "actions": {
-      "viewSwitcher": "ເລືອກມຸມເບິ່ງ",
-      "dashboard": "ໜ້າຄຸມຄອງ",
-      "quickLinks": "ລິ້ງດ່ວນ"
-    },
     "edit": {
       "edit": "ແກ້ໄຂ",
       "done": "ສຳເລັດ",
@@ -65,12 +60,10 @@
       "rename": "ປ່ຽນຊື່",
       "delete": "ລຶບ",
       "resetLayout": "ຕັ້ງຄ່າການຈັດວາງໃໝ່",
-      "groups": "ກຸ່ມ",
       "newGroupTitle": "ສ້າງກຸ່ມ",
       "renameGroupTitle": "ປ່ຽນຊື່ກຸ່ມ",
       "deleteGroupTitle": "ລຶບກຸ່ມ",
       "deleteGroupMessage": "ກາດໃນກຸ່ມນີ້ຈະຖືກຍົກອອກຈາກກຸ່ມ.",
-      "cardCount": "{{count}} ກາດ",
       "cancel": "ຍົກເລີກ"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "ປິດການສຳເນົາແບບບໍ່ເສຍຄຸນນະພາບ",
     "filtersCopyWarning": "ໂໝດສຳເນົາແບບບໍ່ເສຍຄຸນນະພາບຖືກເປີດຢູ່, ດັ່ງນັ້ນຟິດເຕີວິດີໂອຈະຖືກບໍ່ສົນໃຈ. ປິດການສຳເນົາແບບບໍ່ເສຍຄຸນນະພາບເພື່ອນຳໃຊ້ຟິດເຕີ.",
     "chainPreview": "ເບິ່ງຕົວຢ່າງ: -vf {{chain}}",
-    "filtersInvalid": "ຟິດເຕີບໍ່ຖືກຕ້ອງ: {{error}}"
+    "filtersInvalid": "ຟິດເຕີບໍ່ຖືກຕ້ອງ: {{error}}",
+    "conversionSettings": "ການຕັ້ງຄ່າການປ່ຽນຮູບແບບ",
+    "resetLayout": "ຕັ້ງຄ່າການຈັດວາງໃໝ່",
+    "dragPanel": "ລາກແຜງ {{panel}}",
+    "resizePanel": "ປ່ຽນຂະໜາດແຜງ {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "ຂໍ້ມູນສື່",
@@ -763,7 +760,13 @@
       "general": "ທົ່ວໄປ",
       "advanced": "ຂັ້ນສູງ",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "ໂຟນເດີຜົນລັບ",
+    "outputFolderHint": "ໂຟນເດີເລີ່ມຕົ້ນສຳລັບທຸກວຽກ ແລະ ການດຳເນີນງານ. ທ່ານຍັງສາມາດເລືອກໂຟນເດີອື່ນສຳລັບແຕ່ລະວຽກໄດ້; ປະຖິ້ມຊ່ອງນີ້ໃຫ້ຫວ່າງເພື່ອໃຊ້ໂຟນເດີວິດີໂອຂອງລະບົບ.",
+    "outputFolderPlaceholder": "ໂຟນເດີວິດີໂອຂອງລະບົບ",
+    "outputFolderBrowse": "ຊອກຫາ",
+    "outputFolderReset": "ໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ",
+    "outputFolderDefault": "ຄ່າເລີ່ມຕົ້ນ: {{folder}}"
   },
   "shortcuts": {
     "title": "ປຸ່ມລັດແປ້ນພິມ",

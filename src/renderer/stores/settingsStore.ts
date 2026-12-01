@@ -7,7 +7,10 @@
  * default), the launch-at-login
  * preference (persisted under 'encodex-launch-at-login'), the batch queue
  * concurrency (persisted under 'encodex-queue-concurrency'), and the batch
- * queue "when done" power-action config (persisted under 'encodex-when-done').
+  * queue "when done" power-action config (persisted under 'encodex-when-done'),
+  * and the global output folder (owned by the main process, defaulting to the
+  * OS Videos folder).
+
  *
  * State held:
  *  - transcoder: the active transcoder backend ('FFMPEG' | 'FFTOOL' | 'BMF')
@@ -16,6 +19,7 @@
  *  - alwaysOnTop: whether the window stays on top of other windows
  *  - drawerCondensed: whether the navigation drawer shows icons only
  *  - launchAtLogin: whether the app launches at OS startup
+ *  - outputFolder / defaultOutputFolder: global output location and OS Videos fallback
  *  - queueConcurrency: batch jobs run in parallel (1-4)
  *  - whenDone: power action performed when the batch queue drains ('none' when
  *    the machine should be left alone)
@@ -202,6 +206,15 @@ function readStoredLaunchAtLogin(): boolean {
  */
 function persistLaunchAtLogin(enabled: boolean): void {
   saveString(LAUNCH_AT_LOGIN_STORAGE_KEY, String(enabled), (err) => log.warn(LOG_FAILED_TO_PERSIST_LAUNCH_AT_LOGIN_SETTING, err));
+}
+
+/**
+ * Narrows a folder received over the bridge to a usable path.
+ * @param {unknown} value - Candidate folder from IPC.
+ * @returns {string} The trimmed folder, or '' when unset/invalid.
+ */
+function normalizeOutputFolder(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
 }
 
 export function readStoredDesktopNotifications(): boolean {
@@ -402,6 +415,25 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     fireAndForgetBridge(() => window.electronAPI?.setLaunchAtLogin(enabled), 'setLaunchAtLogin');
     set({ launchAtLogin: enabled });
   },
+  outputFolder: '',
+  defaultOutputFolder: '',
+  /**
+   * Persists the global output folder through the main process and adopts the
+   * sanitized result. Clearing the folder falls back to defaultOutputFolder.
+   * @param {string} folder - Folder all jobs use by default ('' = OS Videos folder).
+   */
+  setOutputFolder: (folder) => {
+    outputFolderLocallyUpdated = true;
+    const sanitized = normalizeOutputFolder(folder);
+    const fallback = useSettingsStore.getState().defaultOutputFolder;
+    if (!window.electronAPI?.setOutputFolder) {
+      set({ outputFolder: sanitized || fallback });
+      return;
+    }
+    bridgePromise(() => window.electronAPI.setOutputFolder(sanitized))
+      .then((result) => set({ outputFolder: normalizeOutputFolder(result) || fallback }))
+      .catch((err) => log.warn('Failed to persist output folder:', err));
+  },
   desktopNotificationsEnabled: readStoredDesktopNotifications(),
   setDesktopNotificationsEnabled: (enabled) => {
     log.debug(LOG_SET_DESKTOP_NOTIFICATIONS_ENABLED, enabled);
@@ -526,6 +558,13 @@ export const useSettingsStore = create<SettingsState>((set) => ({
 let mcpLocallyUpdated = false;
 
 /**
+ * Set once the renderer pushes a global output-folder change of its own, so the
+ * startup hydration below never overwrites the user's choice with a late read.
+ * @type {boolean}
+ */
+let outputFolderLocallyUpdated = false;
+
+/**
  * Merges a partial embedded MCP server patch into the current snapshot, sends
  * the whole candidate to the main process via
  * window.electronAPI.mcpSetSettings (which persists it and live-reconciles the
@@ -588,6 +627,23 @@ if (typeof window !== 'undefined' && window.electronAPI?.mcpGetSettings) {
       });
     })
     .catch((err) => log.warn('Failed to hydrate MCP settings:', err));
+}
+
+/**
+ * Hydrates the global output folder from the main process, which owns the
+ * persisted setting and the OS-specific Videos fallback. A local change made
+ * before the reads settle wins for the configured value, but the OS default is
+ * always adopted so "Reset to default" works even after an early edit.
+ */
+if (typeof window !== 'undefined' && window.electronAPI?.getDefaultOutputFolder && window.electronAPI?.getOutputFolder) {
+  Promise.all([bridgePromise(() => window.electronAPI.getDefaultOutputFolder()), bridgePromise(() => window.electronAPI.getOutputFolder())])
+    .then(([defaultFolder, configuredFolder]) => {
+      const safeDefault = normalizeOutputFolder(defaultFolder);
+      const safeFolder = normalizeOutputFolder(configuredFolder);
+      useSettingsStore.setState({ defaultOutputFolder: safeDefault });
+      if (!outputFolderLocallyUpdated) useSettingsStore.setState({ outputFolder: safeFolder || safeDefault });
+    })
+    .catch((err) => log.warn('Failed to hydrate output folder:', err));
 }
 
 /**

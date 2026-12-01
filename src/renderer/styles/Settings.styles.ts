@@ -33,6 +33,15 @@ export const SettingsSection = styled(Box)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
 }));
 
+export const SettingsStackedSection = styled(SettingsSection)({ alignItems: 'stretch', flexDirection: 'column' });
+
+export const SettingsFooterRow = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: theme.spacing(1),
+}));
+
 export const SettingsLabel = styled(Typography)(({ theme }) => ({
   fontSize: theme.typography.pxToRem(14),
   fontWeight: 600,

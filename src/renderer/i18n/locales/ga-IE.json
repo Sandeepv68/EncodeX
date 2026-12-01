@@ -48,11 +48,6 @@
     "descDemux": "Deighileann sruthanna comhaid ina gcomhaid aschuir ar leith",
     "descCopilot": "Pleanáil tiontuithe trí chur síos a dhéanamh ar sprioc",
     "descAutomations": "Cruthaigh píblínte comhshó in-athúsáidte ar chanbhás amhairc",
-    "actions": {
-      "viewSwitcher": "Roghnaigh radharc",
-      "dashboard": "Deais",
-      "quickLinks": "Naisc thapa"
-    },
     "edit": {
       "edit": "Cuir in eagar",
       "done": "Déanta",
@@ -65,12 +60,10 @@
       "rename": "Athainmnigh",
       "delete": "Bain",
       "resetLayout": "Athshocraigh an leagan amach",
-      "groups": "Grúpaí",
       "newGroupTitle": "Cruthaigh grúpa",
       "renameGroupTitle": "Athainmnigh an grúpa",
       "deleteGroupTitle": "Bain an grúpa",
       "deleteGroupMessage": "Beidh na cártaí sa ghrúpa seo gan ghrúpa.",
-      "cardCount": "{{count}} cárta",
       "cancel": "Cealaigh"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Múch an chóipeáil gan chailliúint",
     "filtersCopyWarning": "Tá mód cóipeála gan chailliúint ar siúl, mar sin déanfar neamhaird de scagairí físeáin. Múch an chóipeáil gan chailliúint chun na scagairí a chur i bhfeidhm.",
     "chainPreview": "Réamhamharc: -vf {{chain}}",
-    "filtersInvalid": "Scagaire neamhbhailí: {{error}}"
+    "filtersInvalid": "Scagaire neamhbhailí: {{error}}",
+    "conversionSettings": "Socruithe comhshó",
+    "resetLayout": "Athshocraigh an leagan amach",
+    "dragPanel": "Tarraing painéal {{panel}}",
+    "resizePanel": "Athmhéadaigh painéal {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Faisnéis Meán",
@@ -763,7 +760,13 @@
       "general": "Ginearálta",
       "advanced": "Ardghnéithe",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Fillteán aschuir",
+    "outputFolderHint": "An fillteán réamhshocraithe do gach post agus oibríocht. Is féidir leat fillteán eile a roghnú fós do gach post; fág an réimse seo folamh chun fillteán Físeáin an chórais a úsáid.",
+    "outputFolderPlaceholder": "Fillteán Físeáin an chórais",
+    "outputFolderBrowse": "Brabhsáil",
+    "outputFolderReset": "Bain úsáid as réamhshocrú an chórais",
+    "outputFolderDefault": "Réamhshocrú: {{folder}}"
   },
   "shortcuts": {
     "title": "Aicearraí Méarchláir",

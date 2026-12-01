@@ -1,6 +1,6 @@
 # टेस्टिंग
 
-<!-- drift:test-files=411 renderer-component-tests=57 -->
+<!-- drift:test-files=417 renderer-component-tests=59 -->
 
 EncodeX एक विस्तृत टेस्ट सुइट बनाए रखता है: `src/` के भीतर 386 test/spec files, `e2e/` में 43 test/spec files, और `perf/` में 12 performance suites। Unit और integration tests Vitest से चलते हैं, जबकि end-to-end specs Playwright के Electron automation के माध्यम से पैकेज्ड ऐप चलाते हैं। CI प्रत्येक push और pull request पर full matrix (lint + typecheck + unit + E2E) चलाता है।
 
@@ -20,6 +20,8 @@ npm run typecheck     # tsc --noEmit across projects
 ## Unit / integration (Vitest)
 
 Unit tests `src/` के बगल में colocated हैं (`*.test.ts` / `*.test.tsx`) और shared logic — validation utilities, codec lists, IPC channel registry, error formatting, queue job state transitions, waveform bucket math — cover करते हैं, साथ ही main-process modules (transcoder cores, binary resolution, timeline media, image info, Copilot/AI, analytics, monitoring, security और embedded MCP) के integration-style tests।
+
+आउटपुट फ़ोल्डर कवरेज में `src/main/__tests__/output-folder.test.ts` में प्रति-OS डिफ़ॉल्ट, persistence और creation, `src/main/ipc/__tests__/system.test.ts` में IPC handlers, renderer path suggestions और settings hydration, MCP planner overrides, तथा Settings/Convert E2E specs शामिल हैं।
 
 ## Test setup
 

@@ -90,6 +90,8 @@ softwareVersion: (packageJson as { version?: string }).version || '1.0.0-beta.10
 
 **Verification:** `npm run docs:build` → check JSON-LD output matches `package.json` version (currently `1.0.0-beta.10`)
 
+*Historical note: `1.0.0-beta.10` was current when this plan was written; the example intentionally remains unchanged.*
+
 ---
 
 ### A3. Add `dateModified` to Article schema

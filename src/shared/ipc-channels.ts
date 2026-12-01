@@ -66,6 +66,9 @@
  *   Payload: `{ id, toPosition }`.
  * @property {string} REVEAL_FILE - Reveal a file in the OS file manager.
  * @property {string} SET_LAUNCH_AT_LOGIN - Set whether the app launches at OS startup.
+ * @property {string} OUTPUT_FOLDER_GET - Read the effective global output folder.
+ * @property {string} OUTPUT_FOLDER_DEFAULT - Read the OS Videos folder.
+ * @property {string} OUTPUT_FOLDER_SET - Persist the global output folder ('' = OS default).
  * @property {string} PLAYER_OPEN - Open a video in the player.
  * @property {string} PLAYER_SEEK - Seek the player to a timestamp.
  * @property {string} PLAYER_CLOSE - Close the player.
@@ -188,6 +191,9 @@ export const IPC = {
   MUX_QUEUE_MOVE_TO: 'mux-queue-move-to',
   REVEAL_FILE: 'queue-reveal',
   SET_LAUNCH_AT_LOGIN: 'set-launch-at-login',
+  OUTPUT_FOLDER_GET: 'output-folder-get',
+  OUTPUT_FOLDER_DEFAULT: 'output-folder-default',
+  OUTPUT_FOLDER_SET: 'output-folder-set',
   NOTIFICATIONS_GET_SETTINGS: 'notifications-get-settings',
   NOTIFICATIONS_SET_ENABLED: 'notifications-set-enabled',
   NOTIFICATIONS_CLICKED: 'notifications-clicked',

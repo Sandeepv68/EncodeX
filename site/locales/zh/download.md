@@ -76,6 +76,10 @@ chmod +x EncodeX-*.AppImage
 > **为什么 EncodeX 约 400 MB？**
 > EncodeX 内置 FFmpeg 引擎和全部受支持的组件，因此你无需单独安装 FFmpeg、编解码器或任何其他内容——以后也不用额外下载。没有任何文件被上传，也没有云端运行：[所有转换都在你的电脑上本地进行](/zh/features)。
 
+## 文件保存位置
+
+EncodeX 会为转换和提取的文件建议一个共享输出文件夹：Windows 上为 `C:\Users\<username>\Videos\EncodeX\`，Linux 上为 `/home/<username>/Videos/EncodeX/`，macOS 上为 `/Users/<username>/Movies/EncodeX/`。可在**设置 → 通用 → 输出文件夹**中更改，也可为单个任务或批次选择其他位置。保存设置或首次运行需要该文件夹的任务时，EncodeX 会创建它。
+
 ## 保持更新
 
 有新版本时，EncodeX 会在应用内提醒你，并可以自动下载并启动更新——不用再回到这个页面。

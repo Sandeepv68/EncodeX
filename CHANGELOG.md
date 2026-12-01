@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.11] - 2026-12-01
+
+### Added
+
+- **Global default output folder** — Settings → General now lets you choose where converted, extracted, compressed, remuxed, demuxed, and queued files go by default. Per-job and per-batch overrides still take priority.
+- **Platform-specific defaults** — new installations use `Videos\EncodeX` on Windows and Linux, and `Movies/EncodeX` on macOS. Output paths are suggested automatically, and the folder is created when saved or first needed by a job.
+- **Consistent output behavior across workflows** — Convert, Audio Extract, Image Compress, Video Cut, Remux, Demux, Batch Queue, Copilot, and MCP operations use the same default when no explicit output path is supplied.
+- **Persistent setting** — the output folder is stored by the main process in `userData/output-folder.json`, survives restarts, and can be reset to the platform default at any time.
+- **Localized settings** — the new output-folder controls and release documentation are available in all supported locales.
+
+### Changed
+
+- **Batch queue defaults** — an empty batch output folder now follows the global setting. Changing it before the batch starts updates non-customized queued jobs without changing customized jobs or running jobs.
+
+### Fixed
+
+- **Output directories** — regular queued jobs now create missing parent directories before starting, matching direct conversions and mux jobs.
+
+### Documentation
+
+- Version references synchronized to `1.0.0-beta.11` across the README, docs, wiki, website, release posts, and supported-version policy.
+
 ## [1.0.0-beta.10] - 2026-11-25
 
 ### Fixed

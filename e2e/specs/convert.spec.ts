@@ -1,12 +1,14 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import type { Page } from 'playwright';
+import { homedir } from 'os';
+import { join } from 'path';
 import { launchApp, closeApp, ensureLiveSession, reloadSession, AppSession } from '../fixtures/app';
 import { mockApi, emitConversionProgress } from '../mocks/control';
 
 const IS_E2E = process.env.E2E === 'true' || !!process.env.CI;
 
 const INPUT = '/media/video.mp4';
-const OUTPUT = '/media/video_encodex_converted.mp4';
+const OUTPUT = join(homedir(), process.platform === 'darwin' ? 'Movies' : 'Videos', 'EncodeX', 'video_encodex_converted.mp4');
 
 async function selectOption(page: Page, testId: string, value: string) {
   await page.locator(`[data-testid="${testId}"] [role="combobox"]`).click();

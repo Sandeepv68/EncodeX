@@ -234,7 +234,7 @@ function AppLayout() {
   const { navigate } = useNavigationGuard();
   const { themeId, setTheme } = useColorMode();
   const location = useLocation();
-  const ownsInternalScroll = location.pathname === '/history' || location.pathname === '/copilot';
+  const ownsInternalScroll = ['/history', '/copilot', '/logs'].includes(location.pathname);
   const mainContentRef = useRef<HTMLElement>(null);
   const automationsEnabled = useFeatureFlag('automations_page', import.meta.env.DEV);
   // The guarded navigation is held in a ref so the effects that use it do not

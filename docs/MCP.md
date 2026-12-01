@@ -15,6 +15,8 @@ There are two launch modes that share one core catalogue:
 
 Related docs: [`CLI.md`](CLI.md), [`IPC.md`](IPC.md), [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
+**Output folder:** Embedded MCP sessions launched by the desktop app inherit the global output folder configured in **Settings → General**. An explicit tool `output` or `outputDir` always takes priority. Standalone Node sessions without an application settings directory retain source-adjacent defaults.
+
 ---
 
 ## 🚀 Quick start

@@ -4,15 +4,25 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { COLORS, SHADOWS } from '../../shared/theme/colors';
 import type { ElementType } from 'react';
 
-export const LogsRoot = styled(Box)({ display: 'flex', flexDirection: 'column', height: '100%' });
+export const LogsRoot = styled(Box)({
+  display: 'flex',
+  flexDirection: 'column',
+  flex: 1,
+  minHeight: 0,
+  overflow: 'hidden',
+});
 
 export const LogsHeader = styled(Paper)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: theme.spacing(2),
+  position: 'sticky',
+  top: 0,
+  zIndex: 2,
   marginBottom: theme.spacing(1),
   flexShrink: 0,
   padding: theme.spacing(1.5),
+  backgroundColor: theme.palette.background.paper,
   boxShadow: theme.palette.mode === 'dark' ? SHADOWS(theme).SOFT_DARK : SHADOWS(theme).SOFT_LIGHT,
 }));
 

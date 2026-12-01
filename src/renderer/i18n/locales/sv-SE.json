@@ -48,11 +48,6 @@
     "descDemux": "Delar en fils strömmar i separata utdatafiler",
     "descCopilot": "Planera konverteringar genom att beskriva ett mål",
     "descAutomations": "Bygg återanvändbara konverteringspipelines på en visuell arbetsyta",
-    "actions": {
-      "viewSwitcher": "Välj en vy",
-      "dashboard": "Instrumentpanel",
-      "quickLinks": "Snabblänkar"
-    },
     "edit": {
       "edit": "Redigera",
       "done": "Klara",
@@ -65,12 +60,10 @@
       "rename": "Byt namn",
       "delete": "Ta bort",
       "resetLayout": "Återställ layout",
-      "groups": "Grupper",
       "newGroupTitle": "Skapa en grupp",
       "renameGroupTitle": "Byt namn på grupp",
       "deleteGroupTitle": "Ta bort grupp",
       "deleteGroupMessage": "Kort i den här gruppen blir ogrupperade.",
-      "cardCount": "{{count}} kort",
       "cancel": "Avbryt"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Stäng av förlustfri kopiering",
     "filtersCopyWarning": "Förlustfritt kopieringsläge är på, så videofiltren skulle ignoreras. Stäng av förlustfri kopiering för att tillämpa filter.",
     "chainPreview": "Förhandsvisning: -vf {{chain}}",
-    "filtersInvalid": "Ogiltigt filter: {{error}}"
+    "filtersInvalid": "Ogiltigt filter: {{error}}",
+    "conversionSettings": "Konverteringsinställningar",
+    "resetLayout": "Återställ layout",
+    "dragPanel": "Dra {{panel}}-panelen",
+    "resizePanel": "Ändra storlek på {{panel}}-panelen ({{edge}})"
   },
   "mediaInfo": {
     "title": "Mediainformation",
@@ -763,7 +760,13 @@
       "general": "Allmänt",
       "advanced": "Avancerat",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Utdatamapp",
+    "outputFolderHint": "Standardmapp för alla jobb och åtgärder. Du kan fortfarande välja en annan mapp för varje jobb. Lämna fältet tomt för att använda systemmappen Videor.",
+    "outputFolderPlaceholder": "Systemmappen Videor",
+    "outputFolderBrowse": "Bläddra",
+    "outputFolderReset": "Använd systemstandard",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Kortkommandon",

@@ -1,6 +1,6 @@
 # Pruebas
 
-<!-- drift:test-files=411 renderer-component-tests=57 -->
+<!-- drift:test-files=417 renderer-component-tests=59 -->
 
 ## Comandos
 
@@ -38,6 +38,8 @@ Los reportes de cobertura se generan en `coverage/`:
 ## Suite de pruebas
 
 La suite la ejecuta Vitest 4. Hay 330 archivos de prueba/spec en `src/`, 39 archivos de prueba/spec en `e2e/` y 11 suites de rendimiento en `perf/`. La cobertura usa el proveedor v8. La tabla siguiente muestra archivos representativos, no todas las pruebas.
+
+La cobertura de la carpeta de salida incluye valores predeterminados por SO, persistencia y creación en `src/main/__tests__/output-folder.test.ts`, manejadores IPC en `src/main/ipc/__tests__/system.test.ts`, sugerencias de rutas e hidratación de ajustes del renderer, overrides del planificador MCP y las specs E2E de Ajustes y Conversión.
 
 | Área                                            | Archivos representativos                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Qué cubre                                                                                                                                                                                                       |
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

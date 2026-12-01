@@ -11,11 +11,13 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import type { Page } from 'playwright';
 import { launchApp, closeApp, ensureLiveSession, reloadSession, AppSession } from '../fixtures/app';
 import { mockApi } from '../mocks/control';
+import { homedir } from 'os';
+import { join } from 'path';
 
 const IS_E2E = process.env.E2E === 'true' || !!process.env.CI;
 
 const INPUT = '/media/video.mp4';
-const OUTPUT = '/media/video_encodex_converted.mp4';
+const OUTPUT = join(homedir(), process.platform === 'darwin' ? 'Movies' : 'Videos', 'EncodeX', 'video_encodex_converted.mp4');
 
 async function gotoConvert(page: Page): Promise<void> {
   await page.locator('[data-testid="nav-item-convert"]').waitFor({ timeout: 15000 });

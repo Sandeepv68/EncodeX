@@ -48,11 +48,6 @@
     "descDemux": "Skei die strome van 'n lêer in afsonderlike uitvoerlêers",
     "descCopilot": "Beplan omskakelings deur 'n doel te beskryf",
     "descAutomations": "Bou herbruikbare omskakelingspyplyne op 'n visuele doek",
-    "actions": {
-      "viewSwitcher": "Kies 'n aansig",
-      "dashboard": "Paneelbord",
-      "quickLinks": "Vinnige skakels"
-    },
     "edit": {
       "edit": "Redigeer",
       "done": "Klaar",
@@ -65,12 +60,10 @@
       "rename": "Hernoem",
       "delete": "Verwyder",
       "resetLayout": "Herstel uitleg",
-      "groups": "Groepe",
       "newGroupTitle": "Skep 'n groep",
       "renameGroupTitle": "Hernoem groep",
       "deleteGroupTitle": "Verwyder groep",
       "deleteGroupMessage": "Kaarte in hierdie groep sal ontgroepeer word.",
-      "cardCount": "{{count}} kaarte",
       "cancel": "Kanselleer"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Skakel verliesvry kopieer uit",
     "filtersCopyWarning": "Verliesvrye kopieermodus is aan, so videofilters sal geïgnoreer word. Skakel verliesvry kopieer uit om filters toe te pas.",
     "chainPreview": "Voorskou: -vf {{chain}}",
-    "filtersInvalid": "Ongeldige filter: {{error}}"
+    "filtersInvalid": "Ongeldige filter: {{error}}",
+    "conversionSettings": "Omskakelingsinstellings",
+    "resetLayout": "Herstel uitleg",
+    "dragPanel": "Sleep {{panel}}-paneel",
+    "resizePanel": "Verander grootte van {{panel}}-paneel ({{edge}})"
   },
   "mediaInfo": {
     "title": "Media-inligting",
@@ -763,7 +760,13 @@
       "general": "Algemeen",
       "advanced": "Gevorderd",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Uitvoervouer",
+    "outputFolderHint": "Verstekvouer vir elke taak en bewerking. Jy kan steeds 'n ander vouer per taak kies; los hierdie veld leeg om die stelsel se Video's-vouer te gebruik.",
+    "outputFolderPlaceholder": "Stelsel se Video's-vouer",
+    "outputFolderBrowse": "Blaai",
+    "outputFolderReset": "Gebruik stelselverstek",
+    "outputFolderDefault": "Verstek: {{folder}}"
   },
   "shortcuts": {
     "title": "Sleutelbordkortpaaie",

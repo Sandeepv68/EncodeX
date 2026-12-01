@@ -48,11 +48,6 @@
     "descDemux": "Divide i flussi di un file in file di output separati",
     "descCopilot": "Pianifica conversioni descrivendo un obiettivo",
     "descAutomations": "Crea pipeline di conversione riutilizzabili su un canvas visivo",
-    "actions": {
-      "viewSwitcher": "Scegli una vista",
-      "dashboard": "Pannello",
-      "quickLinks": "Collegamenti rapidi"
-    },
     "edit": {
       "edit": "Modifica",
       "done": "Fatto",
@@ -65,12 +60,10 @@
       "rename": "Rinomina",
       "delete": "Elimina",
       "resetLayout": "Ripristina layout",
-      "groups": "Gruppi",
       "newGroupTitle": "Crea un gruppo",
       "renameGroupTitle": "Rinomina gruppo",
       "deleteGroupTitle": "Elimina gruppo",
       "deleteGroupMessage": "Le schede di questo gruppo non saranno più raggruppate.",
-      "cardCount": "{{count}} schede",
       "cancel": "Annulla"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Disattiva la copia senza perdita",
     "filtersCopyWarning": "La modalità di copia senza perdita è attiva, quindi i filtri video verrebbero ignorati. Disattiva la copia senza perdita per applicare i filtri.",
     "chainPreview": "Anteprima: -vf {{chain}}",
-    "filtersInvalid": "Filtro non valido: {{error}}"
+    "filtersInvalid": "Filtro non valido: {{error}}",
+    "conversionSettings": "Impostazioni di conversione",
+    "resetLayout": "Reimposta layout",
+    "dragPanel": "Trascina il pannello {{panel}}",
+    "resizePanel": "Ridimensiona il pannello {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informazioni file",
@@ -763,7 +760,13 @@
       "general": "Generale",
       "advanced": "Avanzate",
       "ai": "IA"
-    }
+    },
+    "outputFolder": "Cartella di output",
+    "outputFolderHint": "Cartella predefinita per tutti i processi e le operazioni. Puoi comunque scegliere una cartella diversa per ogni processo; lascia questo campo vuoto per usare la cartella Video di sistema.",
+    "outputFolderPlaceholder": "Cartella Video di sistema",
+    "outputFolderBrowse": "Sfoglia",
+    "outputFolderReset": "Usa la cartella predefinita di sistema",
+    "outputFolderDefault": "Predefinita: {{folder}}"
   },
   "shortcuts": {
     "title": "Scorciatoie da tastiera",

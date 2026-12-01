@@ -48,11 +48,6 @@
     "descDemux": "Divide los flujos de un archivo en archivos de salida separados",
     "descCopilot": "Planifica conversiones describiendo un objetivo",
     "descAutomations": "Crea flujos de conversión reutilizables en un lienzo visual",
-    "actions": {
-      "viewSwitcher": "Elegir una vista",
-      "dashboard": "Panel",
-      "quickLinks": "Accesos rápidos"
-    },
     "edit": {
       "edit": "Editar",
       "done": "Listo",
@@ -65,12 +60,10 @@
       "rename": "Renombrar",
       "delete": "Eliminar",
       "resetLayout": "Restablecer diseño",
-      "groups": "Grupos",
       "newGroupTitle": "Crear un grupo",
       "renameGroupTitle": "Renombrar grupo",
       "deleteGroupTitle": "Eliminar grupo",
       "deleteGroupMessage": "Las tarjetas de este grupo quedarán sin agrupar.",
-      "cardCount": "{{count}} tarjetas",
       "cancel": "Cancelar"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Desactivar copia sin pérdidas",
     "filtersCopyWarning": "El modo de copia sin pérdidas está activo, por lo que se ignorarían los filtros de video. Desactiva la copia sin pérdidas para aplicar filtros.",
     "chainPreview": "Vista previa: -vf {{chain}}",
-    "filtersInvalid": "Filtro no válido: {{error}}"
+    "filtersInvalid": "Filtro no válido: {{error}}",
+    "conversionSettings": "Configuración de conversión",
+    "resetLayout": "Restablecer diseño",
+    "dragPanel": "Arrastrar el panel {{panel}}",
+    "resizePanel": "Cambiar el tamaño del panel {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Información Multimedia",
@@ -763,7 +760,13 @@
       "general": "General",
       "advanced": "Avanzado",
       "ai": "IA"
-    }
+    },
+    "outputFolder": "Carpeta de salida",
+    "outputFolderHint": "Carpeta predeterminada para todos los trabajos y operaciones. Puedes elegir otra carpeta para cada trabajo; deja este campo vacío para usar la carpeta Videos del sistema.",
+    "outputFolderPlaceholder": "Carpeta Videos del sistema",
+    "outputFolderBrowse": "Examinar",
+    "outputFolderReset": "Usar la predeterminada del sistema",
+    "outputFolderDefault": "Predeterminada: {{folder}}"
   },
   "shortcuts": {
     "title": "Atajos de teclado",

@@ -18,7 +18,7 @@
  *
  * Behavior notes:
  *  - setInput probes the file via window.electronAPI.getMediaInfo (FFMPEG) and
- *    auto-suggests an output path (withExtension(input, container)).
+ *    auto-suggests an output path in the global output folder.
  *  - startRemux validates input/output presence, builds the plan through
  *    buildAndValidateRemuxPlan (which raises INCOMPATIBLE_CONTAINER on hard
  *    incompatibilities), then runs window.electronAPI.convertFile with the
@@ -37,8 +37,9 @@ import { TRANSCODER_TYPES } from '../../shared/transcoder-constants';
 import type { ConversionOptions, ConversionProgress, MediaStreamInfo, RemuxInput } from '../../shared/types';
 import { toTaskProgress } from '../../shared/progress';
 import { callBridgeVoid } from '../utils/bridge-call';
+import { defaultOutputPathWithExtension } from '../utils/output-path';
 import { ErrorCode } from '../../shared/errors';
-import { withExtension, remuxWarnings } from '../../shared/codec-containers';
+import { remuxWarnings } from '../../shared/codec-containers';
 import { buildAndValidateRemuxPlan, buildPrimaryStreamMaps } from '../../shared/remux-utils';
 import { useErrorStore } from './errorStore';
 import { notify } from '../utils/notify';
@@ -195,7 +196,7 @@ export const useRemuxStore = create<RemuxState>((set, get) => ({
         input: file,
         streams,
         selectedMaps,
-        output: withExtension(file, container),
+        output: defaultOutputPathWithExtension(file, container),
         isDirty: true,
         warnings: computeWarnings({ ...get(), streams, selectedMaps }),
       });
@@ -213,8 +214,8 @@ export const useRemuxStore = create<RemuxState>((set, get) => ({
   setContainer: (container) => {
     const state = get();
     const previous = state.container;
-    const previousOutput = withExtension(state.input, previous);
-    const output = state.output === previousOutput ? withExtension(state.input, container) : state.output;
+    const previousOutput = defaultOutputPathWithExtension(state.input, previous);
+    const output = state.output === previousOutput ? defaultOutputPathWithExtension(state.input, container) : state.output;
     const next: Partial<RemuxState> = { container, output, isDirty: true };
     next.warnings = computeWarnings({ ...state, container });
     set(next);

@@ -48,11 +48,6 @@
     "descDemux": "Splitst de streams van een bestand in afzonderlijke uitvoerbestanden",
     "descCopilot": "Conversies plannen door een doel te beschrijven",
     "descAutomations": "Bouw herbruikbare conversiepipelines op een visueel canvas",
-    "actions": {
-      "viewSwitcher": "Kies een weergave",
-      "dashboard": "Dashboard",
-      "quickLinks": "Snelkoppelingen"
-    },
     "edit": {
       "edit": "Bewerken",
       "done": "Klaar",
@@ -65,12 +60,10 @@
       "rename": "Hernoemen",
       "delete": "Verwijderen",
       "resetLayout": "Indeling terugzetten",
-      "groups": "Groepen",
       "newGroupTitle": "Een groep aanmaken",
       "renameGroupTitle": "Groep hernoemen",
       "deleteGroupTitle": "Groep verwijderen",
       "deleteGroupMessage": "Kaarten in deze groep worden niet meer gegroepeerd.",
-      "cardCount": "{{count}} kaarten",
       "cancel": "Annuleren"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Verliesvrij kopiëren uitschakelen",
     "filtersCopyWarning": "De verliesvrije kopieermodus is actief, dus videofilters worden genegeerd. Schakel verliesvrij kopiëren uit om filters toe te passen.",
     "chainPreview": "Voorbeeld: -vf {{chain}}",
-    "filtersInvalid": "Ongeldig filter: {{error}}"
+    "filtersInvalid": "Ongeldig filter: {{error}}",
+    "conversionSettings": "Conversie-instellingen",
+    "resetLayout": "Indeling terugzetten",
+    "dragPanel": "Sleep het {{panel}}-paneel",
+    "resizePanel": "Wijzig de grootte van het {{panel}}-paneel ({{edge}})"
   },
   "mediaInfo": {
     "title": "Media-informatie",
@@ -763,7 +760,13 @@
       "general": "Algemeen",
       "advanced": "Geavanceerd",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Uitvoermap",
+    "outputFolderHint": "Standaardmap voor alle taken en bewerkingen. Je kunt nog steeds een andere map per taak kiezen; laat dit veld leeg om de systeemmap Video's te gebruiken.",
+    "outputFolderPlaceholder": "Systeemmap Video's",
+    "outputFolderBrowse": "Bladeren",
+    "outputFolderReset": "Systeemstandaard gebruiken",
+    "outputFolderDefault": "Standaard: {{folder}}"
   },
   "shortcuts": {
     "title": "Sneltoetsen",

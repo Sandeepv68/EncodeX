@@ -58,6 +58,9 @@ const API_TABLE: Record<string, MethodEntry> = {
   expandPaths: { kind: 'invoke', params: ['paths'] },
   selectOutput: { kind: 'invoke', params: [] },
   selectDirectory: { kind: 'invoke', params: [] },
+  getOutputFolder: { kind: 'invoke', params: [] },
+  getDefaultOutputFolder: { kind: 'invoke', params: [] },
+  setOutputFolder: { kind: 'invoke', params: ['folder'] },
   getMediaInfo: { kind: 'invoke', params: ['filePath', 'transcoderType'] },
   getImageInfo: { kind: 'invoke', params: ['filePath'] },
   getImagePreview: { kind: 'invoke', params: ['filePath'] },
@@ -271,6 +274,11 @@ function benignResolveFor(name: string, args: readonly unknown[]): unknown {
       return [];
     case 'selectFolderFiles':
       return { folder: null, files: [] };
+    case 'getOutputFolder':
+    case 'getDefaultOutputFolder':
+      return '';
+    case 'setOutputFolder':
+      return args[0];
     case 'copilotPlan':
       return {
         goal: '',

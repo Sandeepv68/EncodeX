@@ -48,11 +48,6 @@
     "descDemux": "Jakaa tiedoston virrat erillisiin tulostiedostoihin",
     "descCopilot": "Suunnittele muunnokset kuvailemalla tavoite",
     "descAutomations": "Rakenna uudelleenkäytettäviä muunnosputkia visuaalisella työtilalla",
-    "actions": {
-      "viewSwitcher": "Valitse näkymä",
-      "dashboard": "Hallintapaneeli",
-      "quickLinks": "Pikalinkit"
-    },
     "edit": {
       "edit": "Muokkaa",
       "done": "Valmis",
@@ -65,12 +60,10 @@
       "rename": "Nimeä uudelleen",
       "delete": "Poista",
       "resetLayout": "Palauta asettelu",
-      "groups": "Ryhmät",
       "newGroupTitle": "Luo ryhmä",
       "renameGroupTitle": "Nimeä ryhmä uudelleen",
       "deleteGroupTitle": "Poista ryhmä",
       "deleteGroupMessage": "Tämän ryhmän kortit jäävät ilman ryhmää.",
-      "cardCount": "{{count}} korttia",
       "cancel": "Peruuta"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Kytke häviötön kopiointi pois päältä",
     "filtersCopyWarning": "Häviötön kopiointi on käytössä, joten videosuodattimet ohitetaan. Kytke häviötön kopiointi pois päältä ottaaksesi suodattimet käyttöön.",
     "chainPreview": "Esikatselu: -vf {{chain}}",
-    "filtersInvalid": "Virheellinen suodatin: {{error}}"
+    "filtersInvalid": "Virheellinen suodatin: {{error}}",
+    "conversionSettings": "Muunnosasetukset",
+    "resetLayout": "Palauta asettelu",
+    "dragPanel": "Vedä {{panel}}-paneli",
+    "resizePanel": "Muuta {{panel}}-panelin kokoa ({{edge}})"
   },
   "mediaInfo": {
     "title": "Mediatiedot",
@@ -763,7 +760,13 @@
       "general": "Yleiset",
       "advanced": "Lisäasetukset",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Tulostuskansio",
+    "outputFolderHint": "Kaikkien töiden ja toimintojen oletuskansio. Voit silti valita toisen kansion kullekin työlle; jätä tämä kenttä tyhjäksi käyttääksesi järjestelmän Videot-kansiota.",
+    "outputFolderPlaceholder": "Järjestelmän Videot-kansio",
+    "outputFolderBrowse": "Selaa",
+    "outputFolderReset": "Käytä järjestelmän oletuskansiota",
+    "outputFolderDefault": "Oletus: {{folder}}"
   },
   "shortcuts": {
     "title": "Näppäimistöoikotiet",

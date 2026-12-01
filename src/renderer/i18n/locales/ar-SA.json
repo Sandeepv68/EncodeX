@@ -48,11 +48,6 @@
     "descDemux": "يفكّ تدفقات الملف إلى ملفات مخرجات منفصلة",
     "descCopilot": "خطّط للتحويلات بوصف هدف",
     "descAutomations": "???? ?????? ????? ????? ?????? ????????? ??? ???? ?????",
-    "actions": {
-      "viewSwitcher": "اختر عرضًا",
-      "dashboard": "لوحة التحكم",
-      "quickLinks": "روابط سريعة"
-    },
     "edit": {
       "edit": "تحرير",
       "done": "تم",
@@ -65,12 +60,10 @@
       "rename": "إعادة تسمية",
       "delete": "حذف",
       "resetLayout": "إعادة تعيين التخطيط",
-      "groups": "مجموعات",
       "newGroupTitle": "إنشاء مجموعة",
       "renameGroupTitle": "إعادة تسمية المجموعة",
       "deleteGroupTitle": "حذف المجموعة",
       "deleteGroupMessage": "ستصبح البطاقات الموجودة في هذه المجموعة غير مجمّعة.",
-      "cardCount": "{{count}} بطاقة",
       "cancel": "إلغاء"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "تعطيل النسخ بلا فقدان",
     "filtersCopyWarning": "وضع النسخ بلا فقدان مفعّل، لذا ستُتجاهل مرشّحات الفيديو. عطّل النسخ بلا فقدان لتطبيق المرشّحات.",
     "chainPreview": "معاينة: -vf {{chain}}",
-    "filtersInvalid": "مرشّح غير صالح: {{error}}"
+    "filtersInvalid": "مرشّح غير صالح: {{error}}",
+    "conversionSettings": "إعدادات التحويل",
+    "resetLayout": "إعادة تعيين التخطيط",
+    "dragPanel": "اسحب لوحة {{panel}}",
+    "resizePanel": "غيّر حجم لوحة {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "معلومات الوسائط",
@@ -763,7 +760,13 @@
       "general": "عام",
       "advanced": "متقدم",
       "ai": "الذكاء الاصطناعي"
-    }
+    },
+    "outputFolder": "مجلد الإخراج",
+    "outputFolderHint": "المجلد الافتراضي لجميع المهام والعمليات. لا يزال بإمكانك اختيار مجلد مختلف لكل مهمة؛ اترك هذا الحقل فارغًا لاستخدام مجلد «الفيديوهات» الخاص بالنظام.",
+    "outputFolderPlaceholder": "مجلد «الفيديوهات» الخاص بالنظام",
+    "outputFolderBrowse": "استعراض",
+    "outputFolderReset": "استخدام الإعداد الافتراضي للنظام",
+    "outputFolderDefault": "الافتراضي: {{folder}}"
   },
   "shortcuts": {
     "title": "اختصارات لوحة المفاتيح",

@@ -48,11 +48,6 @@
     "descDemux": "Memisahkan aliran sebuah file menjadi file keluaran terpisah",
     "descCopilot": "Rencanakan konversi dengan menjelaskan sebuah tujuan",
     "descAutomations": "Bangun alur konversi yang dapat digunakan kembali di kanvas visual",
-    "actions": {
-      "viewSwitcher": "Pilih tampilan",
-      "dashboard": "Dasbor",
-      "quickLinks": "Tautan cepat"
-    },
     "edit": {
       "edit": "Edit",
       "done": "Selesai",
@@ -65,12 +60,10 @@
       "rename": "Ganti nama",
       "delete": "Hapus",
       "resetLayout": "Atur ulang tata letak",
-      "groups": "Grup",
       "newGroupTitle": "Buat grup",
       "renameGroupTitle": "Ganti nama grup",
       "deleteGroupTitle": "Hapus grup",
       "deleteGroupMessage": "Kartu dalam grup ini akan menjadi tanpa grup.",
-      "cardCount": "{{count}} kartu",
       "cancel": "Batal"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Nonaktifkan salin lossless",
     "filtersCopyWarning": "Mode salin lossless aktif, sehingga filter video akan diabaikan. Nonaktifkan salin lossless untuk menerapkan filter.",
     "chainPreview": "Pratinjau: -vf {{chain}}",
-    "filtersInvalid": "Filter tidak valid: {{error}}"
+    "filtersInvalid": "Filter tidak valid: {{error}}",
+    "conversionSettings": "Pengaturan konversi",
+    "resetLayout": "Atur ulang tata letak",
+    "dragPanel": "Seret panel {{panel}}",
+    "resizePanel": "Ubah ukuran panel {{panel}} ({{edge}})"
   },
   "mediaInfo": {
     "title": "Informasi Media",
@@ -763,7 +760,13 @@
       "general": "Umum",
       "advanced": "Lanjutan",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Folder output",
+    "outputFolderHint": "Folder default untuk setiap tugas dan operasi. Anda masih dapat memilih folder berbeda untuk setiap tugas; biarkan kosong untuk menggunakan folder Video sistem.",
+    "outputFolderPlaceholder": "Folder Video sistem",
+    "outputFolderBrowse": "Telusuri",
+    "outputFolderReset": "Gunakan default sistem",
+    "outputFolderDefault": "Default: {{folder}}"
   },
   "shortcuts": {
     "title": "Pintasan Keyboard",

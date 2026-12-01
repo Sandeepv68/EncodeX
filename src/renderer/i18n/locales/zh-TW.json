@@ -48,11 +48,6 @@
     "descDemux": "將檔案的各個串流拆分成個別的輸出檔案",
     "descCopilot": "透過描述目標來規劃轉換",
     "descAutomations": "在視覺化畫布上建立可重複使用的轉換管線",
-    "actions": {
-      "viewSwitcher": "選擇檢視",
-      "dashboard": "儀表板",
-      "quickLinks": "快速連結"
-    },
     "edit": {
       "edit": "編輯",
       "done": "已完成",
@@ -65,12 +60,10 @@
       "rename": "重新命名",
       "delete": "刪除",
       "resetLayout": "重設版面配置",
-      "groups": "群組",
       "newGroupTitle": "建立群組",
       "renameGroupTitle": "重新命名群組",
       "deleteGroupTitle": "刪除群組",
       "deleteGroupMessage": "此群組中的卡片將會取消群組。",
-      "cardCount": "{{count}} 張卡片",
       "cancel": "取消"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "關閉無損複製",
     "filtersCopyWarning": "目前已啟動無損複製模式，影片篩選器將被忽略。請關閉無損複製以套用篩選器。",
     "chainPreview": "預覽：-vf {{chain}}",
-    "filtersInvalid": "無效的篩選器：{{error}}"
+    "filtersInvalid": "無效的篩選器：{{error}}",
+    "conversionSettings": "轉換設定",
+    "resetLayout": "重設版面配置",
+    "dragPanel": "拖曳 {{panel}} 面板",
+    "resizePanel": "調整 {{panel}} 面板大小 ({{edge}})"
   },
   "mediaInfo": {
     "title": "媒體資訊",
@@ -763,7 +760,13 @@
       "general": "一般",
       "advanced": "進階",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "輸出資料夾",
+    "outputFolderHint": "所有工作與作業的預設資料夾。你仍可為每個工作選擇其他資料夾；將此欄位留空即可使用系統的「影片」資料夾。",
+    "outputFolderPlaceholder": "系統「影片」資料夾",
+    "outputFolderBrowse": "瀏覽",
+    "outputFolderReset": "使用系統預設值",
+    "outputFolderDefault": "預設：{{folder}}"
   },
   "shortcuts": {
     "title": "鍵盤快速鍵",

@@ -48,11 +48,6 @@
     "descDemux": "Streams einer Datei in einzelne Ausgabedateien aufteilen",
     "descCopilot": "Konvertierungen durch Beschreiben eines Ziels planen",
     "descAutomations": "Erstelle wiederverwendbare Konvertierungs-Pipelines auf einer visuellen Arbeitsfläche",
-    "actions": {
-      "viewSwitcher": "Ansicht auswählen",
-      "dashboard": "Armaturenbrett",
-      "quickLinks": "Schnellzugriff"
-    },
     "edit": {
       "edit": "Bearbeiten",
       "done": "Fertig",
@@ -65,12 +60,10 @@
       "rename": "Umbenennen",
       "delete": "Löschen",
       "resetLayout": "Layout zurücksetzen",
-      "groups": "Gruppen",
       "newGroupTitle": "Eine Gruppe erstellen",
       "renameGroupTitle": "Gruppe umbenennen",
       "deleteGroupTitle": "Gruppe löschen",
       "deleteGroupMessage": "Karten in dieser Gruppe werden nicht mehr gruppiert.",
-      "cardCount": "{{count}} Karten",
       "cancel": "Abbrechen"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Verlustfreies Kopieren ausschalten",
     "filtersCopyWarning": "Der verlustfreie Kopiermodus ist aktiv, daher würden Videofilter ignoriert. Schalten Sie das verlustfreie Kopieren aus, um Filter anzuwenden.",
     "chainPreview": "Vorschau: -vf {{chain}}",
-    "filtersInvalid": "Ungültiger Filter: {{error}}"
+    "filtersInvalid": "Ungültiger Filter: {{error}}",
+    "conversionSettings": "Konvertierungseinstellungen",
+    "resetLayout": "Layout zurücksetzen",
+    "dragPanel": "{{panel}}-Panel ziehen",
+    "resizePanel": "Größe des {{panel}}-Panels ändern ({{edge}})"
   },
   "mediaInfo": {
     "title": "Medieninformationen",
@@ -763,7 +760,13 @@
       "general": "Allgemein",
       "advanced": "Erweitert",
       "ai": "KI"
-    }
+    },
+    "outputFolder": "Ausgabeordner",
+    "outputFolderHint": "Standardordner für alle Aufträge und Vorgänge. Du kannst weiterhin für jeden Auftrag einen anderen Ordner auswählen. Lasse dieses Feld leer, um den Systemordner „Videos“ zu verwenden.",
+    "outputFolderPlaceholder": "Systemordner „Videos“",
+    "outputFolderBrowse": "Durchsuchen",
+    "outputFolderReset": "Systemstandard verwenden",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Tastenkombinationen",

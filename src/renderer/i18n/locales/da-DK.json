@@ -48,11 +48,6 @@
     "descDemux": "Opdeler en fils streams i separate outputfiler",
     "descCopilot": "Planlæg konverteringer ved at beskrive et mål",
     "descAutomations": "Byg genbrugelige konverteringspipelines på et visuelt lærred",
-    "actions": {
-      "viewSwitcher": "Vælg en visning",
-      "dashboard": "Oversigt",
-      "quickLinks": "Hurtige links"
-    },
     "edit": {
       "edit": "Rediger",
       "done": "Færdig",
@@ -65,12 +60,10 @@
       "rename": "Omdøb",
       "delete": "Slet",
       "resetLayout": "Nulstil layout",
-      "groups": "Grupper",
       "newGroupTitle": "Opret en gruppe",
       "renameGroupTitle": "Omdøb gruppe",
       "deleteGroupTitle": "Slet gruppe",
       "deleteGroupMessage": "Kort i denne gruppe bliver ugrupperede.",
-      "cardCount": "{{count}} kort",
       "cancel": "Annuller"
     },
     "groups": {
@@ -185,7 +178,11 @@
     "filtersTurnOffCopy": "Slå tabsfri kopiering fra",
     "filtersCopyWarning": "Tabsfri kopiering er slået til, så videofiltre ignoreres. Slå tabsfri kopiering fra for at anvende filtre.",
     "chainPreview": "Forhåndsvisning: -vf {{chain}}",
-    "filtersInvalid": "Ugyldigt filter: {{error}}"
+    "filtersInvalid": "Ugyldigt filter: {{error}}",
+    "conversionSettings": "Konverteringsindstillinger",
+    "resetLayout": "Nulstil layout",
+    "dragPanel": "Træk {{panel}}-panelet",
+    "resizePanel": "Justér størrelsen på {{panel}}-panelet ({{edge}})"
   },
   "mediaInfo": {
     "title": "Medieoplysninger",
@@ -763,7 +760,13 @@
       "general": "Generelt",
       "advanced": "Avanceret",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Outputmappe",
+    "outputFolderHint": "Standardmappe for alle job og handlinger. Du kan stadig vælge en anden mappe for hvert job. Lad feltet være tomt for at bruge systemmappen Videoer.",
+    "outputFolderPlaceholder": "Systemmappen Videoer",
+    "outputFolderBrowse": "Gennemse",
+    "outputFolderReset": "Brug systemstandard",
+    "outputFolderDefault": "Standard: {{folder}}"
   },
   "shortcuts": {
     "title": "Tastaturgenveje",

@@ -1,6 +1,6 @@
 # Canaux IPC & electronAPI
 
-<!-- drift:ipc-channels=134 -->
+<!-- drift:ipc-channels=137 -->
 
 Tous les noms de canaux sont centralisés dans `src/shared/ipc-channels.ts`.
 
@@ -13,6 +13,9 @@ Tous les noms de canaux sont centralisés dans `src/shared/ipc-channels.ts`.
 | `select-folder-files` | —                                        | `string[]`                    |
 | `select-output`       | —                                        | `string \| null`              |
 | `select-directory`    | —                                        | `string \| null`              |
+| `output-folder-get`   | —                                        | `string` (dossier de sortie global effectif) |
+| `output-folder-default` | —                                      | `string` (dossier multimédia de la plateforme plus `EncodeX`) |
+| `output-folder-set`   | `folder` (`''` restaure la valeur par défaut) | `string` (dossier assaini et persisté) |
 | `expand-paths`        | `paths`                                  | `string[]`                    |
 | `get-media-info`      | `filePath, transcoderType`               | `MediaInfo`                   |
 | `get-image-info`      | `filePath`                               | `ImageExifData \| null`       |
