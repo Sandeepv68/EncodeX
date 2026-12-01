@@ -48,11 +48,6 @@
     "descDemux": "Sépare les flux d'un fichier en fichiers de sortie distincts",
     "descCopilot": "Planifier des conversions en décrivant un objectif",
     "descAutomations": "Créez des pipelines de conversion réutilisables sur un canevas visuel",
-    "actions": {
-      "viewSwitcher": "Choisir une vue",
-      "dashboard": "Tableau de Bord",
-      "quickLinks": "Liens rapides"
-    },
     "edit": {
       "edit": "Modifier",
       "done": "Terminé",
@@ -65,12 +60,10 @@
       "rename": "Renommer",
       "delete": "Supprimer",
       "resetLayout": "Réinitialiser la disposition",
-      "groups": "Groupes",
       "newGroupTitle": "Créer un groupe",
       "renameGroupTitle": "Renommer le groupe",
       "deleteGroupTitle": "Supprimer le groupe",
       "deleteGroupMessage": "Les cartes de ce groupe ne seront plus groupées.",
-      "cardCount": "{{count}} cartes",
       "cancel": "Annuler"
     },
     "groups": {

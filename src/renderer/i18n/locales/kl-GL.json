@@ -48,11 +48,6 @@
     "descDemux": "Fileup stream-it annilarutinut immikkoortinnaveersaarpaa",
     "descCopilot": "Plaaneri tassaaneq allaqillugu allanngortitaasunik",
     "descAutomations": "Nutsikkat allanngortitsinermut aqumusseqatigiissutit takuneqarsinnaasut sanaakkit",
-    "actions": {
-      "viewSwitcher": "Toqqaruk takussutissiaq",
-      "dashboard": "Oqarfigissaaneq",
-      "quickLinks": "Attaveqaat akikkaartut"
-    },
     "edit": {
       "edit": "Allanngoruk",
       "done": "Naammassineqartoq",
@@ -65,12 +60,10 @@
       "rename": "Ateq allanngoruk",
       "delete": "Peeruk",
       "resetLayout": "Aaqqissuussineq taqqorigit",
-      "groups": "Gruppit",
       "newGroupTitle": "Gruppi uggunnaaruk",
       "renameGroupTitle": "Gruppi ateq allanngoruk",
       "deleteGroupTitle": "Gruppi peeruk",
       "deleteGroupMessage": "Kortit gruppimiittut gruppeqanngiartut.",
-      "cardCount": "{{count}} kortit",
       "cancel": "Piumasuunngit"
     },
     "groups": {

@@ -48,11 +48,6 @@
     "descDemux": "Jakaa tiedoston virrat erillisiin tulostiedostoihin",
     "descCopilot": "Suunnittele muunnokset kuvailemalla tavoite",
     "descAutomations": "Rakenna uudelleenkäytettäviä muunnosputkia visuaalisella työtilalla",
-    "actions": {
-      "viewSwitcher": "Valitse näkymä",
-      "dashboard": "Hallintapaneeli",
-      "quickLinks": "Pikalinkit"
-    },
     "edit": {
       "edit": "Muokkaa",
       "done": "Valmis",
@@ -65,12 +60,10 @@
       "rename": "Nimeä uudelleen",
       "delete": "Poista",
       "resetLayout": "Palauta asettelu",
-      "groups": "Ryhmät",
       "newGroupTitle": "Luo ryhmä",
       "renameGroupTitle": "Nimeä ryhmä uudelleen",
       "deleteGroupTitle": "Poista ryhmä",
       "deleteGroupMessage": "Tämän ryhmän kortit jäävät ilman ryhmää.",
-      "cardCount": "{{count}} korttia",
       "cancel": "Peruuta"
     },
     "groups": {

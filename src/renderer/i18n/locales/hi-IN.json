@@ -48,11 +48,6 @@
     "descDemux": "किसी फ़ाइल की स्ट्रीम को अलग-अलग आउटपुट फ़ाइलों में बाँटता है",
     "descCopilot": "एक लक्ष्य बताकर रूपांतरणों की योजना बनाएँ",
     "descAutomations": "विज़ुअल कैनवास पर पुन: उपयोग योग्य रूपांतरण पाइपलाइन बनाएँ",
-    "actions": {
-      "viewSwitcher": "दृश्य चुनें",
-      "dashboard": "डैशबोर्ड",
-      "quickLinks": "त्वरित लिंक"
-    },
     "edit": {
       "edit": "संपादित करें",
       "done": "पूर्ण",
@@ -65,12 +60,10 @@
       "rename": "नाम बदलें",
       "delete": "हटाएँ",
       "resetLayout": "लेआउट रीसेट करें",
-      "groups": "समूह",
       "newGroupTitle": "समूह बनाएं",
       "renameGroupTitle": "समूह का नाम बदलें",
       "deleteGroupTitle": "समूह हटाएं",
       "deleteGroupMessage": "इस समूह के कार्ड असमूहीकृत हो जाएँगे।",
-      "cardCount": "{{count}} कार्ड",
       "cancel": "रद्द करें"
     },
     "groups": {

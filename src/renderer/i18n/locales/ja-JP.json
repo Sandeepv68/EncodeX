@@ -48,11 +48,6 @@
     "descDemux": "ファイルのストリームを個別の出力ファイルに分割します",
     "descCopilot": "目標を説明して変換を計画する",
     "descAutomations": "ビジュアルキャンバスで再利用可能な変換パイプラインを構築",
-    "actions": {
-      "viewSwitcher": "表示を選択",
-      "dashboard": "ダッシュボード",
-      "quickLinks": "クイックリンク"
-    },
     "edit": {
       "edit": "編集",
       "done": "完了",
@@ -65,12 +60,10 @@
       "rename": "名前を変更",
       "delete": "削除",
       "resetLayout": "レイアウトをリセット",
-      "groups": "グループ",
       "newGroupTitle": "グループを作成",
       "renameGroupTitle": "グループの名前を変更",
       "deleteGroupTitle": "グループを削除",
       "deleteGroupMessage": "このグループのカードはグループから解除されます。",
-      "cardCount": "{{count}} 枚のカード",
       "cancel": "キャンセル"
     },
     "groups": {

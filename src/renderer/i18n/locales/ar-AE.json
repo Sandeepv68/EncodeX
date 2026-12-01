@@ -48,11 +48,6 @@
     "descDemux": "يفكّ تدفقات الملف إلى ملفات مخرجات منفصلة",
     "descCopilot": "خطّط للتحويلات بوصف هدف",
     "descAutomations": "???? ?????? ????? ????? ?????? ????????? ??? ???? ?????",
-    "actions": {
-      "viewSwitcher": "اختر عرضًا",
-      "dashboard": "لوحة التحكم",
-      "quickLinks": "روابط سريعة"
-    },
     "edit": {
       "edit": "تحرير",
       "done": "تم",
@@ -65,12 +60,10 @@
       "rename": "إعادة تسمية",
       "delete": "حذف",
       "resetLayout": "إعادة تعيين التخطيط",
-      "groups": "مجموعات",
       "newGroupTitle": "إنشاء مجموعة",
       "renameGroupTitle": "إعادة تسمية المجموعة",
       "deleteGroupTitle": "حذف المجموعة",
       "deleteGroupMessage": "ستصبح البطاقات الموجودة في هذه المجموعة غير مجمّعة.",
-      "cardCount": "{{count}} بطاقة",
       "cancel": "إلغاء"
     },
     "groups": {

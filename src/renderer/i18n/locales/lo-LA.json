@@ -48,11 +48,6 @@
     "descDemux": "ແຍກສະຣີມຂອງໄຟລ໌ອອກເປັນໄຟລ໌ຜົນລັບແຍກຕ່າງຫາກ",
     "descCopilot": "ວາງແຜນການແປງໂດຍການອະທິບາຍເປົ້າໝາຍ",
     "descAutomations": "?????????????????????????????????????????????????????",
-    "actions": {
-      "viewSwitcher": "ເລືອກມຸມເບິ່ງ",
-      "dashboard": "ໜ້າຄຸມຄອງ",
-      "quickLinks": "ລິ້ງດ່ວນ"
-    },
     "edit": {
       "edit": "ແກ້ໄຂ",
       "done": "ສຳເລັດ",
@@ -65,12 +60,10 @@
       "rename": "ປ່ຽນຊື່",
       "delete": "ລຶບ",
       "resetLayout": "ຕັ້ງຄ່າການຈັດວາງໃໝ່",
-      "groups": "ກຸ່ມ",
       "newGroupTitle": "ສ້າງກຸ່ມ",
       "renameGroupTitle": "ປ່ຽນຊື່ກຸ່ມ",
       "deleteGroupTitle": "ລຶບກຸ່ມ",
       "deleteGroupMessage": "ກາດໃນກຸ່ມນີ້ຈະຖືກຍົກອອກຈາກກຸ່ມ.",
-      "cardCount": "{{count}} ກາດ",
       "cancel": "ຍົກເລີກ"
     },
     "groups": {

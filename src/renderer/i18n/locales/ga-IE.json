@@ -48,11 +48,6 @@
     "descDemux": "Deighileann sruthanna comhaid ina gcomhaid aschuir ar leith",
     "descCopilot": "Pleanáil tiontuithe trí chur síos a dhéanamh ar sprioc",
     "descAutomations": "Cruthaigh píblínte comhshó in-athúsáidte ar chanbhás amhairc",
-    "actions": {
-      "viewSwitcher": "Roghnaigh radharc",
-      "dashboard": "Deais",
-      "quickLinks": "Naisc thapa"
-    },
     "edit": {
       "edit": "Cuir in eagar",
       "done": "Déanta",
@@ -65,12 +60,10 @@
       "rename": "Athainmnigh",
       "delete": "Bain",
       "resetLayout": "Athshocraigh an leagan amach",
-      "groups": "Grúpaí",
       "newGroupTitle": "Cruthaigh grúpa",
       "renameGroupTitle": "Athainmnigh an grúpa",
       "deleteGroupTitle": "Bain an grúpa",
       "deleteGroupMessage": "Beidh na cártaí sa ghrúpa seo gan ghrúpa.",
-      "cardCount": "{{count}} cárta",
       "cancel": "Cealaigh"
     },
     "groups": {

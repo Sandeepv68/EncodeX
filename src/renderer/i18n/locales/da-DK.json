@@ -48,11 +48,6 @@
     "descDemux": "Opdeler en fils streams i separate outputfiler",
     "descCopilot": "Planlæg konverteringer ved at beskrive et mål",
     "descAutomations": "Byg genbrugelige konverteringspipelines på et visuelt lærred",
-    "actions": {
-      "viewSwitcher": "Vælg en visning",
-      "dashboard": "Oversigt",
-      "quickLinks": "Hurtige links"
-    },
     "edit": {
       "edit": "Rediger",
       "done": "Færdig",
@@ -65,12 +60,10 @@
       "rename": "Omdøb",
       "delete": "Slet",
       "resetLayout": "Nulstil layout",
-      "groups": "Grupper",
       "newGroupTitle": "Opret en gruppe",
       "renameGroupTitle": "Omdøb gruppe",
       "deleteGroupTitle": "Slet gruppe",
       "deleteGroupMessage": "Kort i denne gruppe bliver ugrupperede.",
-      "cardCount": "{{count}} kort",
       "cancel": "Annuller"
     },
     "groups": {

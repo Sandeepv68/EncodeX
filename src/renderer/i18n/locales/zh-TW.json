@@ -48,11 +48,6 @@
     "descDemux": "將檔案的各個串流拆分成個別的輸出檔案",
     "descCopilot": "透過描述目標來規劃轉換",
     "descAutomations": "在視覺化畫布上建立可重複使用的轉換管線",
-    "actions": {
-      "viewSwitcher": "選擇檢視",
-      "dashboard": "儀表板",
-      "quickLinks": "快速連結"
-    },
     "edit": {
       "edit": "編輯",
       "done": "已完成",
@@ -65,12 +60,10 @@
       "rename": "重新命名",
       "delete": "刪除",
       "resetLayout": "重設版面配置",
-      "groups": "群組",
       "newGroupTitle": "建立群組",
       "renameGroupTitle": "重新命名群組",
       "deleteGroupTitle": "刪除群組",
       "deleteGroupMessage": "此群組中的卡片將會取消群組。",
-      "cardCount": "{{count}} 張卡片",
       "cancel": "取消"
     },
     "groups": {

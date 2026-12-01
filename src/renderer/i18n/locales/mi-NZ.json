@@ -48,11 +48,6 @@
     "descDemux": "Wehewehea ngā awa o tētahi kōnae ki ngā kōnae putanga motuhake",
     "descCopilot": "Whakamahere tahuri mā te whakamārama i tētahi whāinga",
     "descAutomations": "Hangaia he rerenga whakawhiti ka taea te whakamahi an? i runga i te k?nawehi ataata",
-    "actions": {
-      "viewSwitcher": "Kōwhiria he tirohanga",
-      "dashboard": "Papa Whakahaere",
-      "quickLinks": "Ngā Hononga Tere"
-    },
     "edit": {
       "edit": "Whakatika",
       "done": "Oti",
@@ -65,12 +60,10 @@
       "rename": "Hurihia te ingoa",
       "delete": "Mukua",
       "resetLayout": "Tautuhi anō i te whakatakotoranga",
-      "groups": "Ngā rōpū",
       "newGroupTitle": "Hangaia he rōpū",
       "renameGroupTitle": "Hurihia te ingoa o te rōpū",
       "deleteGroupTitle": "Mukua te rōpū",
       "deleteGroupMessage": "Ka noho kore rōpū ngā kāri i roto i tēnei rōpū.",
-      "cardCount": "{{count}} kāri",
       "cancel": "Whakakore"
     },
     "groups": {

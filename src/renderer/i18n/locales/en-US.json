@@ -103,11 +103,6 @@
     "descCopilot": "Plan conversions by describing a goal",
     "descHistory": "Review successful, failed, and cancelled operations",
     "shortcutsFooter": "Press {{shortcut}} for keyboard shortcuts",
-    "actions": {
-      "viewSwitcher": "Choose a view",
-      "dashboard": "Dashboard",
-      "quickLinks": "Quick Links"
-    },
     "edit": {
       "edit": "Edit",
       "done": "Done",
@@ -120,13 +115,11 @@
       "rename": "Rename",
       "delete": "Delete",
       "resetLayout": "Reset layout",
-      "groups": "Groups",
       "newGroupTitle": "Create a group",
       "renameGroupTitle": "Rename group",
       "deleteGroupTitle": "Delete group",
       "deleteGroupMessage": "Cards in this group will become ungrouped.",
-      "cancel": "Cancel",
-      "cardCount": "{{count}} cards"
+      "cancel": "Cancel"
     },
     "groups": {
       "favourites": "Favourites",

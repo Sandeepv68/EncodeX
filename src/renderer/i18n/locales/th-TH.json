@@ -48,11 +48,6 @@
     "descDemux": "แยกสตรีมของไฟล์ออกเป็นไฟล์ผลลัพธ์แยกกัน",
     "descCopilot": "วางแผนการแปลงโดยการอธิบายเป้าหมาย",
     "descAutomations": "สร้างไปป์ไลน์การแปลงที่นำกลับมาใช้ใหม่ได้บนแคนวาสแบบภาพ",
-    "actions": {
-      "viewSwitcher": "เลือกมุมมอง",
-      "dashboard": "แดชบอร์ด",
-      "quickLinks": "ลิงก์ด่วน"
-    },
     "edit": {
       "edit": "แก้ไข",
       "done": "เสร็จสิ้น",
@@ -65,12 +60,10 @@
       "rename": "เปลี่ยนชื่อ",
       "delete": "ลบ",
       "resetLayout": "รีเซ็ตเค้าโครง",
-      "groups": "กลุ่ม",
       "newGroupTitle": "สร้างกลุ่ม",
       "renameGroupTitle": "เปลี่ยนชื่อกลุ่ม",
       "deleteGroupTitle": "ลบกลุ่ม",
       "deleteGroupMessage": "การ์ดในกลุ่มนี้จะถูกย้ายออกจากกลุ่ม",
-      "cardCount": "{{count}} การ์ด",
       "cancel": "ยกเลิก"
     },
     "groups": {

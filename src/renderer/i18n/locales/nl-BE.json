@@ -48,11 +48,6 @@
     "descDemux": "Splitst de streams van een bestand in afzonderlijke uitvoerbestanden",
     "descCopilot": "Conversies plannen door een doel te beschrijven",
     "descAutomations": "Bouw herbruikbare conversiepipelines op een visueel canvas",
-    "actions": {
-      "viewSwitcher": "Kies een weergave",
-      "dashboard": "Dashboard",
-      "quickLinks": "Snelkoppelingen"
-    },
     "edit": {
       "edit": "Bewerken",
       "done": "Klaar",
@@ -65,12 +60,10 @@
       "rename": "Hernoemen",
       "delete": "Verwijderen",
       "resetLayout": "Indeling terugzetten",
-      "groups": "Groepen",
       "newGroupTitle": "Een groep aanmaken",
       "renameGroupTitle": "Groep hernoemen",
       "deleteGroupTitle": "Groep verwijderen",
       "deleteGroupMessage": "Kaarten in deze groep worden niet meer gegroepeerd.",
-      "cardCount": "{{count}} kaarten",
       "cancel": "Annuleren"
     },
     "groups": {

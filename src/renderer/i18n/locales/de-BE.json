@@ -48,11 +48,6 @@
     "descDemux": "Streams einer Datei in einzelne Ausgabedateien aufteilen",
     "descCopilot": "Konvertierungen durch Beschreiben eines Ziels planen",
     "descAutomations": "Erstelle wiederverwendbare Konvertierungs-Pipelines auf einer visuellen Arbeitsfläche",
-    "actions": {
-      "viewSwitcher": "Ansicht auswählen",
-      "dashboard": "Armaturenbrett",
-      "quickLinks": "Schnellzugriff"
-    },
     "edit": {
       "edit": "Bearbeiten",
       "done": "Fertig",
@@ -65,12 +60,10 @@
       "rename": "Umbenennen",
       "delete": "Löschen",
       "resetLayout": "Layout zurücksetzen",
-      "groups": "Gruppen",
       "newGroupTitle": "Eine Gruppe erstellen",
       "renameGroupTitle": "Gruppe umbenennen",
       "deleteGroupTitle": "Gruppe löschen",
       "deleteGroupMessage": "Karten in dieser Gruppe werden nicht mehr gruppiert.",
-      "cardCount": "{{count}} Karten",
       "cancel": "Abbrechen"
     },
     "groups": {

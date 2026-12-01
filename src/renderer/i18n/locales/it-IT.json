@@ -48,11 +48,6 @@
     "descDemux": "Divide i flussi di un file in file di output separati",
     "descCopilot": "Pianifica conversioni descrivendo un obiettivo",
     "descAutomations": "Crea pipeline di conversione riutilizzabili su un canvas visivo",
-    "actions": {
-      "viewSwitcher": "Scegli una vista",
-      "dashboard": "Pannello",
-      "quickLinks": "Collegamenti rapidi"
-    },
     "edit": {
       "edit": "Modifica",
       "done": "Fatto",
@@ -65,12 +60,10 @@
       "rename": "Rinomina",
       "delete": "Elimina",
       "resetLayout": "Ripristina layout",
-      "groups": "Gruppi",
       "newGroupTitle": "Crea un gruppo",
       "renameGroupTitle": "Rinomina gruppo",
       "deleteGroupTitle": "Elimina gruppo",
       "deleteGroupMessage": "Le schede di questo gruppo non saranno più raggruppate.",
-      "cardCount": "{{count}} schede",
       "cancel": "Annulla"
     },
     "groups": {

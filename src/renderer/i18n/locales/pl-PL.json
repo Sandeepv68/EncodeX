@@ -48,11 +48,6 @@
     "descDemux": "Dzieli strumienie pliku na osobne pliki wyjściowe",
     "descCopilot": "Planuj konwersje, opisując cel",
     "descAutomations": "Twórz wielokrotnego użytku potoki konwersji na wizualnym obszarze roboczym",
-    "actions": {
-      "viewSwitcher": "Wybierz widok",
-      "dashboard": "Pulpit",
-      "quickLinks": "Szybkie linki"
-    },
     "edit": {
       "edit": "Edytuj",
       "done": "Gotowe",
@@ -65,12 +60,10 @@
       "rename": "Zmień nazwę",
       "delete": "Usuń",
       "resetLayout": "Zresetuj układ",
-      "groups": "Grupy",
       "newGroupTitle": "Utwórz grupę",
       "renameGroupTitle": "Zmień nazwę grupy",
       "deleteGroupTitle": "Usuń grupę",
       "deleteGroupMessage": "Karty w tej grupie zostaną usunięte z grupy.",
-      "cardCount": "Liczba kart: {{count}}",
       "cancel": "Anuluj"
     },
     "groups": {

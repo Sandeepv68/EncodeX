@@ -48,11 +48,6 @@
     "descDemux": "将文件的各个流拆分到独立的输出文件",
     "descCopilot": "通过描述目标来规划转换",
     "descAutomations": "在可视化画布上搭建可复用的转码流水线",
-    "actions": {
-      "viewSwitcher": "选择视图",
-      "dashboard": "仪表板",
-      "quickLinks": "快捷链接"
-    },
     "edit": {
       "edit": "编辑",
       "done": "已完成",
@@ -65,12 +60,10 @@
       "rename": "重命名",
       "delete": "删除",
       "resetLayout": "重置布局",
-      "groups": "分组",
       "newGroupTitle": "创建分组",
       "renameGroupTitle": "重命名分组",
       "deleteGroupTitle": "删除分组",
       "deleteGroupMessage": "此分组中的卡片将被取消分组。",
-      "cardCount": "{{count}} 张卡片",
       "cancel": "取消"
     },
     "groups": {

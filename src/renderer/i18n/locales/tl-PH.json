@@ -48,11 +48,6 @@
     "descDemux": "Hinahati ang mga stream ng isang file sa magkakahiwalay na output na file",
     "descCopilot": "Magplano ng mga conversion sa pamamagitan ng paglalarawan ng layunin",
     "descAutomations": "Gumawa ng mga magagamit muli na pipeline ng pag-convert sa isang visual na canvas",
-    "actions": {
-      "viewSwitcher": "Pumili ng view",
-      "dashboard": "Dashboard",
-      "quickLinks": "Mga Mabilisang Link"
-    },
     "edit": {
       "edit": "I-edit",
       "done": "Tapos",
@@ -65,12 +60,10 @@
       "rename": "Palitan ang pangalan",
       "delete": "Tanggalin",
       "resetLayout": "I-reset ang layout",
-      "groups": "Mga grupo",
       "newGroupTitle": "Lumikha ng grupo",
       "renameGroupTitle": "Palitan ang pangalan ng grupo",
       "deleteGroupTitle": "Tanggalin ang grupo",
       "deleteGroupMessage": "Mawawalan ng grupo ang mga card sa grupong ito.",
-      "cardCount": "{{count}} na card",
       "cancel": "Kanselahin"
     },
     "groups": {

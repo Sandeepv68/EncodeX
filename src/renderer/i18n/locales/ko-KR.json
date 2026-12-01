@@ -48,11 +48,6 @@
     "descDemux": "파일의 스트림을 개별 출력 파일로 분리합니다",
     "descCopilot": "목표를 설명하여 변환 계획 세우기",
     "descAutomations": "시각적 캔버스에서 재사용 가능한 변환 파이프라인을 만드세요",
-    "actions": {
-      "viewSwitcher": "보기 선택",
-      "dashboard": "대시보드",
-      "quickLinks": "빠른 링크"
-    },
     "edit": {
       "edit": "편집",
       "done": "완료",
@@ -65,12 +60,10 @@
       "rename": "이름 바꾸기",
       "delete": "삭제",
       "resetLayout": "레이아웃 초기화",
-      "groups": "그룹",
       "newGroupTitle": "그룹 만들기",
       "renameGroupTitle": "그룹 이름 바꾸기",
       "deleteGroupTitle": "그룹 삭제",
       "deleteGroupMessage": "이 그룹의 카드는 그룹에서 해제됩니다.",
-      "cardCount": "카드 {{count}}개",
       "cancel": "취소"
     },
     "groups": {
