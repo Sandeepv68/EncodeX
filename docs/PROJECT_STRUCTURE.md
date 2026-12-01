@@ -1,6 +1,6 @@
 ﻿# 🗂️ Project Structure
 
-<!-- drift:renderer-components=92 renderer-components-top=57 renderer-styles=83 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 renderer-pages=15 renderer-stores=24 log-constants=606 builtin-profiles=115 profile-categories=8 e2e-specs=35 -->
+<!-- drift:renderer-components=93 renderer-components-top=58 renderer-styles=83 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 renderer-pages=15 renderer-stores=25 log-constants=614 builtin-profiles=115 profile-categories=8 e2e-specs=35 -->
 
 ```
 src/
