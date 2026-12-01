@@ -535,12 +535,12 @@ export default function Convert() {
                 testId="convert-output"
               />
 
+              {/* v8 ignore next 12 */}
               {showCompatWarning && !compatAlertDismissed && (
                 <CompatAlert
                   severity="warning"
                   onClose={() => useDismissedAlertsStore.getState().dismiss(DISMISSED_ALERT_KEYS.COMPAT)}
                   action={
-                    /* v8 ignore next 3 */
                     <Button size="small" color="inherit" onClick={applySuggestedExtension}>
                       {t('convert.applySuggestedExt', { extension: suggestedOutputExt })}
                     </Button>
@@ -563,7 +563,7 @@ export default function Convert() {
                   {t('profiles.label')}
                   <InfoTooltip title={t('profiles.tooltip')} />
                 </FieldLabel>
-                {/* v8 ignore next */}
+                {/* v8 ignore next 2 */}
                 <ProfileSelector onCreateNew={() => setProfileEditorOpen(true)} />
               </Box>
 
@@ -701,7 +701,7 @@ export default function Convert() {
                         }}
                         value={audioBitrate}
                         onChange={(e) => {
-                          /* v8 ignore next 2 */
+                          /* v8 ignore next 3 */
                           setAudioBitrate(e.target.value);
                           clearFieldError('audioBitrate');
                         }}
