@@ -31,6 +31,17 @@ describe('GeneralSettingsTab output folder', () => {
     await waitFor(() => expect(input).toHaveValue('/media/Videos/EncodeX'));
   });
 
+  it('does not persist an unchanged folder on blur or a cancelled browse', async () => {
+    vi.mocked(window.electronAPI.selectDirectory).mockResolvedValue(null);
+    useSettingsStore.setState({ outputFolder: '/custom/output', defaultOutputFolder: '/media/Videos/EncodeX' });
+    renderTab();
+    const input = screen.getByPlaceholderText('/media/Videos/EncodeX');
+    fireEvent.blur(input);
+    fireEvent.click(screen.getByText('settings.outputFolderBrowse'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(window.electronAPI.setOutputFolder).not.toHaveBeenCalled();
+  });
+
   it('stores a browsed folder and resets to the system default', async () => {
     vi.mocked(window.electronAPI.selectDirectory).mockResolvedValue('/browsed/output');
     vi.mocked(window.electronAPI.setOutputFolder).mockResolvedValue('/browsed/output');

@@ -22,7 +22,7 @@
 import './stdio-bootstrap';
 import { runMcpServer } from './run';
 
-void runMcpServer().catch((err: unknown) => {
+void runMcpServer({}).catch((err: unknown) => {
   console.error('EncodeX MCP server failed:', err);
   process.exit(1);
 });

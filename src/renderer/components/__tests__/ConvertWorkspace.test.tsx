@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ConvertWorkspace from '../ConvertWorkspace';
 import { useConvertLayoutStore } from '../../stores/convertLayoutStore';
@@ -110,5 +110,37 @@ describe('ConvertWorkspace', () => {
     renderWorkspace();
     fireEvent.keyDown(screen.getByTestId('convert-drag-form'), { key: 'ArrowRight' });
     expect(useConvertLayoutStore.getState().order).toEqual(['preview', 'form']);
+  });
+
+  it('animates panels and releases pointer capture when a drag commits', () => {
+    renderWorkspace();
+    const formPanel = screen.getByTestId('convert-form-panel');
+    const previewPanel = screen.getByTestId('convert-preview-panel');
+    let formCalls = 0;
+    let previewCalls = 0;
+    formPanel.getBoundingClientRect = () => (formCalls++ === 0 ? rect(0, 600) : rect(600, 1000));
+    previewPanel.getBoundingClientRect = () => (previewCalls++ === 0 ? rect(600, 1000) : rect(0, 600));
+    formPanel.animate = vi.fn();
+    previewPanel.animate = vi.fn();
+    const handle = screen.getByTestId('convert-drag-form');
+    handle.hasPointerCapture = () => true;
+    handle.releasePointerCapture = vi.fn();
+    fireEvent.pointerDown(handle, { pointerId: 1, button: 0, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(handle, { pointerId: 1, clientX: 700, clientY: 120 });
+    fireEvent.pointerUp(handle, { pointerId: 1 });
+    expect(formPanel.animate).toHaveBeenCalled();
+    expect(handle.releasePointerCapture).toHaveBeenCalled();
+  });
+
+  it('ignores header drags that start on a button', () => {
+    renderWorkspace();
+    fireEvent.pointerDown(screen.getByTestId('convert-drag-form'), { pointerId: 4, button: 0, clientX: 10, clientY: 10 });
+    expect(useConvertLayoutStore.getState().order).toEqual(['form', 'preview']);
+  });
+
+  it('starts a header drag from a non-button area', () => {
+    renderWorkspace();
+    fireEvent.pointerDown(screen.getByText('Form'), { pointerId: 5, button: 0, clientX: 10, clientY: 10 });
+    expect(screen.getByTestId('convert-form-panel')).toHaveAttribute('data-dragging', 'true');
   });
 });

@@ -24,7 +24,7 @@ const log = new Logger('mcp/run');
  * @returns {Promise<void>} Resolves when the transport session closes.
  * @throws {Error} Re-throws registration/connection failures to the caller.
  */
-export async function runMcpServer(options: CreateMcpServerOptions = {}): Promise<void> {
+export async function runMcpServer(options: CreateMcpServerOptions): Promise<void> {
   log.info('Starting EncodeX MCP server over stdio');
   const server = createMcpServer(options);
   const transport = new StdioServerTransport(createStdinInput(Boolean(process.versions.electron)), createStdout());

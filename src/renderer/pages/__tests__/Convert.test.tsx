@@ -595,6 +595,23 @@ describe('Convert', () => {
     expect(screen.queryByTestId('convert-bmf-missing')).toBeNull();
   });
 
+  it('applies the suggested extension from the compatibility warning', async () => {
+    useConversionStore.setState({ inputFile: '/in/video.mp4', outputFile: '/in/video.webm', outputUserSet: true });
+    renderPage();
+    const outputInput = screen.getByPlaceholderText('convert.noOutput');
+    await waitFor(() => expect(outputInput).toHaveValue('/in/video.webm'));
+    const button = await screen.findByRole('button', { name: 'convert.applySuggestedExt' });
+    fireEvent.click(button);
+    await waitFor(() => expect(outputInput).toHaveValue('/in/video.mp4'));
+  });
+
+  it('stores an audio bitrate selection', async () => {
+    renderPage();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'convert.audioBitrate' }));
+    fireEvent.click(screen.getByRole('option', { name: '192k' }));
+    expect(useConversionStore.getState().audioBitrate).toBe('192k');
+  });
+
   it('stores codec, bitrate, scale and mirror changes', async () => {
     renderPage();
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'convert.videoCodec' }));
