@@ -563,7 +563,7 @@ export default function Convert() {
                   {t('profiles.label')}
                   <InfoTooltip title={t('profiles.tooltip')} />
                 </FieldLabel>
-                /* v8 ignore next */
+                {/* v8 ignore next */}
                 <ProfileSelector onCreateNew={() => setProfileEditorOpen(true)} />
               </Box>
 
