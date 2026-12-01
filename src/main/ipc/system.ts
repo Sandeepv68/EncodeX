@@ -2,15 +2,24 @@
  * @fileoverview IPC handlers for OS integration utilities.
  * Registers the REVEAL_FILE channel (queue-reveal), which reveals a file in
  * the operating system's default file manager via Electron's shell module,
- * and the SET_LAUNCH_AT_LOGIN channel, which adds or removes the app from the
- * OS login items via Electron's app.setLoginItemSettings.
+ * the SET_LAUNCH_AT_LOGIN channel, which adds or removes the app from the
+ * OS login items via Electron's app.setLoginItemSettings, and the
+ * OUTPUT_FOLDER_* channels, which read and persist the global output folder.
  */
 
 import { app, ipcMain, shell, BrowserWindow } from 'electron';
+import * as path from 'path';
 import { Logger } from '../../shared/logger';
 import { IPC } from '../../shared/ipc-channels';
-import { LOG_IPC_REVEAL_FILE, LOG_IPC_SET_LAUNCH_AT_LOGIN } from '../../shared/log-constants';
+import {
+  LOG_IPC_OUTPUT_FOLDER_DEFAULT,
+  LOG_IPC_OUTPUT_FOLDER_GET,
+  LOG_IPC_OUTPUT_FOLDER_SET,
+  LOG_IPC_REVEAL_FILE,
+  LOG_IPC_SET_LAUNCH_AT_LOGIN,
+} from '../../shared/log-constants';
 import { coerceOsString } from '../../shared/validation';
+import { resolveOutputFolder, writeStoredOutputFolder } from '../output-folder';
 
 const log = new Logger('main/ipc/system');
 
@@ -60,5 +69,23 @@ export function registerSystemHandlers(win: BrowserWindow): void {
     log.debug(LOG_IPC_SET_LAUNCH_AT_LOGIN, { enabled });
     if (process.platform === 'linux') return;
     app.setLoginItemSettings({ openAtLogin: Boolean(enabled) });
+  });
+
+  /** Reports the effective global output folder (user choice or OS default). */
+  ipcMain.handle(IPC.OUTPUT_FOLDER_GET, async () => {
+    log.debug(LOG_IPC_OUTPUT_FOLDER_GET);
+    return resolveOutputFolder(app.getPath('userData'), app.getPath('videos'));
+  });
+
+  /** Reports the OS-specific default folder without applying the user override. */
+  ipcMain.handle(IPC.OUTPUT_FOLDER_DEFAULT, async () => {
+    log.debug(LOG_IPC_OUTPUT_FOLDER_DEFAULT);
+    return path.join(app.getPath('videos'), 'EncodeX');
+  });
+
+  /** Persists a new global output folder; '' restores the OS default. */
+  ipcMain.handle(IPC.OUTPUT_FOLDER_SET, async (_event, folder: unknown) => {
+    log.debug(LOG_IPC_OUTPUT_FOLDER_SET, folder);
+    return writeStoredOutputFolder(app.getPath('userData'), folder);
   });
 }

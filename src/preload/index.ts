@@ -31,7 +31,8 @@
  *
  * Exposed API (`window.electronAPI`):
  * - File system & dialogs: `getPathForFile`, `selectFile`, `selectFiles`,
- *   `selectFolderFiles`, `expandPaths`, `selectOutput`.
+ *   `selectFolderFiles`, `expandPaths`, `selectOutput`, `getOutputFolder`,
+ *   `getDefaultOutputFolder`, `setOutputFolder`.
  * - Media/image metadata & previews: `getMediaInfo`, `getImageInfo`, `getImagePreview`,
  *   `getImageFileInfo`, `getVideoPreview`, `getCapabilities`.
  * - Single-file conversion: `convertFile`, `pauseConversion`, `resumeConversion`,
@@ -145,6 +146,9 @@ import {
   LOG_IPC_MUX_QUEUE_SET_CONCURRENCY,
   LOG_IPC_MUX_QUEUE_START_CALLED,
   LOG_ON_WINDOW_MAXIMIZED_CHANGE,
+  LOG_OUTPUT_FOLDER_DEFAULT_CALLED,
+  LOG_OUTPUT_FOLDER_GET_CALLED,
+  LOG_OUTPUT_FOLDER_SET_CALLED,
   LOG_PAUSE_CONVERSION_CALLED,
   LOG_PLAYER_CLOSE_CALLED,
   LOG_PLAYER_OPEN,
@@ -417,6 +421,33 @@ const api = {
   selectDirectory: () => {
     log.debug(LOG_SELECT_DIRECTORY_CALLED);
     return ipcRenderer.invoke(IPC.SELECT_DIRECTORY) as Promise<string | null>;
+  },
+  /**
+   * Reads the effective global output folder (user choice or OS Videos folder)
+   * from the main process over `IPC.OUTPUT_FOLDER_GET`.
+   * @returns {Promise<string>} Resolves with the folder all jobs use by default.
+   */
+  getOutputFolder: () => {
+    log.debug(LOG_OUTPUT_FOLDER_GET_CALLED);
+    return ipcRenderer.invoke(IPC.OUTPUT_FOLDER_GET) as Promise<string>;
+  },
+  /**
+   * Reads the OS-specific default output folder (Electron's Videos folder).
+   * @returns {Promise<string>} Resolves with the platform Videos folder.
+   */
+  getDefaultOutputFolder: () => {
+    log.debug(LOG_OUTPUT_FOLDER_DEFAULT_CALLED);
+    return ipcRenderer.invoke(IPC.OUTPUT_FOLDER_DEFAULT) as Promise<string>;
+  },
+  /**
+   * Persists a new global output folder in the main process. An empty string
+   * restores the OS Videos folder as the effective default.
+   * @param {string} folder - Folder to use for every job unless overridden.
+   * @returns {Promise<string>} Resolves with the sanitized folder that was stored.
+   */
+  setOutputFolder: (folder: string) => {
+    log.debug(LOG_OUTPUT_FOLDER_SET_CALLED, folder);
+    return ipcRenderer.invoke(IPC.OUTPUT_FOLDER_SET, folder) as Promise<string>;
   },
   /**
    * Reads detailed technical metadata (container format, streams, duration, bitrate)

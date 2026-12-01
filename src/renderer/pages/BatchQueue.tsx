@@ -150,6 +150,7 @@ export default function BatchQueue() {
   const whenDone = useSettingsStore((s) => s.whenDone);
   const setWhenDone = useSettingsStore((s) => s.setWhenDone);
   const settingsHardwareAcceleration = useSettingsStore((s) => s.hardwareAcceleration);
+  const globalOutputFolder = useSettingsStore((s) => s.outputFolder);
 
   /**
    * Active status filter ('all' shows every job; otherwise one of QUEUE_STATUS).
@@ -358,9 +359,9 @@ export default function BatchQueue() {
   const [initialConfig] = useState<BatchConfig>(readStoredBatchConfig);
 
   /**
-   * Optional output folder for newly added jobs. When empty, outputs are
-   * written next to their source files (source-adjacent naming). Restored from
-   * the persisted batch config so the folder survives page re-entry.
+   * Optional per-batch output override for newly added jobs. When empty, the
+   * global output folder from Settings is used (then source-adjacent). Restored
+   * from the persisted batch config so the override survives page re-entry.
    * @type {[string, React.Dispatch<React.SetStateAction<string>>]}
    */
   const [outputDir, setOutputDir] = useState(initialConfig.outputDir);
@@ -627,20 +628,25 @@ export default function BatchQueue() {
    * were given), and customized jobs are excluded so an explicit per-job edit is
    * never overwritten. Each job keeps the operation it was created under
    * (recovered from its options), its parent directory is updated to the current
-   * output folder when the folder setting changes, and its output extension is
+    * output folder when either the batch override or the global setting changes,
+    * and its output extension is
+
    * recomputed when the selected container is compatible. A job whose recomputed
    * output would collide with another job's output is skipped and reported in a
    * single warning toast.
    * @returns {void}
    */
   const prevOutputDirRef = useRef(outputDir);
+  const prevGlobalOutputFolderRef = useRef(globalOutputFolder);
   useEffect(() => {
     if (batchStarted) return;
     const { hardwareAcceleration, hwaccelMode } = useSettingsStore.getState();
     const customized = customizedIdsRef.current;
     const currentJobs = useQueueStore.getState().jobs;
-    const dirChanged = prevOutputDirRef.current !== outputDir;
+    const effectiveDir = outputDir || globalOutputFolder;
+    const dirChanged = prevOutputDirRef.current !== outputDir || prevGlobalOutputFolderRef.current !== globalOutputFolder;
     prevOutputDirRef.current = outputDir;
+    prevGlobalOutputFolderRef.current = globalOutputFolder;
     const claimedBy = new Map<string, string>();
     for (const job of currentJobs) claimedBy.set(normalizePath(job.output), job.id);
     const skippedNames: string[] = [];
@@ -666,7 +672,7 @@ export default function BatchQueue() {
         { hardwareAcceleration, hwaccelMode },
       );
       let output = job.output;
-      if (dirChanged) output = recomputeJobOutputDir(job, outputDir);
+      if (dirChanged) output = recomputeJobOutputDir(job, effectiveDir);
       output = recomputeJobOutput({ ...job, output }, container);
       const ownedBy = claimedBy.get(normalizePath(output));
       if (ownedBy && ownedBy !== job.id) {
@@ -697,6 +703,7 @@ export default function BatchQueue() {
     pixelFormat,
     videoFilters,
     outputDir,
+    globalOutputFolder,
     batchStarted,
   ]);
 

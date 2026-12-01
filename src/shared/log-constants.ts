@@ -1080,6 +1080,22 @@ export const LOG_FAILED_TO_PERSIST_MCP_SETTINGS = 'Failed to persist MCP setting
 export const LOG_IPC_MCP_SETTINGS_GET = 'MCP_SETTINGS_GET called';
 /** @const {string} Prefix when the MCP_SETTINGS_SET IPC message is received. */
 export const LOG_IPC_MCP_SETTINGS_SET = 'MCP_SETTINGS_SET:';
+/** @const {string} Prefix when reading the stored global output folder fails. */
+export const LOG_FAILED_TO_READ_STORED_OUTPUT_FOLDER = 'Failed to read stored output folder:';
+/** @const {string} Prefix when persisting the global output folder fails. */
+export const LOG_FAILED_TO_PERSIST_OUTPUT_FOLDER = 'Failed to persist output folder:';
+/** @const {string} Logged when the OUTPUT_FOLDER_GET IPC message is received. */
+export const LOG_IPC_OUTPUT_FOLDER_GET = 'OUTPUT_FOLDER_GET called';
+/** @const {string} Logged when the OUTPUT_FOLDER_DEFAULT IPC message is received. */
+export const LOG_IPC_OUTPUT_FOLDER_DEFAULT = 'OUTPUT_FOLDER_DEFAULT called';
+/** @const {string} Prefix when the OUTPUT_FOLDER_SET IPC message is received. */
+export const LOG_IPC_OUTPUT_FOLDER_SET = 'OUTPUT_FOLDER_SET:';
+/** @const {string} Logged when the renderer requests the global output folder. */
+export const LOG_OUTPUT_FOLDER_GET_CALLED = 'outputFolderGet called';
+/** @const {string} Logged when the renderer requests the OS default output folder. */
+export const LOG_OUTPUT_FOLDER_DEFAULT_CALLED = 'getDefaultOutputFolder called';
+/** @const {string} Logged when the renderer changes the global output folder. */
+export const LOG_OUTPUT_FOLDER_SET_CALLED = 'setOutputFolder called:';
 /** @const {string} Prefix when the embedded MCP HTTP server starts listening. */
 export const LOG_MCP_HTTP_STARTED = 'MCP HTTP server listening on';
 /** @const {string} Prefix when the embedded MCP HTTP server fails to start. */

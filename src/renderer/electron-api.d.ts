@@ -121,6 +121,24 @@ export interface ElectronAPI {
    */
   selectDirectory(): Promise<string | null>;
   /**
+   * Reads the effective global output folder over `IPC.OUTPUT_FOLDER_GET`: the
+   * user's persisted choice, or the OS Videos folder when none is configured.
+   * @returns {Promise<string>} The folder every job uses unless overridden.
+   */
+  getOutputFolder(): Promise<string>;
+  /**
+   * Reads the OS-specific default output folder (Electron's Videos folder)
+   * over `IPC.OUTPUT_FOLDER_DEFAULT`.
+   * @returns {Promise<string>} The platform Videos folder.
+   */
+  getDefaultOutputFolder(): Promise<string>;
+  /**
+   * Persists the global output folder over `IPC.OUTPUT_FOLDER_SET`.
+   * @param {string} folder - Folder to use by default; '' restores the OS default.
+   * @returns {Promise<string>} The sanitized folder that was stored.
+   */
+  setOutputFolder(folder: string): Promise<string>;
+  /**
    * Probes technical metadata (container format, streams, duration, bitrate)
    * for a media file using the requested transcoder over the
    * `IPC.GET_MEDIA_INFO` ('get-media-info') channel.

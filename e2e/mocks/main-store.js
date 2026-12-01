@@ -39,6 +39,7 @@ const defaults = {
   expandPathsResult: [],
   selectOutputResult: null,
   selectDirectoryResult: null,
+  outputFolder: '',
   getPathForFileResult: '',
   mediaInfoResult: null,
   imageInfoResult: null,

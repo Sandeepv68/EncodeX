@@ -49,6 +49,7 @@ import { useHotkeys } from '../hooks/useHotkeys';
 import { SHORTCUT_BY_ID, shortcutHint } from '../constants/shortcuts';
 import { focusFirstError } from '../utils/focusFirstError';
 import { openFileDialog } from '../utils/fileDialog';
+import { defaultOutputPath } from '../utils/output-path';
 import { fileName } from '../utils/path-utils';
 import { withExtension } from '../../shared/codec-containers';
 import { isInRange } from '../../shared/validation';
@@ -199,6 +200,7 @@ export default function ImageCompress() {
     setPreview(null);
     setFileInfo(null);
     if (!path) return;
+    if (!output.trim() && format) setOutput(defaultOutputPath(path, format));
     setHasPendingWork(true);
     recordAnalyticsEvent(createAnalyticsEvent('compress_input_selected', { source: 'dialog' }));
     const dataUrl = await window.electronAPI.getImagePreview(path);

@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld(
 
 const MCP_SETTINGS_FILENAME = 'mcp-settings.json';
 const AI_SETTINGS_FILENAME = 'ai-settings.json';
+const OUTPUT_FOLDER_FILENAME = 'output-folder.json';
 
 /**
  * Resolves the app userData directory from the `--user-data-dir` flag the e2e
@@ -152,6 +153,58 @@ function seedAiSettingsFromUserData() {
 
 seedAiSettingsFromUserData();
 
+/** Videos folder used as the OS default by the mock main process. */
+const OS_VIDEOS_FOLDER = require('path').join(require('os').homedir(), 'Videos', 'EncodeX');
+
+/** @returns {string|null} Absolute path of the mock output-folder document. */
+function outputFolderFile() {
+  const dir = userDataDir();
+  return dir ? require('path').join(dir, OUTPUT_FOLDER_FILENAME) : null;
+}
+
+/** @param {unknown} candidate - Value from storage or the renderer. @returns {string} Trimmed folder. */
+function sanitizeOutputFolder(candidate) {
+  return typeof candidate === 'string' ? candidate.trim() : '';
+}
+
+/**
+ * Seeds `state.outputFolder` from userData so reloads keep the setting, mirroring
+ * `readStoredOutputFolder` in `src/main/output-folder.ts`.
+ * @returns {void}
+ */
+function seedOutputFolderFromUserData() {
+  const file = outputFolderFile();
+  if (!file) return;
+  try {
+    const raw = require('fs').readFileSync(file, 'utf-8').replace(/^\uFEFF/, '');
+    state.outputFolder = sanitizeOutputFolder(JSON.parse(raw).folder);
+  } catch {
+    state.outputFolder = '';
+  }
+}
+
+/**
+ * Persists the global output folder to userData, mirroring `writeStoredOutputFolder`.
+ * @param {unknown} folder - Folder to store ('' restores the OS default).
+ * @returns {string} The sanitized folder.
+ */
+function persistOutputFolder(folder) {
+  const sanitized = sanitizeOutputFolder(folder);
+  state.outputFolder = sanitized;
+  const file = outputFolderFile();
+  if (file) {
+    try {
+      require('fs').mkdirSync(require('path').dirname(file), { recursive: true });
+      require('fs').writeFileSync(file, JSON.stringify({ folder: sanitized }, null, 2), 'utf-8');
+    } catch {
+      /* persistence is a best-effort mirror of the real main-process write */
+    }
+  }
+  return sanitized;
+}
+
+seedOutputFolderFromUserData();
+
 const noop = () => {};
 
 const MOCK_AUTOMATION_SETTINGS = {
@@ -216,6 +269,9 @@ const api = {
   expandPaths: (paths) => Promise.resolve(state.expandPathsResult),
   selectOutput: () => Promise.resolve(state.selectOutputResult),
   selectDirectory: () => Promise.resolve(state.selectDirectoryResult),
+  getOutputFolder: () => Promise.resolve(state.outputFolder || OS_VIDEOS_FOLDER),
+  getDefaultOutputFolder: () => Promise.resolve(OS_VIDEOS_FOLDER),
+  setOutputFolder: (folder) => Promise.resolve(persistOutputFolder(folder)),
 
   // --- Media/image metadata & previews --------------------------------------
   getMediaInfo: () => Promise.resolve(state.mediaInfoResult),

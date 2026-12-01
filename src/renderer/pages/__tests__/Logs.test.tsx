@@ -50,6 +50,17 @@ describe('Logs', () => {
     expect(screen.getByText('logs.noEntries')).toBeInTheDocument();
   });
 
+  it('keeps the controls sticky and confines scrolling to the log body', () => {
+    render(<Logs />);
+    const controls = screen.getByTestId('logs-controls');
+    const root = screen.getByTestId('logs-root');
+    const body = screen.getByTestId('logs-body');
+    expect(getComputedStyle(controls).position).toBe('sticky');
+    expect(getComputedStyle(controls).top).toBe('0px');
+    expect(getComputedStyle(root).overflow).toBe('hidden');
+    expect(getComputedStyle(body).overflow).toBe('auto');
+  });
+
   it('renders all log entries by default', () => {
     useLogStore.setState({
       entries: [entry({ level: 'INFO', text: 'first line', source: 'main' }), entry({ level: 'ERROR', text: 'boom', source: 'renderer' })],

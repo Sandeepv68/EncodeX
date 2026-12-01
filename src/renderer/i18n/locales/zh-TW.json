@@ -767,7 +767,13 @@
       "general": "一般",
       "advanced": "進階",
       "ai": "AI"
-    }
+    },
+    "outputFolder": "Output folder",
+    "outputFolderHint": "Default folder for every job and operation. You can still choose a different folder per job; leave this empty to use the system Videos folder.",
+    "outputFolderPlaceholder": "System Videos folder",
+    "outputFolderBrowse": "Browse",
+    "outputFolderReset": "Use system default",
+    "outputFolderDefault": "Default: {{folder}}"
   },
   "shortcuts": {
     "title": "鍵盤快速鍵",

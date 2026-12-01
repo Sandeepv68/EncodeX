@@ -2,15 +2,18 @@
  * @fileoverview General tab of the Settings page.
  *
  * Holds the everyday appearance and app-behavior controls: the theme picker,
- * always-on-top, launch-at-login, and desktop notifications.
+ * always-on-top, launch-at-login, desktop notifications, and the global output
+ * folder used by every job that does not override it.
  */
 
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Switch } from '@mui/material';
+import { Button, Switch } from '@mui/material';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { recordAnalyticsEvent } from '../../../shared/analytics/AnalyticsService';
 import { createAnalyticsEvent } from '../../../shared/analytics/events';
-import { SettingsSection } from '../../styles/Settings.styles';
+import FilePathField from '../FilePathField';
+import { SettingsFooterRow, SettingsSection, SettingsStackedSection } from '../../styles/Settings.styles';
 import { ToggleRow } from '../../styles/form.styles';
 import ThemeSettingsSection from './ThemeSettingsSection';
 import SettingLabel from './SettingLabel';
@@ -30,6 +33,12 @@ export default function GeneralSettingsTab() {
   const setAlwaysOnTop = useSettingsStore((s) => s.setAlwaysOnTop);
   const setLaunchAtLogin = useSettingsStore((s) => s.setLaunchAtLogin);
   const setDesktopNotificationsEnabled = useSettingsStore((s) => s.setDesktopNotificationsEnabled);
+  const outputFolder = useSettingsStore((s) => s.outputFolder);
+  const defaultOutputFolder = useSettingsStore((s) => s.defaultOutputFolder);
+  const setOutputFolder = useSettingsStore((s) => s.setOutputFolder);
+  const [folderDraft, setFolderDraft] = useState(outputFolder);
+
+  useEffect(() => setFolderDraft(outputFolder), [outputFolder]);
 
   return (
     <>
@@ -60,6 +69,39 @@ export default function GeneralSettingsTab() {
           <SettingLabel text={t('settings.launchAtLogin')} hint={t('settings.launchAtLoginHint')} />
         </ToggleRow>
       </SettingsSection>
+      <SettingsStackedSection>
+        <FilePathField
+          label={t('settings.outputFolder')}
+          hint={t('settings.outputFolderHint')}
+          value={folderDraft}
+          placeholder={defaultOutputFolder || t('settings.outputFolderPlaceholder')}
+          buttonLabel={t('settings.outputFolderBrowse')}
+          onChange={setFolderDraft}
+          onBlur={() => {
+            if (folderDraft !== outputFolder) setOutputFolder(folderDraft);
+          }}
+          onBrowse={async () => {
+            const folder = await window.electronAPI.selectDirectory();
+            if (folder) setOutputFolder(folder);
+          }}
+          testId="settings-output-folder"
+        />
+        <SettingsFooterRow>
+          <SettingLabel text={t('settings.outputFolderDefault', { folder: defaultOutputFolder })} hint={t('settings.outputFolderHint')} />
+          <Button
+            size="small"
+            variant="text"
+            disabled={!outputFolder}
+            onClick={() => {
+              setFolderDraft('');
+              setOutputFolder('');
+            }}
+            data-testid="settings-output-folder-reset"
+          >
+            {t('settings.outputFolderReset')}
+          </Button>
+        </SettingsFooterRow>
+      </SettingsStackedSection>
       <SettingsSection>
         <ToggleRow>
           <Switch

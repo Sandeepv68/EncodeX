@@ -111,12 +111,13 @@ export function buildConversionOptions(fields: MCPConversionFields): ConversionO
  * @param {string} input - Input file path.
  * @param {MCPConversionFields} fields - Conversion fields (for output flags).
  * @param {ConversionOptions} options - Built conversion options.
+ * @param {string} [defaultOutputDir] - Global output folder from Settings.
  * @returns {string} The derived output file path.
  */
-export function resolveOutputPath(input: string, fields: MCPConversionFields, options: ConversionOptions): string {
+export function resolveOutputPath(input: string, fields: MCPConversionFields, options: ConversionOptions, defaultOutputDir = ''): string {
   const copyMode = options.copy === true;
   const videoOff = options.video === false;
   const ext =
     copyMode || videoOff ? getInputExtension(input) : suggestedExtensionForVideoCodec(options.videoCodec) || getInputExtension(input);
-  return deriveOutputPath(input, { suffix: '_converted', outputExt: ext });
+  return deriveOutputPath(input, { outputDir: defaultOutputDir, suffix: '_converted', outputExt: ext });
 }

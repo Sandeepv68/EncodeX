@@ -22,6 +22,7 @@ import { useSettingsStore } from '../stores/settingsStore';
 import { getExtension, suggestedExtensionForVideoCodec } from '../../shared/codec-containers';
 import { DEFAULT_SUFFIX } from '../../shared/media-options';
 import { openFileDialog } from '../utils/fileDialog';
+import { defaultOutputPath } from '../utils/output-path';
 import {
   LOG_ARROW,
   LOG_AUTO_SUGGESTING_OUTPUT_FILE,
@@ -94,6 +95,7 @@ export function useConversion() {
   const store = useConversionStore();
   const showError = useErrorStore((s) => s.showError);
   const showErrorMessage = useErrorStore((s) => s.showErrorMessage);
+  const globalOutputFolder = useSettingsStore((s) => s.outputFolder);
 
   useEffect(() => {
     log.debug(LOG_SUBSCRIBING_TO_CONVERSION_PROGRESS);
@@ -113,12 +115,11 @@ export function useConversion() {
     const inputExt = getExtension(inputFile);
     const outputExt = copyMode ? inputExt : suggestedExtensionForVideoCodec(videoCodec);
     if (!outputExt) return;
-    const stem = inputFile.replace(/\.[^./\\]+$/, '');
-    const suggested = `${stem}${DEFAULT_SUFFIX}.${outputExt}`;
+    const suggested = defaultOutputPath(inputFile, outputExt, DEFAULT_SUFFIX);
     if (suggested === outputFile) return;
     log.debug(LOG_AUTO_SUGGESTING_OUTPUT_FILE, suggested);
     store.setOutputAuto(suggested);
-  }, [store.inputFile, store.outputFile, store.videoCodec, store.copyMode, store.outputUserSet, store.isConverting]);
+  }, [store.inputFile, store.outputFile, store.videoCodec, store.copyMode, store.outputUserSet, store.isConverting, globalOutputFolder]);
 
   const startConversion = useCallback(async () => {
     if (!store.inputFile) {

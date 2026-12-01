@@ -83,9 +83,10 @@ export type {
  * dropped (the transcoder's own default applies).
  * @param {string} input - Input image path.
  * @param {MCPCompressFields} fields - Compress fields.
+ * @param {string} [defaultOutputDir] - Global output folder from Settings.
  * @returns {CompressPlan} The resolved options/output/format.
  */
-export function buildCompressPlan(input: string, fields: MCPCompressFields): CompressPlan {
+export function buildCompressPlan(input: string, fields: MCPCompressFields, defaultOutputDir = ''): CompressPlan {
   const sourceExt = getInputExtension(input);
   const format = (fields.format ?? sourceExt).toLowerCase();
   const codec = IMAGE_CODEC_MAP[format] ?? IMAGE_CODEC_MAP.jpg;
@@ -93,7 +94,7 @@ export function buildCompressPlan(input: string, fields: MCPCompressFields): Com
   if (fields.scale) options.scale = fields.scale;
   const qscale = fields.quality === undefined ? 23 : Number(fields.quality);
   if (isInRange(qscale, QSCALE_RANGE.MIN, QSCALE_RANGE.MAX)) options.qscale = qscale;
-  const output = fields.output ?? deriveOutputPath(input, { suffix: '_compressed', outputExt: format });
+  const output = fields.output ?? deriveOutputPath(input, { outputDir: defaultOutputDir, suffix: '_compressed', outputExt: format });
   return { options, output, format };
 }
 
@@ -103,9 +104,10 @@ export function buildCompressPlan(input: string, fields: MCPCompressFields): Com
  * codec (defaulting to mp3), and the output keeps the input stem with no suffix.
  * @param {string} input - Input media path.
  * @param {MCPExtractAudioFields} fields - Extract fields.
+ * @param {string} [defaultOutputDir] - Global output folder from Settings.
  * @returns {ExtractAudioPlan} The resolved options/output/codec/extension.
  */
-export function buildExtractAudioPlan(input: string, fields: MCPExtractAudioFields): ExtractAudioPlan {
+export function buildExtractAudioPlan(input: string, fields: MCPExtractAudioFields, defaultOutputDir = ''): ExtractAudioPlan {
   const audioCodec = fields.audioCodec ?? AUDIO_EXTRACT_DEFAULT_CODEC;
   const ext = suggestedExtensionForAudioCodec(audioCodec) || 'mp3';
   const options: ConversionOptions = {
@@ -113,7 +115,7 @@ export function buildExtractAudioPlan(input: string, fields: MCPExtractAudioFiel
     audioBitrate: fields.bitrate ?? '192k',
     video: false,
   };
-  const output = fields.output ?? deriveOutputPath(input, { suffix: '', outputExt: ext, keepExt: false });
+  const output = fields.output ?? deriveOutputPath(input, { outputDir: defaultOutputDir, suffix: '', outputExt: ext, keepExt: false });
   return { options, output, ext, audioCodec };
 }
 
@@ -123,9 +125,10 @@ export function buildExtractAudioPlan(input: string, fields: MCPExtractAudioFiel
  * `_cut` suffix.
  * @param {string} input - Input media path.
  * @param {MCPCutFields} fields - Cut fields.
+ * @param {string} [defaultOutputDir] - Global output folder from Settings.
  * @returns {CutPlan} The resolved options and output path.
  */
-export function buildCutPlan(input: string, fields: MCPCutFields): CutPlan {
+export function buildCutPlan(input: string, fields: MCPCutFields, defaultOutputDir = ''): CutPlan {
   const options: ConversionOptions = {
     copy: fields.copy !== false,
   };
@@ -137,7 +140,8 @@ export function buildCutPlan(input: string, fields: MCPCutFields): CutPlan {
     assertSafeExtraArgs(fields.extraArgs);
     options.extraArgs = fields.extraArgs;
   }
-  const output = fields.output ?? deriveOutputPath(input, { suffix: '_cut', outputExt: getInputExtension(input) });
+  const output =
+    fields.output ?? deriveOutputPath(input, { outputDir: defaultOutputDir, suffix: '_cut', outputExt: getInputExtension(input) });
   return { options, output };
 }
 
@@ -163,9 +167,17 @@ function batchOutputExtension(file: string, options: ConversionOptions): string 
  * @param {MCPConversionFields} fields - Conversion fields shared by every job.
  * @param {string} [outputDir] - Directory to write outputs into.
  * @param {string} [suffix] - Output suffix (default {@link DEFAULT_SUFFIX}).
+ * @param {string} [defaultOutputDir] - Global output folder from Settings, used
+ *   when the caller supplies no per-call `outputDir`.
  * @returns {BatchPlan} One planned job per matched input.
  */
-export function buildBatchPlan(inputs: string[], fields: MCPConversionFields, outputDir?: string, suffix?: string): BatchPlan {
+export function buildBatchPlan(
+  inputs: string[],
+  fields: MCPConversionFields,
+  outputDir?: string,
+  suffix?: string,
+  defaultOutputDir = '',
+): BatchPlan {
   const files = expandInputs(inputs);
   if (files.length > MAX_BATCH_FILES) {
     throw createError(
@@ -175,11 +187,10 @@ export function buildBatchPlan(inputs: string[], fields: MCPConversionFields, ou
   }
   const options = buildConversionOptions(fields);
   const effectiveSuffix = suffix ?? DEFAULT_SUFFIX;
+  const effectiveOutputDir = outputDir || defaultOutputDir;
   const jobs = files.map((file) => {
     const outputExt = batchOutputExtension(file, options);
-    const output = outputDir
-      ? deriveOutputPath(file, { outputDir, suffix: effectiveSuffix, outputExt })
-      : deriveOutputPath(file, { suffix: effectiveSuffix, outputExt });
+    const output = deriveOutputPath(file, { outputDir: effectiveOutputDir, suffix: effectiveSuffix, outputExt });
     return { input: file, output, options: { ...options } };
   });
   return { jobs, suffix: effectiveSuffix };
@@ -315,13 +326,19 @@ function buildMcpAddedInputs(fields: MCPRemuxFields, container: string): RemuxIn
  * @param {string} input - Input media path.
  * @param {MCPRemuxFields} fields - Remux fields.
  * @param {MediaStreamInfo[]} [streams] - Probed source streams.
+ * @param {string} [defaultOutputDir] - Global output folder from Settings.
  * @returns {MCPRemuxPlan} The resolved options, output, container, and warnings.
  * @throws {Error} `INVALID_FORMAT` When no container can be determined, or the
  *   container drops an imported chapters file.
  * @throws {Error} `INCOMPATIBLE_CONTAINER` When a selected stream or the cover
  *   art cannot be stored in the target container.
  */
-export function buildRemuxPlan(input: string, fields: MCPRemuxFields, streams: MediaStreamInfo[] = []): MCPRemuxPlan {
+export function buildRemuxPlan(
+  input: string,
+  fields: MCPRemuxFields,
+  streams: MediaStreamInfo[] = [],
+  defaultOutputDir = '',
+): MCPRemuxPlan {
   const container = resolveMcpRemuxContainer(input, fields);
 
   const explicitMaps = (fields.map ?? []).map((spec) => spec.trim()).filter(Boolean);
@@ -354,7 +371,8 @@ export function buildRemuxPlan(input: string, fields: MCPRemuxFields, streams: M
     throw createError(ErrorCode.INCOMPATIBLE_CONTAINER, hard.message, hard.code);
   }
 
-  return { options: plan.options, output: fields.output ?? plan.output, container, warnings: plan.warnings };
+  const output = fields.output ?? (defaultOutputDir ? path.join(defaultOutputDir, path.basename(plan.output)) : plan.output);
+  return { options: plan.options, output, container, warnings: plan.warnings };
 }
 
 /**
@@ -394,17 +412,24 @@ function buildMcpDemuxPreferences(fields: MCPDemuxFields): DemuxMediaPreferences
 
 /**
  * Builds the per-stream extraction targets for the `demux_media` tool, resolving
- * each output into `outputDir` when given and next to the input otherwise.
+ * each output into the per-call `outputDir`, then the global folder, then next to
+ * the input.
  * Target naming and per-kind conversions come from the shared
  * {@link buildDemuxTargets}, so MCP, CLI, and GUI produce identical outputs.
  * @param {string} input - Input media path.
  * @param {MCPDemuxFields} fields - Demux fields.
  * @param {MediaStreamInfo[]} [streams] - Probed source streams.
+ * @param {string} [defaultOutputDir] - Global output folder from Settings.
  * @returns {MCPDemuxPlan} Targets, warnings, and the selected streams.
  * @throws {Error} `STREAM_NOT_FOUND` When the source has no stream of the
  *   requested kinds.
  */
-export function buildDemuxPlan(input: string, fields: MCPDemuxFields, streams: MediaStreamInfo[] = []): MCPDemuxPlan {
+export function buildDemuxPlan(
+  input: string,
+  fields: MCPDemuxFields,
+  streams: MediaStreamInfo[] = [],
+  defaultOutputDir = '',
+): MCPDemuxPlan {
   const kinds = resolveMcpDemuxKinds(fields);
   const wanted = new Set(kinds);
   const selected = streams.filter((stream) => wanted.has(stream.type) && !stream.disposition?.includes(ATTACHED_PIC_DISPOSITION));
@@ -413,7 +438,7 @@ export function buildDemuxPlan(input: string, fields: MCPDemuxFields, streams: M
   }
 
   const media = buildMcpDemuxPreferences(fields);
-  const outputDir = fields.outputDir ?? path.dirname(input);
+  const outputDir = fields.outputDir || defaultOutputDir || path.dirname(input);
   const targets = buildDemuxTargets(input, path.basename(input, path.extname(input)), selected, media).map((target) => ({
     ...target,
     output: path.join(outputDir, target.output),

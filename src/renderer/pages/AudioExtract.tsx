@@ -39,6 +39,7 @@ import { useHotkeys } from '../hooks/useHotkeys';
 import { SHORTCUT_BY_ID, shortcutHint } from '../constants/shortcuts';
 import { focusFirstError } from '../utils/focusFirstError';
 import { openFileDialog } from '../utils/fileDialog';
+import { defaultOutputPath } from '../utils/output-path';
 import { fileName } from '../utils/path-utils';
 import { BITRATE_OPTIONS } from '../../shared/media-options';
 import { VIDEO_DROPZONE_ACCEPT } from '../../shared/file-extensions';
@@ -108,6 +109,7 @@ export default function AudioExtract() {
     store.setPreview(null);
     store.setAudioStreams([]);
     if (!path) return;
+    if (!store.output.trim() && suggestedExt) store.setOutput(defaultOutputPath(path, suggestedExt));
     recordAnalyticsEvent(createAnalyticsEvent('audio_input_selected', { source: 'dialog' }));
     const dataUrl = await window.electronAPI.getVideoPreview(path);
     store.setPreview(dataUrl);

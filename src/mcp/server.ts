@@ -842,6 +842,17 @@ function assertMcpAuxiliaryInputsExist(files: string[]): void {
 export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer {
   const transcoderFactory = options.transcoderFactory ?? createTranscoder;
   const jobManager = options.jobManager ?? new MCPJobManager({ transcoderFactory });
+  const defaultOutputDir = options.outputDir ?? '';
+
+  /**
+   * Moves a derived output into the global folder when no per-call override was
+   * supplied, preserving its basename and leaving explicit outputs untouched.
+   * @param {string} output - Already-derived output path.
+   * @returns {string} The output path to use.
+   */
+  function applyDefaultOutputDir(output: string): string {
+    return defaultOutputDir ? path.join(defaultOutputDir, path.basename(output)) : output;
+  }
 
   const server = new McpServer(
     {
@@ -1101,8 +1112,8 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
   }
 
   /**
-   * Derives a per-platform clip output path next to the source (or inside
-   * `outputDir`), suffixed with the platform id.
+   * Derives a per-platform clip output path inside the per-call `outputDir`, the
+   * global folder, or next to the source, suffixed with the platform id.
    * @param {string} input - Source file path.
    * @param {SocialClip} clip - The planned clip.
    * @param {string} [outputDir] - Optional output directory.
@@ -1112,12 +1123,13 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
     const suffix = `_${clip.platform}`;
     return outputDir
       ? path.join(outputDir, `${path.parse(input).name}${suffix}.${clip.container}`)
-      : suffixedOutput(input, suffix, clip.container);
+      : applyDefaultOutputDir(suffixedOutput(input, suffix, clip.container));
   }
 
   /**
-   * Derives an agent action output path next to the source (or inside
-   * `outputDir`), suffixed per index so multiple files never collide.
+   * Derives an agent action output path inside the per-call `outputDir`, the
+   * global folder, or next to the source, suffixed per index so multiple files
+   * never collide.
    * @param {string} input - Source file path.
    * @param {number} index - The action index.
    * @param {string} [outputDir] - Optional output directory.
@@ -1126,7 +1138,9 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
   function agentOutputPath(input: string, index: number, outputDir?: string): string {
     const suffix = index === 0 ? '_optimized' : `_optimized_${index + 1}`;
     const ext = getInputExtension(input);
-    return outputDir ? path.join(outputDir, `${path.parse(input).name}${suffix}.${ext}`) : suffixedOutput(input, suffix, ext);
+    return outputDir
+      ? path.join(outputDir, `${path.parse(input).name}${suffix}.${ext}`)
+      : applyDefaultOutputDir(suffixedOutput(input, suffix, ext));
   }
 
   /**
@@ -1218,7 +1232,8 @@ export function createMcpServer(options: CreateMcpServerOptions = {}): McpServer
       let chosen: Record<string, unknown> | undefined;
 
       for (const candidate of plan.candidates) {
-        const output = suffixedOutput(base, `_target_${candidate.videoBitrateKbps}k`, ext);
+        const derived = suffixedOutput(base, `_target_${candidate.videoBitrateKbps}k`, ext);
+        const output = args.output ? derived : applyDefaultOutputDir(derived);
         const fields: MCPConversionFields = { videoCodec, videoBitrate: `${candidate.videoBitrateKbps}k` };
         if (facts.hasAudio) {
           fields.audioCodec = audioCodec;

@@ -18,7 +18,7 @@
  * Behavior notes:
  *  - setInput probes the file via window.electronAPI.getMediaInfo (FFMPEG),
  *    selects every stream by default, and pre-generates the extraction targets
- *    into the input's directory.
+ *    into the global output folder.
  *  - Targets are always derived from the FULL probed stream list (so `-map`
  *    specs keep their per-kind ordinal even when intermediate streams are
  *    deselected) and then filtered to the selected indices.
@@ -55,7 +55,8 @@ import { recordAnalyticsEvent } from '../../shared/analytics/AnalyticsService';
 import { createAnalyticsEvent } from '../../shared/analytics/events';
 import { demuxAnalyticsSummary } from '../../shared/analytics/analytics-summaries';
 import type { DemuxState, TaskProgress } from './types';
-import { dirname as pathDirname, stem as pathStem, joinPath } from '../utils/path-utils';
+import { stem as pathStem, joinPath } from '../utils/path-utils';
+import { defaultOutputDir } from '../utils/output-path';
 import { defaultFolderNameForFile, sanitizeFolderName } from '../../shared/folder-naming';
 import {
   LOG_ARROW,
@@ -173,7 +174,7 @@ export const useDemuxStore = create<DemuxState>((set, get) => ({
   ...INITIAL_STATE,
   /**
    * Probes the input file, selects all non-cover streams by default, and
-   * pre-generates the extraction targets into the input's directory.
+   * pre-generates the extraction targets into the global output folder.
    * @param {string} file - Absolute path of the source media file.
    * @returns {Promise<void>} Resolves once the probe completes.
    */
@@ -184,7 +185,7 @@ export const useDemuxStore = create<DemuxState>((set, get) => ({
       const streams = (info.streams ?? []).filter((s) => !s.disposition?.includes(ATTACHED_PIC_DISPOSITION));
       const selectedIndices = streams.map((s) => s.index);
       const splitIndices: number[] = [];
-      const outputDir = pathDirname(file);
+      const outputDir = defaultOutputDir(file);
       const folderName = defaultFolderNameForFile(file);
       const { targets, warnings } = buildTargets(
         file,

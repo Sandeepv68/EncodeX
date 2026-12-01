@@ -23,6 +23,7 @@ import {
   suggestedExtensionForVideoCodec,
 } from '../../shared/codec-containers';
 import { basename, dirname as getSourceDir, stem as getSourceStem } from './path-utils';
+import { effectiveOutputFolder } from './output-path';
 import type { BatchEncodingValues, BatchHwSettings } from './types';
 
 export type { BatchEncodingValues, BatchHwSettings };
@@ -120,7 +121,7 @@ export function buildBatchOptions(
  * @param {string} args.container - The shared container/format value.
  * @param {string} args.audioCodec - The shared audio codec value.
  * @param {string} args.videoCodec - The shared video codec value.
- * @param {string} args.outputDir - The output folder ('' = source-adjacent).
+ * @param {string} args.outputDir - Per-batch override ('' = global folder, then source-adjacent).
  * @param {string} args.suffix - The name-suffix to insert (e.g. `_encodex_converted`).
  * @returns {string} The computed output path.
  */
@@ -135,7 +136,8 @@ export function buildOutputPath(args: {
   suffix: string;
 }): string {
   const { file, operation, sourceExt, container, audioCodec, videoCodec, outputDir, suffix } = args;
-  const sourceDir = outputDir.length > 0 ? outputDir.replace(/\\/g, '/').replace(/\/+$/, '') : getSourceDir(file).replace(/\\/g, '/');
+  const chosenDir = outputDir || effectiveOutputFolder();
+  const sourceDir = chosenDir.length > 0 ? chosenDir.replace(/\\/g, '/').replace(/\/+$/, '') : getSourceDir(file).replace(/\\/g, '/');
   const stem = getSourceStem(file);
   let ext = container;
   if (!ext) {
@@ -211,18 +213,20 @@ export function recomputeJobOutput(job: QueueJob, container: string): string {
 }
 
 /**
- * Moves a queued job's output path into the given output directory (or back to
- * source-adjacent when the directory is empty). The job's output basename
+ * Moves a queued job's output path into the given output directory. An empty
+ * override resolves through the global output folder, and only falls back to
+ * source-adjacent when no global folder is configured. The job's output basename
  * (filename including extension and suffix) is preserved; only the parent
  * directory changes. Used when the batch output folder setting changes so
  * queued jobs follow the new directory before the batch starts.
  * @param {QueueJob} job - The queued job whose output should be recomputed.
- * @param {string} outputDir - The new output folder; empty means source-adjacent.
+ * @param {string} outputDir - The new override; empty means the global folder.
  * @returns {string} The updated output path, or the job's current output when
  *   the target directory already matches.
  */
 export function recomputeJobOutputDir(job: QueueJob, outputDir: string): string {
-  const targetDir = outputDir.length > 0 ? outputDir.replace(/\\/g, '/').replace(/\/+$/, '') : getSourceDir(job.input).replace(/\\/g, '/');
+  const chosenDir = outputDir || effectiveOutputFolder();
+  const targetDir = chosenDir.length > 0 ? chosenDir.replace(/\\/g, '/').replace(/\/+$/, '') : getSourceDir(job.input).replace(/\\/g, '/');
   const currentDir = getSourceDir(job.output).replace(/\\/g, '/');
   if (targetDir === currentDir) return job.output;
   return `${targetDir}/${basename(job.output)}`;

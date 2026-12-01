@@ -102,6 +102,9 @@ export interface HwAccelStored {
  * @property {(condensed: boolean) => void} setDrawerCondensed - Sets the drawer condensed flag and persists it.
  * @property {boolean} launchAtLogin - Whether the app should launch at OS startup.
  * @property {(enabled: boolean) => void} setLaunchAtLogin - Sets launch-at-login, persists it, and forwards it to the main process.
+ * @property {string} outputFolder - Global output folder used when a job has no override.
+ * @property {string} defaultOutputFolder - OS-specific Videos folder used when the global setting is cleared.
+ * @property {(folder: string) => void} setOutputFolder - Persists the global output folder via the main process.
  * @property {boolean} monitoringEnabled - Whether error reporting (monitoring) is consented.
  * @property {(enabled: boolean) => void} setMonitoringEnabled - Sets monitoring consent, forwards it to the main process, and adopts the authoritative result.
  * @property {boolean} mcpEnabled - Whether the embedded MCP HTTP server is enabled.
@@ -130,6 +133,9 @@ export interface SettingsState {
   setDrawerCondensed: (condensed: boolean) => void;
   launchAtLogin: boolean;
   setLaunchAtLogin: (enabled: boolean) => void;
+  outputFolder: string;
+  defaultOutputFolder: string;
+  setOutputFolder: (folder: string) => void;
   desktopNotificationsEnabled: boolean;
   setDesktopNotificationsEnabled: (enabled: boolean) => void;
   monitoringEnabled: boolean;
