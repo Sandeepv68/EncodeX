@@ -3455,845 +3455,2164 @@
     },
     "win32": {
       "generatedFrom": [
-        "coverage",
         "coverage-integration"
       ],
       "total": {
-        "lines": 98.59,
-        "branches": 90.86
+        "lines": 19.22,
+        "branches": 27.27
       },
       "files": {
-        "src/main/cli/cli-ui.ts": {
-          "lines": 56.86,
-          "branches": 46.34,
-          "statements": 62.71
+        "src/main/ai/connectors.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/mcp/http.ts": {
-          "lines": 82.56,
-          "branches": 73.87,
-          "statements": 82.56
+        "src/main/ai/intelligence.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/main/mcp/http-server.ts": {
-          "lines": 83.63,
-          "branches": 84.15,
-          "statements": 83.63
+        "src/main/ai/model-resolution.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/main/cli-logo.ts": {
-          "lines": 91.67,
-          "branches": 85.71,
-          "statements": 91.67
+        "src/main/ai/models.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/ProfileIcon.tsx": {
-          "lines": 93.33,
-          "branches": 82.76,
-          "statements": 93.67
+        "src/main/ai/operation-router.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/preload/index.ts": {
-          "lines": 92.39,
-          "branches": 75,
-          "statements": 92.39
+        "src/main/ai/provider-registry.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/App.tsx": {
-          "lines": 81.58,
+        "src/main/ai/settings-ipc.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ai/settings.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/analytics/aptabaseMainProvider.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/analytics/consent.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/analytics/flags.ts": {
+          "lines": 0,
           "branches": 100,
-          "statements": 81.58
+          "statements": 0
+        },
+        "src/main/analytics/groupGate.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/analytics/groups.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/analytics/hardware.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/main/analytics/ipcBridge.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/analytics/posthogMainProvider.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/analytics/providerFactory.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/automations/events.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/main/automations/runner.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/automations/step-executors.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/automations/store.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/automations/temp-files.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/cli/cli.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/generated/aptabaseBuildConfig.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/main/generated/posthogBuildConfig.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/main/generated/sentryBuildConfig.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/main/history/recorder.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/history/store.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/history/thumbnails.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/image-file-info.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/image-info.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/image-preview.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
         "src/main/index.ts": {
-          "lines": 95.63,
-          "branches": 81.33,
-          "statements": 95.63
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/mcp/server.ts": {
-          "lines": 97.69,
-          "branches": 77.01,
-          "statements": 97.69
+        "src/main/ipc/automations.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/capabilities.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/main/ipc/conversion.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
         "src/main/ipc/copilot.ts": {
-          "lines": 99.17,
-          "branches": 92.5,
-          "statements": 99.17
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/dev.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/dialogs.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
         "src/main/ipc/handlers.ts": {
-          "lines": 100,
+          "lines": 0,
           "branches": 100,
-          "statements": 100
+          "statements": 0
         },
-        "src/main/mcp/gui-tools.ts": {
-          "lines": 100,
-          "branches": 95.65,
-          "statements": 100
+        "src/main/ipc/history.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/image.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/logs.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/mux-queue.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/notifications.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/player.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/queue.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/send.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/system.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/timeline.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/main/ipc/updater.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/ipc/window.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/logs/log-hub.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/logs/logs-window.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/mcp-stdio-bootstrap.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
         "src/main/mcp/local-client.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/mcp/settings-ipc.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/main/mcp/settings.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
         "src/main/mcp/ui-ipc.ts": {
-          "lines": 100,
-          "branches": 90,
-          "statements": 100
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/mcp/ui/approval.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/media-files.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/mcp/ui/bundle.ts": {
-          "lines": 96.88,
-          "branches": 93.33,
-          "statements": 96.88
+        "src/main/monitoring/consent.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/mcp/ui/registry.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/monitoring/ipcBridge.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/mcp/ui/resources.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/monitoring/providerFactory.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/ColorModeContext.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/monitoring/sentryMainProvider.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/AiConnectionStatus.tsx": {
-          "lines": 100,
-          "branches": 90,
-          "statements": 100
+        "src/main/notifications/notifier.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/copilot/AssistantMessage.tsx": {
-          "lines": 100,
-          "branches": 82.5,
-          "statements": 100
+        "src/main/notifications/strings.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/copilot/ChatComposer.tsx": {
-          "lines": 100,
-          "branches": 93.75,
-          "statements": 100
+        "src/main/output-folder.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/copilot/Conversation.tsx": {
-          "lines": 97.62,
-          "branches": 95,
-          "statements": 97.62
+        "src/main/paths.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/copilot/McpAppView.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/player/frame-decoder.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/copilot/SavedChatsDrawer.tsx": {
-          "lines": 100,
-          "branches": 88.89,
-          "statements": 100
+        "src/main/power-actions.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/ErrorBanner.tsx": {
-          "lines": 100,
-          "branches": 87.5,
-          "statements": 100
+        "src/main/preview-cache.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/ExifSection.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/queue/mux-job-runner.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/NavJobPopover.tsx": {
-          "lines": 100,
-          "branches": 96.77,
-          "statements": 100
+        "src/main/queue/mux-queue.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/components/settings/ThemeSettingsSection.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/queue/queue-transfer.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/mcp-views/AppIpcHost.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/security/csp.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/mcp-views/format.ts": {
-          "lines": 90.91,
-          "branches": 82.14,
-          "statements": 90.91
+        "src/main/timeline/timeline-media.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/mcp-views/host.ts": {
-          "lines": 100,
-          "branches": 91.67,
-          "statements": 100
+        "src/main/transcoders/bmf-availability.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/mcp-views/kit/styles.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/main/updater.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/mcp-views/kit/useArmedAction.ts": {
-          "lines": 100,
-          "branches": 88.89,
-          "statements": 100
+        "src/main/video-preview.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/mcp-views/kit/ViewBadge.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/mcp/http-server.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/mcp-views/kit/ViewButton.tsx": {
-          "lines": 100,
-          "branches": 88.24,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewCard.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewDefinitionList.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewEmptyState.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewFactsList.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewField.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewFinding.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewProgress.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewSteps.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/kit/ViewTable.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/McpViewProvider.tsx": {
-          "lines": 100,
-          "branches": 78.57,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/registry.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/standalone/AppExtAppsHost.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/useMcpViewPolling.ts": {
-          "lines": 100,
-          "branches": 78.57,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/BatchView.tsx": {
-          "lines": 97.37,
-          "branches": 76.74,
-          "statements": 97.37
-        },
-        "src/renderer/mcp-views/views/CapabilitiesView.tsx": {
-          "lines": 100,
-          "branches": 90,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/ConfirmView.tsx": {
-          "lines": 100,
-          "branches": 76.67,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/ConvertView.tsx": {
-          "lines": 98.55,
-          "branches": 82.28,
-          "statements": 98.55
-        },
-        "src/renderer/mcp-views/views/ErrorView.tsx": {
-          "lines": 97.14,
-          "branches": 80.39,
-          "statements": 97.14
-        },
-        "src/renderer/mcp-views/views/InspectorView.tsx": {
-          "lines": 96.67,
-          "branches": 77.27,
-          "statements": 96.67
-        },
-        "src/renderer/mcp-views/views/JobView.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/LabView.tsx": {
-          "lines": 100,
-          "branches": 78.57,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/MediaInfoView.tsx": {
-          "lines": 100,
-          "branches": 88.57,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/PlanView.tsx": {
-          "lines": 100,
-          "branches": 88.68,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/ProfilesView.tsx": {
-          "lines": 100,
-          "branches": 90,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/QueueView.tsx": {
-          "lines": 100,
-          "branches": 71.43,
-          "statements": 100
-        },
-        "src/renderer/mcp-views/views/WorkflowView.tsx": {
-          "lines": 100,
-          "branches": 83.05,
-          "statements": 100
-        },
-        "src/renderer/pages/Copilot.tsx": {
-          "lines": 98.3,
-          "branches": 90.91,
-          "statements": 98.3
-        },
-        "src/renderer/pages/Logs.tsx": {
-          "lines": 95.51,
-          "branches": 88.1,
-          "statements": 95.51
-        },
-        "src/renderer/types.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/copilot.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/ipc-channels.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/log-constants.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/mcp-ui.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/theme/colors.ts": {
-          "lines": 100,
-          "branches": 75,
-          "statements": 100
-        },
-        "src/shared/theme/SelectArrowIcon.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/theme/theme.ts": {
-          "lines": 100,
-          "branches": 75,
-          "statements": 100
-        },
-        "src/shared/theme/types.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/mcp/http.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
         "src/mcp/index.ts": {
           "lines": 0,
           "branches": 100,
           "statements": 0
         },
-        "src/mcp/run.ts": {
+        "src/preload/coalesce.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/preload/event-drop-log.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/preload/index.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/analytics/aptabaseRendererProvider.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/analytics/posthogRendererProvider.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/analytics/providerFactory.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/App.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/ColorModeContext.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/AiConnectionStatus.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/AppDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/AppDrawer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/AudioStreamInfo.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/AutomationCanvas.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/AutomationInspector.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/AutomationLibraryDrawer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/AutomationNode.types.ts": {
           "lines": 0,
           "branches": 100,
           "statements": 0
         },
-        "src/renderer/components/QueueJobOptionsDialog.tsx": {
-          "lines": 43.94,
-          "branches": 62,
-          "statements": 43.94
+        "src/renderer/components/automations/AutomationNodePalette.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/renderer/utils/desktop-utils.ts": {
-          "lines": 66.67,
-          "branches": 30,
-          "statements": 66.67
+        "src/renderer/components/automations/AutomationOperationFields.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/shared/analytics/noopProvider.ts": {
-          "lines": 75,
+        "src/renderer/components/automations/AutomationRunPanel.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/AutomationStageList.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/AutomationToolbar.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/nodes/InputNode.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/nodes/OperationNode.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/nodes/OutputNode.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/automations/nodes/StageNode.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/BatchControls.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/BatchEncodingPanel.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/CloseConfirmDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/CodecSelect.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ConfirmDialog.tsx": {
+          "lines": 0,
           "branches": 100,
-          "statements": 75
+          "statements": 0
+        },
+        "src/renderer/components/ConvertWorkspace.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/AssistantMessage.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/Aurora.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/ChatComposer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/ChatInput.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/Conversation.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/McpAppView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/MessageBubble.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/PlanTargetSummary.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/ProviderIcon.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/SavedChatsDrawer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/copilot/Welcome.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/DashboardActionsRow.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/DashboardGroupBar.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/EllipsisTooltip.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/EncodexLogoIcon.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/ErrorBanner.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ErrorBoundary.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ExifSection.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/FileDropZone.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/FilePathField.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/FileSummary.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/Footer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/FormField.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/GettingStartedCard.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/GlobalQueueOptions.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/GroupedSelect.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/history/HistoryDetails.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/history/HistoryList.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/history/HistoryRow.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/history/HistoryThumbnail.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/history/HistoryToolbar.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/InfoTooltip.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/LanguageMenu.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/MediaPlayer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/MediaPreview.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/MuxQueueJobCard.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/MuxQueuePanel.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/MuxQueueStatusIndicator.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/MuxQueueSync.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/NavJobPopover.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/PageContainer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/PageSkeletons.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ProfileBadge.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ProfileEditorDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ProfileIcon.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ProfileSelector.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ProgressBar.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/QueueAddReviewDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/QueueDropArea.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/QueueJobCard.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/QueueJobOptionsDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/QuickLinksPanel.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/settings/AdvancedSettingsTab.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/settings/AiProviderSettingsSection.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/settings/AiSettingsTab.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/settings/GeneralSettingsTab.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/settings/McpSettingsSection.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/settings/SettingLabel.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/settings/ThemeSettingsSection.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/ShortcutsHelpDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/SortableDashboardCard.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/components/StreamDetails.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/TermsDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/TimeField.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/TitleBar.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ToastContainer.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/TooltipIfEnabled.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/UpdateDialog.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/VideoFiltersSection.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/VideoTimeline.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/components/ViewLogsButton.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/constants/dashboard.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/constants/shortcuts.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/dev/useDevScreenshot.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useAutomations.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useCapabilities.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useConversion.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useErrorHandler.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useFeatureFlags.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useFieldId.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useFormErrors.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useHotkeys.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useLazyThumbnail.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useMediaTask.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useMuxQueueStatus.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/useOnlineStatus.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/hooks/usePreviewThumbnail.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/logs/detached.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/AppIpcHost.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/format.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/host.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/styles.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/useArmedAction.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewBadge.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewButton.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewCard.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewDefinitionList.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewEmptyState.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewFactsList.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewField.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewFinding.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewProgress.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewSteps.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/kit/ViewTable.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/McpViewProvider.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/registry.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/standalone/AppExtAppsHost.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/useMcpViewPolling.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/BatchView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/CapabilitiesView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/ConfirmView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/ConvertView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/ErrorView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/InspectorView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/JobView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/LabView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/MediaInfoView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/PlanView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/ProfilesView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/QueueView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/mcp-views/views/WorkflowView.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/monitoring/providerFactory.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/monitoring/sentryRendererProvider.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/NavigationGuardContext.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pageIcons.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/pages/About.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/pages/AudioExtract.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/Automations.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
         "src/renderer/pages/BatchQueue.tsx": {
-          "lines": 80.37,
-          "branches": 70.43,
-          "statements": 80.37
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/main/ipc/dev.ts": {
-          "lines": 82.76,
-          "branches": 70,
-          "statements": 82.76
+        "src/renderer/pages/Convert.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/main/monitoring/sentryMainProvider.ts": {
-          "lines": 81,
-          "branches": 69.15,
-          "statements": 81
+        "src/renderer/pages/Copilot.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
         },
-        "src/main/mcp/settings-ipc.ts": {
+        "src/renderer/pages/Dashboard.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/Demux.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/History.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/ImageCompress.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/Logs.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/MediaInfo.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/Remux.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/Settings.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/pages/VideoCut.tsx": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/aiConnectionStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/aiSettingsStore.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/stores/audioExtractStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/auditStore.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/stores/automationStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/batchConfig.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/conversionStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/convertLayoutStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/copilotChats.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/dashboardLayoutStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/demuxStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/dismissedAlertsStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/errorStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/historyStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/logStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/muxQueueStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/profileStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/queueStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/remuxStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/settingsStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/taskStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/toastStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/updateStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/stores/videoCutStore.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/styles/toast.variants.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/surveys/posthogSurveys.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/useLanguageDirection.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/ai-provider-icons.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/batch-options.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/colors.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/utils/convert-layout.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/copilot-mux-queue.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/dashboard-layout.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/dashboard-rings.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/desktop-utils.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/easter-egg-assets.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/easter-egg-dates.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/encoding-option-utils.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/utils/fileDialog.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/focusFirstError.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/formatters.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/history.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/lunar-calendar.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/mux-queue-navigation.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/utils/notify.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/output-path.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/path-utils.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/plan-target.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/preview-cache.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/queue-job-utils.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/queue-reorder.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/security-utils.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/renderer/utils/string-utils.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/renderer/utils/timeline-utils.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/chapters.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/connect-error.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/folder.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/highlight.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/similarity.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/stt.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/subtitles.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/summarize.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/transcript-search.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/transcript.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/units.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/ai/validate.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/analytics/personProperties.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/analytics/sanitize.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/audit.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/automations/compile.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/automations/defaults.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/automations/limits.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/automations/node-kinds.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/automations/references.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/automations/schema.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/automations/types.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/automations/validate.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/copilot.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/csp.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/demux-utils.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/estimate.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/folder-naming.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/history/limits.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/history/schema.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/history/types.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/ipc-channels.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/ipc-guards.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/math.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/mcp-settings.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/monitoring/MonitoringService.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/monitoring/noopProvider.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/mux-queue-guards.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/profiles/categories.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/progress.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/theme/colors.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/theme/SelectArrowIcon.tsx": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/theme/theme.ts": {
+          "lines": 0,
+          "branches": 0,
+          "statements": 0
+        },
+        "src/shared/types.ts": {
+          "lines": 0,
+          "branches": 100,
+          "statements": 0
+        },
+        "src/shared/ai/recommend.ts": {
+          "lines": 0.49,
+          "branches": 0,
+          "statements": 0.49
+        },
+        "src/shared/ai/edit.ts": {
+          "lines": 1.43,
+          "branches": 0,
+          "statements": 1.43
+        },
+        "src/main/transcoders/bmf-core.ts": {
+          "lines": 1.52,
+          "branches": 0,
+          "statements": 1.52
+        },
+        "src/shared/ai/provider.ts": {
+          "lines": 1.64,
+          "branches": 0,
+          "statements": 1.64
+        },
+        "src/shared/ai/agent.ts": {
+          "lines": 1.92,
+          "branches": 0,
+          "statements": 1.92
+        },
+        "src/shared/ai/quality.ts": {
+          "lines": 2,
+          "branches": 0,
+          "statements": 2
+        },
+        "src/shared/ai/error-explain.ts": {
+          "lines": 2.38,
+          "branches": 0,
+          "statements": 2.38
+        },
+        "src/shared/ai/workflow.ts": {
+          "lines": 2.4,
+          "branches": 0,
+          "statements": 2.4
+        },
+        "src/shared/ai/translate.ts": {
+          "lines": 2.17,
+          "branches": 0,
+          "statements": 2.17
+        },
+        "src/shared/ai/advisor.ts": {
+          "lines": 2.94,
+          "branches": 0,
+          "statements": 2.94
+        },
+        "src/shared/ai/social.ts": {
+          "lines": 2.44,
+          "branches": 0,
+          "statements": 2.44
+        },
+        "src/shared/ai/media-facts.ts": {
+          "lines": 2.56,
+          "branches": 0,
+          "statements": 2.56
+        },
+        "src/main/process-utils.ts": {
+          "lines": 3.45,
+          "branches": 0,
+          "statements": 3.45
+        },
+        "src/shared/ai/analyze.ts": {
+          "lines": 3.51,
+          "branches": 0,
+          "statements": 3.51
+        },
+        "src/shared/ai/settings.ts": {
+          "lines": 3.37,
+          "branches": 0,
+          "statements": 3.37
+        },
+        "src/main/queue/persistence.ts": {
+          "lines": 4.08,
+          "branches": 0,
+          "statements": 4.08
+        },
+        "src/shared/ai/text.ts": {
+          "lines": 4.35,
+          "branches": 0,
+          "statements": 4.35
+        },
+        "src/mcp/stt-engine.ts": {
+          "lines": 5.08,
+          "branches": 0,
+          "statements": 5.08
+        },
+        "src/shared/ai/llm.ts": {
+          "lines": 5.56,
+          "branches": 0,
+          "statements": 5.56
+        },
+        "src/mcp/frame-sampler.ts": {
+          "lines": 6.06,
+          "branches": 0,
+          "statements": 6.06
+        },
+        "src/mcp/translate-engine.ts": {
+          "lines": 6.67,
+          "branches": 0,
+          "statements": 6.67
+        },
+        "src/shared/validation.ts": {
+          "lines": 6.06,
+          "branches": 9.09,
+          "statements": 6.06
+        },
+        "src/shared/ai/estimate.ts": {
+          "lines": 8.06,
+          "branches": 0,
+          "statements": 8.06
+        },
+        "src/main/queue/queue-utils.ts": {
+          "lines": 6.06,
+          "branches": 13.64,
+          "statements": 6.06
+        },
+        "src/shared/ai/target-size.ts": {
+          "lines": 10.2,
+          "branches": 0,
+          "statements": 10.2
+        },
+        "src/shared/analytics/AnalyticsService.ts": {
+          "lines": 11.31,
+          "branches": 2.27,
+          "statements": 11.31
+        },
+        "src/mcp/run.ts": {
+          "lines": 12.5,
+          "branches": 0,
+          "statements": 12.5
+        },
+        "src/mcp/operations.ts": {
+          "lines": 14.86,
+          "branches": 11.32,
+          "statements": 14.86
+        },
+        "src/renderer/utils/bridge-call.ts": {
+          "lines": 15.38,
+          "branches": 30,
+          "statements": 15.38
+        },
+        "src/shared/errors.ts": {
+          "lines": 16.05,
+          "branches": 3.51,
+          "statements": 16.05
+        },
+        "src/mcp/server.ts": {
+          "lines": 22.13,
+          "branches": 10.98,
+          "statements": 22.13
+        },
+        "src/main/cli-logo.ts": {
+          "lines": 29.17,
+          "branches": 0,
+          "statements": 29.17
+        },
+        "src/main/mcp/gui-tools.ts": {
+          "lines": 30.23,
+          "branches": 13.04,
+          "statements": 30.23
+        },
+        "src/main/cli/cli-options.ts": {
+          "lines": 29.41,
+          "branches": 12.5,
+          "statements": 29.41
+        },
+        "src/main/media-binaries.ts": {
+          "lines": 33.33,
+          "branches": 40,
+          "statements": 38.46
+        },
+        "src/mcp/safety.ts": {
+          "lines": 28.57,
+          "branches": 0,
+          "statements": 28.57
+        },
+        "src/shared/codec-classification.ts": {
+          "lines": 20,
+          "branches": 0,
+          "statements": 20
+        },
+        "src/main/transcoders/ffmpeg-utils.ts": {
+          "lines": 31.79,
+          "branches": 32.37,
+          "statements": 31.79
+        },
+        "src/main/queue/job-queue.ts": {
+          "lines": 35.32,
+          "branches": 21.6,
+          "statements": 35.51
+        },
+        "src/mcp/jobs/manager.ts": {
+          "lines": 33.33,
+          "branches": 37.5,
+          "statements": 33.33
+        },
+        "src/main/queue/output-claims.ts": {
+          "lines": 28.57,
+          "branches": 16.67,
+          "statements": 28.57
+        },
+        "src/mcp/local-model-client.ts": {
+          "lines": 42.11,
+          "branches": 36.84,
+          "statements": 42.86
+        },
+        "src/shared/analytics/analytics-summaries.ts": {
+          "lines": 37.93,
+          "branches": 45.45,
+          "statements": 37.93
+        },
+        "src/main/cli/cli-remux.ts": {
+          "lines": 44.55,
+          "branches": 36.05,
+          "statements": 44.55
+        },
+        "src/main/transcoders/hwaccel.ts": {
+          "lines": 42.5,
+          "branches": 51.61,
+          "statements": 42.5
+        },
+        "src/main/cli/cli-ui.ts": {
+          "lines": 49.02,
+          "branches": 36.59,
+          "statements": 54.24
+        },
+        "src/mcp/ui/registry.ts": {
+          "lines": 33.33,
+          "branches": 100,
+          "statements": 33.33
+        },
+        "src/renderer/sessionCleanup.ts": {
+          "lines": 50,
+          "branches": 100,
+          "statements": 50
+        },
+        "src/shared/analytics/noopProvider.ts": {
+          "lines": 50,
+          "branches": 100,
+          "statements": 50
+        },
+        "src/main/spawn-timeout.ts": {
+          "lines": 51.35,
+          "branches": 55.56,
+          "statements": 51.35
+        },
+        "src/renderer/utils/storage.ts": {
+          "lines": 52.94,
+          "branches": 50,
+          "statements": 55.56
+        },
+        "src/main/cli/cli-util.ts": {
+          "lines": 52.73,
+          "branches": 38.24,
+          "statements": 52.73
+        },
+        "src/main/transcoders/fftool-core.ts": {
+          "lines": 58.7,
+          "branches": 23.33,
+          "statements": 58.7
+        },
+        "src/shared/logger.ts": {
+          "lines": 59.62,
+          "branches": 38.71,
+          "statements": 59.62
+        },
+        "src/shared/mcp-ui.ts": {
+          "lines": 60,
+          "branches": 33.33,
+          "statements": 60
+        },
+        "src/shared/codec-containers.ts": {
+          "lines": 58.96,
+          "branches": 48.26,
+          "statements": 58.96
+        },
+        "src/mcp/conversion-options.ts": {
+          "lines": 47.62,
+          "branches": 49.21,
+          "statements": 47.62
+        },
+        "src/shared/file-extensions.ts": {
+          "lines": 68.42,
+          "branches": 0,
+          "statements": 68.42
+        },
+        "src/shared/video-filters.ts": {
+          "lines": 62.89,
+          "branches": 59.46,
+          "statements": 62.89
+        },
+        "src/main/transcoders/ffmpeg-core.ts": {
+          "lines": 69.66,
+          "branches": 64.16,
+          "statements": 69.66
+        },
+        "src/mcp/stdout.ts": {
           "lines": 76.19,
-          "branches": 75,
+          "branches": 71.43,
           "statements": 76.19
+        },
+        "src/shared/remux-utils.ts": {
+          "lines": 74.51,
+          "branches": 58.14,
+          "statements": 74.51
+        },
+        "src/mcp/ui/approval.ts": {
+          "lines": 80,
+          "branches": 90.91,
+          "statements": 80
+        },
+        "src/main/cli/cli-convert.ts": {
+          "lines": 77.57,
+          "branches": 68.83,
+          "statements": 77.57
+        },
+        "src/main/cli/cli-batch.ts": {
+          "lines": 77.27,
+          "branches": 62,
+          "statements": 77.27
+        },
+        "src/main/transcoders/factory.ts": {
+          "lines": 83.33,
+          "branches": 66.67,
+          "statements": 83.33
         },
         "src/main/cli/cli-info.ts": {
           "lines": 84.44,
           "branches": 50,
           "statements": 85.25
         },
-        "src/main/ipc/timeline.ts": {
-          "lines": 84.62,
-          "branches": 100,
-          "statements": 84.62
-        },
-        "src/renderer/analytics/aptabaseRendererProvider.ts": {
-          "lines": 84.62,
-          "branches": 87.5,
-          "statements": 86.21
-        },
-        "src/renderer/components/ToastContainer.tsx": {
-          "lines": 83.33,
-          "branches": 81.25,
-          "statements": 83.33
-        },
-        "src/shared/analytics/AnalyticsService.ts": {
-          "lines": 85.11,
-          "branches": 83.33,
-          "statements": 86.14
-        },
-        "src/renderer/pages/Convert.tsx": {
-          "lines": 85.48,
-          "branches": 93.8,
-          "statements": 86.23
-        },
-        "src/renderer/components/ProfileSelector.tsx": {
-          "lines": 85.71,
-          "branches": 70.18,
-          "statements": 85.9
-        },
-        "src/renderer/components/TermsDialog.tsx": {
-          "lines": 85.71,
-          "branches": 100,
-          "statements": 85.71
-        },
-        "src/renderer/pages/VideoCut.tsx": {
-          "lines": 83.06,
-          "branches": 76.79,
-          "statements": 83.06
-        },
-        "src/renderer/components/FileDropZone.tsx": {
-          "lines": 86.36,
-          "branches": 83.33,
-          "statements": 86.36
-        },
-        "src/renderer/pages/About.tsx": {
-          "lines": 86.67,
-          "branches": 100,
-          "statements": 87.5
-        },
-        "src/renderer/pages/ImageCompress.tsx": {
-          "lines": 83.33,
-          "branches": 72.22,
-          "statements": 83.33
-        },
-        "src/renderer/pages/AudioExtract.tsx": {
-          "lines": 82.72,
-          "branches": 75,
-          "statements": 82.72
-        },
-        "src/renderer/components/MediaPlayer.tsx": {
-          "lines": 85.53,
-          "branches": 58.49,
-          "statements": 85.53
-        },
-        "src/main/media-files.ts": {
-          "lines": 86.49,
-          "branches": 72.22,
-          "statements": 86.49
-        },
-        "src/main/image-preview.ts": {
-          "lines": 88.89,
-          "branches": 90,
-          "statements": 89.47
-        },
-        "src/renderer/components/Footer.tsx": {
-          "lines": 89.29,
-          "branches": 90.91,
-          "statements": 92.11
-        },
-        "src/main/ipc/dialogs.ts": {
-          "lines": 86,
-          "branches": 77.78,
-          "statements": 86
-        },
-        "src/renderer/components/BatchEncodingPanel.tsx": {
-          "lines": 89.36,
-          "branches": 95.83,
-          "statements": 89.8
-        },
-        "src/renderer/components/EllipsisTooltip.tsx": {
-          "lines": 85.71,
-          "branches": 100,
-          "statements": 85.71
-        },
-        "src/renderer/components/VideoFiltersSection.tsx": {
-          "lines": 87.04,
-          "branches": 74.29,
-          "statements": 87.04
-        },
-        "src/renderer/stores/updateStore.ts": {
-          "lines": 90.2,
-          "branches": 66.67,
-          "statements": 90.32
-        },
-        "src/main/image-file-info.ts": {
-          "lines": 90.38,
-          "branches": 94.44,
-          "statements": 90.57
-        },
-        "src/main/analytics/aptabaseMainProvider.ts": {
-          "lines": 90.91,
-          "branches": 84.21,
-          "statements": 91.8
-        },
-        "src/main/cli/cli-convert.ts": {
-          "lines": 91.01,
-          "branches": 89.61,
-          "statements": 92.52
-        },
-        "src/shared/monitoring/MonitoringService.ts": {
-          "lines": 91.49,
-          "branches": 94.44,
-          "statements": 91.84
-        },
-        "src/renderer/pages/Demux.tsx": {
-          "lines": 91.18,
-          "branches": 91.78,
-          "statements": 91.18
-        },
-        "src/main/cli/cli.ts": {
-          "lines": 88.89,
-          "branches": 81.36,
-          "statements": 88.89
-        },
-        "src/renderer/stores/settingsStore.ts": {
-          "lines": 88.52,
-          "branches": 93.48,
-          "statements": 88.52
-        },
-        "src/renderer/pages/Remux.tsx": {
-          "lines": 86.86,
-          "branches": 84.03,
-          "statements": 86.86
-        },
-        "src/main/ipc/image.ts": {
-          "lines": 92.86,
-          "branches": 100,
-          "statements": 93.55
-        },
-        "src/main/timeline/timeline-media.ts": {
-          "lines": 93.17,
-          "branches": 82.35,
-          "statements": 94.02
-        },
-        "src/main/analytics/consent.ts": {
-          "lines": 93.75,
-          "branches": 100,
-          "statements": 94.12
-        },
-        "src/main/mcp/settings.ts": {
-          "lines": 93.75,
-          "branches": 100,
-          "statements": 94.12
-        },
-        "src/main/monitoring/consent.ts": {
-          "lines": 93.75,
-          "branches": 100,
-          "statements": 94.12
-        },
-        "src/renderer/hooks/useErrorHandler.ts": {
-          "lines": 94.12,
-          "branches": 66.67,
-          "statements": 94.12
-        },
-        "src/main/cli/cli-util.ts": {
-          "lines": 93.94,
-          "branches": 89.22,
-          "statements": 93.94
-        },
-        "src/main/ipc/conversion.ts": {
-          "lines": 94.83,
-          "branches": 70,
-          "statements": 95
-        },
-        "src/main/cli/cli-remux.ts": {
-          "lines": 94.9,
-          "branches": 86.05,
-          "statements": 95.45
-        },
-        "src/main/ipc/window.ts": {
-          "lines": 95,
-          "branches": 91.67,
-          "statements": 95.35
-        },
-        "src/main/preview-cache.ts": {
-          "lines": 95,
-          "branches": 95.45,
-          "statements": 95.12
-        },
-        "src/mcp/jobs/manager.ts": {
-          "lines": 95.45,
-          "branches": 93.75,
-          "statements": 96.3
-        },
-        "src/main/power-actions.ts": {
-          "lines": 96,
-          "branches": 100,
-          "statements": 96
-        },
-        "src/renderer/components/GettingStartedCard.tsx": {
-          "lines": 96,
-          "branches": 100,
-          "statements": 96.15
-        },
-        "src/main/image-info.ts": {
-          "lines": 96.25,
-          "branches": 94.29,
-          "statements": 96.63
-        },
-        "src/main/process-utils.ts": {
-          "lines": 96.3,
-          "branches": 100,
-          "statements": 96.55
-        },
-        "src/main/transcoders/ffmpeg-core.ts": {
-          "lines": 94.87,
-          "branches": 89.6,
-          "statements": 94.87
-        },
-        "src/renderer/components/AppDrawer.tsx": {
-          "lines": 96.15,
-          "branches": 83.16,
-          "statements": 96.15
-        },
-        "src/renderer/stores/audioExtractStore.ts": {
-          "lines": 96.67,
-          "branches": 83.33,
-          "statements": 96.77
-        },
         "src/main/cli/cli-demux.ts": {
-          "lines": 96.77,
-          "branches": 94.12,
-          "statements": 97.3
+          "lines": 82.89,
+          "branches": 71.43,
+          "statements": 82.89
         },
-        "src/main/transcoders/hwaccel.ts": {
-          "lines": 96.77,
-          "branches": 96.77,
-          "statements": 97.5
+        "src/main/fs/ensure-output-dir.ts": {
+          "lines": 66.67,
+          "branches": 71.43,
+          "statements": 66.67
         },
-        "src/renderer/pages/MediaInfo.tsx": {
-          "lines": 94.87,
-          "branches": 79.17,
-          "statements": 94.87
+        "src/main/mcp/http-server.ts": {
+          "lines": 84.12,
+          "branches": 84.15,
+          "statements": 84.12
         },
-        "src/renderer/components/LanguageMenu.tsx": {
-          "lines": 97.14,
-          "branches": 77.78,
-          "statements": 97.44
-        },
-        "src/renderer/components/VideoTimeline.tsx": {
-          "lines": 95.27,
-          "branches": 91.11,
-          "statements": 95.27
-        },
-        "src/shared/logger.ts": {
-          "lines": 96.15,
-          "branches": 93.55,
-          "statements": 96.15
-        },
-        "src/main/updater.ts": {
-          "lines": 96.36,
-          "branches": 92.24,
-          "statements": 96.36
-        },
-        "src/renderer/stores/videoCutStore.ts": {
-          "lines": 96.08,
-          "branches": 91.67,
-          "statements": 96.08
-        },
-        "src/renderer/utils/formatters.ts": {
-          "lines": 97.26,
-          "branches": 83.82,
-          "statements": 97.26
-        },
-        "src/renderer/stores/profileStore.ts": {
-          "lines": 96.67,
-          "branches": 78.79,
-          "statements": 96.67
-        },
-        "src/main/queue/job-queue.ts": {
-          "lines": 98.39,
-          "branches": 93.14,
-          "statements": 98.39
-        },
-        "src/main/transcoders/ffmpeg-utils.ts": {
-          "lines": 95.86,
-          "branches": 93.43,
-          "statements": 95.86
-        },
-        "src/main/player/frame-decoder.ts": {
-          "lines": 97.22,
-          "branches": 90.59,
-          "statements": 97.22
-        },
-        "src/mcp/operations.ts": {
-          "lines": 99.17,
-          "branches": 97.3,
-          "statements": 99.31
-        },
-        "src/renderer/stores/remuxStore.ts": {
-          "lines": 98.53,
-          "branches": 90.38,
-          "statements": 98.53
-        },
-        "src/main/ai/connectors.ts": {
-          "lines": 99.04,
-          "branches": 84.81,
-          "statements": 99.04
-        },
-        "src/main/ai/intelligence.ts": {
-          "lines": 100,
-          "branches": 85.71,
-          "statements": 100
-        },
-        "src/main/ai/model-resolution.ts": {
-          "lines": 100,
+        "src/shared/transcoder-constants.ts": {
+          "lines": 90,
           "branches": 100,
-          "statements": 100
+          "statements": 90
         },
-        "src/main/ai/models.ts": {
-          "lines": 88.16,
-          "branches": 71.21,
-          "statements": 88.16
-        },
-        "src/main/ai/operation-router.ts": {
-          "lines": 99.35,
-          "branches": 92.17,
-          "statements": 99.35
-        },
-        "src/main/ai/provider-registry.ts": {
-          "lines": 100,
-          "branches": 87.5,
-          "statements": 100
-        },
-        "src/main/ai/settings-ipc.ts": {
-          "lines": 100,
-          "branches": 95.83,
-          "statements": 100
-        },
-        "src/main/ai/settings.ts": {
-          "lines": 100,
-          "branches": 97.53,
-          "statements": 100
-        },
-        "src/main/analytics/ipcBridge.ts": {
-          "lines": 100,
-          "branches": 50,
-          "statements": 100
-        },
-        "src/main/analytics/providerFactory.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
+        "src/mcp/stdin.ts": {
+          "lines": 84,
+          "branches": 90.91,
+          "statements": 84
         },
         "src/main/capabilities.ts": {
-          "lines": 97.67,
-          "branches": 82.61,
-          "statements": 97.67
+          "lines": 88.37,
+          "branches": 69.57,
+          "statements": 88.37
         },
-        "src/main/cli/cli-batch.ts": {
-          "lines": 97.73,
-          "branches": 90,
-          "statements": 97.73
+        "src/main/ai/types.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
+        },
+        "src/main/analytics/types.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
+        },
+        "src/main/automations/index.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
+        },
+        "src/main/automations/types.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
         },
         "src/main/cli/cli-compress.ts": {
           "lines": 100,
-          "branches": 72.22,
+          "branches": 61.11,
           "statements": 100
         },
-        "src/main/cli/cli-options.ts": {
-          "lines": 100,
-          "branches": 93.75,
-          "statements": 100
-        },
-        "src/main/generated/aptabaseBuildConfig.ts": {
+        "src/main/cli/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/main/generated/sentryBuildConfig.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/main/ipc/capabilities.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/main/ipc/player.ts": {
-          "lines": 98.41,
-          "branches": 94.44,
-          "statements": 98.41
-        },
-        "src/main/ipc/queue.ts": {
-          "lines": 100,
-          "branches": 96.15,
-          "statements": 100
-        },
-        "src/main/ipc/send.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/main/ipc/system.ts": {
+        "src/main/history/index.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -4303,22 +5622,12 @@
           "branches": 100,
           "statements": 100
         },
-        "src/main/ipc/updater.ts": {
+        "src/main/logs/log-hub.types.ts": {
           "lines": 100,
-          "branches": 72.22,
+          "branches": 100,
           "statements": 100
         },
-        "src/main/media-binaries.ts": {
-          "lines": 100,
-          "branches": 92,
-          "statements": 100
-        },
-        "src/main/monitoring/ipcBridge.ts": {
-          "lines": 100,
-          "branches": 50,
-          "statements": 100
-        },
-        "src/main/monitoring/providerFactory.ts": {
+        "src/main/mcp/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -4328,437 +5637,142 @@
           "branches": 100,
           "statements": 100
         },
+        "src/main/notifications/strings.types.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
+        },
+        "src/main/notifications/types.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
+        },
         "src/main/player/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/main/queue/persistence.ts": {
-          "lines": 94.87,
-          "branches": 93.33,
-          "statements": 94.87
-        },
-        "src/main/queue/queue-transfer.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/main/security/csp.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/main/spawn-timeout.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/main/transcoders/bmf-availability.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/main/transcoders/bmf-core.ts": {
-          "lines": 100,
-          "branches": 81.25,
-          "statements": 100
-        },
-        "src/main/transcoders/factory.ts": {
+        "src/main/queue/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
         "src/main/transcoders/ffprobe-mapper.ts": {
-          "lines": 100,
-          "branches": 95.08,
-          "statements": 100
-        },
-        "src/main/transcoders/fftool-core.ts": {
-          "lines": 100,
-          "branches": 76.66,
-          "statements": 100
+          "lines": 93.94,
+          "branches": 67.21,
+          "statements": 93.94
         },
         "src/main/transcoders/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/main/video-preview.ts": {
-          "lines": 100,
-          "branches": 94.44,
-          "statements": 100
-        },
-        "src/mcp/conversion-options.ts": {
-          "lines": 100,
-          "branches": 98.39,
-          "statements": 100
-        },
-        "src/mcp/frame-sampler.ts": {
+        "src/main/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/mcp/http-server.ts": {
-          "lines": 100,
-          "branches": 96.97,
-          "statements": 100
-        },
-        "src/mcp/local-model-client.ts": {
+        "src/mcp/jobs/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/mcp/safety.ts": {
+        "src/mcp/stdio-bootstrap.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/mcp/stt-engine.ts": {
-          "lines": 100,
-          "branches": 96.97,
-          "statements": 100
-        },
-        "src/mcp/translate-engine.ts": {
+        "src/mcp/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/preload/coalesce.ts": {
+        "src/mcp/ui/bundle.ts": {
+          "lines": 93.75,
+          "branches": 86.67,
+          "statements": 93.75
+        },
+        "src/mcp/ui/resources.ts": {
+          "lines": 75,
+          "branches": 100,
+          "statements": 75
+        },
+        "src/mcp/ui/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/preload/event-drop-log.ts": {
+        "src/preload/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/analytics/providerFactory.ts": {
+        "src/renderer/analytics/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/components/AudioStreamInfo.tsx": {
-          "lines": 94.44,
-          "branches": 61.11,
-          "statements": 94.44
-        },
-        "src/renderer/components/BatchControls.tsx": {
-          "lines": 100,
-          "branches": 90.48,
-          "statements": 100
-        },
-        "src/renderer/components/CloseConfirmDialog.tsx": {
+        "src/renderer/components/AppDialog.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/components/CodecSelect.tsx": {
+        "src/renderer/components/automations/Automation.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/components/ConfirmDialog.tsx": {
+        "src/renderer/components/copilot/Aurora.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/components/copilot/ChatInput.tsx": {
-          "lines": 98.41,
-          "branches": 93.33,
-          "statements": 98.41
-        },
-        "src/renderer/components/copilot/MessageBubble.tsx": {
+        "src/renderer/components/copilot/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
-        },
-        "src/renderer/components/copilot/ProviderIcon.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/copilot/Welcome.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/EncodexLogoIcon.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/ErrorBoundary.tsx": {
-          "lines": 100,
-          "branches": 75,
-          "statements": 100
-        },
-        "src/renderer/components/FilePathField.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/FileSummary.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/FormField.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/GroupedSelect.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/InfoTooltip.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/MediaPreview.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/PageContainer.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/PageSkeletons.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/ProfileBadge.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/ProfileEditorDialog.tsx": {
-          "lines": 100,
-          "branches": 95.83,
-          "statements": 100
-        },
-        "src/renderer/components/ProgressBar.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/QueueAddReviewDialog.tsx": {
-          "lines": 100,
-          "branches": 83.33,
-          "statements": 100
-        },
-        "src/renderer/components/QueueDropArea.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/QueueJobCard.tsx": {
-          "lines": 91.67,
-          "branches": 80.46,
-          "statements": 91.67
-        },
-        "src/renderer/components/settings/AiProviderSettingsSection.tsx": {
-          "lines": 98.53,
-          "branches": 91.43,
-          "statements": 98.53
-        },
-        "src/renderer/components/settings/McpSettingsSection.tsx": {
-          "lines": 100,
-          "branches": 93.55,
-          "statements": 100
-        },
-        "src/renderer/components/settings/SettingLabel.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/ShortcutsHelpDialog.tsx": {
-          "lines": 87.5,
-          "branches": 50,
-          "statements": 87.5
-        },
-        "src/renderer/components/StreamDetails.tsx": {
-          "lines": 95.31,
-          "branches": 94.94,
-          "statements": 95.31
-        },
-        "src/renderer/components/TimeField.tsx": {
-          "lines": 100,
-          "branches": 75,
-          "statements": 100
-        },
-        "src/renderer/components/TitleBar.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/components/TooltipIfEnabled.tsx": {
-          "lines": 88.89,
-          "branches": 81.82,
-          "statements": 88.89
         },
         "src/renderer/components/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/components/UpdateDialog.tsx": {
+        "src/renderer/constants/types.ts": {
           "lines": 100,
-          "branches": 97.62,
+          "branches": 100,
           "statements": 100
-        },
-        "src/renderer/constants/shortcuts.ts": {
-          "lines": 100,
-          "branches": 91.18,
-          "statements": 100
-        },
-        "src/renderer/dev/useDevScreenshot.ts": {
-          "lines": 95.24,
-          "branches": 87.5,
-          "statements": 95.24
         },
         "src/renderer/hooks/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/hooks/useCapabilities.ts": {
-          "lines": 100,
-          "branches": 92.86,
-          "statements": 100
-        },
-        "src/renderer/hooks/useConversion.ts": {
-          "lines": 98.88,
-          "branches": 85.71,
-          "statements": 98.88
-        },
-        "src/renderer/hooks/useFieldId.ts": {
+        "src/renderer/hooks/useAutomations.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/hooks/useFormErrors.ts": {
+        "src/renderer/mcp-views/kit/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/hooks/useHotkeys.ts": {
-          "lines": 97.73,
-          "branches": 96.3,
-          "statements": 97.73
-        },
-        "src/renderer/hooks/useMediaTask.ts": {
+        "src/renderer/mcp-views/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/hooks/useOnlineStatus.ts": {
+        "src/renderer/mcp-views/views/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/hooks/usePreviewThumbnail.ts": {
+        "src/renderer/monitoring/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/monitoring/providerFactory.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/monitoring/sentryRendererProvider.ts": {
-          "lines": 96.81,
-          "branches": 90.24,
-          "statements": 96.81
-        },
-        "src/renderer/NavigationGuardContext.tsx": {
-          "lines": 100,
-          "branches": 83.33,
-          "statements": 100
-        },
-        "src/renderer/pageIcons.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/pages/Dashboard.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/pages/Settings.tsx": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/sessionCleanup.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/stores/aiConnectionStore.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/stores/aiSettingsStore.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/stores/auditStore.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/stores/batchConfig.ts": {
-          "lines": 95.45,
-          "branches": 100,
-          "statements": 95.45
-        },
-        "src/renderer/stores/conversionStore.ts": {
-          "lines": 100,
-          "branches": 80,
-          "statements": 100
-        },
-        "src/renderer/stores/copilotChats.ts": {
-          "lines": 95.74,
-          "branches": 92.11,
-          "statements": 95.74
-        },
-        "src/renderer/stores/demuxStore.ts": {
-          "lines": 97.83,
-          "branches": 87.5,
-          "statements": 97.83
-        },
-        "src/renderer/stores/dismissedAlertsStore.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/stores/errorStore.ts": {
-          "lines": 96.3,
-          "branches": 95.83,
-          "statements": 96.3
-        },
-        "src/renderer/stores/logStore.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/stores/queueStore.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/stores/taskStore.ts": {
+        "src/renderer/pages/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -4768,277 +5782,57 @@
           "branches": 100,
           "statements": 95.65
         },
-        "src/renderer/stores/toastStore.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
         "src/renderer/stores/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/useLanguageDirection.ts": {
+        "src/renderer/styles/Automations.styles.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/utils/ai-provider-icons.ts": {
+        "src/renderer/styles/toast.variants.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/utils/batch-options.ts": {
-          "lines": 98.63,
-          "branches": 96.38,
-          "statements": 98.63
-        },
-        "src/renderer/utils/bridge-call.ts": {
+        "src/renderer/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/utils/colors.ts": {
+        "src/renderer/utils/notify.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/utils/easter-egg-assets.ts": {
-          "lines": 100,
-          "branches": 50,
-          "statements": 100
-        },
-        "src/renderer/utils/easter-egg-dates.ts": {
-          "lines": 100,
-          "branches": 87.5,
-          "statements": 100
-        },
-        "src/renderer/utils/encoding-option-utils.ts": {
+        "src/renderer/utils/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
-        },
-        "src/renderer/utils/fileDialog.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/utils/focusFirstError.ts": {
-          "lines": 84.62,
-          "branches": 70,
-          "statements": 84.62
-        },
-        "src/renderer/utils/lunar-calendar.ts": {
-          "lines": 98.81,
-          "branches": 84.21,
-          "statements": 98.81
-        },
-        "src/renderer/utils/path-utils.ts": {
-          "lines": 100,
-          "branches": 91.67,
-          "statements": 100
-        },
-        "src/renderer/utils/preview-cache.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/utils/queue-job-utils.ts": {
-          "lines": 100,
-          "branches": 97.3,
-          "statements": 100
-        },
-        "src/renderer/utils/queue-reorder.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/utils/security-utils.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/utils/storage.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/utils/string-utils.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/renderer/utils/timeline-utils.ts": {
-          "lines": 98.68,
-          "branches": 96.43,
-          "statements": 98.68
-        },
-        "src/shared/ai/advisor.ts": {
-          "lines": 100,
-          "branches": 87.1,
-          "statements": 100
-        },
-        "src/shared/ai/agent.ts": {
-          "lines": 100,
-          "branches": 89.74,
-          "statements": 100
-        },
-        "src/shared/ai/analyze.ts": {
-          "lines": 98.25,
-          "branches": 86.11,
-          "statements": 98.25
-        },
-        "src/shared/ai/chapters.ts": {
-          "lines": 100,
-          "branches": 88.24,
-          "statements": 100
-        },
-        "src/shared/ai/connect-error.ts": {
-          "lines": 99.15,
-          "branches": 96.65,
-          "statements": 99.15
         },
         "src/shared/ai/connector.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/shared/ai/edit.ts": {
-          "lines": 98.57,
-          "branches": 96.72,
-          "statements": 98.57
-        },
-        "src/shared/ai/error-explain.ts": {
-          "lines": 100,
-          "branches": 93.88,
-          "statements": 100
-        },
-        "src/shared/ai/estimate.ts": {
-          "lines": 100,
-          "branches": 94.59,
-          "statements": 100
-        },
-        "src/shared/ai/folder.ts": {
-          "lines": 100,
-          "branches": 94.74,
-          "statements": 100
-        },
-        "src/shared/ai/highlight.ts": {
-          "lines": 98.92,
-          "branches": 96,
-          "statements": 98.92
-        },
         "src/shared/ai/index.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
-        },
-        "src/shared/ai/llm.ts": {
-          "lines": 97.22,
-          "branches": 75.61,
-          "statements": 97.22
-        },
-        "src/shared/ai/media-facts.ts": {
-          "lines": 96.67,
-          "branches": 89.74,
-          "statements": 96.67
-        },
-        "src/shared/ai/provider.ts": {
-          "lines": 96.72,
-          "branches": 86.54,
-          "statements": 96.72
-        },
-        "src/shared/ai/quality.ts": {
-          "lines": 96,
-          "branches": 81.25,
-          "statements": 96
-        },
-        "src/shared/ai/recommend.ts": {
-          "lines": 97.09,
-          "branches": 89.76,
-          "statements": 97.09
-        },
-        "src/shared/ai/settings.ts": {
-          "lines": 96.63,
-          "branches": 95.76,
-          "statements": 96.63
-        },
-        "src/shared/ai/similarity.ts": {
-          "lines": 95.18,
-          "branches": 83.33,
-          "statements": 95.18
-        },
-        "src/shared/ai/social.ts": {
-          "lines": 97.56,
-          "branches": 91.3,
-          "statements": 97.56
-        },
-        "src/shared/ai/stt.ts": {
-          "lines": 90.7,
-          "branches": 79.66,
-          "statements": 90.7
-        },
-        "src/shared/ai/subtitles.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/ai/summarize.ts": {
-          "lines": 100,
-          "branches": 82.35,
-          "statements": 100
-        },
-        "src/shared/ai/target-size.ts": {
-          "lines": 100,
-          "branches": 96.77,
-          "statements": 100
-        },
-        "src/shared/ai/text.ts": {
-          "lines": 100,
-          "branches": 73.91,
-          "statements": 100
-        },
-        "src/shared/ai/transcript-search.ts": {
-          "lines": 93.33,
-          "branches": 85.71,
-          "statements": 93.33
-        },
-        "src/shared/ai/transcript.ts": {
-          "lines": 100,
-          "branches": 77.78,
-          "statements": 100
-        },
-        "src/shared/ai/translate.ts": {
-          "lines": 93.48,
-          "branches": 70.59,
-          "statements": 93.48
         },
         "src/shared/ai/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/shared/ai/units.ts": {
-          "lines": 98.21,
-          "branches": 93.75,
-          "statements": 98.21
-        },
-        "src/shared/ai/validate.ts": {
-          "lines": 97.22,
-          "branches": 88.64,
-          "statements": 97.22
-        },
-        "src/shared/ai/workflow.ts": {
-          "lines": 98.4,
-          "branches": 92.86,
-          "statements": 98.4
-        },
-        "src/shared/analytics/analytics-summaries.ts": {
-          "lines": 95,
-          "branches": 92,
-          "statements": 95
-        },
         "src/shared/analytics/events.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
+        },
+        "src/shared/analytics/featureFlagDefaults.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -5053,44 +5847,24 @@
           "branches": 100,
           "statements": 100
         },
-        "src/shared/audit.ts": {
-          "lines": 96.15,
-          "branches": 87.5,
-          "statements": 96.15
-        },
-        "src/shared/codec-classification.ts": {
+        "src/shared/automations/electron-api.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/shared/codec-containers.ts": {
-          "lines": 99.37,
-          "branches": 95.7,
-          "statements": 99.37
+        "src/shared/automations/index.ts": {
+          "lines": 100,
+          "branches": 100,
+          "statements": 100
         },
         "src/shared/constants.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/shared/csp.ts": {
+        "src/shared/history/index.ts": {
           "lines": 100,
           "branches": 100,
-          "statements": 100
-        },
-        "src/shared/errors.ts": {
-          "lines": 100,
-          "branches": 99.11,
-          "statements": 100
-        },
-        "src/shared/estimate.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/file-extensions.ts": {
-          "lines": 100,
-          "branches": 75,
           "statements": 100
         },
         "src/shared/hwaccel-settings.ts": {
@@ -5098,27 +5872,12 @@
           "branches": 100,
           "statements": 100
         },
-        "src/shared/ipc-guards.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/math.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/mcp-settings.ts": {
+        "src/shared/log-constants.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
         "src/shared/media-options.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/monitoring/noopProvider.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -5133,24 +5892,19 @@
           "branches": 100,
           "statements": 100
         },
-        "src/shared/profiles/categories.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
         "src/shared/profiles/index.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/shared/progress.ts": {
+        "src/shared/profiles/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/shared/remux-utils.ts": {
+        "src/shared/stdio-log-routing.ts": {
           "lines": 100,
-          "branches": 97.67,
+          "branches": 100,
           "statements": 100
         },
         "src/shared/terms.ts": {
@@ -5158,25 +5912,10 @@
           "branches": 100,
           "statements": 100
         },
-        "src/shared/transcoder-constants.ts": {
+        "src/shared/theme/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
-        },
-        "src/shared/types.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/validation.ts": {
-          "lines": 100,
-          "branches": 100,
-          "statements": 100
-        },
-        "src/shared/video-filters.ts": {
-          "lines": 95.88,
-          "branches": 93.24,
-          "statements": 95.88
         }
       }
     }
