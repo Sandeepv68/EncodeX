@@ -23,7 +23,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EventEmitter } from 'events';
 import type { ConversionOptions, TranscoderType } from '../../../shared/types';
 import type { ITranscoder } from '../../transcoders/types';
-import { expectAppLog } from '../../../test-utils/crash-tripwire';
+import { expectAppLog, silenceConsoleOutput } from '../../../test-utils/crash-tripwire';
 
 vi.mock('electron', () => ({ app: { isPackaged: false } }));
 
@@ -663,13 +663,19 @@ describe('JobQueue - bulk and reentrancy', () => {
     const total = 10_000;
     for (let i = 0; i < total; i += 1) queue.addJob(`in${i}.mp4`, `out/o${i}.mp4`, OPTS, 'FFMPEG' as TranscoderType);
 
-    expect(() => queue.start()).not.toThrow();
+    const restoreConsole = silenceConsoleOutput();
+    try {
+      expectAppLog('error', 'main/queue/job-queue');
+      expect(() => queue.start()).not.toThrow();
 
-    expect(failures.count).toBe(total);
-    expect(queue.getJobs()).toHaveLength(total);
-    expect(queue.getJobs().every((j) => j.status === QUEUE_STATUS.ERROR)).toBe(true);
-    expect(queue.getJobs().every((j) => j.error === 'unknown transcoder')).toBe(true);
-    expect(queue.getConcurrency()).toBe(4);
+      expect(failures.count).toBe(total);
+      expect(queue.getJobs()).toHaveLength(total);
+      expect(queue.getJobs().every((j) => j.status === QUEUE_STATUS.ERROR)).toBe(true);
+      expect(queue.getJobs().every((j) => j.error === 'unknown transcoder')).toBe(true);
+      expect(queue.getConcurrency()).toBe(4);
+    } finally {
+      restoreConsole();
+    }
   }, 120_000);
 });
 
