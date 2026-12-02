@@ -236,7 +236,10 @@ jobs:
   test-strict:
     name: Gate - Strict unit + integration (blocking)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 40m gives the unit tier the same headroom as the `gate-coverage` job.
+    # The previous 25m cap was hit on v1.0.0-beta.11 (twice) and cancelled the
+    # whole release before packaging.
+    timeout-minutes: 40
     env:
       ENCODEX_STRICT_TESTS: '1'
     steps:
@@ -247,7 +250,10 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Run unit tier with strict tripwires
-        run: npm test
+        # `--silent` matches ci.yml's `test:unit`/`test:coverage`: the
+        # ipc-abuse sweep deliberately drives every error path, so without it
+        # the stderr flood stalls the runner (it did exactly that on beta.11).
+        run: npm test -- --silent=true
       - name: Run integration tier with strict tripwires
         run: npm run test:integration
 
