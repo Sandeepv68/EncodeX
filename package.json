@@ -203,7 +203,8 @@
     "@posthog/rollup-plugin": "^1.6.4"
   },
   "overrides": {
-    "@docsearch/react": "^3.9.0"
+    "@docsearch/react": "^3.9.0",
+    "tar": "^8.0.5"
   },
   "build": {
     "appId": "com.encodex.app",
