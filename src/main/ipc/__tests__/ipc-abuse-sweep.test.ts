@@ -44,7 +44,7 @@ import { mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { IPC } from '../../../shared/ipc-channels';
 import { formatError } from '../../../shared/errors';
-import { expectAppLog } from '../../../test-utils/crash-tripwire';
+import { expectAppLog, silenceConsoleOutput } from '../../../test-utils/crash-tripwire';
 
 let mockDataDir: string | undefined;
 
@@ -561,8 +561,18 @@ describe('IPC handler abuse (committed unit-tier sweep)', () => {
 
       const args = inputId === 'no-args' ? [] : [buildInput(inputId)];
       const outcomes: CallOutcome[] = [];
-      for (const { channel, handler } of channels) {
-        outcomes.push(await callHandler(channel, handler, args));
+      // The sweep drives every error path on purpose, so handlers log a WARN
+      // (and sometimes an ERROR) per channel per input. Let the tripwire keep
+      // recording those (so afterEach still asserts on them) but drop the
+      // live print: the unfiltered flood filled the CI log and stalled the
+      // release runner on v1.0.0-beta.11.
+      const restoreConsole = silenceConsoleOutput();
+      try {
+        for (const { channel, handler } of channels) {
+          outcomes.push(await callHandler(channel, handler, args));
+        }
+      } finally {
+        restoreConsole();
       }
 
       expect(outcomes.length, 'the sweep must actually call every channel').toBe(channels.length);
@@ -599,8 +609,13 @@ describe('IPC handler abuse (committed unit-tier sweep)', () => {
     // `JSON.stringify` call sites, then prove the handlers still work.
     expectAppLog('warn', /\[WARN\] \[[^\]]*\]/);
     const args = [buildInput('cyclic')];
-    for (const { channel, handler } of channels) {
-      await callHandler(channel, handler, args);
+    const restoreConsole = silenceConsoleOutput();
+    try {
+      for (const { channel, handler } of channels) {
+        await callHandler(channel, handler, args);
+      }
+    } finally {
+      restoreConsole();
     }
 
     const queueList = channels.find((c) => c.channel === IPC.QUEUE_LIST);
