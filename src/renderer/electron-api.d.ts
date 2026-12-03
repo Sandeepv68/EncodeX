@@ -867,6 +867,7 @@ export interface ElectronAPI {
    * @returns {() => void} An unsubscribe function that removes the listener.
    */
   onAuditEntry(cb: (entry: AuditEntry) => void): () => void;
+  isStoreManagedBuild(): boolean;
   checkForUpdates(): Promise<void>;
   downloadUpdate(): Promise<void>;
   installUpdate(installerPath: string): Promise<void>;

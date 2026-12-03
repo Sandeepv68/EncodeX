@@ -939,7 +939,8 @@
     "background": "متابعة في الخلفية",
     "installOnRestart": "تثبيت عند إعادة التشغيل التالية",
     "installScheduled": "سيتم تثبيت التحديث v{{version}} عند إعادة تشغيل التطبيق التالية.",
-    "cancelRestartInstall": "إلغاء"
+    "cancelRestartInstall": "إلغاء",
+    "storeManaged": "يتم توفير التحديثات عبر Microsoft Store."
   },
   "filters": {
     "presets": {

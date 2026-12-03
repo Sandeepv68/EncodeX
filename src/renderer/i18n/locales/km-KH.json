@@ -939,7 +939,8 @@
     "background": "បន្តក្នុងផ្ទៃខាងក្រោយ",
     "installOnRestart": "ដំឡើងនៅពេលចាប់ផ្ដើមឡើងវិញបន្ទាប់",
     "installScheduled": "ការអាប់ដេត v{{version}} នឹងដំឡើងនៅពេលចាប់ផ្ដើមកម្មវិធីឡើងវិញបន្ទាប់។",
-    "cancelRestartInstall": "បោះបង់"
+    "cancelRestartInstall": "បោះបង់",
+    "storeManaged": "ការធ្វើបច្ចុប្បន្នភាពត្រូវបានផ្តល់ជូនតាមរយៈ Microsoft Store។"
   },
   "filters": {
     "presets": {

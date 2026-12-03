@@ -186,3 +186,35 @@ describe('updateStore', () => {
     expect(useUpdateStore.getState().errorMessage).toBe('network error');
   });
 });
+
+describe('updateStore in Microsoft Store builds', () => {
+  it('does not invoke update IPC or start update actions', async () => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(true);
+    vi.clearAllMocks();
+    vi.resetModules();
+
+    const { useUpdateStore: store } = await import('../updateStore');
+    expect(getPendingInstallMock).not.toHaveBeenCalled();
+
+    store.getState().checkForUpdates();
+    store.getState().downloadUpdate();
+    store.getState().cancelDownload();
+    store.getState().installUpdate();
+    store.getState().installOnRestart();
+    store.getState().cancelRestartInstall();
+    store.getState().openReleaseNotes('https://example.com');
+    store.getState().openDialog();
+
+    expect(checkForUpdatesMock).not.toHaveBeenCalled();
+    expect(downloadUpdateMock).not.toHaveBeenCalled();
+    expect(cancelDownloadMock).not.toHaveBeenCalled();
+    expect(installUpdateMock).not.toHaveBeenCalled();
+    expect(scheduleInstallOnRestartMock).not.toHaveBeenCalled();
+    expect(cancelRestartInstallMock).not.toHaveBeenCalled();
+    expect(openReleaseNotesMock).not.toHaveBeenCalled();
+    expect(store.getState()).toMatchObject({ status: 'idle', dialogOpen: false });
+
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(false);
+    vi.resetModules();
+  });
+});

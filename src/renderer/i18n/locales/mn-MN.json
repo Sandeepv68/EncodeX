@@ -939,7 +939,8 @@
     "background": "Дэлгэцийн ард үргэлжлүүлэх",
     "installOnRestart": "Дараагийн дахин эхлүүлэхэд суулгах",
     "installScheduled": "Шинэчлэлт v{{version}} аппыг дараагийн дахин эхлүүлэхэд суулгагдана.",
-    "cancelRestartInstall": "Цуцлах"
+    "cancelRestartInstall": "Цуцлах",
+    "storeManaged": "Шинэчлэлтүүдийг Microsoft Store-оос хүргэдэг."
   },
   "filters": {
     "presets": {

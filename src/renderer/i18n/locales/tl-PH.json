@@ -939,7 +939,8 @@
     "background": "Magpatuloy sa background",
     "installOnRestart": "I-install sa susunod na pag-restart",
     "installScheduled": "I-install ang update na v{{version}} sa susunod na pag-restart ng app.",
-    "cancelRestartInstall": "Kanselahin"
+    "cancelRestartInstall": "Kanselahin",
+    "storeManaged": "Ang mga update ay ibinibigay ng Microsoft Store."
   },
   "filters": {
     "presets": {

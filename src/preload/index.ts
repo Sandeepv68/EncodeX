@@ -307,6 +307,7 @@ const EVENT_COALESCE_INTERVALS = {
  */
 
 const api = {
+  isStoreManagedBuild: () => process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true,
   /**
    * Resolves the absolute file system path for a File object picked in the renderer.
    * Uses the Electron WebUtils API (the successor to the removed `File.path` property)

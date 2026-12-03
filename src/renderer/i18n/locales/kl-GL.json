@@ -939,7 +939,8 @@
     "background": "Uummatigut ingerlalluarit",
     "installOnRestart": "Isikkiveqarfissamut tullermut instal",
     "installScheduled": "Uppdateriaq v{{version}} aappersaallu aallartikkatigu installeriqineqassaaq.",
-    "cancelRestartInstall": "Ajuffissit"
+    "cancelRestartInstall": "Ajuffissit",
+    "storeManaged": "Nutaaqqisaanerit Microsoft Store-mi tunniunneqarput."
   },
   "filters": {
     "presets": {

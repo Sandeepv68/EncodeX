@@ -939,7 +939,8 @@
     "background": "Haere tonu i muri",
     "installOnRestart": "Whakauru i te tīmatanga anō e whai ake nei",
     "installScheduled": "Ka whakaurua te whakahoutanga v{{version}} i te tīmatanga anō o te taupānga i muri.",
-    "cancelRestartInstall": "Whakakorehia"
+    "cancelRestartInstall": "Whakakorehia",
+    "storeManaged": "Ka tukuna ngā whakahōutanga mā Microsoft Store."
   },
   "filters": {
     "presets": {

@@ -939,7 +939,8 @@
     "background": "Im Hintergrund fortfahren",
     "installOnRestart": "Beim nächsten Neustart installieren",
     "installScheduled": "Update v{{version}} wird beim nächsten App-Neustart installiert.",
-    "cancelRestartInstall": "Abbrechen"
+    "cancelRestartInstall": "Abbrechen",
+    "storeManaged": "Updates werden über den Microsoft Store bereitgestellt."
   },
   "filters": {
     "presets": {

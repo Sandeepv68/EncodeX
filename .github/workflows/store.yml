@@ -1,0 +1,103 @@
+name: Microsoft Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Release tag, for example refs/tags/v1.0.0-beta.11
+        required: true
+        type: string
+      build_number:
+        description: Monotonic fourth field of the Store package version
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 22
+
+jobs:
+  validate:
+    name: Validate release tag and Store version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Validate exact release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(git describe --tags --exact-match HEAD)
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$expected" ]; then
+            echo "::error::Expected exact tag $expected, got $tag"
+            exit 1
+          fi
+          echo "Store source: $tag ($(git rev-parse HEAD))"
+      - name: Validate build number
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: node -e "if (!/^[1-9]\\d*$/.test(process.env.BUILD_NUMBER || '')) throw new Error('BUILD_NUMBER must be a positive integer')"
+
+  package:
+    name: Build AppX - ${{ matrix.arch }}
+    needs: [validate]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            script: dist:store
+          - arch: arm64
+            script: dist:store:arm64
+    env:
+      BUILD_NUMBER: ${{ inputs.build_number }}
+      APTABASE_APP_KEY: ${{ secrets.APTABASE_APP_KEY }}
+      APTABASE_HOST: ${{ secrets.APTABASE_HOST }}
+      APTABASE_ENVIRONMENT: ${{ secrets.APTABASE_ENVIRONMENT }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SENTRY_ENVIRONMENT: ${{ secrets.SENTRY_ENVIRONMENT }}
+      POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
+      POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+      POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}
+      POSTHOG_HOST: ${{ secrets.POSTHOG_HOST }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Clean package output
+        shell: bash
+        run: rm -rf dist release staging
+      - name: Fetch media binaries for Windows ${{ matrix.arch }}
+        run: node scripts/fetch-media-binaries.mjs --platform=windows --arch=${{ matrix.arch }}
+      - name: Build ${{ matrix.arch }} AppX
+        run: npm run ${{ matrix.script }}
+      - name: Smoke test compiled MCP server
+        run: npm run mcp:smoke
+      - name: Verify one AppX artifact
+        shell: pwsh
+        run: |
+          $packages = @(Get-ChildItem -LiteralPath release -Filter *.appx -File)
+          if ($packages.Count -ne 1) { throw "Expected exactly one AppX artifact, found $($packages.Count)" }
+          Write-Output "Built $($packages[0].Name) ($($packages[0].Length) bytes)"
+      - name: Upload AppX
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: store-windows-${{ matrix.arch }}-${{ inputs.build_number }}
+          path: release/*.appx
+          if-no-files-found: error

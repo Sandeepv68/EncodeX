@@ -939,7 +939,8 @@
     "background": "पृष्ठभूमिमा जारी राख्नुहोस्",
     "installOnRestart": "अर्को पुनःसुरु हुँदा स्थापना गर्नुहोस्",
     "installScheduled": "अपडेट v{{version}} अर्को एप पुनःसुरु हुँदा स्थापना हुनेछ।",
-    "cancelRestartInstall": "रद्द गर्नुहोस्"
+    "cancelRestartInstall": "रद्द गर्नुहोस्",
+    "storeManaged": "अपडेटहरू Microsoft Store मार्फत उपलब्ध गराइन्छन्।"
   },
   "filters": {
     "presets": {

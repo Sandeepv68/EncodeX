@@ -939,7 +939,8 @@
     "background": "පසුබිමේ ඉදිරියට යන්න",
     "installOnRestart": "ඊළඟ නැවත ආරම්භයේදී ස්ථාපනය කරන්න",
     "installScheduled": "යාවත්කාලීනය v{{version}} ඊළඟ යෙදුම නැවත ආරම්භයේදී ස්ථාපනය වේ.",
-    "cancelRestartInstall": "අවලංගු කරන්න"
+    "cancelRestartInstall": "අවලංගු කරන්න",
+    "storeManaged": "යාවත්කාලීන කිරීම් Microsoft Store මඟින් ලබා දෙනු ලැබේ."
   },
   "filters": {
     "presets": {

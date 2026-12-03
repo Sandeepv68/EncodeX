@@ -939,7 +939,8 @@
     "background": "Gaan voort in die agtergrond",
     "installOnRestart": "Installeer met volgende herbegin",
     "installScheduled": "Opdatering v{{version}} sal met die volgende herbegin van die toepassing installeer.",
-    "cancelRestartInstall": "Kanselleer"
+    "cancelRestartInstall": "Kanselleer",
+    "storeManaged": "Opdaterings word deur Microsoft Store gelewer."
   },
   "filters": {
     "presets": {

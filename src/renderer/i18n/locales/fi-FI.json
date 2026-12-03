@@ -939,7 +939,8 @@
     "background": "Jatka taustalla",
     "installOnRestart": "Asenna seuraavalla uudelleenkäynnistyksellä",
     "installScheduled": "Päivitys v{{version}} asennetaan sovelluksen seuraavalla uudelleenkäynnistyksellä.",
-    "cancelRestartInstall": "Peruuta"
+    "cancelRestartInstall": "Peruuta",
+    "storeManaged": "Päivitykset toimitetaan Microsoft Storen kautta."
   },
   "filters": {
     "presets": {

@@ -939,7 +939,8 @@
     "background": "Fortsæt i baggrunden",
     "installOnRestart": "Installer ved næste genstart",
     "installScheduled": "Opdatering v{{version}} installeres ved næste app-genstart.",
-    "cancelRestartInstall": "Annuller"
+    "cancelRestartInstall": "Annuller",
+    "storeManaged": "Opdateringer leveres af Microsoft Store."
   },
   "filters": {
     "presets": {

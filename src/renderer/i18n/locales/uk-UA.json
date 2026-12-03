@@ -939,7 +939,8 @@
     "background": "Продовжити у фоновому режимі",
     "installOnRestart": "Встановити під час наступного перезапуску",
     "installScheduled": "Оновлення v{{version}} буде встановлено під час наступного перезапуску застосунку.",
-    "cancelRestartInstall": "Скасувати"
+    "cancelRestartInstall": "Скасувати",
+    "storeManaged": "Оновлення постачаються через Microsoft Store."
   },
   "filters": {
     "presets": {

@@ -939,7 +939,8 @@
     "background": "Tiếp tục chạy nền",
     "installOnRestart": "Cài đặt khi khởi động lại",
     "installScheduled": "Bản cập nhật v{{version}} sẽ được cài đặt khi ứng dụng khởi động lại.",
-    "cancelRestartInstall": "Hủy"
+    "cancelRestartInstall": "Hủy",
+    "storeManaged": "Các bản cập nhật được cung cấp qua Microsoft Store."
   },
   "filters": {
     "presets": {

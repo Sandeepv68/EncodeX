@@ -257,6 +257,8 @@ if (process.env.ENCODEX_TERMS_GATE !== 'show' && process.env.ENCODEX_TEST_MODE =
 }
 
 const api = {
+  isStoreManagedBuild: () => false,
+
   // --- File system & dialogs ------------------------------------------------
   getPathForFile: () => state.getPathForFileResult,
   selectFile: () => Promise.resolve(state.selectFileResult),

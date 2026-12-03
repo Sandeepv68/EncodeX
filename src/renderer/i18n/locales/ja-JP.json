@@ -939,7 +939,8 @@
     "background": "バックグラウンドで続行",
     "installOnRestart": "次回の再起動時にインストール",
     "installScheduled": "更新 v{{version}} は次回アプリを再起動したときにインストールされます。",
-    "cancelRestartInstall": "キャンセル"
+    "cancelRestartInstall": "キャンセル",
+    "storeManaged": "更新プログラムは Microsoft Store から提供されます。"
   },
   "filters": {
     "presets": {

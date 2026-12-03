@@ -939,7 +939,8 @@
     "background": "Continue in background",
     "installOnRestart": "Install on Next Restart",
     "installScheduled": "Update v{{version}} will install on the next app restart.",
-    "cancelRestartInstall": "Cancel"
+    "cancelRestartInstall": "Cancel",
+    "storeManaged": "Updates are delivered by Microsoft Store."
   },
   "filters": {
     "presets": {

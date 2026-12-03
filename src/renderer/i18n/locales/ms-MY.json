@@ -939,7 +939,8 @@
     "background": "Teruskan di latar belakang",
     "installOnRestart": "Pasang pada but semula seterusnya",
     "installScheduled": "Kemas kini v{{version}} akan dipasang pada but semula aplikasi seterusnya.",
-    "cancelRestartInstall": "Batal"
+    "cancelRestartInstall": "Batal",
+    "storeManaged": "Kemas kini dihantar melalui Microsoft Store."
   },
   "filters": {
     "presets": {

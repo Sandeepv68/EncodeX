@@ -353,6 +353,8 @@ function respond(name, channel, args) {
 
 const api = {};
 
+api.isStoreManagedBuild = () => false;
+
 /** @type {Record<string, Function>} */
 for (const [name, entry] of Object.entries(API_TABLE)) {
   api[name] = (...args) => {

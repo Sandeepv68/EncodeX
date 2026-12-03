@@ -18,15 +18,12 @@
 
 import './mcp-stdio-bootstrap';
 
-/**
- * Load the repo-root `.env` before anything reads `process.env` (monitoring
- * bootstrap runs at module load). Real environment variables always win over
- * file values; a missing file is not an error.
- */
-import { config as loadDotenv } from 'dotenv';
-loadDotenv({ quiet: true });
-
 import { app, BrowserWindow, Menu, session, shell } from 'electron';
+import { config as loadDotenv } from 'dotenv';
+
+if (!app.isPackaged) loadDotenv({ quiet: true });
+
+const isStoreManagedBuild = process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true;
 import { randomUUID } from 'crypto';
 import * as path from 'path';
 import * as fs from 'fs';
@@ -289,7 +286,7 @@ function isCliMode(): boolean {
 
 if (process.platform === 'win32') {
   try {
-    app.setAppUserModelId('com.encodex.app');
+    if (!isStoreManagedBuild) app.setAppUserModelId('com.encodex.app');
   } catch {
     /* ignore */
   }
@@ -304,7 +301,7 @@ if (process.argv.includes('--mcp')) {
   log.info('Starting in MCP server mode');
   if (process.platform === 'win32') {
     try {
-      app.setAppUserModelId('com.encodex.app');
+      if (!isStoreManagedBuild) app.setAppUserModelId('com.encodex.app');
     } catch {
       /* ignore */
     }
@@ -420,7 +417,7 @@ if (process.argv.includes('--mcp')) {
       appVersion: app.getVersion(),
       transcoderFactory: createTranscoder,
       getPreviewFrame: getVideoPreview,
-      checkForUpdate: () => checkForUpdate(),
+      checkForUpdate: () => (isStoreManagedBuild ? Promise.resolve(null) : checkForUpdate()),
     });
     return server;
   }
@@ -641,10 +638,16 @@ if (process.argv.includes('--mcp')) {
         arch: process.arch,
       }),
     );
-    void autoInstallPendingUpdate().then(() => {
+    if (isStoreManagedBuild) {
+      // Store‑build: updates are delivered by Microsoft Store only.
       createSplashWindow();
       createWindow();
-    });
+    } else {
+      void autoInstallPendingUpdate().then(() => {
+        createSplashWindow();
+        createWindow();
+      });
+    }
     // The console is global, so it is patched once for the whole process: the
     // main window and a detached Logs window are both subscribers of the hub,
     // and a second patch would publish every message twice.

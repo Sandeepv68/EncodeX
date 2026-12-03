@@ -9,6 +9,7 @@ vi.mock('@fortawesome/react-fontawesome', () => ({
 
 describe('UpdateDialog', () => {
   beforeEach(() => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(false);
     useUpdateStore.setState({
       status: 'idle',
       info: null,
@@ -26,6 +27,19 @@ describe('UpdateDialog', () => {
     useUpdateStore.setState({ dialogOpen: false });
     render(<UpdateDialog />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('shows the Store notice and hides update actions for Store builds', () => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(true);
+    useUpdateStore.setState({
+      status: 'available',
+      dialogOpen: true,
+      info: { version: '2.0.0', releaseNotes: '', releaseUrl: '', asset: { name: 'app.exe', url: '', size: 100 } },
+    });
+    render(<UpdateDialog />);
+    expect(screen.getByText('update.storeManaged')).toBeInTheDocument();
+    expect(screen.queryByText('update.download')).not.toBeInTheDocument();
+    expect(screen.queryByText('update.later')).not.toBeInTheDocument();
   });
 
   it('renders with checking status', () => {

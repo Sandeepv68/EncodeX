@@ -939,7 +939,8 @@
     "background": "Lanjutkan di latar belakang",
     "installOnRestart": "Pasang saat restart berikutnya",
     "installScheduled": "Pembaruan v{{version}} akan dipasang saat aplikasi restart berikutnya.",
-    "cancelRestartInstall": "Batal"
+    "cancelRestartInstall": "Batal",
+    "storeManaged": "Pembaruan disediakan melalui Microsoft Store."
   },
   "filters": {
     "presets": {

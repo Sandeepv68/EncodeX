@@ -939,7 +939,8 @@
     "background": "Doorgaan op de achtergrond",
     "installOnRestart": "Installeren bij volgende herstart",
     "installScheduled": "Update v{{version}} wordt geïnstalleerd bij de volgende app-herstart.",
-    "cancelRestartInstall": "Annuleren"
+    "cancelRestartInstall": "Annuleren",
+    "storeManaged": "Updates worden geleverd via Microsoft Store."
   },
   "filters": {
     "presets": {

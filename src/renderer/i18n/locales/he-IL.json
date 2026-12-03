@@ -939,7 +939,8 @@
     "background": "המשך ברקע",
     "installOnRestart": "התקן באתחול הבא",
     "installScheduled": "העדכון v{{version}} יותקן באתחול הבא של האפליקציה.",
-    "cancelRestartInstall": "ביטול"
+    "cancelRestartInstall": "ביטול",
+    "storeManaged": "העדכונים מסופקים דרך Microsoft Store."
   },
   "filters": {
     "presets": {

@@ -1533,6 +1533,7 @@
   },
   "update": {
     "title": "Update",
+    "storeManaged": "Updates are delivered by Microsoft Store.",
     "checking": "Checking for updates...",
     "upToDate": "You're up to date!",
     "newVersionAvailable": "A new version is available:",

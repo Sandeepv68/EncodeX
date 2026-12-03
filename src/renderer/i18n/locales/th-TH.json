@@ -939,7 +939,8 @@
     "background": "ดำเนินการต่อในพื้นหลัง",
     "installOnRestart": "ติดตั้งเมื่อรีสตาร์ทครั้งถัดไป",
     "installScheduled": "อัปเดต v{{version}} จะติดตั้งเมื่อรีสตาร์ทแอปครั้งถัดไป",
-    "cancelRestartInstall": "ยกเลิก"
+    "cancelRestartInstall": "ยกเลิก",
+    "storeManaged": "อัปเดตได้รับการจัดจำหน่ายผ่าน Microsoft Store."
   },
   "filters": {
     "presets": {

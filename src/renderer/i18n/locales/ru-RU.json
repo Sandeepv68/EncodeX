@@ -939,7 +939,8 @@
     "background": "Продолжить в фоне",
     "installOnRestart": "Установить при следующем перезапуске",
     "installScheduled": "Обновление v{{version}} будет установлено при следующем перезапуске приложения.",
-    "cancelRestartInstall": "Отмена"
+    "cancelRestartInstall": "Отмена",
+    "storeManaged": "Обновления предоставляются через Microsoft Store."
   },
   "filters": {
     "presets": {

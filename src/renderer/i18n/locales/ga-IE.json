@@ -939,7 +939,8 @@
     "background": "Lean ar aghaidh sa chúlra",
     "installOnRestart": "Suiteáil ar an gcéad atosú eile",
     "installScheduled": "Suiteálfar nuashonrú v{{version}} ar an gcéad atosú eile den aip.",
-    "cancelRestartInstall": "Cealaigh"
+    "cancelRestartInstall": "Cealaigh",
+    "storeManaged": "Seachadtar nuashonruithe trí Microsoft Store."
   },
   "filters": {
     "presets": {

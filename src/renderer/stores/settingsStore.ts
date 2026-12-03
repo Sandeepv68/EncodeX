@@ -193,6 +193,7 @@ function persistAlwaysOnTop(flag: boolean): void {
  * @returns {boolean} True when the app should launch at OS startup.
  */
 function readStoredLaunchAtLogin(): boolean {
+  if (typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true) return false;
   return (
     loadString(LAUNCH_AT_LOGIN_STORAGE_KEY, 'false', (err) => log.warn(LOG_FAILED_TO_READ_STORED_LAUNCH_AT_LOGIN_SETTING, err)) === 'true'
   );
@@ -205,6 +206,7 @@ function readStoredLaunchAtLogin(): boolean {
  * @returns {void}
  */
 function persistLaunchAtLogin(enabled: boolean): void {
+  if (typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true) return;
   saveString(LAUNCH_AT_LOGIN_STORAGE_KEY, String(enabled), (err) => log.warn(LOG_FAILED_TO_PERSIST_LAUNCH_AT_LOGIN_SETTING, err));
 }
 

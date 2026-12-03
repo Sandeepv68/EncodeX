@@ -939,7 +939,8 @@
     "background": "बैकग्राउंड में जारी रखें",
     "installOnRestart": "अगले रीस्टार्ट पर इंस्टॉल करें",
     "installScheduled": "अपडेट v{{version}} अगले ऐप रीस्टार्ट पर इंस्टॉल होगा।",
-    "cancelRestartInstall": "रद्द करें"
+    "cancelRestartInstall": "रद्द करें",
+    "storeManaged": "अपडेट Microsoft Store के माध्यम से प्रदान किए जाते हैं।"
   },
   "filters": {
     "presets": {

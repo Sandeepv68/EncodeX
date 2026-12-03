@@ -939,7 +939,8 @@
     "background": "Fortsätt i bakgrunden",
     "installOnRestart": "Installera vid nästa omstart",
     "installScheduled": "Uppdatering v{{version}} installeras nästa gång appen startas om.",
-    "cancelRestartInstall": "Avbryt"
+    "cancelRestartInstall": "Avbryt",
+    "storeManaged": "Uppdateringar levereras via Microsoft Store."
   },
   "filters": {
     "presets": {

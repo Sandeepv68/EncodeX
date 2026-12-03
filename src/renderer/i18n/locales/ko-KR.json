@@ -939,7 +939,8 @@
     "background": "백그라운드에서 계속",
     "installOnRestart": "다음 재시작 시 설치",
     "installScheduled": "업데이트 v{{version}}은(는) 다음 앱 재시작 시 설치됩니다.",
-    "cancelRestartInstall": "취소"
+    "cancelRestartInstall": "취소",
+    "storeManaged": "업데이트는 Microsoft Store를 통해 제공됩니다."
   },
   "filters": {
     "presets": {

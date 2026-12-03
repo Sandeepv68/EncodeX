@@ -34,6 +34,8 @@ import {
 
 const log = new Logger('main/ipc/updater');
 
+const isStoreManagedBuild = process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true;
+
 /** Cached update info from the last successful check, used to avoid re-checking before download. @type {UpdateInfo | null} */
 let cachedUpdateInfo: UpdateInfo | null = null;
 
@@ -51,6 +53,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * UPDATE_AVAILABLE (with update info) or UPDATE_NOT_AVAILABLE to the renderer.
    */
   ipcMain.handle(IPC.CHECK_FOR_UPDATES, async () => {
+    if (isStoreManagedBuild) return;
     log.info(LOG_IPC_CHECK_FOR_UPDATES);
     try {
       const info = await checkForUpdate();
@@ -79,6 +82,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * completion with the installer file path.
    */
   ipcMain.handle(IPC.DOWNLOAD_UPDATE, async () => {
+    if (isStoreManagedBuild) return;
     log.info(LOG_IPC_DOWNLOAD_UPDATE);
     const info = cachedUpdateInfo;
     if (!info) {
@@ -109,6 +113,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * @param {string} installerPath - Absolute path to the downloaded installer.
    */
   ipcMain.handle(IPC.INSTALL_UPDATE, async (_event, installerPath: string) => {
+    if (isStoreManagedBuild) return;
     log.info(LOG_IPC_INSTALL_UPDATE, installerPath);
     try {
       await installUpdate(installerPath);
@@ -125,6 +130,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * Aborts an in-progress download.
    */
   ipcMain.handle(IPC.CANCEL_DOWNLOAD, async () => {
+    if (isStoreManagedBuild) return;
     log.info(LOG_IPC_CANCEL_DOWNLOAD);
     cancelDownload();
   });
@@ -136,6 +142,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * @param {string} url - The release page URL.
    */
   ipcMain.handle(IPC.OPEN_RELEASE_NOTES, async (_event, url: string) => {
+    if (isStoreManagedBuild) return;
     try {
       await openReleaseNotes(url);
     } catch (err) {
@@ -152,6 +159,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * @param {string} version - Update version the installer targets.
    */
   ipcMain.handle(IPC.SCHEDULE_RESTART_INSTALL, (_event, installerPath: string, version: string) => {
+    if (isStoreManagedBuild) return;
     log.info(LOG_IPC_SCHEDULE_RESTART_INSTALL, installerPath, version);
     scheduleInstallOnRestart(installerPath, version);
   });
@@ -162,6 +170,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * the next restart.
    */
   ipcMain.handle(IPC.CANCEL_RESTART_INSTALL, () => {
+    if (isStoreManagedBuild) return;
     log.info(LOG_IPC_CANCEL_RESTART_INSTALL);
     cancelRestartInstall();
   });
@@ -172,6 +181,7 @@ export function registerUpdaterHandlers(win: BrowserWindow): void {
    * Used by the renderer to hydrate the footer after a restart.
    */
   ipcMain.handle(IPC.GET_PENDING_INSTALL, (): PendingInstall | null => {
+    if (isStoreManagedBuild) return null;
     log.info(LOG_IPC_GET_PENDING_INSTALL);
     return readPendingInstall();
   });

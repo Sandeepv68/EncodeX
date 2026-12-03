@@ -939,7 +939,8 @@
     "background": "Continuar em segundo plano",
     "installOnRestart": "Instalar na próxima reinicialização",
     "installScheduled": "A atualização v{{version}} será instalada na próxima reinicialização do aplicativo.",
-    "cancelRestartInstall": "Cancelar"
+    "cancelRestartInstall": "Cancelar",
+    "storeManaged": "As atualizações são fornecidas pela Microsoft Store."
   },
   "filters": {
     "presets": {

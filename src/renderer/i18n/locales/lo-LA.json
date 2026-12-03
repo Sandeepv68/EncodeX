@@ -939,7 +939,8 @@
     "background": "ສືບຕໍ່ໃນພື້ນຫຼັງ",
     "installOnRestart": "ຕິດຕັ້ງໃນການ restart ຄັ້ງຕໍ່ໄປ",
     "installScheduled": "ອັບເດດ v{{version}} ຈະຖືກຕິດຕັ້ງໃນການ restart ແອັບຄັ້ງຕໍ່ໄປ.",
-    "cancelRestartInstall": "ຍົກເລີກ"
+    "cancelRestartInstall": "ຍົກເລີກ",
+    "storeManaged": "ອັບເດດຕ່າງໆ ຈະຖືກຈັດສົ່ງຜ່ານ Microsoft Store."
   },
   "filters": {
     "presets": {

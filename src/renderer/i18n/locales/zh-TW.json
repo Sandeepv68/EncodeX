@@ -939,7 +939,8 @@
     "background": "在背景中繼續",
     "installOnRestart": "在下次重新啟動時安裝",
     "installScheduled": "更新 v{{version}} 將在應用程式下次重新啟動時安裝。",
-    "cancelRestartInstall": "取消"
+    "cancelRestartInstall": "取消",
+    "storeManaged": "更新由 Microsoft Store 提供。"
   },
   "filters": {
     "presets": {

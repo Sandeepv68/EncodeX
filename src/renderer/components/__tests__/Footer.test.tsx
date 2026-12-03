@@ -17,6 +17,7 @@ vi.mock('../../stores/toastStore', async (importOriginal) => {
 
 describe('Footer', () => {
   beforeEach(() => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(false);
     useUpdateStore.setState({
       status: 'idle',
       info: null,
@@ -249,5 +250,17 @@ describe('Footer', () => {
       undefined,
     );
     addToastSpy.mockRestore();
+  });
+
+  it('shows only the Store-managed updates notice for Store builds', () => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(true);
+    useUpdateStore.setState({
+      status: 'available',
+      info: { version: '2.0.0', releaseNotes: '', releaseUrl: '', asset: { name: 'app.exe', url: '', size: 0 } },
+    });
+    render(<Footer />);
+    expect(screen.getByTestId('footer-store-managed')).toHaveTextContent('update.storeManaged');
+    expect(screen.queryByText('footer.updateAvailable')).not.toBeInTheDocument();
+    expect(useToastStore.getState().toasts).toHaveLength(0);
   });
 });
