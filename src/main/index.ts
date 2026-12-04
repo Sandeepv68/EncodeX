@@ -417,7 +417,7 @@ if (process.argv.includes('--mcp')) {
       appVersion: app.getVersion(),
       transcoderFactory: createTranscoder,
       getPreviewFrame: getVideoPreview,
-      checkForUpdate: () => (isStoreManagedBuild ? Promise.resolve(null) : checkForUpdate()),
+      checkForUpdate,
     });
     return server;
   }
@@ -638,16 +638,10 @@ if (process.argv.includes('--mcp')) {
         arch: process.arch,
       }),
     );
-    if (isStoreManagedBuild) {
-      // Store‑build: updates are delivered by Microsoft Store only.
+    void autoInstallPendingUpdate().then(() => {
       createSplashWindow();
       createWindow();
-    } else {
-      void autoInstallPendingUpdate().then(() => {
-        createSplashWindow();
-        createWindow();
-      });
-    }
+    });
     // The console is global, so it is patched once for the whole process: the
     // main window and a detached Logs window are both subscribers of the hub,
     // and a second patch would publish every message twice.
