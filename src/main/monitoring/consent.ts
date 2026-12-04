@@ -27,6 +27,8 @@ const log = new Logger('main/monitoring/consent');
  */
 export const MONITORING_CONSENT_FILENAME = 'monitoring-consent.json';
 
+const isStoreManagedBuild = process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true;
+
 /**
  * Resolves the absolute path of the consent file.
  * @param {string} userDataDir - Electron `app.getPath('userData')` value.
@@ -34,6 +36,14 @@ export const MONITORING_CONSENT_FILENAME = 'monitoring-consent.json';
  */
 function consentFilePath(userDataDir: string): string {
   return path.join(userDataDir, MONITORING_CONSENT_FILENAME);
+}
+
+export function hasMonitoringConsentAnswer(userDataDir: string): boolean {
+  try {
+    return fs.existsSync(consentFilePath(userDataDir));
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -46,13 +56,13 @@ function consentFilePath(userDataDir: string): string {
 export function readMonitoringConsent(userDataDir: string): boolean {
   try {
     const filePath = consentFilePath(userDataDir);
-    if (!fs.existsSync(filePath)) return true;
+    if (!fs.existsSync(filePath)) return !isStoreManagedBuild;
     const raw = fs.readFileSync(filePath, 'utf-8');
     const parsed = JSON.parse(raw) as Partial<MonitoringConsentFile>;
     return parsed.enabled !== false;
   } catch (err) {
     log.warn(LOG_FAILED_TO_READ_STORED_MONITORING_CONSENT, err);
-    return true;
+    return !isStoreManagedBuild;
   }
 }
 

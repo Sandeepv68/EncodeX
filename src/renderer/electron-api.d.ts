@@ -564,7 +564,7 @@ export interface ElectronAPI {
    * @returns {Promise<{ enabled: boolean; backend: string }>} Consent flag and
    *   active backend adapter name in main ('sentry' | 'noop').
    */
-  monitoringGetState(): Promise<{ enabled: boolean; backend: string }>;
+  monitoringGetState(): Promise<{ enabled: boolean; backend: string; consentAnswered?: boolean }>;
   /**
    * Updates the error-monitoring consent (Settings toggle). Persists the new
    * state in the main process and live-toggles the backend over
@@ -572,14 +572,19 @@ export interface ElectronAPI {
    * @param {boolean} enabled - true to enable error reporting, false to disable.
    * @returns {Promise<{ enabled: boolean; backend: string }>}> The resulting state.
    */
-  monitoringSetEnabled(enabled: boolean): Promise<{ enabled: boolean; backend: string }>;
+  monitoringSetEnabled(enabled: boolean): Promise<{ enabled: boolean; backend: string; consentAnswered?: boolean }>;
   /**
    * Queries the current usage-analytics state from the main process over
    * `IPC.ANALYTICS_GET_STATE` ('analytics-get-state').
    * @returns {Promise<{ enabled: boolean; backend: string }>} Consent flag and
    *   active backend adapter name in main ('posthog' | 'aptabase' | 'noop').
    */
-  analyticsGetState(): Promise<{ enabled: boolean; backend: string; featureFlags?: Record<string, boolean | string | number> }>;
+  analyticsGetState(): Promise<{
+    enabled: boolean;
+    backend: string;
+    featureFlags?: Record<string, boolean | string | number>;
+    consentAnswered?: boolean;
+  }>;
   /**
    * Updates the usage-analytics consent (Settings toggle). Persists the new
    * state in the main process and live-toggles the backend over
@@ -591,6 +596,7 @@ export interface ElectronAPI {
     enabled: boolean;
     backend: string;
     featureFlags?: Record<string, boolean | string | number>;
+    consentAnswered?: boolean;
   }>;
   /**
    * Relays one renderer analytics event to the active main-process backend over

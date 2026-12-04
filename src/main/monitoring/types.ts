@@ -11,6 +11,8 @@ export interface MonitoringState {
   /** Active backend adapter name in main ('sentry' | 'noop'), so the
    *  renderer initializes its matching counterpart or stays idle. */
   backend: string;
+  /** Whether the user has explicitly answered telemetry consent. */
+  consentAnswered?: boolean;
 }
 
 /**

@@ -21,7 +21,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { Logger } from '../../shared/logger';
 import { LOG_FAILED_TO_PERSIST_ANALYTICS_CONSENT, LOG_FAILED_TO_READ_STORED_ANALYTICS_CONSENT } from '../../shared/log-constants';
-import { readMonitoringConsent } from '../monitoring/consent';
+import { readMonitoringConsent, hasMonitoringConsentAnswer } from '../monitoring/consent';
 import type { AnalyticsConsentFile } from './types';
 
 /** Per-module logger for consent handling. @const {Logger} */
@@ -33,6 +33,8 @@ const log = new Logger('main/analytics/consent');
  */
 export const ANALYTICS_CONSENT_FILENAME = 'analytics-consent.json';
 
+const isStoreManagedBuild = process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true;
+
 /**
  * Resolves the absolute path of the consent file.
  * @param {string} userDataDir - Electron `app.getPath('userData')` value.
@@ -40,6 +42,14 @@ export const ANALYTICS_CONSENT_FILENAME = 'analytics-consent.json';
  */
 function consentFilePath(userDataDir: string): string {
   return path.join(userDataDir, ANALYTICS_CONSENT_FILENAME);
+}
+
+export function hasAnalyticsConsentAnswer(userDataDir: string): boolean {
+  try {
+    return fs.existsSync(consentFilePath(userDataDir));
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -54,12 +64,16 @@ function consentFilePath(userDataDir: string): string {
 export function readAnalyticsConsent(userDataDir: string): boolean {
   try {
     const filePath = consentFilePath(userDataDir);
-    if (!fs.existsSync(filePath)) return readMonitoringConsent(userDataDir);
+    if (!fs.existsSync(filePath)) {
+      if (isStoreManagedBuild) return hasMonitoringConsentAnswer(userDataDir) ? readMonitoringConsent(userDataDir) : false;
+      return readMonitoringConsent(userDataDir);
+    }
     const raw = fs.readFileSync(filePath, 'utf-8');
     const parsed = JSON.parse(raw) as Partial<AnalyticsConsentFile>;
     return parsed.enabled !== false;
   } catch (err) {
     log.warn(LOG_FAILED_TO_READ_STORED_ANALYTICS_CONSENT, err);
+    if (isStoreManagedBuild) return hasMonitoringConsentAnswer(userDataDir) ? readMonitoringConsent(userDataDir) : false;
     return readMonitoringConsent(userDataDir);
   }
 }
