@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "Datos de uso y privacidad",
+    "description": "Ayuda a mejorar EncodeX enviando datos de uso anónimos e informes de errores. Se recopila: versión de la app, sistema operativo, eventos de uso e informes de errores. No se recopila: archivos multimedia, nombres de archivos ni rutas de archivos.",
+    "privacy": "Lee nuestra política de privacidad",
+    "accept": "Permitir",
+    "decline": "Rechazar"
   }
 }

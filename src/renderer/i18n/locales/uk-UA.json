@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "Дані використання та конфіденційність",
+    "description": "Допоможіть покращити EncodeX, надсилаючи анонімні дані про використання та звіти про помилки. Збирається: версія застосунку, ОС, події використання та звіти про помилки. Не збирається: медіафайли, назви файлів або шляхи до файлів.",
+    "privacy": "Прочитайте нашу політику конфіденційності",
+    "accept": "Дозволити",
+    "decline": "Відхилити"
   }
 }

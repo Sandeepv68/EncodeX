@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "利用データとプライバシー",
+    "description": "匿名の利用データとエラーレポートを送信して、EncodeX の改善にご協力ください。収集する情報：アプリのバージョン、OS、利用イベント、エラーレポート。収集しない情報：メディアファイル、ファイル名、ファイルパス。",
+    "privacy": "プライバシーポリシーを読む",
+    "accept": "許可する",
+    "decline": "許可しない"
   }
 }

@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "Atuinerit paasissutissaat aamma nammineq inuuneqarneq",
+    "description": "EncodeX pitsaanerulersinniarlugu ikiorsiigit, anonym notkunargögn aamma fejlrapportit nassiussillutit. Katersorneqartartut: app-ip versionia, OS, notkunaratvik aamma fejlrapportit. Katersorneqanngillat: mediafiler, filnavne imaluunniit filstier.",
+    "privacy": "Nammineq inuuneqarneq pillugu politikki okkara atuaruk",
+    "accept": "Akuersigit",
+    "decline": "Itigartigit"
   }
 }

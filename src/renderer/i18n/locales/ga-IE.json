@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "Sonraí úsáide agus príobháideacht",
+    "description": "Cabhraigh le EncodeX a fheabhsú trí shonraí úsáide anaithnide agus tuairiscí earráide a sheoladh. Bailithe: leagan aip, córas oibriúcháin, imeachtaí úsáide, agus tuairiscí earráide. Ní bhailítear: comhaid mheán, ainmneacha comhad, ná cosáin chomhad.",
+    "privacy": "Léigh ár mbeartas príobháideachais",
+    "accept": "Ceadaigh",
+    "decline": "Diúltaigh"
   }
 }

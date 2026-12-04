@@ -195,6 +195,7 @@
     "concurrently": "^10.0.4",
     "electron": "^43.4.0",
     "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-regexp": "^3.3.1",
@@ -218,7 +219,41 @@
   "overrides": {
     "@docsearch/react": "^3.9.0",
     "dompurify": "^3.5.1",
-    "tar": "^8.0.5"
+    "tar": "^8.0.5",
+    "qs": "^6.17.1",
+    "@sentry/bundler-plugins": {
+      "glob": {
+        ".": "^14.0.7",
+        "minimatch": "^11.0.10"
+      }
+    },
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.10"
+    },
+    "app-builder-lib": {
+      "minimatch": "^11.0.10",
+      "@electron/asar": {
+        "glob": {
+          "minimatch": "^3.1.2"
+        }
+      },
+      "ejs": {
+        "jake": {
+          "filelist": {
+            "minimatch": "^5.1.9"
+          }
+        }
+      }
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.10",
+      "dir-compare": {
+        "minimatch": "^3.1.2"
+      }
+    },
+    "vitepress": {
+      "vite": "^6.4.6"
+    }
   },
   "build": {
     "appId": "com.encodex.app",

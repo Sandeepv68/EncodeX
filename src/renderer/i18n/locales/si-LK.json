@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "භාවිත දත්ත සහ පෞද්ගලිකත්වය",
+    "description": "නිර්නාමික භාවිත දත්ත සහ දෝෂ වාර්තා යැවීමෙන් EncodeX වැඩිදියුණු කිරීමට උදව් කරන්න. එකතු කරනු ලබන්නේ: යෙදුම් අනුවාදය, OS, භාවිත සිදුවීම් සහ දෝෂ වාර්තා. එකතු නොකරනු ලබන්නේ: මාධ්‍ය ගොනු, ගොනු නාම, හෝ ගොනු මාර්ග.",
+    "privacy": "අපගේ පෞද්ගලිකත්ව ප්‍රතිපත්තිය කියවන්න",
+    "accept": "ඉඩ දෙන්න",
+    "decline": "ප්‍රතික්ෂේප කරන්න"
   }
 }

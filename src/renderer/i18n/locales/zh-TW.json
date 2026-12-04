@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "使用資料與隱私",
+    "description": "透過傳送匿名使用資料和錯誤報告來協助改進 EncodeX。收集：應用程式版本、作業系統、使用事件和錯誤報告。不收集：媒體檔案、檔案名稱或檔案路徑。",
+    "privacy": "閱讀我們的隱私權政策",
+    "accept": "允許",
+    "decline": "拒絕"
   }
 }

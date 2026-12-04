@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "Notkunargögn og persónuvernd",
+    "description": "Hjálpaðu til við að bæta EncodeX með því að senda nafnlaus notkunargögn og villuskýrslur. Safnað: útgáfa apps, stýrikerfi, notkunaratvik og villuskýrslur. Ekki safnað: margmiðlunarskrár, skráarnöfn eða skráaslóðir.",
+    "privacy": "Lestu persónuverndarstefnu okkar",
+    "accept": "Leyfa",
+    "decline": "Hafna"
   }
 }

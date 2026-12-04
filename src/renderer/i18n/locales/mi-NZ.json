@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "Raraunga whakamahi me te tūmataitinga",
+    "description": "Āwhinatia ki te whakapai ake i a EncodeX mā te tuku raraunga whakamahi ingoamuna me ngā pūrongo hapa. Ka kohia: putanga taupānga, OS, takahanga whakamahi, me ngā pūrongo hapa. Kāore e kohia: kōnae pāpāho, ingoa kōnae, ara kōnae rānei.",
+    "privacy": "Pānuihia tā mātou kaupapa here tūmataitinga",
+    "accept": "Whakaae",
+    "decline": "Whakakore"
   }
 }

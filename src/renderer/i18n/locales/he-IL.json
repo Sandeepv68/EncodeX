@@ -1854,10 +1854,10 @@
     }
   },
   "telemetryConsent": {
-    "title": "Usage data & privacy",
-    "description": "Help improve EncodeX by sending anonymous usage data and error reports. Collected: app version, OS, usage events, and error reports. Not collected: media files, file names, or file paths.",
-    "privacy": "Read our privacy policy",
-    "accept": "Allow",
-    "decline": "Decline"
+    "title": "נתוני שימוש ופרטיות",
+    "description": "עזרו לשפר את EncodeX על ידי שליחת נתוני שימוש אנונימיים ודוחות שגיאה. נאסף: גרסת האפליקציה, מערכת ההפעלה, אירועי שימוש ודוחות שגיאה. לא נאסף: קבצי מדיה, שמות קבצים או נתיבי קבצים.",
+    "privacy": "קראו את מדיניות הפרטיות שלנו",
+    "accept": "אפשר",
+    "decline": "דחה"
   }
 }
