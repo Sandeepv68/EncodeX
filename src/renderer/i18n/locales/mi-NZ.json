@@ -939,7 +939,8 @@
     "background": "Haere tonu i muri",
     "installOnRestart": "Whakauru i te tīmatanga anō e whai ake nei",
     "installScheduled": "Ka whakaurua te whakahoutanga v{{version}} i te tīmatanga anō o te taupānga i muri.",
-    "cancelRestartInstall": "Whakakorehia"
+    "cancelRestartInstall": "Whakakorehia",
+    "storeManaged": "Ka tukuna ngā whakahōutanga mā Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Aunoatanga"
     }
+  },
+  "telemetryConsent": {
+    "title": "Raraunga whakamahi me te tūmataitinga",
+    "description": "Āwhinatia ki te whakapai ake i a EncodeX mā te tuku raraunga whakamahi ingoamuna me ngā pūrongo hapa. Ka kohia: putanga taupānga, OS, takahanga whakamahi, me ngā pūrongo hapa. Kāore e kohia: kōnae pāpāho, ingoa kōnae, ara kōnae rānei.",
+    "privacy": "Pānuihia tā mātou kaupapa here tūmataitinga",
+    "accept": "Whakaae",
+    "decline": "Whakakore"
   }
 }

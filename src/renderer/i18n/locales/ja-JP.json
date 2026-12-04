@@ -939,7 +939,8 @@
     "background": "バックグラウンドで続行",
     "installOnRestart": "次回の再起動時にインストール",
     "installScheduled": "更新 v{{version}} は次回アプリを再起動したときにインストールされます。",
-    "cancelRestartInstall": "キャンセル"
+    "cancelRestartInstall": "キャンセル",
+    "storeManaged": "更新プログラムは Microsoft Store から提供されます。"
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "CD46抗原",
       "automation": "自動化"
     }
+  },
+  "telemetryConsent": {
+    "title": "利用データとプライバシー",
+    "description": "匿名の利用データとエラーレポートを送信して、EncodeX の改善にご協力ください。収集する情報：アプリのバージョン、OS、利用イベント、エラーレポート。収集しない情報：メディアファイル、ファイル名、ファイルパス。",
+    "privacy": "プライバシーポリシーを読む",
+    "accept": "許可する",
+    "decline": "許可しない"
   }
 }

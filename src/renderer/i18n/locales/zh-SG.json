@@ -939,7 +939,8 @@
     "background": "在后台继续",
     "installOnRestart": "在下次重启时安装",
     "installScheduled": "更新 v{{version}} 将在应用下次重启时安装。",
-    "cancelRestartInstall": "取消"
+    "cancelRestartInstall": "取消",
+    "storeManaged": "更新由 Microsoft Store 提供。"
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "自动化"
     }
+  },
+  "telemetryConsent": {
+    "title": "使用数据与隐私",
+    "description": "通过发送匿名使用数据和错误报告来帮助改进 EncodeX。收集：应用版本、操作系统、使用事件和错误报告。不收集：媒体文件、文件名或文件路径。",
+    "privacy": "阅读我们的隐私政策",
+    "accept": "允许",
+    "decline": "拒绝"
   }
 }

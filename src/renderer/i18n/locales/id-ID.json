@@ -939,7 +939,8 @@
     "background": "Lanjutkan di latar belakang",
     "installOnRestart": "Pasang saat restart berikutnya",
     "installScheduled": "Pembaruan v{{version}} akan dipasang saat aplikasi restart berikutnya.",
-    "cancelRestartInstall": "Batal"
+    "cancelRestartInstall": "Batal",
+    "storeManaged": "Pembaruan disediakan melalui Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Otomatisasi"
     }
+  },
+  "telemetryConsent": {
+    "title": "Data penggunaan & privasi",
+    "description": "Bantu tingkatkan EncodeX dengan mengirim data penggunaan anonim dan laporan kesalahan. Dikumpulkan: versi aplikasi, OS, peristiwa penggunaan, dan laporan kesalahan. Tidak dikumpulkan: file media, nama file, atau jalur file.",
+    "privacy": "Baca kebijakan privasi kami",
+    "accept": "Izinkan",
+    "decline": "Tolak"
   }
 }

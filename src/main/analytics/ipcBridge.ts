@@ -34,7 +34,7 @@ import {
 } from '../../shared/analytics/AnalyticsService';
 import { createErrorFromAnalyticsExceptionPayload, parseAnalyticsExceptionPayload } from '../../shared/analytics/sanitize';
 import type { AnalyticsState } from '../../shared/analytics/types';
-import { writeAnalyticsConsent } from './consent';
+import { hasAnalyticsConsentAnswer, writeAnalyticsConsent } from './consent';
 import { APTABASE_BUILD_CONFIG } from '../generated/aptabaseBuildConfig';
 import { POSTHOG_BUILD_CONFIG } from '../generated/posthogBuildConfig';
 
@@ -80,7 +80,12 @@ export function registerAnalyticsIpcBridge(options: { userDataDir: string; conse
 
   ipcMain.handle(IPC.ANALYTICS_GET_STATE, (): AnalyticsState => {
     log.info(LOG_IPC_ANALYTICS_GET_STATE);
-    return { enabled: bootConsent, backend: getAnalyticsBackendName(), featureFlags: resolveRendererFeatureFlags() };
+    return {
+      enabled: bootConsent,
+      backend: getAnalyticsBackendName(),
+      featureFlags: resolveRendererFeatureFlags(),
+      consentAnswered: userDataDir ? hasAnalyticsConsentAnswer(userDataDir) : true,
+    };
   });
 
   ipcMain.handle(IPC.ANALYTICS_SET_ENABLED, async (_event, enabled: unknown): Promise<AnalyticsState> => {
@@ -91,7 +96,12 @@ export function registerAnalyticsIpcBridge(options: { userDataDir: string; conse
       writeAnalyticsConsent(userDataDir, next);
     }
     await setAnalyticsEnabled(next);
-    return { enabled: next, backend: getAnalyticsBackendName(), featureFlags: resolveRendererFeatureFlags() };
+    return {
+      enabled: next,
+      backend: getAnalyticsBackendName(),
+      featureFlags: resolveRendererFeatureFlags(),
+      consentAnswered: true,
+    };
   });
 
   ipcMain.handle(IPC.ANALYTICS_TRACK_EVENT, (_event, event: unknown): void => {

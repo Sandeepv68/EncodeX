@@ -56,6 +56,8 @@ import {
  */
 export default function Footer() {
   const { t } = useTranslation();
+  const isStoreManagedBuild =
+    typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true;
   const status = useUpdateStore((s) => s.status);
   const info = useUpdateStore((s) => s.info);
   const progress = useUpdateStore((s) => s.progress);
@@ -70,6 +72,7 @@ export default function Footer() {
   const shownDownloadedToastRef = useRef(false);
 
   useEffect(() => {
+    if (isStoreManagedBuild) return;
     if (status !== 'available') {
       shownAvailableToastRef.current = false;
     }
@@ -103,7 +106,7 @@ export default function Footer() {
         },
       });
     }
-  }, [status, info, t, openDialog, downloadUpdate]);
+  }, [isStoreManagedBuild, status, info, t, openDialog, downloadUpdate]);
 
   return (
     <FooterBox>
@@ -111,7 +114,17 @@ export default function Footer() {
         <FooterVersionText variant="caption" color="text.secondary">
           {t('app.name')} {t('footer.version', { version: pkg.version })}
         </FooterVersionText>
-        {status === 'checking' && (
+        {isStoreManagedBuild && (
+          <>
+            <FooterVersionText variant="caption" color="text.secondary">
+              |
+            </FooterVersionText>
+            <FooterVersionText variant="caption" color="text.secondary" data-testid="footer-store-managed">
+              {t('update.storeManaged')}
+            </FooterVersionText>
+          </>
+        )}
+        {!isStoreManagedBuild && status === 'checking' && (
           <>
             <FooterVersionText variant="caption" color="text.secondary">
               |
@@ -122,7 +135,7 @@ export default function Footer() {
             </FooterVersionText>
           </>
         )}
-        {status === 'available' && info && (
+        {!isStoreManagedBuild && status === 'available' && info && (
           <>
             <FooterVersionText variant="caption" color="text.secondary">
               |
@@ -134,7 +147,7 @@ export default function Footer() {
             </UpdateLink>
           </>
         )}
-        {status === 'downloading' && (
+        {!isStoreManagedBuild && status === 'downloading' && (
           <>
             <FooterVersionText variant="caption" color="text.secondary">
               |
@@ -155,7 +168,7 @@ export default function Footer() {
             </UpdateWidget>
           </>
         )}
-        {status === 'downloaded' && (
+        {!isStoreManagedBuild && status === 'downloaded' && (
           <>
             <FooterVersionText variant="caption" color="text.secondary">
               |
@@ -175,7 +188,7 @@ export default function Footer() {
             </UpdateWidget>
           </>
         )}
-        {status === 'restart-scheduled' && (
+        {!isStoreManagedBuild && status === 'restart-scheduled' && (
           <>
             <FooterVersionText variant="caption" color="text.secondary">
               |
@@ -192,7 +205,7 @@ export default function Footer() {
             </UpdateWidget>
           </>
         )}
-        {status === 'error' && (
+        {!isStoreManagedBuild && status === 'error' && (
           <>
             <FooterVersionText variant="caption" color="text.secondary">
               |

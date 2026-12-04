@@ -14,6 +14,7 @@ function renderTab() {
 
 describe('GeneralSettingsTab output folder', () => {
   beforeEach(() => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(false);
     localStorage.clear();
     vi.clearAllMocks();
     useSettingsStore.setState({ outputFolder: '', defaultOutputFolder: '/media/Videos/EncodeX' });
@@ -52,5 +53,11 @@ describe('GeneralSettingsTab output folder', () => {
     await waitFor(() => expect(useSettingsStore.getState().outputFolder).toBe('/browsed/output'));
     fireEvent.click(screen.getByTestId('settings-output-folder-reset'));
     await waitFor(() => expect(window.electronAPI.setOutputFolder).toHaveBeenCalledWith(''));
+  });
+
+  it('hides the launch-at-login control for Store builds', () => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(true);
+    renderTab();
+    expect(screen.queryByTestId('settings-launch-at-login')).not.toBeInTheDocument();
   });
 });

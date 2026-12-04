@@ -939,7 +939,8 @@
     "background": "המשך ברקע",
     "installOnRestart": "התקן באתחול הבא",
     "installScheduled": "העדכון v{{version}} יותקן באתחול הבא של האפליקציה.",
-    "cancelRestartInstall": "ביטול"
+    "cancelRestartInstall": "ביטול",
+    "storeManaged": "העדכונים מסופקים דרך Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "אוטומציה"
     }
+  },
+  "telemetryConsent": {
+    "title": "נתוני שימוש ופרטיות",
+    "description": "עזרו לשפר את EncodeX על ידי שליחת נתוני שימוש אנונימיים ודוחות שגיאה. נאסף: גרסת האפליקציה, מערכת ההפעלה, אירועי שימוש ודוחות שגיאה. לא נאסף: קבצי מדיה, שמות קבצים או נתיבי קבצים.",
+    "privacy": "קראו את מדיניות הפרטיות שלנו",
+    "accept": "אפשר",
+    "decline": "דחה"
   }
 }

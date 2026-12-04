@@ -939,7 +939,8 @@
     "background": "ສືບຕໍ່ໃນພື້ນຫຼັງ",
     "installOnRestart": "ຕິດຕັ້ງໃນການ restart ຄັ້ງຕໍ່ໄປ",
     "installScheduled": "ອັບເດດ v{{version}} ຈະຖືກຕິດຕັ້ງໃນການ restart ແອັບຄັ້ງຕໍ່ໄປ.",
-    "cancelRestartInstall": "ຍົກເລີກ"
+    "cancelRestartInstall": "ຍົກເລີກ",
+    "storeManaged": "ອັບເດດຕ່າງໆ ຈະຖືກຈັດສົ່ງຜ່ານ Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "ອັດຕະໂນມັດ"
     }
+  },
+  "telemetryConsent": {
+    "title": "ຂໍ້ມູນການນຳໃຊ້ ແລະ ຄວາມເປັນສ່ວນຕົວ",
+    "description": "ຊ່ວຍປັບປຸງ EncodeX ໂດຍການສົ່ງຂໍ້ມູນການນຳໃຊ້ແບບບໍ່ລະບຸຕົວຕົນ ແລະ ລາຍງານຂໍ້ຜິດພາດ. ເກັບກຳ: ເວີຊັນແອັບ, OS, ເຫດການການນຳໃຊ້, ແລະ ລາຍງານຂໍ້ຜິດພາດ. ບໍ່ເກັບກຳ: ໄຟລ໌ສື່, ຊື່ໄຟລ໌, ຫຼື ເສັ້ນທາງໄຟລ໌.",
+    "privacy": "ອ່ານນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງພວກເຮົາ",
+    "accept": "ອະນຸຍາດ",
+    "decline": "ປະຕິເສດ"
   }
 }

@@ -50,9 +50,17 @@ import { IPC } from '../../../shared/ipc-channels';
 
 describe('registerUpdaterHandlers', () => {
   let registerUpdaterHandlers: (win: never) => void;
+  const storeProcess = process as NodeJS.Process & { windowsStore?: boolean };
+  const originalPlatform = process.platform;
 
-  async function freshModule() {
+  async function freshModule(windowsStore = false) {
     vi.resetModules();
+    Object.defineProperty(process, 'platform', { value: windowsStore ? 'win32' : originalPlatform, configurable: true });
+    if (windowsStore) {
+      storeProcess.windowsStore = true;
+    } else {
+      Reflect.deleteProperty(storeProcess, 'windowsStore');
+    }
     const mod = await import('../updater');
     return mod.registerUpdaterHandlers;
   }
@@ -66,6 +74,8 @@ describe('registerUpdaterHandlers', () => {
   });
 
   afterEach(() => {
+    Object.defineProperty(process, 'platform', { value: originalPlatform, configurable: true });
+    Reflect.deleteProperty(storeProcess, 'windowsStore');
     vi.restoreAllMocks();
   });
 
@@ -259,6 +269,32 @@ describe('registerUpdaterHandlers', () => {
       registerUpdaterHandlers(winMock as never);
       readPendingInstallMock.mockReturnValue(null);
       expect(ipcMainMock._getHandler(IPC.GET_PENDING_INSTALL)!()).toBeNull();
+    });
+  });
+
+  describe('Microsoft Store builds', () => {
+    it('no-ops update IPC handlers without touching updater or window', async () => {
+      registerUpdaterHandlers = await freshModule(true);
+      registerUpdaterHandlers(winMock as never);
+
+      await ipcMainMock._getHandler(IPC.CHECK_FOR_UPDATES)!();
+      await ipcMainMock._getHandler(IPC.DOWNLOAD_UPDATE)!();
+      await ipcMainMock._getHandler(IPC.INSTALL_UPDATE)!({}, '/tmp/app.exe');
+      await ipcMainMock._getHandler(IPC.CANCEL_DOWNLOAD)!();
+      await ipcMainMock._getHandler(IPC.OPEN_RELEASE_NOTES)!({}, 'https://github.com/releases');
+      await ipcMainMock._getHandler(IPC.SCHEDULE_RESTART_INSTALL)!({}, '/tmp/app.exe', '2.0.0');
+      await ipcMainMock._getHandler(IPC.CANCEL_RESTART_INSTALL)!();
+      expect(ipcMainMock._getHandler(IPC.GET_PENDING_INSTALL)!()).toBeNull();
+
+      expect(checkForUpdateMock).not.toHaveBeenCalled();
+      expect(downloadUpdateMock).not.toHaveBeenCalled();
+      expect(installUpdateMock).not.toHaveBeenCalled();
+      expect(cancelDownloadMock).not.toHaveBeenCalled();
+      expect(openReleaseNotesMock).not.toHaveBeenCalled();
+      expect(scheduleInstallOnRestartMock).not.toHaveBeenCalled();
+      expect(cancelRestartInstallMock).not.toHaveBeenCalled();
+      expect(readPendingInstallMock).not.toHaveBeenCalled();
+      expect(winMock.webContents.send).not.toHaveBeenCalled();
     });
   });
 });

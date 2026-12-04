@@ -939,7 +939,8 @@
     "background": "Uummatigut ingerlalluarit",
     "installOnRestart": "Isikkiveqarfissamut tullermut instal",
     "installScheduled": "Uppdateriaq v{{version}} aappersaallu aallartikkatigu installeriqineqassaaq.",
-    "cancelRestartInstall": "Ajuffissit"
+    "cancelRestartInstall": "Ajuffissit",
+    "storeManaged": "Nutaaqqisaanerit Microsoft Store-mi tunniunneqarput."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "null",
       "automation": "null"
     }
+  },
+  "telemetryConsent": {
+    "title": "Atuinerit paasissutissaat aamma nammineq inuuneqarneq",
+    "description": "EncodeX pitsaanerulersinniarlugu ikiorsiigit, anonym notkunargögn aamma fejlrapportit nassiussillutit. Katersorneqartartut: app-ip versionia, OS, notkunaratvik aamma fejlrapportit. Katersorneqanngillat: mediafiler, filnavne imaluunniit filstier.",
+    "privacy": "Nammineq inuuneqarneq pillugu politikki okkara atuaruk",
+    "accept": "Akuersigit",
+    "decline": "Itigartigit"
   }
 }

@@ -939,7 +939,8 @@
     "background": "Magpatuloy sa background",
     "installOnRestart": "I-install sa susunod na pag-restart",
     "installScheduled": "I-install ang update na v{{version}} sa susunod na pag-restart ng app.",
-    "cancelRestartInstall": "Kanselahin"
+    "cancelRestartInstall": "Kanselahin",
+    "storeManaged": "Ang mga update ay ibinibigay ng Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Automation"
     }
+  },
+  "telemetryConsent": {
+    "title": "Data ng paggamit at privacy",
+    "description": "Tumulong na pagbutihin ang EncodeX sa pamamagitan ng pagpapadala ng anonymous na data ng paggamit at mga ulat ng error. Kinokolekta: bersyon ng app, OS, mga kaganapan sa paggamit, at mga ulat ng error. Hindi kinokolekta: mga media file, pangalan ng file, o mga path ng file.",
+    "privacy": "Basahin ang aming privacy policy",
+    "accept": "Payagan",
+    "decline": "Tanggihan"
   }
 }

@@ -19,7 +19,7 @@ import { IPC } from '../../shared/ipc-channels';
 import { LOG_IPC_MONITORING_GET_STATE, LOG_IPC_MONITORING_SET_ENABLED } from '../../shared/log-constants';
 import { getMonitoringBackendName, setMonitoringEnabled } from '../../shared/monitoring/MonitoringService';
 import type { MonitoringState } from './types';
-import { writeMonitoringConsent } from './consent';
+import { hasMonitoringConsentAnswer, writeMonitoringConsent } from './consent';
 
 /** Per-module logger for the monitoring IPC bridge. @const {Logger} */
 const log = new Logger('main/monitoring/ipcBridge');
@@ -45,7 +45,11 @@ export function registerMonitoringIpcBridge(options: { userDataDir: string; cons
 
   ipcMain.handle(IPC.MONITORING_GET_STATE, (): MonitoringState => {
     log.info(LOG_IPC_MONITORING_GET_STATE);
-    return { enabled: bootConsent, backend: getMonitoringBackendName() };
+    return {
+      enabled: bootConsent,
+      backend: getMonitoringBackendName(),
+      consentAnswered: userDataDir ? hasMonitoringConsentAnswer(userDataDir) : true,
+    };
   });
 
   ipcMain.handle(IPC.MONITORING_SET_ENABLED, async (_event, enabled: unknown): Promise<MonitoringState> => {
@@ -56,6 +60,6 @@ export function registerMonitoringIpcBridge(options: { userDataDir: string; cons
       writeMonitoringConsent(userDataDir, next);
     }
     await setMonitoringEnabled(next);
-    return { enabled: next, backend: getMonitoringBackendName() };
+    return { enabled: next, backend: getMonitoringBackendName(), consentAnswered: true };
   });
 }

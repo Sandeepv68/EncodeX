@@ -939,7 +939,8 @@
     "background": "Lean ar aghaidh sa chúlra",
     "installOnRestart": "Suiteáil ar an gcéad atosú eile",
     "installScheduled": "Suiteálfar nuashonrú v{{version}} ar an gcéad atosú eile den aip.",
-    "cancelRestartInstall": "Cealaigh"
+    "cancelRestartInstall": "Cealaigh",
+    "storeManaged": "Seachadtar nuashonruithe trí Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "uathoibriú"
     }
+  },
+  "telemetryConsent": {
+    "title": "Sonraí úsáide agus príobháideacht",
+    "description": "Cabhraigh le EncodeX a fheabhsú trí shonraí úsáide anaithnide agus tuairiscí earráide a sheoladh. Bailithe: leagan aip, córas oibriúcháin, imeachtaí úsáide, agus tuairiscí earráide. Ní bhailítear: comhaid mheán, ainmneacha comhad, ná cosáin chomhad.",
+    "privacy": "Léigh ár mbeartas príobháideachais",
+    "accept": "Ceadaigh",
+    "decline": "Diúltaigh"
   }
 }

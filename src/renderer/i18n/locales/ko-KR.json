@@ -939,7 +939,8 @@
     "background": "백그라운드에서 계속",
     "installOnRestart": "다음 재시작 시 설치",
     "installScheduled": "업데이트 v{{version}}은(는) 다음 앱 재시작 시 설치됩니다.",
-    "cancelRestartInstall": "취소"
+    "cancelRestartInstall": "취소",
+    "storeManaged": "업데이트는 Microsoft Store를 통해 제공됩니다."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "오토메이션"
     }
+  },
+  "telemetryConsent": {
+    "title": "사용 데이터 및 개인정보 보호",
+    "description": "익명의 사용 데이터와 오류 보고서를 보내 EncodeX 개선에 도움을 주세요. 수집 항목: 앱 버전, OS, 사용 이벤트, 오류 보고서. 수집하지 않는 항목: 미디어 파일, 파일 이름, 파일 경로.",
+    "privacy": "개인정보 처리방침 읽기",
+    "accept": "허용",
+    "decline": "거부"
   }
 }

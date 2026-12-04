@@ -939,7 +939,8 @@
     "background": "Continuar em segundo plano",
     "installOnRestart": "Instalar no próximo reinício",
     "installScheduled": "A atualização v{{version}} será instalada no próximo reinício da aplicação.",
-    "cancelRestartInstall": "Cancelar"
+    "cancelRestartInstall": "Cancelar",
+    "storeManaged": "As atualizações são fornecidas pela Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "PCM",
       "automation": "Automação"
     }
+  },
+  "telemetryConsent": {
+    "title": "Dados de utilização e privacidade",
+    "description": "Ajude a melhorar o EncodeX enviando dados de utilização anónimos e relatórios de erros. Recolhido: versão da aplicação, sistema operativo, eventos de utilização e relatórios de erros. Não recolhido: ficheiros multimédia, nomes de ficheiros ou caminhos de ficheiros.",
+    "privacy": "Leia a nossa política de privacidade",
+    "accept": "Permitir",
+    "decline": "Recusar"
   }
 }

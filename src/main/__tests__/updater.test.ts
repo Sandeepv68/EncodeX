@@ -610,3 +610,49 @@ describe('updater', () => {
     });
   });
 });
+
+describe('updater in Microsoft Store builds', () => {
+  const storeProcess = process as NodeJS.Process & { windowsStore?: boolean };
+  const originalPlatform = process.platform;
+
+  beforeEach(() => {
+    Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
+    storeProcess.windowsStore = true;
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  afterEach(() => {
+    Object.defineProperty(process, 'platform', { value: originalPlatform, configurable: true });
+    Reflect.deleteProperty(storeProcess, 'windowsStore');
+  });
+
+  it('no-ops every update operation without network or filesystem side effects', async () => {
+    const updater = await import('../updater');
+    const info: UpdateInfo = {
+      version: '2.0.0',
+      releaseNotes: '',
+      releaseUrl: 'https://github.com/releases',
+      asset: { name: 'setup.exe', url: 'https://github.com/setup.exe', size: 1024 },
+    };
+
+    await expect(updater.checkForUpdate()).resolves.toBeNull();
+    await expect(updater.downloadUpdate(info, {} as Parameters<typeof updater.downloadUpdate>[1])).resolves.toBe('');
+    await expect(updater.installUpdate(INSTALLER)).resolves.toBeUndefined();
+    await expect(updater.openReleaseNotes(info.releaseUrl)).resolves.toBeUndefined();
+    await expect(updater.autoInstallPendingUpdate()).resolves.toBeUndefined();
+    expect(updater.readPendingInstall()).toBeNull();
+    expect(() => {
+      updater.scheduleInstallOnRestart(INSTALLER, '2.0.0');
+      updater.cancelRestartInstall();
+      updater.cancelDownload();
+    }).not.toThrow();
+
+    expect(getMock).not.toHaveBeenCalled();
+    expect(openPathMock).not.toHaveBeenCalled();
+    expect(openExternalMock).not.toHaveBeenCalled();
+    expect(quitMock).not.toHaveBeenCalled();
+    expect(fs.writeFileSync).not.toHaveBeenCalled();
+    expect(fs.unlinkSync).not.toHaveBeenCalled();
+  });
+});

@@ -28,6 +28,8 @@ import {
  */
 export default function UpdateDialog() {
   const { t } = useTranslation();
+  const isStoreManagedBuild =
+    typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true;
   const {
     status,
     info,
@@ -56,71 +58,74 @@ export default function UpdateDialog() {
     recordAnalyticsEvent(createAnalyticsEvent('update_retry', {}));
   };
 
-  const actions =
-    status === 'idle' || status === 'checking' ? (
+  const actions = isStoreManagedBuild ? (
+    <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
+      {t('update.close')}
+    </Button>
+  ) : status === 'idle' || status === 'checking' ? (
+    <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
+      {t('update.cancel')}
+    </Button>
+  ) : status === 'not-available' ? (
+    <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
+      {t('update.close')}
+    </Button>
+  ) : status === 'available' ? (
+    <>
       <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
-        {t('update.cancel')}
+        {t('update.later')}
       </Button>
-    ) : status === 'not-available' ? (
+      <Button variant="contained" onClick={downloadUpdate} startIcon={<FontAwesomeIcon icon={faDownload} />}>
+        {t('update.download')}
+      </Button>
+    </>
+  ) : status === 'downloading' ? (
+    <>
+      <Button
+        onClick={() => {
+          cancelDownload();
+          closeDialog();
+        }}
+        startIcon={<FontAwesomeIcon icon={faXmark} />}
+        color="warning"
+      >
+        {t('update.cancelDownload')}
+      </Button>
+      <Button variant="contained" onClick={handleClose} startIcon={<FontAwesomeIcon icon={faStopwatch} />}>
+        {t('update.background')}
+      </Button>
+    </>
+  ) : status === 'downloaded' ? (
+    <>
+      <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
+        {t('update.later')}
+      </Button>
+      <Button onClick={installOnRestart} startIcon={<FontAwesomeIcon icon={faStopwatch} />}>
+        {t('update.installOnRestart')}
+      </Button>
+      <Button variant="contained" onClick={installUpdate} startIcon={<FontAwesomeIcon icon={faCircleCheck} />}>
+        {t('update.installRestart')}
+      </Button>
+    </>
+  ) : status === 'restart-scheduled' ? (
+    <>
+      <Button onClick={cancelRestartInstall} startIcon={<FontAwesomeIcon icon={faXmark} />} color="warning">
+        {t('update.cancelRestartInstall')}
+      </Button>
+      <Button variant="contained" onClick={installUpdate} startIcon={<FontAwesomeIcon icon={faCircleCheck} />}>
+        {t('update.installRestart')}
+      </Button>
+    </>
+  ) : status === 'error' ? (
+    <>
       <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
         {t('update.close')}
       </Button>
-    ) : status === 'available' ? (
-      <>
-        <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
-          {t('update.later')}
-        </Button>
-        <Button variant="contained" onClick={downloadUpdate} startIcon={<FontAwesomeIcon icon={faDownload} />}>
-          {t('update.download')}
-        </Button>
-      </>
-    ) : status === 'downloading' ? (
-      <>
-        <Button
-          onClick={() => {
-            cancelDownload();
-            closeDialog();
-          }}
-          startIcon={<FontAwesomeIcon icon={faXmark} />}
-          color="warning"
-        >
-          {t('update.cancelDownload')}
-        </Button>
-        <Button variant="contained" onClick={handleClose} startIcon={<FontAwesomeIcon icon={faStopwatch} />}>
-          {t('update.background')}
-        </Button>
-      </>
-    ) : status === 'downloaded' ? (
-      <>
-        <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
-          {t('update.later')}
-        </Button>
-        <Button onClick={installOnRestart} startIcon={<FontAwesomeIcon icon={faStopwatch} />}>
-          {t('update.installOnRestart')}
-        </Button>
-        <Button variant="contained" onClick={installUpdate} startIcon={<FontAwesomeIcon icon={faCircleCheck} />}>
-          {t('update.installRestart')}
-        </Button>
-      </>
-    ) : status === 'restart-scheduled' ? (
-      <>
-        <Button onClick={cancelRestartInstall} startIcon={<FontAwesomeIcon icon={faXmark} />} color="warning">
-          {t('update.cancelRestartInstall')}
-        </Button>
-        <Button variant="contained" onClick={installUpdate} startIcon={<FontAwesomeIcon icon={faCircleCheck} />}>
-          {t('update.installRestart')}
-        </Button>
-      </>
-    ) : status === 'error' ? (
-      <>
-        <Button onClick={handleClose} startIcon={<FontAwesomeIcon icon={faXmark} />}>
-          {t('update.close')}
-        </Button>
-        <Button onClick={handleRetry} startIcon={<FontAwesomeIcon icon={faArrowUp} />} variant="contained">
-          {t('update.retry')}
-        </Button>
-      </>
-    ) : null;
+      <Button onClick={handleRetry} startIcon={<FontAwesomeIcon icon={faArrowUp} />} variant="contained">
+        {t('update.retry')}
+      </Button>
+    </>
+  ) : null;
 
   return (
     <AppDialog
@@ -136,7 +141,9 @@ export default function UpdateDialog() {
       actions={actions}
     >
       <UpdateDialogContent>
-        {status === 'idle' || status === 'checking' ? (
+        {isStoreManagedBuild ? (
+          <UpdateStatusMessage>{t('update.storeManaged')}</UpdateStatusMessage>
+        ) : status === 'idle' || status === 'checking' ? (
           <UpdateStatusMessage>
             <UpdateCheckingSpinner size={24} aria-label={t('update.checking')} />
             {t('update.checking')}

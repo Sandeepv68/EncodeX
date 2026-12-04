@@ -939,7 +939,8 @@
     "background": "Halda áfram í bakgrunni",
     "installOnRestart": "Setja upp við næstu endurræsingu",
     "installScheduled": "Uppfærsla v{{version}} verður sett upp við næstu endurræsingu appsins.",
-    "cancelRestartInstall": "Hætta við"
+    "cancelRestartInstall": "Hætta við",
+    "storeManaged": "Uppfærslur koma frá Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Sjálfvirkni"
     }
+  },
+  "telemetryConsent": {
+    "title": "Notkunargögn og persónuvernd",
+    "description": "Hjálpaðu til við að bæta EncodeX með því að senda nafnlaus notkunargögn og villuskýrslur. Safnað: útgáfa apps, stýrikerfi, notkunaratvik og villuskýrslur. Ekki safnað: margmiðlunarskrár, skráarnöfn eða skráaslóðir.",
+    "privacy": "Lestu persónuverndarstefnu okkar",
+    "accept": "Leyfa",
+    "decline": "Hafna"
   }
 }

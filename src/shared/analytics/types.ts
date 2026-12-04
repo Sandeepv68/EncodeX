@@ -27,6 +27,8 @@ export interface AnalyticsState {
   backend: string;
   /** Resolved PostHog feature flags/defaults exposed for UI gating. */
   featureFlags?: Record<string, boolean | string | number>;
+  /** Whether the user has explicitly answered telemetry consent. */
+  consentAnswered?: boolean;
 }
 
 export interface AnalyticsExceptionContext {

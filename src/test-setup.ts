@@ -315,6 +315,7 @@ Object.defineProperty(globalThis, 'electronAPI', {
     logsPublishEntries: vi.fn(),
     logsClear: vi.fn(),
     onLogsCleared: vi.fn(() => vi.fn()),
+    isStoreManagedBuild: vi.fn().mockReturnValue(false),
     checkForUpdates: vi.fn().mockResolvedValue(undefined),
     downloadUpdate: vi.fn().mockResolvedValue(undefined),
     installUpdate: vi.fn().mockResolvedValue(undefined),

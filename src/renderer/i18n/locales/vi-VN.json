@@ -939,7 +939,8 @@
     "background": "Tiếp tục chạy nền",
     "installOnRestart": "Cài đặt khi khởi động lại",
     "installScheduled": "Bản cập nhật v{{version}} sẽ được cài đặt khi ứng dụng khởi động lại.",
-    "cancelRestartInstall": "Hủy"
+    "cancelRestartInstall": "Hủy",
+    "storeManaged": "Các bản cập nhật được cung cấp qua Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Tự động hóa"
     }
+  },
+  "telemetryConsent": {
+    "title": "Dữ liệu sử dụng và quyền riêng tư",
+    "description": "Giúp cải thiện EncodeX bằng cách gửi dữ liệu sử dụng ẩn danh và báo cáo lỗi. Thu thập: phiên bản ứng dụng, hệ điều hành, sự kiện sử dụng và báo cáo lỗi. Không thu thập: tệp phương tiện, tên tệp hoặc đường dẫn tệp.",
+    "privacy": "Đọc chính sách quyền riêng tư của chúng tôi",
+    "accept": "Cho phép",
+    "decline": "Từ chối"
   }
 }

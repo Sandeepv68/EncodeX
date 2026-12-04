@@ -939,7 +939,8 @@
     "background": "Doorgaan op de achtergrond",
     "installOnRestart": "Installeren bij volgende herstart",
     "installScheduled": "Update v{{version}} wordt geïnstalleerd bij de volgende app-herstart.",
-    "cancelRestartInstall": "Annuleren"
+    "cancelRestartInstall": "Annuleren",
+    "storeManaged": "Updates worden geleverd via Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Automatisering"
     }
+  },
+  "telemetryConsent": {
+    "title": "Gebruiksgegevens en privacy",
+    "description": "Help EncodeX te verbeteren door anonieme gebruiksgegevens en foutrapporten te verzenden. Verzameld: app-versie, besturingssysteem, gebruiksgebeurtenissen en foutrapporten. Niet verzameld: mediabestanden, bestandsnamen of bestandspaden.",
+    "privacy": "Lees ons privacybeleid",
+    "accept": "Toestaan",
+    "decline": "Weigeren"
   }
 }

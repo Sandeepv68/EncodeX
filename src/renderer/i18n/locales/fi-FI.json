@@ -939,7 +939,8 @@
     "background": "Jatka taustalla",
     "installOnRestart": "Asenna seuraavalla uudelleenkäynnistyksellä",
     "installScheduled": "Päivitys v{{version}} asennetaan sovelluksen seuraavalla uudelleenkäynnistyksellä.",
-    "cancelRestartInstall": "Peruuta"
+    "cancelRestartInstall": "Peruuta",
+    "storeManaged": "Päivitykset toimitetaan Microsoft Storen kautta."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "CD46-antigeenit",
       "automation": "Automatisointi"
     }
+  },
+  "telemetryConsent": {
+    "title": "Käyttötiedot ja tietosuoja",
+    "description": "Auta parantamaan EncodeXia lähettämällä anonyymejä käyttötietoja ja virheraportteja. Keräämme: sovellusversion, käyttöjärjestelmän, käyttötilanteet ja virheraportit. Emme kerää: mediatiedostoja, tiedostonimiä tai tiedostopolkuja.",
+    "privacy": "Lue tietosuojakäytäntömme",
+    "accept": "Salli",
+    "decline": "Hylkää"
   }
 }

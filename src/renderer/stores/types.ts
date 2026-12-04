@@ -141,6 +141,8 @@ export interface SettingsState {
   monitoringEnabled: boolean;
   setMonitoringEnabled: (enabled: boolean) => void;
   analyticsEnabled: boolean;
+  telemetryConsentAnswered: boolean;
+  setTelemetryConsentAnswered: (answered: boolean) => void;
   setTelemetryEnabled: (enabled: boolean) => void;
   mcpEnabled: boolean;
   mcpPort: number;

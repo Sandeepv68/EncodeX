@@ -939,7 +939,8 @@
     "background": "Fortsätt i bakgrunden",
     "installOnRestart": "Installera vid nästa omstart",
     "installScheduled": "Uppdatering v{{version}} installeras nästa gång appen startas om.",
-    "cancelRestartInstall": "Avbryt"
+    "cancelRestartInstall": "Avbryt",
+    "storeManaged": "Uppdateringar levereras via Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Automatisering"
     }
+  },
+  "telemetryConsent": {
+    "title": "Användningsdata och integritet",
+    "description": "Hjälp till att förbättra EncodeX genom att skicka anonyma användningsdata och felrapporter. Samlas in: appversion, OS, användningshändelser och felrapporter. Samlas inte in: mediefiler, filnamn eller filsökvägar.",
+    "privacy": "Läs vår integritetspolicy",
+    "accept": "Tillåt",
+    "decline": "Avböj"
   }
 }

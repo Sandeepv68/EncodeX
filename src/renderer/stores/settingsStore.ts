@@ -193,6 +193,7 @@ function persistAlwaysOnTop(flag: boolean): void {
  * @returns {boolean} True when the app should launch at OS startup.
  */
 function readStoredLaunchAtLogin(): boolean {
+  if (typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true) return false;
   return (
     loadString(LAUNCH_AT_LOGIN_STORAGE_KEY, 'false', (err) => log.warn(LOG_FAILED_TO_READ_STORED_LAUNCH_AT_LOGIN_SETTING, err)) === 'true'
   );
@@ -205,6 +206,7 @@ function readStoredLaunchAtLogin(): boolean {
  * @returns {void}
  */
 function persistLaunchAtLogin(enabled: boolean): void {
+  if (typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true) return;
   saveString(LAUNCH_AT_LOGIN_STORAGE_KEY, String(enabled), (err) => log.warn(LOG_FAILED_TO_PERSIST_LAUNCH_AT_LOGIN_SETTING, err));
 }
 
@@ -452,10 +454,16 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     log.debug(LOG_SET_MONITORING_ENABLED, enabled);
     window.electronAPI
       ?.monitoringSetEnabled(enabled)
-      .then((result) => set({ monitoringEnabled: result.enabled }))
+      .then((result) => set({ monitoringEnabled: result.enabled, telemetryConsentAnswered: result.consentAnswered ?? true }))
       .catch((err) => log.warn(LOG_SET_MONITORING_ENABLED, 'failed:', err));
   },
   analyticsEnabled: true,
+  telemetryConsentAnswered: !(
+    typeof window !== 'undefined' &&
+    typeof window.electronAPI?.isStoreManagedBuild === 'function' &&
+    window.electronAPI.isStoreManagedBuild() === true
+  ),
+  setTelemetryConsentAnswered: (answered) => set({ telemetryConsentAnswered: answered === true }),
   /**
    * Toggles the combined usage-telemetry consent (D1 single switch). Enabling
    * persists consent via the main process and re-activates both the analytics
@@ -475,7 +483,11 @@ export const useSettingsStore = create<SettingsState>((set) => ({
       await enableAnalyticsFacade(enabled);
       // Coerced, not adopted: a wrong-typed bridge result would otherwise store a non-boolean and the
       // Settings toggles would render from garbage. See the module-scope hydrations below.
-      set({ analyticsEnabled: analyticsState?.enabled === true, monitoringEnabled: monitoringState?.enabled === true });
+      set({
+        analyticsEnabled: analyticsState?.enabled === true,
+        monitoringEnabled: monitoringState?.enabled === true,
+        telemetryConsentAnswered: analyticsState?.consentAnswered ?? monitoringState?.consentAnswered ?? true,
+      });
     };
     if (enabled) {
       void apply()
@@ -595,7 +607,12 @@ function applyMcpSettings(patch: Partial<McpSettings>): void {
  */
 if (typeof window !== 'undefined' && window.electronAPI?.monitoringGetState) {
   bridgePromise(() => window.electronAPI.monitoringGetState())
-    .then((state) => useSettingsStore.setState({ monitoringEnabled: state?.enabled === true }))
+    .then((state) =>
+      useSettingsStore.setState({
+        monitoringEnabled: state?.enabled === true,
+        telemetryConsentAnswered: state?.consentAnswered ?? useSettingsStore.getState().telemetryConsentAnswered,
+      }),
+    )
     .catch((err) => log.warn('Failed to hydrate monitoring consent:', err));
 }
 
@@ -606,7 +623,12 @@ if (typeof window !== 'undefined' && window.electronAPI?.monitoringGetState) {
  */
 if (typeof window !== 'undefined' && window.electronAPI?.analyticsGetState) {
   bridgePromise(() => window.electronAPI.analyticsGetState())
-    .then((state) => useSettingsStore.setState({ analyticsEnabled: state?.enabled === true }))
+    .then((state) =>
+      useSettingsStore.setState({
+        analyticsEnabled: state?.enabled === true,
+        telemetryConsentAnswered: state?.consentAnswered ?? useSettingsStore.getState().telemetryConsentAnswered,
+      }),
+    )
     .catch((err) => log.warn('Failed to hydrate analytics consent:', err));
 }
 

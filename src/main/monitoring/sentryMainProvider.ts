@@ -139,6 +139,8 @@ export class SentryMainProvider implements MonitorProvider {
       attachScreenshot: true,
       // Inject 'js-profiling' document policy headers for renderer profiles.
       enableRendererProfiling: true,
+      beforeSend: (event: unknown) => this.scrubEvent(event),
+      beforeSendTransaction: (event: unknown) => this.scrubEvent(event),
       // Local round-trip debugging through Sentry Spotlight in dev only.
       ...(isDev && !config.release ? { spotlight: process.env.SENTRY_SPOTLIGHT_URL || true } : {}),
       integrations: (defaults: Array<Record<string, unknown>>) => {
@@ -309,6 +311,31 @@ export class SentryMainProvider implements MonitorProvider {
       this.active = false;
       this.sdk = null;
     }
+  }
+
+  private scrubEvent(event: unknown): unknown {
+    if (!event || typeof event !== 'object') return event;
+    const scrubString = (value: string): string =>
+      value
+        .replace(/[A-Za-z]:\\(?:[^\\\s"'<>|:*?\r\n]+\\)*[^\\\s"'<>|:*?\r\n]*/g, '[redacted-win-path]')
+        .replace(/\/(?:Users|home|var|tmp|private|mnt|media)\/[^\s"'<>|:*?\r\n]+/g, '[redacted-path]')
+        .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[redacted-email]');
+    const walk = (value: unknown, depth = 0): unknown => {
+      if (depth > 6) return value;
+      if (typeof value === 'string') return scrubString(value);
+      if (Array.isArray(value)) return value.map((v) => walk(v, depth + 1));
+      if (!value || typeof value !== 'object') return value;
+      const out: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+        if (/username|email|path|filename|file|cwd|home/i.test(k) && typeof v === 'string') {
+          out[k] = scrubString(v);
+        } else {
+          out[k] = walk(v, depth + 1);
+        }
+      }
+      return out;
+    };
+    return walk(event);
   }
 
   /**

@@ -11,6 +11,7 @@ const LICENSE_URL = `${REPOSITORY_URL}/blob/main/LICENSE`;
 
 describe('About', () => {
   beforeEach(() => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(false);
     useTermsStore.setState({ dialogOpen: false, mode: 'accept' });
     vi.clearAllMocks();
   });
@@ -94,5 +95,12 @@ describe('About', () => {
     fireEvent.click(screen.getByTestId('about-read-terms'));
     expect(useTermsStore.getState().dialogOpen).toBe(true);
     expect(useTermsStore.getState().mode).toBe('view');
+  });
+
+  it('shows a Store-managed updates notice instead of the update button', () => {
+    vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(true);
+    render(<About />);
+    expect(screen.getByTestId('about-store-managed')).toHaveTextContent('update.storeManaged');
+    expect(screen.queryByText('about.checkForUpdates')).not.toBeInTheDocument();
   });
 });

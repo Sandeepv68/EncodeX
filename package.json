@@ -2,6 +2,14 @@
   "name": "EncodeX",
   "version": "1.0.0-beta.11",
   "description": "Multimedia converter built on FFmpeg, React, TypeScript, and Electron",
+  "author": {
+    "name": "Sandeep Vattapparambil"
+  },
+  "homepage": "https://encodex.in",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sandeepv68/EncodeX.git"
+  },
   "main": "dist/main/index.js",
   "engines": {
     "node": ">=22.12"
@@ -88,6 +96,7 @@
     "test:flake-detect": "node scripts/flake-detect.mjs",
     "fetch:binaries": "node scripts/fetch-media-binaries.mjs",
     "icons:generate": "electron scripts/generate-desktop-icons.mjs",
+    "icons:store": "electron scripts/generate-store-assets.mjs",
     "gen:sentry-config": "node scripts/generate-sentry-config.mjs",
     "gen:aptabase-config": "node scripts/generate-aptabase-config.mjs",
     "gen:posthog-config": "node scripts/generate-posthog-config.mjs",
@@ -100,6 +109,10 @@
     "perf:compare": "node scripts/perf-compare.mjs",
     "pack": "npm run build && electron-builder --dir",
     "dist": "npm run build && electron-builder",
+    "dist:store": "npm run build && electron-builder --win appx --x64 --publish never",
+    "dist:store:arm64": "npm run build && electron-builder --win appx --arm64 --publish never",
+    "dist:store:all": "npm run build && electron-builder --win appx --x64 --arm64 --publish never",
+    "gen:store-test-cert": "node scripts/gen-store-test-cert.mjs",
     "docs:dev": "vitepress dev site",
     "docs:build": "npm run docs:rss && vitepress build site",
     "docs:build:gh": "npm run docs:build && node scripts/normalize-build.mjs",
@@ -182,6 +195,7 @@
     "concurrently": "^10.0.4",
     "electron": "^43.4.0",
     "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-regexp": "^3.3.1",
@@ -204,7 +218,42 @@
   },
   "overrides": {
     "@docsearch/react": "^3.9.0",
-    "tar": "^8.0.5"
+    "dompurify": "^3.5.1",
+    "tar": "^8.0.5",
+    "qs": "^6.17.1",
+    "@sentry/bundler-plugins": {
+      "glob": {
+        ".": "^14.0.7",
+        "minimatch": "^11.0.10"
+      }
+    },
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.10"
+    },
+    "app-builder-lib": {
+      "minimatch": "^11.0.10",
+      "@electron/asar": {
+        "glob": {
+          "minimatch": "^3.1.2"
+        }
+      },
+      "ejs": {
+        "jake": {
+          "filelist": {
+            "minimatch": "^5.1.9"
+          }
+        }
+      }
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.10",
+      "dir-compare": {
+        "minimatch": "^3.1.2"
+      }
+    },
+    "vitepress": {
+      "vite": "^6.4.6"
+    }
   },
   "build": {
     "appId": "com.encodex.app",
@@ -245,6 +294,18 @@
         ]
       }
     ],
+    "appx": {
+      "applicationId": "EncodeX",
+      "identityName": "EncodeX.in.EncodeXMediaConverter",
+      "publisher": "CN=635BAB0A-5264-4464-953A-A52AB92786B4",
+      "publisherDisplayName": "EncodeX.in",
+      "displayName": "EncodeX",
+      "languages": ["en-US"],
+      "capabilities": ["runFullTrust"],
+      "setBuildNumber": true,
+      "backgroundColor": "#1F1F1F",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
     "win": {
       "target": "nsis",
       "icon": "assets/icons/icon.ico",

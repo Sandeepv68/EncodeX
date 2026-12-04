@@ -27,6 +27,8 @@ import SettingLabel from './SettingLabel';
  */
 export default function GeneralSettingsTab() {
   const { t } = useTranslation();
+  const isStoreManagedBuild =
+    typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true;
   const alwaysOnTop = useSettingsStore((s) => s.alwaysOnTop);
   const launchAtLogin = useSettingsStore((s) => s.launchAtLogin);
   const desktopNotificationsEnabled = useSettingsStore((s) => s.desktopNotificationsEnabled);
@@ -56,19 +58,21 @@ export default function GeneralSettingsTab() {
           <SettingLabel text={t('settings.alwaysOnTop')} hint={t('settings.alwaysOnTopHint')} />
         </ToggleRow>
       </SettingsSection>
-      <SettingsSection>
-        <ToggleRow>
-          <Switch
-            checked={launchAtLogin}
-            onChange={(e) => {
-              setLaunchAtLogin(e.target.checked);
-              recordAnalyticsEvent(createAnalyticsEvent('launch_at_login_toggled', { enabled: e.target.checked }));
-            }}
-            slotProps={{ input: { 'aria-label': t('settings.launchAtLogin'), 'data-testid': 'settings-launch-at-login' } }}
-          />
-          <SettingLabel text={t('settings.launchAtLogin')} hint={t('settings.launchAtLoginHint')} />
-        </ToggleRow>
-      </SettingsSection>
+      {!isStoreManagedBuild && (
+        <SettingsSection>
+          <ToggleRow>
+            <Switch
+              checked={launchAtLogin}
+              onChange={(e) => {
+                setLaunchAtLogin(e.target.checked);
+                recordAnalyticsEvent(createAnalyticsEvent('launch_at_login_toggled', { enabled: e.target.checked }));
+              }}
+              slotProps={{ input: { 'aria-label': t('settings.launchAtLogin'), 'data-testid': 'settings-launch-at-login' } }}
+            />
+            <SettingLabel text={t('settings.launchAtLogin')} hint={t('settings.launchAtLoginHint')} />
+          </ToggleRow>
+        </SettingsSection>
+      )}
       <SettingsStackedSection>
         <FilePathField
           label={t('settings.outputFolder')}

@@ -939,7 +939,8 @@
     "background": "Teruskan di latar belakang",
     "installOnRestart": "Pasang pada but semula seterusnya",
     "installScheduled": "Kemas kini v{{version}} akan dipasang pada but semula aplikasi seterusnya.",
-    "cancelRestartInstall": "Batal"
+    "cancelRestartInstall": "Batal",
+    "storeManaged": "Kemas kini dihantar melalui Microsoft Store."
   },
   "filters": {
     "presets": {
@@ -1851,5 +1852,12 @@
       "mcp": "MCP",
       "automation": "Automasi"
     }
+  },
+  "telemetryConsent": {
+    "title": "Data penggunaan & privasi",
+    "description": "Bantu tingkatkan EncodeX dengan menghantar data penggunaan tanpa nama dan laporan ralat. Dikumpul: versi aplikasi, OS, peristiwa penggunaan dan laporan ralat. Tidak dikumpul: fail media, nama fail atau laluan fail.",
+    "privacy": "Baca dasar privasi kami",
+    "accept": "Benarkan",
+    "decline": "Tolak"
   }
 }

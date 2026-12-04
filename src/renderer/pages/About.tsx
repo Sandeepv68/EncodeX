@@ -115,6 +115,8 @@ const CONTACT_EMAIL = 'developer@encodex.in';
  */
 export default function About() {
   const { t } = useTranslation();
+  const isStoreManagedBuild =
+    typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true;
   const { openDialog, checkForUpdates } = useUpdateStore();
   const openTermsViewer = useTermsStore((state) => state.openViewer);
 
@@ -160,16 +162,22 @@ export default function About() {
       <AboutMetaRow>
         <AboutMetaLabel variant="body2">{t('about.version')}</AboutMetaLabel>
         <Typography variant="body2">{pkg.version}</Typography>
-        <CheckUpdatesButtonWrapper>
-          <CheckUpdatesButton
-            variant="outlined"
-            size="small"
-            startIcon={<FontAwesomeIcon icon={faArrowUp} />}
-            onClick={handleCheckForUpdates}
-          >
-            {t('about.checkForUpdates')}
-          </CheckUpdatesButton>
-        </CheckUpdatesButtonWrapper>
+        {isStoreManagedBuild ? (
+          <Typography variant="body2" color="text.secondary" data-testid="about-store-managed">
+            {t('update.storeManaged')}
+          </Typography>
+        ) : (
+          <CheckUpdatesButtonWrapper>
+            <CheckUpdatesButton
+              variant="outlined"
+              size="small"
+              startIcon={<FontAwesomeIcon icon={faArrowUp} />}
+              onClick={handleCheckForUpdates}
+            >
+              {t('about.checkForUpdates')}
+            </CheckUpdatesButton>
+          </CheckUpdatesButtonWrapper>
+        )}
       </AboutMetaRow>
       <AboutMetaRow>
         <AboutMetaLabel variant="body2">{t('about.builtWith')}</AboutMetaLabel>

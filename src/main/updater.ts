@@ -81,6 +81,8 @@ export type { RawRelease, UpdateChannel };
 
 const log = new Logger('main/updater');
 
+const isStoreManagedBuild = process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true;
+
 /**
  * GitHub owner and repository used for release checks.
  * @const {string} GITHUB_OWNER
@@ -712,6 +714,7 @@ async function runCheck(): Promise<UpdateInfo | null> {
  * @throws {Error} When the network request fails.
  */
 export function checkForUpdate(): Promise<UpdateInfo | null> {
+  if (isStoreManagedBuild) return Promise.resolve(null);
   if (inFlightCheck) return inFlightCheck;
 
   const pending = runCheck();
@@ -818,6 +821,7 @@ function getPendingInstallPath(): string {
  * @returns {void}
  */
 export function scheduleInstallOnRestart(installerPath: string, version: string): void {
+  if (isStoreManagedBuild) return;
   const target = resolveInstallerTarget(installerPath);
   if (target === null || !isUsableVersion(version)) {
     log.warn(LOG_UPDATER_REJECTED_INSTALLER, 'not scheduling restart install for', String(installerPath));
@@ -839,6 +843,7 @@ export function scheduleInstallOnRestart(installerPath: string, version: string)
  * @returns {void}
  */
 export function cancelRestartInstall(): void {
+  if (isStoreManagedBuild) return;
   log.info(LOG_UPDATER_CANCELLED_RESTART_INSTALL);
   try {
     const filePath = getPendingInstallPath();
@@ -862,6 +867,7 @@ export function cancelRestartInstall(): void {
  * @returns {PendingInstall | null} The persisted marker, or null.
  */
 export function readPendingInstall(): PendingInstall | null {
+  if (isStoreManagedBuild) return null;
   try {
     const filePath = getPendingInstallPath();
     if (!fs.existsSync(filePath)) return null;
@@ -904,6 +910,7 @@ export function readPendingInstall(): PendingInstall | null {
  * @returns {Promise<void>} Resolves once any pending install has been handled.
  */
 export async function autoInstallPendingUpdate(): Promise<void> {
+  if (isStoreManagedBuild) return;
   const pending = readPendingInstall();
   if (!pending) {
     log.info(LOG_UPDATER_NO_PENDING_INSTALL);
@@ -1209,6 +1216,7 @@ function downloadFile(url: string, filename: string, win: BrowserWindow, digest?
  * @returns {Promise<string>} The absolute path of the downloaded installer.
  */
 export async function downloadUpdate(info: UpdateInfo, win: BrowserWindow): Promise<string> {
+  if (isStoreManagedBuild) return '';
   log.info(LOG_UPDATER_DOWNLOADING, info.asset.name);
   const filePath = await downloadFile(info.asset.url, info.asset.name, win, info.asset.digest);
   log.info(LOG_UPDATER_DOWNLOADED, filePath);
@@ -1223,6 +1231,7 @@ export async function downloadUpdate(info: UpdateInfo, win: BrowserWindow): Prom
  * @returns {void}
  */
 export function cancelDownload(): void {
+  if (isStoreManagedBuild) return;
   log.info(LOG_UPDATER_CANCELLED);
   clearIdleTimer();
   if (activeDownloadStream) {
@@ -1242,6 +1251,7 @@ export function cancelDownload(): void {
  * @returns {Promise<void>}
  */
 export async function installUpdate(installerPath: string): Promise<void> {
+  if (isStoreManagedBuild) return;
   // `shell.openPath` needs a string and `app.quit()` must not run unless the installer actually
   // started, so an unvalidated payload is dropped up front rather than half-applying the update.
   // Beyond that, the path has to be an installer inside our own update directory: this arrives
@@ -1271,6 +1281,7 @@ export async function installUpdate(installerPath: string): Promise<void> {
  * @returns {Promise<void>}
  */
 export async function openReleaseNotes(url: string): Promise<void> {
+  if (isStoreManagedBuild) return;
   // Narrowed before it reaches `shell.openExternal`, which requires a string. An unvalidated
   // payload from the renderer would otherwise make Electron throw a raw `TypeError` from
   // inside a native call. Nothing to open is not an error worth surfacing to the renderer.
