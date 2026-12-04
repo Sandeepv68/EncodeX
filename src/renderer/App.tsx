@@ -445,6 +445,7 @@ function AppLayout() {
       <UpdateDialog />
       <ShortcutsHelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
       <TermsDialog />
+      <TelemetryConsentDialog />
     </AppRoot>
   );
 }

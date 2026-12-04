@@ -7,12 +7,13 @@
  */
 
 import { useTranslation } from 'react-i18next';
-import { Button, Link, Typography } from '@mui/material';
+import { Button, Link } from '@mui/material';
 import { faShieldHalved, faXmark, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import AppDialog from './AppDialog';
 import { useSettingsStore } from '../stores/settingsStore';
 import { useTermsStore } from '../stores/termsStore';
+import { TelemetryConsentDescription } from '../styles/TelemetryConsentDialog.styles';
 
 const PRIVACY_URL = 'https://encodex.in/privacy';
 
@@ -61,9 +62,7 @@ export default function TelemetryConsentDialog() {
         </>
       }
     >
-      <Typography variant="body2" sx={{ mb: 1.5 }}>
-        {t('telemetryConsent.description')}
-      </Typography>
+      <TelemetryConsentDescription variant="body2">{t('telemetryConsent.description')}</TelemetryConsentDescription>
       <Link href={PRIVACY_URL} target="_blank" rel="noreferrer noopener" underline="hover">
         {t('telemetryConsent.privacy')}
       </Link>
