@@ -40,6 +40,13 @@ describe('TelemetryConsentDialog', () => {
     expect(screen.getByRole('link', { name: 'telemetryConsent.privacy' })).toHaveAttribute('href', 'https://encodex.in/privacy');
   });
 
+  it('ignores Escape without recording a consent answer', () => {
+    render(<TelemetryConsentDialog />);
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape', code: 'Escape' });
+    expect(setTelemetryEnabled).not.toHaveBeenCalled();
+    expect(screen.getByTestId('telemetry-consent-dialog')).toBeInTheDocument();
+  });
+
   it('allows telemetry when accepted', () => {
     render(<TelemetryConsentDialog />);
     fireEvent.click(screen.getByTestId('telemetry-consent-accept'));
