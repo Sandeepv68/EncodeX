@@ -79,6 +79,7 @@ function main() {
       ENCODEX_CERT_PFX: pfxPath,
       ENCODEX_CERT_CER: cerPath,
       ENCODEX_CERT_DAYS: String(days),
+      ENCODEX_CERT_PASSWORD: password,
     },
   });
 

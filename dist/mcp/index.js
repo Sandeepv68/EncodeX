@@ -22,7 +22,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 require("./stdio-bootstrap");
 const run_1 = require("./run");
-void (0, run_1.runMcpServer)().catch((err) => {
+void (0, run_1.runMcpServer)({}).catch((err) => {
     console.error('EncodeX MCP server failed:', err);
     process.exit(1);
 });

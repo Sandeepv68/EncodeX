@@ -118,12 +118,12 @@ Status legend:
 
 1. No `appx` configuration, no Partner Center identity values, no `author`/`publisherDisplayName`.
 2. No tile/logo assets for AppX; electron-builder would fall back to generic sample assets.
-3. `app.setAppUserModelId('com.encodex.app')` will not match the packaged AUMID, breaking taskbar grouping and toast notifications.
-4. No single-instance lock; Start-menu activation can spawn duplicate instances/windows.
-5. In-app updater violates Store update policy for Store-distributed apps.
-6. Opt-out telemetry must be disclosed accurately and reviewed against Store privacy requirements and the Store listing's "Privacy" section.
-7. `dotenv` loads a working-directory `.env` even in packaged builds — a config-injection and telemetry-consent side channel.
-8. Launch-at-login uses a Win32 API path that packaged apps do not honor without a manifest startup task.
+3. `app.setAppUserModelId('com.encodex.app')` will not match the packaged AUMID, breaking taskbar grouping and toast notifications. _(fixed in code; packaged verification still required)_
+4. No single-instance lock; Start-menu activation can spawn duplicate instances/windows. _(fixed in code; packaged verification still required)_
+5. In-app updater violates Store update policy for Store-distributed apps. _(fixed in code)_
+6. Opt-out telemetry must be disclosed accurately and reviewed against Store privacy requirements and the Store listing's "Privacy" section. _(first-run consent/default-off implemented for Store builds; listing/privacy disclosure still required)_
+7. `dotenv` loads a working-directory `.env` even in packaged builds �?" a config-injection and telemetry-consent side channel. _(fixed in code)_
+8. Launch-at-login uses a Win32 API path that packaged apps do not honor without a manifest startup task. _(hidden in Store builds)_
 9. Store package version must be four numeric fields; the current `1.0.0-beta.11` collapses to `1.0.0.0` unless a build number is supplied.
 
 ---
@@ -143,11 +143,12 @@ Record final choices here so later phases do not re-litigate them.
 | D7  | Version scheme                | `appx.setBuildNumber: true` + a dedicated monotonic `BUILD_NUMBER`; never regress                                          | 4-part Store version, unique per submission          |
 | D8  | CLI/MCP in Store build        | Ship GUI + embedded MCP HTTP; do not promise stdio CLI unless an execution alias is added                                  | MSIX launch semantics                                |
 | D9  | Launch at login               | Hide the setting in Store builds for v1                                                                                    | Needs a manifest StartupTask                         |
-| D10 | File associations / protocols | Defer to a later version                                                                                                   | Extra manifest surface and activation code           |
-| D11 | Architecture                  | Ship x64 and ARM64 packages                                                                                                | Matches existing CI matrix                           |
-| D12 | Store channel                 | First submit to a **private flight**, then public                                                                          | Limits blast radius                                  |
-| D13 | Store listing languages       | Start with English + the six maintained locales; expand later                                                              | Listing work is separate from runtime i18n           |
-| D14 | Automation                    | Manual Partner Center upload for v1; automate with the Microsoft Store Developer CLI later                                 | Fewer moving parts for first certification           |
+| D10 | CLI/MCP in Store build        | No app execution alias in v1; CLI/stdio MCP stay in GitHub/portable builds. Store build keeps GUI startup clean and embedded MCP HTTP server off by default/loopback-only when enabled. | Avoid unsupported Store shell surface                 |
+| D11 | File associations / protocols | Defer to a later version                                                                                                   | Extra manifest surface and activation code           |
+| D12 | Architecture                  | Ship x64 and ARM64 packages                                                                                                | Matches existing CI matrix                           |
+| D13 | Store channel                 | First submit to a **private flight**, then public                                                                          | Limits blast radius                                  |
+| D14 | Store listing languages       | Start with English + the six maintained locales; expand later                                                              | Listing work is separate from runtime i18n           |
+| D15 | Automation                    | Manual Partner Center upload for v1; automate with the Microsoft Store Developer CLI later                                 | Fewer moving parts for first certification           |
 
 ---
 
@@ -441,44 +442,24 @@ For Store builds, the packaged identity provides the AUMID (`<PackageFamilyName>
 
 ### 8.4 Add single-instance enforcement
 
-No single-instance lock exists today. Add it near the top of `src/main/index.ts`, before `app.whenReady()` and before window creation, but **only in GUI mode** (do not break CLI/MCP one-shot processes):
+Implemented in `src/main/index.ts` before GUI window creation (CLI/MCP one-shot paths bypass the lock).
 
-```ts
-const gotLock = app.requestSingleInstanceLock();
-if (!gotLock) {
-  app.quit();
-} else {
-  app.on('second-instance', () => {
-    if (mainWindow) {
-      if (mainWindow.isMinimized()) mainWindow.restore();
-      mainWindow.show();
-      mainWindow.focus();
-    }
-  });
-}
-```
-
-Important: `mainWindow` is created later in the file; reference it through the existing module-level variable, and ensure `--cli` / `--mcp` invocations bypass the lock (they are short-lived and must run even when the GUI is open).
-
-Add tests that cover:
-
-- Second GUI launch focuses the existing window.
-- Concurrent CLI runs are unaffected.
+- [x] Add a GUI-only `app.requestSingleInstanceLock()` / `second-instance` handler that restores, shows, and focuses the existing window.
+- [x] Ensure `--cli` / `--mcp` invocations bypass the lock.
+- [x] Add tests covering second-instance focus/restore and lock-not-acquired quit behavior (`src/main/__tests__/index.test.ts`).
+- [ ] Verify in an installed Store package that a second Start-menu launch focuses the existing window with no duplicate windows.
 
 ### 8.5 Telemetry consent (D6)
 
-Current defaults are opt-out (`consent.ts` comment: "on-by-default decision"). For Store:
+Store builds now default telemetry/monitoring to **off until answered**. Non-Store builds keep the existing opt-out default.
 
-- [ ] Add a first-run consent step (renderer) that clearly states what is collected (usage events, error reports, app version/OS, no media content) and links the privacy policy.
-- [ ] Persist consent before any provider initializes. Aptabase initializes before `app.whenReady()` (`src/main/index.ts:263`), so gate its registration on the consent value.
-- [ ] Ensure the default in Store builds is **off until answered**, then apply the user's choice.
-- [ ] Verify that declining disables Aptabase, PostHog, and Sentry in both GUI and CLI paths.
-- [ ] Audit Sentry before-send/scrub rules for file paths, usernames, and filenames — media paths are personal data.
-
-If the maintainer prefers to keep opt-out globally, at minimum:
-
-- [ ] Make the first-run dialog explicit and unavoidable.
-- [ ] Ensure Settings clearly labels the toggle.
+- [x] Add a first-run consent step (`src/renderer/components/TelemetryConsentDialog.tsx`, mounted in `src/renderer/App.tsx`) that states what is collected (usage events, error reports, app version/OS, no media content) and links `https://encodex.in/privacy`.
+- [x] Persist consent before providers initialize. `src/main/index.ts` reads consent via `readAnalyticsConsent(app.getPath('userData'))` and bootstraps analytics/monitoring before `app.whenReady()`; GUI also answers via `ANALYTICS_SET_ENABLED` / `MONITORING_SET_ENABLED`.
+- [x] Default Store builds to off until answered (`src/main/analytics/consent.ts`, `src/main/monitoring/consent.ts` use `process.windowsStore`; renderer shows the dialog when `telemetryConsentAnswered` is false).
+- [x] Audit Sentry scrub rules for paths/usernames/emails (`src/main/monitoring/sentryMainProvider.ts` redacts win/posix paths and emails recursively).
+- [x] Make the first-run dialog unavoidable (no close/Escape path; only Allow/Decline).
+- [x] Ensure Settings clearly labels the toggle (`settings.telemetry` / `settings.telemetryHint` in all locales).
+- [ ] Verify that declining disables Aptabase, PostHog, and Sentry in both GUI and CLI paths in an installed Store build (manual smoke; automated unit coverage exists).
 - [ ] Complete the Store listing Privacy section with exact data categories and purposes.
 
 ### 8.6 Stop loading `.env` from the working directory in packaged builds
@@ -587,7 +568,7 @@ Store uploads do not need a signature, but **sideloaded packages do**. For local
 5. Double-click the `.appx` (or use `Add-AppxPackage`) to install.
 
 - [x] Add `scripts/gen-store-test-cert.mjs` and `npm run gen:store-test-cert` to generate/export/install a self-signed test cert.
-- [ ] Generate a local test cert, sign a locally built `.appx`, and verify sideload install on a Windows test machine.
+- [x] Generate a local test cert, sign a locally built `.appx`, and verify sideload install on a Windows test machine. See `docs/STORE_LOCAL_TESTING.md`.
 
 Alternatively, build with a test `appx.publisher` value and a matching self-signed cert (set via `win.publisherName` / `win.certificateFile`), then repeat the final build with the Partner Center publisher for submission.
 

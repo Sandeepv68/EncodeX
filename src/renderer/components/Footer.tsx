@@ -19,7 +19,7 @@
  * always-visible attribution strip. It has no props and no state.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Tooltip } from '@mui/material';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
@@ -54,10 +54,13 @@ import {
  *
  * @returns {JSX.Element} The footer bar.
  */
+const STORE_MANAGED_NOTICE_MS = 20_000;
+
 export default function Footer() {
   const { t } = useTranslation();
   const isStoreManagedBuild =
     typeof window.electronAPI?.isStoreManagedBuild === 'function' && window.electronAPI.isStoreManagedBuild() === true;
+  const [showStoreManagedNotice, setShowStoreManagedNotice] = useState(isStoreManagedBuild);
   const status = useUpdateStore((s) => s.status);
   const info = useUpdateStore((s) => s.info);
   const progress = useUpdateStore((s) => s.progress);
@@ -70,6 +73,17 @@ export default function Footer() {
   const cancelRestartInstall = useUpdateStore((s) => s.cancelRestartInstall);
   const shownAvailableToastRef = useRef(false);
   const shownDownloadedToastRef = useRef(false);
+
+  useEffect(() => {
+    if (!isStoreManagedBuild) {
+      setShowStoreManagedNotice(false);
+      return;
+    }
+
+    setShowStoreManagedNotice(true);
+    const timer = window.setTimeout(() => setShowStoreManagedNotice(false), STORE_MANAGED_NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [isStoreManagedBuild]);
 
   useEffect(() => {
     if (isStoreManagedBuild) return;
@@ -114,7 +128,7 @@ export default function Footer() {
         <FooterVersionText variant="caption" color="text.secondary">
           {t('app.name')} {t('footer.version', { version: pkg.version })}
         </FooterVersionText>
-        {isStoreManagedBuild && (
+        {showStoreManagedNotice && (
           <>
             <FooterVersionText variant="caption" color="text.secondary">
               |

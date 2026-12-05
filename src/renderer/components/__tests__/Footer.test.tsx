@@ -263,4 +263,21 @@ describe('Footer', () => {
     expect(screen.queryByText('footer.updateAvailable')).not.toBeInTheDocument();
     expect(useToastStore.getState().toasts).toHaveLength(0);
   });
+
+  it('hides the Store-managed updates notice after 20 seconds', () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(window.electronAPI.isStoreManagedBuild).mockReturnValue(true);
+      render(<Footer />);
+      expect(screen.getByTestId('footer-store-managed')).toHaveTextContent('update.storeManaged');
+
+      act(() => {
+        vi.advanceTimersByTime(20_000);
+      });
+
+      expect(screen.queryByTestId('footer-store-managed')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
