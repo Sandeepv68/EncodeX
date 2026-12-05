@@ -56,7 +56,7 @@ describe('registerMonitoringIpcBridge', () => {
 
   it('reports bootstrap consent and the active backend name', () => {
     const state = handlers.get(IPC.MONITORING_GET_STATE)!() as MonitoringState;
-    expect(state).toEqual({ enabled: true, backend: 'sentry' });
+    expect(state).toEqual({ enabled: true, backend: 'sentry', consentAnswered: false });
   });
 
   it('persists opt-out, toggles the facade, and reports the new state', async () => {
@@ -65,8 +65,18 @@ describe('registerMonitoringIpcBridge', () => {
 
     expect(readConsentFile()).toEqual({ enabled: false });
     expect(setEnabledMock).toHaveBeenCalledWith(false);
-    expect(state).toEqual({ enabled: false, backend: 'sentry' });
-    expect(handlers.get(IPC.MONITORING_GET_STATE)!()).toEqual({ enabled: false, backend: 'sentry' });
+    expect(state).toEqual({ enabled: false, backend: 'sentry', consentAnswered: true });
+    expect(handlers.get(IPC.MONITORING_GET_STATE)!()).toEqual({ enabled: false, backend: 'sentry', consentAnswered: true });
+  });
+
+  it('treats consent as answered and skips persistence without a user data directory', async () => {
+    registerMonitoringIpcBridge({ userDataDir: '', consentEnabled: true });
+    expect(handlers.get(IPC.MONITORING_GET_STATE)!()).toEqual({ enabled: true, backend: 'sentry', consentAnswered: true });
+
+    const state = (await handlers.get(IPC.MONITORING_SET_ENABLED)!({}, false)) as MonitoringState;
+    expect(state).toEqual({ enabled: false, backend: 'sentry', consentAnswered: true });
+    expect(setEnabledMock).toHaveBeenCalledWith(false);
+    expect(fs.existsSync(path.join(dir, MONITORING_CONSENT_FILENAME))).toBe(false);
   });
 
   it('round-trips back to enabled', async () => {

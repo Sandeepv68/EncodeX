@@ -6,7 +6,7 @@
  * degrades to the monitoring seed, and writes are idempotent.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
@@ -68,5 +68,49 @@ describe('analytics consent', () => {
     writeMonitoringConsent(dir, true);
     writeAnalyticsConsent(dir, false);
     expect(JSON.parse(fs.readFileSync(path.join(dir, MONITORING_CONSENT_FILENAME), 'utf-8'))).toEqual({ enabled: true });
+  });
+
+  it('defaults Store builds off until monitoring consent has been answered', async () => {
+    const originalPlatform = process.platform;
+    const storeProcess = process as NodeJS.Process & { windowsStore?: boolean };
+    const originalWindowsStore = storeProcess.windowsStore;
+
+    try {
+      Object.defineProperty(process, 'platform', { value: 'win32' });
+      Object.defineProperty(process, 'windowsStore', { value: true, configurable: true });
+      vi.resetModules();
+      const { hasAnalyticsConsentAnswer: hasStoreAnswer, readAnalyticsConsent: readStoreConsent } = await import('../consent');
+      const { writeMonitoringConsent: writeStoreMonitoringConsent } = await import('../../monitoring/consent');
+
+      expect(hasStoreAnswer(dir)).toBe(false);
+      expect(readStoreConsent(dir)).toBe(false);
+
+      expectAppLog('warn', 'main/analytics/consent');
+      fs.writeFileSync(path.join(dir, ANALYTICS_CONSENT_FILENAME), '{not json', 'utf-8');
+      expect(readStoreConsent(dir)).toBe(false);
+
+      fs.rmSync(path.join(dir, ANALYTICS_CONSENT_FILENAME));
+      writeStoreMonitoringConsent(dir, true);
+      expect(readStoreConsent(dir)).toBe(true);
+
+      expectAppLog('warn', 'main/analytics/consent');
+      fs.writeFileSync(path.join(dir, ANALYTICS_CONSENT_FILENAME), '{not json', 'utf-8');
+      expect(readStoreConsent(dir)).toBe(true);
+
+      expect(hasStoreAnswer(null as unknown as string)).toBe(false);
+
+      Object.defineProperty(process, 'platform', { value: 'linux' });
+      vi.resetModules();
+      const { readAnalyticsConsent: readNonWindowsConsent } = await import('../consent');
+      expect(readNonWindowsConsent(path.join(dir, 'missing'))).toBe(true);
+    } finally {
+      Object.defineProperty(process, 'platform', { value: originalPlatform });
+      if (originalWindowsStore === undefined) {
+        delete (storeProcess as { windowsStore?: boolean }).windowsStore;
+      } else {
+        Object.defineProperty(process, 'windowsStore', { value: originalWindowsStore, configurable: true });
+      }
+      vi.resetModules();
+    }
   });
 });

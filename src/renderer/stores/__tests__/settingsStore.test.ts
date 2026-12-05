@@ -252,6 +252,13 @@ describe('settingsStore', () => {
     expect(useSettingsStore.getState().analyticsEnabled).toBe(true);
   });
 
+  it('setTelemetryConsentAnswered stores explicit boolean answers', () => {
+    useSettingsStore.getState().setTelemetryConsentAnswered(false);
+    expect(useSettingsStore.getState().telemetryConsentAnswered).toBe(false);
+    useSettingsStore.getState().setTelemetryConsentAnswered(true);
+    expect(useSettingsStore.getState().telemetryConsentAnswered).toBe(true);
+  });
+
   it('defaults desktop notifications to disabled', () => {
     expect(useSettingsStore.getState().desktopNotificationsEnabled).toBe(false);
   });

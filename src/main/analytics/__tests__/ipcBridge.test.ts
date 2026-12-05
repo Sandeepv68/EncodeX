@@ -94,7 +94,12 @@ describe('registerAnalyticsIpcBridge', () => {
 
   it('reports bootstrap consent and the active backend name', () => {
     const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
-    expect(state).toEqual({ enabled: true, backend: 'aptabase', featureFlags: { automations_page: false } });
+    expect(state).toEqual({
+      enabled: true,
+      backend: 'aptabase',
+      consentAnswered: false,
+      featureFlags: { automations_page: false },
+    });
   });
 
   it('passes through undefined feature flags when no backend provides them', () => {
@@ -142,10 +147,16 @@ describe('registerAnalyticsIpcBridge', () => {
 
     expect(readConsentFile()).toEqual({ enabled: false });
     expect(setEnabledMock).toHaveBeenCalledWith(false);
-    expect(state).toEqual({ enabled: false, backend: 'aptabase', featureFlags: { automations_page: false } });
+    expect(state).toEqual({
+      enabled: false,
+      backend: 'aptabase',
+      consentAnswered: true,
+      featureFlags: { automations_page: false },
+    });
     expect(handlers.get(IPC.ANALYTICS_GET_STATE)!()).toEqual({
       enabled: false,
       backend: 'aptabase',
+      consentAnswered: true,
       featureFlags: { automations_page: false },
     });
   });

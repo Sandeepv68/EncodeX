@@ -131,6 +131,38 @@ describe('SentryMainProvider', () => {
     });
   });
 
+  it('scrubs paths and emails from error and transaction payloads', async () => {
+    const provider = new SentryMainProvider();
+    await provider.init(baseConfig());
+    const options = sentryMainMock.init.mock.calls[0][0] as Record<string, unknown>;
+    const beforeSend = options.beforeSend as (event: unknown) => unknown;
+    const beforeSendTransaction = options.beforeSendTransaction as (event: unknown) => unknown;
+
+    const scrubbed = beforeSend({
+      message: 'Failed C:\\Users\\Ann\\secret.mp4 for Ann@Example.com',
+      exception: { values: [{ value: 'open /home/ann/secret.mp4' }] },
+      user: { username: 'Ann@Example.com', email: 'ann@example.com' },
+      cwd: 'C:\\Users\\Ann',
+      nested: { path: '/tmp/secret.mp4' },
+      tags: ['ann@example.com', 3, null],
+    }) as Record<string, unknown>;
+    const serialized = JSON.stringify(scrubbed);
+    expect(serialized).toContain('[redacted-win-path]');
+    expect(serialized).toContain('[redacted-path]');
+    expect(serialized).toContain('[redacted-email]');
+    expect(serialized).not.toContain('C:\\Users\\Ann');
+    expect(serialized).not.toContain('/home/ann');
+    expect(serialized).not.toMatch(/@example\.com/i);
+
+    const transaction = beforeSendTransaction({ transaction: 'open /Users/ann/video.mp4', metadata: { email: 'ann@example.com' } });
+    expect(JSON.stringify(transaction)).not.toMatch(/\/Users\/ann|@example\.com/i);
+
+    expect(beforeSend(null)).toBeNull();
+    expect(beforeSend('plain')).toBe('plain');
+    const deep = { l1: { l2: { l3: { l4: { l5: { l6: { l7: '/home/ann/too-deep' } } } } } } };
+    expect(JSON.stringify(beforeSend(deep))).toContain('/home/ann/too-deep');
+  });
+
   it('flushes with the given timeout while active', async () => {
     const provider = new SentryMainProvider();
     await provider.init(baseConfig());

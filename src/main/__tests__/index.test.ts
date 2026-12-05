@@ -36,7 +36,10 @@ const {
     loadFile: ReturnType<typeof vi.fn>;
     openDevTools: ReturnType<typeof vi.fn>;
     isDestroyed: ReturnType<typeof vi.fn>;
+    isMinimized: ReturnType<typeof vi.fn>;
+    restore: ReturnType<typeof vi.fn>;
     show: ReturnType<typeof vi.fn>;
+    focus: ReturnType<typeof vi.fn>;
     close: ReturnType<typeof vi.fn>;
     webContents: {
       send: ReturnType<typeof vi.fn>;
@@ -61,6 +64,7 @@ const {
     getGPUFeatureStatus: vi.fn(() => ({ gpu_compositing: 'enabled' })),
     exit: vi.fn(),
     quit: vi.fn(),
+    requestSingleInstanceLock: vi.fn(() => true),
     commandLine: {
       appendSwitch: vi.fn(),
     },
@@ -84,7 +88,10 @@ const {
     loadFile: ReturnType<typeof vi.fn>;
     openDevTools: ReturnType<typeof vi.fn>;
     isDestroyed: ReturnType<typeof vi.fn>;
+    isMinimized: ReturnType<typeof vi.fn>;
+    restore: ReturnType<typeof vi.fn>;
     show: ReturnType<typeof vi.fn>;
+    focus: ReturnType<typeof vi.fn>;
     close: ReturnType<typeof vi.fn>;
     webContents: {
       send: ReturnType<typeof vi.fn>;
@@ -100,7 +107,10 @@ const {
     this.loadFile = vi.fn();
     this.openDevTools = vi.fn();
     this.isDestroyed = vi.fn(() => false);
+    this.isMinimized = vi.fn(() => false);
+    this.restore = vi.fn();
     this.show = vi.fn();
+    this.focus = vi.fn();
     this.close = vi.fn();
     this.onceHandlers = {};
     this.webContents = {
@@ -306,6 +316,8 @@ describe('main/index', () => {
     getWindowInstances().length = 0;
     delete getAppOnHandlers()['window-all-closed'];
     delete getAppOnHandlers()['activate'];
+    delete getAppOnHandlers()['second-instance'];
+    appMock.requestSingleInstanceLock.mockReturnValue(true);
     runCliMock.mockResolvedValue(undefined);
     runMcpServerMock.mockResolvedValue(undefined);
     getMcpHandles().length = 0;
@@ -372,6 +384,42 @@ describe('main/index', () => {
     expect(registerIpcHandlersMock).toHaveBeenCalledWith(win);
     expect(win.loadFile).toHaveBeenCalledWith(expect.stringContaining('index.html'));
     expect(win.loadURL).not.toHaveBeenCalled();
+  });
+
+  it('quits without starting the GUI when another instance owns the lock', async () => {
+    process.argv = ['node', 'x.js'];
+    appMock.requestSingleInstanceLock.mockReturnValue(false);
+    await importIndex();
+    expect(appMock.quit).toHaveBeenCalledTimes(1);
+    expect(appMock.whenReady).not.toHaveBeenCalled();
+    expect(getAppOnHandlers()['second-instance']).toBeUndefined();
+  });
+
+  it('restores and focuses the existing window for second instances', async () => {
+    process.argv = ['node', 'x.js'];
+    await importIndex();
+    const secondInstance = getAppOnHandlers()['second-instance'];
+    expect(secondInstance).toBeTypeOf('function');
+
+    secondInstance();
+    await triggerStartup();
+    const win = getMainWindows()[0];
+
+    secondInstance();
+    expect(win.restore).not.toHaveBeenCalled();
+    expect(win.show).toHaveBeenCalledTimes(1);
+    expect(win.focus).toHaveBeenCalledTimes(1);
+
+    win.isMinimized.mockReturnValue(true);
+    secondInstance();
+    expect(win.restore).toHaveBeenCalledTimes(1);
+    expect(win.show).toHaveBeenCalledTimes(2);
+    expect(win.focus).toHaveBeenCalledTimes(2);
+
+    win.isDestroyed.mockReturnValue(true);
+    secondInstance();
+    expect(win.show).toHaveBeenCalledTimes(2);
+    expect(win.focus).toHaveBeenCalledTimes(2);
   });
 
   it('registers the Content-Security-Policy response-header hook before any window loads', async () => {
