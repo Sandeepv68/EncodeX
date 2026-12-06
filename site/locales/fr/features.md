@@ -16,7 +16,7 @@ Il fonctionne sur Windows, Mac et Linux, est entièrement gratuit, et son interf
 
 ---
 
-## Nouveautés de 1.0.0-beta.11
+## Nouveautés de 1.0.0-beta.12
 
 - **Un dossier de sortie pour tout** — choisissez où EncodeX enregistre les vidéos converties, l'audio extrait, les images compressées, les fichiers remuxés et les résultats des traitements par lots dans Paramètres → Général. Les valeurs par défaut sont `Videos\EncodeX` sous Windows et Linux, ou `Movies/EncodeX` sous macOS.
 - **Aucune configuration supplémentaire** — EncodeX suggère le chemin et crée le dossier lorsque vous enregistrez le paramètre ou lancez une tâche. Vous pouvez toujours choisir un autre emplacement pour chaque tâche.

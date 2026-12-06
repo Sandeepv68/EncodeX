@@ -16,7 +16,7 @@ Funciona en Windows, Mac y Linux, es completamente gratis y su interfaz está di
 
 ---
 
-## Novedades en 1.0.0-beta.11
+## Novedades en 1.0.0-beta.12
 
 - **Una carpeta de salida para todo** — elige en Configuración → General dónde guarda EncodeX los vídeos convertidos, el audio extraído, las imágenes comprimidas, los archivos remultiplexados y los resultados por lotes. Las ubicaciones predeterminadas son `Videos\EncodeX` en Windows y Linux, o `Movies/EncodeX` en macOS.
 - **Sin configuración adicional** — EncodeX propone la ruta y crea la carpeta al guardar la configuración o ejecutar un trabajo. Puedes seguir eligiendo otra ubicación para cualquier trabajo.

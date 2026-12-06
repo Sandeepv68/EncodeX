@@ -4,7 +4,7 @@
 
 EncodeX एक क्रॉस-प्लेटफ़ॉर्म मल्टीमीडिया रूपांतरण उपकरण है जो FFmpeg की शक्ति को एक आधुनिक, सहज desktop interface में लाता है। Electron, React, और TypeScript के साथ built, यह आपको formats के बीच media convert करने, audio extract करने, videos cut करने, और images compress करने देता है — सब कुछ एक clean, responsive UI के माध्यम से batch queue, hardware acceleration, CLI mode, और full internationalization के साथ।
 
-## 1.0.0-beta.11 में नया
+## 1.0.0-beta.12 में नया
 
 - **वैश्विक डिफ़ॉल्ट आउटपुट फ़ोल्डर** — सेटिंग्स → सामान्य में सभी जॉब के लिए एक जगह चुनें। Windows और Linux पर डिफ़ॉल्ट `Videos\EncodeX` है और macOS पर `Movies/EncodeX`। किसी जॉब के लिए अलग से चुना गया फ़ोल्डर इस डिफ़ॉल्ट से ऊपर प्राथमिकता रखता है।
 - **अपने आप आउटपुट सुझाव** — हर वर्कफ़्लो वैश्विक फ़ोल्डर में आउटपुट का सुझाव देता है, और सेटिंग सेव करते समय या पहली बार ज़रूरत पड़ने पर फ़ोल्डर बन जाता है।

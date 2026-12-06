@@ -2,9 +2,9 @@
 
 EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, hardware acceleration, conversion profiles, CLI mode, an MCP server for AI assistants, and full internationalization.
 
-> **Version:** the app is currently at `1.0.0-beta.11`, in the 1.0 production-readiness phase (release hardening, blocking audit gate, per-file coverage ratchet, mutation ratchet). The embedded MCP server and the local-model/STT/translation runtimes are opt-in.
+> **Version:** the app is currently at `1.0.0-beta.12`, in the 1.0 production-readiness phase (release hardening, blocking audit gate, per-file coverage ratchet, mutation ratchet). The embedded MCP server and the local-model/STT/translation runtimes are opt-in.
 
-## 🆕 New in 1.0.0-beta.11
+## 🆕 New in 1.0.0-beta.12
 
 - **Global output folder** — configure a shared output destination in Settings → General, defaulting to `Videos\EncodeX` on Windows and Linux or `Movies/EncodeX` on macOS. Per-job and per-batch overrides remain available.
 - **Automatic folder creation** — the destination is created when saved or first used by a conversion or queued job.

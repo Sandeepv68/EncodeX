@@ -7,23 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.12] - 2026-12-06
+
+### Added
+
+- **Microsoft Store publishing** — Windows APPX (ppx) packaging target and a Microsoft Store GitHub Actions workflow for x64/ARM64 Store artifacts.
+- **Store-aware update UX** — Store-managed builds hide download/install update actions and show a Microsoft Store update notice instead.
+- **First-run telemetry consent** — Store builds prompt once for telemetry consent (default off until answered) before Aptabase/PostHog/Sentry telemetry is enabled.
+
+### Changed
+
+- **Store-managed updates in footer** — the Store update notice is shown briefly and auto-hides after 20 seconds.
+- **Store runtime hardening** — GUI launches enforce a single-instance lock and focus the existing window on second launch.
+
+### Fixed
+
+- **Sentry diagnostics privacy** — main-process Sentry scrubs user home paths and email addresses from messages, stack frames, breadcrumbs, and request URLs.
+
+### Documentation
+
+- Added docs/STORE_LOCAL_TESTING.md with a verified local Windows APPX sideload/sign/install flow.
+- Updated plans/MICROSOFT_STORE_PUBLICATION_PLAN.md to reflect completed Store-readiness work and remaining submission tasks.
+
 ## [1.0.0-beta.11] - 2026-12-01
 
 ### Added
 
-- **Global default output folder** — Settings → General now lets you choose where converted, extracted, compressed, remuxed, demuxed, and queued files go by default. Per-job and per-batch overrides still take priority.
-- **Platform-specific defaults** — new installations use `Videos\EncodeX` on Windows and Linux, and `Movies/EncodeX` on macOS. Output paths are suggested automatically, and the folder is created when saved or first needed by a job.
-- **Consistent output behavior across workflows** — Convert, Audio Extract, Image Compress, Video Cut, Remux, Demux, Batch Queue, Copilot, and MCP operations use the same default when no explicit output path is supplied.
-- **Persistent setting** — the output folder is stored by the main process in `userData/output-folder.json`, survives restarts, and can be reset to the platform default at any time.
-- **Localized settings** — the new output-folder controls and release documentation are available in all supported locales.
+- **Global default output folder** â€” Settings â†’ General now lets you choose where converted, extracted, compressed, remuxed, demuxed, and queued files go by default. Per-job and per-batch overrides still take priority.
+- **Platform-specific defaults** â€” new installations use `Videos\EncodeX` on Windows and Linux, and `Movies/EncodeX` on macOS. Output paths are suggested automatically, and the folder is created when saved or first needed by a job.
+- **Consistent output behavior across workflows** â€” Convert, Audio Extract, Image Compress, Video Cut, Remux, Demux, Batch Queue, Copilot, and MCP operations use the same default when no explicit output path is supplied.
+- **Persistent setting** â€” the output folder is stored by the main process in `userData/output-folder.json`, survives restarts, and can be reset to the platform default at any time.
+- **Localized settings** â€” the new output-folder controls and release documentation are available in all supported locales.
 
 ### Changed
 
-- **Batch queue defaults** — an empty batch output folder now follows the global setting. Changing it before the batch starts updates non-customized queued jobs without changing customized jobs or running jobs.
+- **Batch queue defaults** â€” an empty batch output folder now follows the global setting. Changing it before the batch starts updates non-customized queued jobs without changing customized jobs or running jobs.
 
 ### Fixed
 
-- **Output directories** — regular queued jobs now create missing parent directories before starting, matching direct conversions and mux jobs.
+- **Output directories** â€” regular queued jobs now create missing parent directories before starting, matching direct conversions and mux jobs.
 
 ### Documentation
 
@@ -84,33 +106,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Desktop notifications** - opt-in OS/taskbar notifications for batch and mux queue job completion/failure and queue summaries when running in the background/unfocused, with click-to-focus and navigation to the Batch Queue.
-- **Mux queue** — a dedicated remux/demux queue with per-tab condense and tabular job details.
-- **Remux and Demux** — dedicated lossless remux and stream-demux pages, surfaced in the app, CLI and MCP surfaces.
-- **Video filters** — crop, frame rate, deinterlace, denoise, sharpen, color, grayscale, blur and custom chains across Convert, Batch, Remux, Demux, CLI and MCP, with explicit warnings when a filter forces re-encoding.
-- **Standalone MCP HTTP server** (`npm run mcp:http`) — loopback-only transport with optional bearer auth, session cap, body-size cap and Host/Origin checks.
-- **MCP AI tools** — `analyze_media`, `recommend_settings`, `estimate_conversion`, `validate_output`, `compress_to_target`, `analyze_folder`, `explain_error`, `advise_encoding` and `quality_report`, each returning `structuredContent` alongside the text fallback.
-- **MCP Apps views** — inspector, plan, compression-lab and error views, plus a batch dashboard over `batch_convert` / `get_queue_state`.
-- **MCP SDK 2.x** — the MCP server now runs on the 2.x split packages (`@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `@modelcontextprotocol/ext-apps@2`), which brings the browser-side MCP Apps `App` API and React hooks used by the view pipeline.
-- **MCP App views are React now** — the eleven interactive views were rewritten as React components authored against the app's own design system and bundled into one self-contained document, so a view looks the same in a third-party host as it does inside EncodeX.
-- **Two more MCP App views** — `ui://encodex/profiles` (the built-in conversion profiles) and `ui://encodex/capabilities` (the encoders and hardware acceleration methods of this machine) are served and wired to their tools.
-- **MCP App views in the Copilot** — a plan renders its views inline in the transcript: an analysis shows the inspector card, a queue-backed operation shows the live queue dashboard, which keeps updating because it talks to the same job manager the app's queue uses.
-- **A host verification procedure** — `npm run mcp:host-check` verifies every served view document, and `docs/MCP_UI_HOSTS.md` documents how to check the views in a real host (Claude Desktop, VS Code, Cursor, ChatGPT, Goose, MCPJam).
-- **Copilot AI extras** — transcribe, summarize, chapters, transcript search, translate and find-similar operations, wired through the operation router.
-- **Copilot redesign** — ChatGPT-style conversation UI with a Lexical composer, suggestion placeholder, advanced popover and a provider logo-grid connect flow in Settings.
-- **Auto-growing composer** — the Copilot input expands as you type, with route scroll reset and responsive composer polish.
-- **AI provider settings** — model list sourced from the provider API with offline handling, retry with backoff on transient `429/5xx` responses, Connected/stale status states, key removal, and a session-only settings cache.
-- **Local AI providers** — Ollama support alongside the hosted providers, with consistent provider glyphs and localized settings.
-- **PostHog analytics** — privacy-aware product analytics integrated behind the existing consent/telemetry controls.
-- **Copilot saved chats** — a side panel listing saved conversations, plus BMF availability detection and AI rules-connect wiring.
-- **Logs page** — free-text search across stored log entries, with the page detachable into its own window.
+- **Mux queue** â€” a dedicated remux/demux queue with per-tab condense and tabular job details.
+- **Remux and Demux** â€” dedicated lossless remux and stream-demux pages, surfaced in the app, CLI and MCP surfaces.
+- **Video filters** â€” crop, frame rate, deinterlace, denoise, sharpen, color, grayscale, blur and custom chains across Convert, Batch, Remux, Demux, CLI and MCP, with explicit warnings when a filter forces re-encoding.
+- **Standalone MCP HTTP server** (`npm run mcp:http`) â€” loopback-only transport with optional bearer auth, session cap, body-size cap and Host/Origin checks.
+- **MCP AI tools** â€” `analyze_media`, `recommend_settings`, `estimate_conversion`, `validate_output`, `compress_to_target`, `analyze_folder`, `explain_error`, `advise_encoding` and `quality_report`, each returning `structuredContent` alongside the text fallback.
+- **MCP Apps views** â€” inspector, plan, compression-lab and error views, plus a batch dashboard over `batch_convert` / `get_queue_state`.
+- **MCP SDK 2.x** â€” the MCP server now runs on the 2.x split packages (`@modelcontextprotocol/server`, `@modelcontextprotocol/node`, `@modelcontextprotocol/ext-apps@2`), which brings the browser-side MCP Apps `App` API and React hooks used by the view pipeline.
+- **MCP App views are React now** â€” the eleven interactive views were rewritten as React components authored against the app's own design system and bundled into one self-contained document, so a view looks the same in a third-party host as it does inside EncodeX.
+- **Two more MCP App views** â€” `ui://encodex/profiles` (the built-in conversion profiles) and `ui://encodex/capabilities` (the encoders and hardware acceleration methods of this machine) are served and wired to their tools.
+- **MCP App views in the Copilot** â€” a plan renders its views inline in the transcript: an analysis shows the inspector card, a queue-backed operation shows the live queue dashboard, which keeps updating because it talks to the same job manager the app's queue uses.
+- **A host verification procedure** â€” `npm run mcp:host-check` verifies every served view document, and `docs/MCP_UI_HOSTS.md` documents how to check the views in a real host (Claude Desktop, VS Code, Cursor, ChatGPT, Goose, MCPJam).
+- **Copilot AI extras** â€” transcribe, summarize, chapters, transcript search, translate and find-similar operations, wired through the operation router.
+- **Copilot redesign** â€” ChatGPT-style conversation UI with a Lexical composer, suggestion placeholder, advanced popover and a provider logo-grid connect flow in Settings.
+- **Auto-growing composer** â€” the Copilot input expands as you type, with route scroll reset and responsive composer polish.
+- **AI provider settings** â€” model list sourced from the provider API with offline handling, retry with backoff on transient `429/5xx` responses, Connected/stale status states, key removal, and a session-only settings cache.
+- **Local AI providers** â€” Ollama support alongside the hosted providers, with consistent provider glyphs and localized settings.
+- **PostHog analytics** â€” privacy-aware product analytics integrated behind the existing consent/telemetry controls.
+- **Copilot saved chats** â€” a side panel listing saved conversations, plus BMF availability detection and AI rules-connect wiring.
+- **Logs page** â€” free-text search across stored log entries, with the page detachable into its own window.
 - **Loading skeletons** for lazily loaded routes.
 - **MCP E2E suites** covering the stdio, standalone HTTP and embedded GUI surfaces, plus a VS Code client-wire contract test.
-- **CI gates** — sharded, diff-scoped mutation testing; a blocking dependency-audit gate with a documented allowlist; media-fuzz, IPC-abuse, locale-matrix, RTL, accessibility and perf-budget tiers.
+- **CI gates** â€” sharded, diff-scoped mutation testing; a blocking dependency-audit gate with a documented allowlist; media-fuzz, IPC-abuse, locale-matrix, RTL, accessibility and perf-budget tiers.
 - **`security.txt`** at `/.well-known/security.txt` pointing at the published security policy.
 
 ### Changed
 
-- **Copilot saved-chats panel is now an overlay** — it slides in with a transform animation instead of animating its width as a layout sibling, so the conversation column is never resized, re-wrapped or re-laid out when the panel opens.
+- **Copilot saved-chats panel is now an overlay** â€” it slides in with a transform animation instead of animating its width as a layout sibling, so the conversation column is never resized, re-wrapped or re-laid out when the panel opens.
 - **Saved-chat list items** now carry a 1px divider border and a theme-aware soft drop shadow (light/dark), with a stronger shadow on hover.
 - Sidebar condensed by default, with the condensed/expanded state persisted to `localStorage`; page icons refreshed.
 - Documentation synced with `1.0.0-beta.6` across all shipped locales.
@@ -120,7 +142,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **MCP Tasks extension** — the MCP 2.x protocol line removes the `tasks/*` side-channel, so `convert_media` and `batch_convert` are now plain tools that return the same immediate `jobId` receipt. `get_job` / `list_jobs` polling is unchanged; only hosts that explicitly drove `tasks/get` / `tasks/result` / `tasks/cancel` / `tasks/list` are affected.
+- **MCP Tasks extension** â€” the MCP 2.x protocol line removes the `tasks/*` side-channel, so `convert_media` and `batch_convert` are now plain tools that return the same immediate `jobId` receipt. `get_job` / `list_jobs` polling is unchanged; only hosts that explicitly drove `tasks/get` / `tasks/result` / `tasks/cancel` / `tasks/list` are affected.
 
 ### Fixed
 
@@ -183,8 +205,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Rotation and mirroring — rotate video and images by 90°, 180° or 270°, and flip horizontally or vertically, from the Convert page and the Batch Queue. In stream-copy mode for MP4/MOV/MKV the rotation is stored as display metadata, so nothing is re-encoded.
-- Built-in MCP server — 19 tools, 3 resources (`encodex://profiles`, `encodex://capabilities`, `encodex://codecs`), 4 prompt templates, and two transports: a standalone `encodex --mcp` stdio server and an embedded loopback HTTP server for GUI mode. Loopback-only, optional bearer token, clean shutdown, no uploads.
+- Rotation and mirroring â€” rotate video and images by 90Â°, 180Â° or 270Â°, and flip horizontally or vertically, from the Convert page and the Batch Queue. In stream-copy mode for MP4/MOV/MKV the rotation is stored as display metadata, so nothing is re-encoded.
+- Built-in MCP server â€” 19 tools, 3 resources (`encodex://profiles`, `encodex://capabilities`, `encodex://codecs`), 4 prompt templates, and two transports: a standalone `encodex --mcp` stdio server and an embedded loopback HTTP server for GUI mode. Loopback-only, optional bearer token, clean shutdown, no uploads.
 - GitHub Wiki sync workflow that keeps the wiki in sync from the `wiki/` folder.
 
 ### Changed
@@ -198,12 +220,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- Regular expression injection in CLI output parsing fixed — user input can no longer alter the compiled pattern.
-- Prototype-polluting function in the translation update script fixed — object keys are now built safely.
+- Regular expression injection in CLI output parsing fixed â€” user input can no longer alter the compiled pattern.
+- Prototype-polluting function in the translation update script fixed â€” object keys are now built safely.
 - Insecure temporary-file handling in the job-queue tests fixed.
-- File-system race condition in image metadata lookup fixed — files are verified atomically before use.
-- Log injection (CWE-117) fixed — line-breaking characters are sanitized from log arguments.
-- Command injection hardened in the BMF media probe — the binary is invoked via `execFileSync` with explicit arguments instead of a shell string.
+- File-system race condition in image metadata lookup fixed â€” files are verified atomically before use.
+- Log injection (CWE-117) fixed â€” line-breaking characters are sanitized from log arguments.
+- Command injection hardened in the BMF media probe â€” the binary is invoked via `execFileSync` with explicit arguments instead of a shell string.
 
 ### Documentation
 
@@ -214,9 +236,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - 140+ built-in conversion profiles in 8 categories (Web & Social, Devices, Video, Professional, Streaming, Audio, Images, Advanced), applied from both the Convert page and the Batch Queue.
-- Custom profile editor — create, edit and delete custom profiles, saved locally and persisted across sessions.
+- Custom profile editor â€” create, edit and delete custom profiles, saved locally and persisted across sessions.
 - First-run onboarding: a dismissible "Getting Started" card that routes to convert, compress, extract audio or trim, tracked via a local flag and respecting reduced-motion preferences.
-- Batch Queue folder import — add a whole directory, with unsupported formats filtered out and a clear empty-state message.
+- Batch Queue folder import â€” add a whole directory, with unsupported formats filtered out and a clear empty-state message.
 - Privacy-safe product analytics riding the existing Sentry breadcrumb channel: categorical payloads only, no PII, consent-gated, and never throws.
 - Vertical (2160x3840, 1080x1920, 720x1280) and square (1080x1080) resolutions in the resolution picker.
 - Translation coverage expanded to 55 locales.
@@ -298,3 +320,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.0-beta.2]: https://github.com/Sandeepv68/EncodeX/compare/v1.0.0-beta.1...v1.0.0-beta.2
 [1.0.0-beta.1]: https://github.com/Sandeepv68/EncodeX/compare/v1.0.0-beta.0...v1.0.0-beta.1
 [1.0.0-beta.0]: https://github.com/Sandeepv68/EncodeX/releases/tag/v1.0.0-beta.0
+

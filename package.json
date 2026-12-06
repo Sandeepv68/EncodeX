@@ -1,6 +1,6 @@
 {
   "name": "EncodeX",
-  "version": "1.0.0-beta.11",
+  "version": "1.0.0-beta.12",
   "description": "Multimedia converter built on FFmpeg, React, TypeScript, and Electron",
   "author": {
     "name": "Sandeep Vattapparambil"
@@ -300,8 +300,12 @@
       "publisher": "CN=635BAB0A-5264-4464-953A-A52AB92786B4",
       "publisherDisplayName": "EncodeX.in",
       "displayName": "EncodeX",
-      "languages": ["en-US"],
-      "capabilities": ["runFullTrust"],
+      "languages": [
+        "en-US"
+      ],
+      "capabilities": [
+        "runFullTrust"
+      ],
       "setBuildNumber": true,
       "backgroundColor": "#1F1F1F",
       "artifactName": "${productName}-${version}-${arch}.${ext}"
