@@ -16,7 +16,7 @@ Funciona no Windows, Mac e Linux, é totalmente grátis e fala mais de 56 idioma
 
 ---
 
-## Novo em 1.0.0-beta.11
+## Novo em 1.0.0-beta.12
 
 - **Uma pasta de saída para tudo** — escolha onde o EncodeX salva vídeos convertidos, áudios extraídos, imagens comprimidas, arquivos remuxados e resultados em lote em Configurações → Geral. Os padrões são `Videos\EncodeX` no Windows e no Linux, ou `Movies/EncodeX` no macOS.
 - **Nenhuma configuração extra** — o EncodeX sugere o caminho e cria a pasta quando você salva a configuração ou executa uma tarefa. Você ainda pode escolher um local diferente para qualquer tarefa.

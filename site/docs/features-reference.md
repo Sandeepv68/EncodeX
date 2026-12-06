@@ -9,7 +9,7 @@ description: "Complete feature reference for EncodeX: supported media formats, c
 
 EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, hardware acceleration, CLI mode, and full internationalization.
 
-## New in 1.0.0-beta.11
+## New in 1.0.0-beta.12
 
 - **Global default output folder** — choose one location for all jobs in Settings → General, with platform defaults of `Videos\EncodeX` on Windows and Linux and `Movies/EncodeX` on macOS. Per-job overrides take priority.
 - **Automatic output suggestions** — every workflow suggests its output in the global folder, and the folder is created when saved or first needed.
