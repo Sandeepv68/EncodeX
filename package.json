@@ -306,7 +306,7 @@
       "capabilities": [
         "runFullTrust"
       ],
-      "setBuildNumber": true,
+      "setBuildNumber": false,
       "backgroundColor": "#1F1F1F",
       "artifactName": "${productName}-${version}-${arch}.${ext}"
     },

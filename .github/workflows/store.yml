@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       build_number:
-        description: Monotonic fourth field of the Store package version
+        description: Monotonic Store build number (used as third version field; fourth is always 0)
         required: true
         type: number
 
@@ -86,7 +86,15 @@ jobs:
       - name: Fetch media binaries for Windows ${{ matrix.arch }}
         run: node scripts/fetch-media-binaries.mjs --platform=windows --arch=${{ matrix.arch }}
       - name: Build ${{ matrix.arch }} AppX
-        run: npm run ${{ matrix.script }}
+        shell: pwsh
+        run: |
+          $base = (node -p "require('./package.json').version") -replace '-.*$', ''
+          $m = [regex]::Match($base, '^(\d+)\.(\d+)\.\d+$')
+          if (-not $m.Success) { throw "Unexpected base version: $base" }
+          $storeVersion = "$($m.Groups[1].Value).$($m.Groups[2].Value).$($env:BUILD_NUMBER).0"
+          Write-Output "Store package version: $storeVersion"
+          npm run build
+          npx electron-builder --win appx --${{ matrix.arch }} --publish never --config.extraMetadata.version=$storeVersion --config.appx.setBuildNumber=false
       - name: Smoke test compiled MCP server
         run: npm run mcp:smoke
       - name: Verify one AppX artifact
