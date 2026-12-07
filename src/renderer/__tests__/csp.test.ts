@@ -92,11 +92,10 @@ describe('renderer Content-Security-Policy', () => {
     expect(directives.get('script-src')).not.toContain("'unsafe-eval'");
   });
 
-  it('keeps the aptabase-ipc connect-src allowance so renderer analytics can reach main', () => {
-    // The renderer adapter delivers events with a fetch to `aptabase-ipc://trackEvent`, which falls
+  it('keeps connect-src self for renderer analytics', () => {
     // under `connect-src`. Without this entry every analytics event is silently dropped with a
     // `TypeError: Failed to fetch`.
-    expect(directives.get('connect-src')).toContain('aptabase-ipc:');
+    expect(directives.get('connect-src')).toContain("'self'");
   });
 
   it('permits the PostHog assets origin for lazy-loaded renderer bundles', () => {

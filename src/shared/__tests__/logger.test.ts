@@ -99,6 +99,24 @@ describe('Logger', () => {
     logSpy.mockRestore();
   });
 
+  it('forwards records to a registered sink and swallows sink failures', async () => {
+    const { Logger, registerLoggerSink } = await loadLogger();
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const sink = vi.fn();
+    registerLoggerSink(sink);
+    new Logger('ctx').info('hello', 1);
+    expect(sink).toHaveBeenCalledWith('info', 'ctx', ['hello', 1]);
+
+    registerLoggerSink(() => {
+      throw new Error('sink boom');
+    });
+    expect(() => new Logger('ctx').warn('still logs')).not.toThrow();
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('[WARN] [ctx]'), 'still logs');
+    logSpy.mockRestore();
+    warnSpy.mockRestore();
+  });
+
   it('strips line-breaking characters from all argument types to prevent log injection', async () => {
     const { Logger } = await loadLogger();
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});

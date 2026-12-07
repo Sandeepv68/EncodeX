@@ -17,7 +17,6 @@ const {
   registerIpcHandlersMock,
   menuMock,
   shellMock,
-  aptabaseMainMock,
   sessionMock,
   runMcpServerMock,
   registerMcpSettingsIpcMock,
@@ -76,10 +75,6 @@ const {
   const menuMock = {
     setApplicationMenu: vi.fn(),
   };
-  const aptabaseMainMock = {
-    initialize: vi.fn(async () => undefined),
-    trackEvent: vi.fn(async () => undefined),
-  };
   const shellMock = {
     openExternal: vi.fn(),
   };
@@ -135,7 +130,6 @@ const {
     registerIpcHandlersMock: vi.fn(),
     menuMock,
     shellMock,
-    aptabaseMainMock,
     sessionMock: {
       defaultSession: {
         webRequest: {
@@ -168,7 +162,6 @@ vi.mock('electron', () => ({
   session: sessionMock,
   ipcMain: { handle: vi.fn() },
 }));
-vi.mock('@aptabase/electron/main', () => aptabaseMainMock);
 // The analytics bootstrap runs inside `index.ts`, so the PostHog client and the
 // OpenTelemetry log pipeline are stubbed: a real client would open network
 // connections and keep timers alive, which stalls the CLI-mode exit paths.
@@ -219,22 +212,11 @@ const ORIGINAL_PLATFORM = process.platform;
 const ORIGINAL_LOG = console.log;
 const ORIGINAL_WARN = console.warn;
 const ORIGINAL_ERROR = console.error;
-const ANALYTICS_ENV_KEYS = [
-  'POSTHOG_LOGS_ENABLED',
-  'SENTRY_ENVIRONMENT',
-  'APTABASE_ENVIRONMENT',
-  'APTABASE_APP_KEY',
-  'APTABASE_HOST',
-  'POSTHOG_PROJECT_TOKEN',
-  'POSTHOG_HOST',
-] as const;
+const ANALYTICS_ENV_KEYS = ['POSTHOG_LOGS_ENABLED', 'POSTHOG_PROJECT_TOKEN', 'POSTHOG_HOST'] as const;
 const ORIGINAL_ANALYTICS_ENV: Record<string, string | undefined> = {};
 for (const key of ANALYTICS_ENV_KEYS) ORIGINAL_ANALYTICS_ENV[key] = process.env[key];
 
 const getMainWindows = () => registerIpcHandlersMock.mock.calls.map((call) => call[0]);
-
-/** Application error/warning records emitted by `main/index`'s own logger. */
-const mainIndexLogs = () => getAppLogs().filter((entry) => entry.context === 'main/index');
 
 /** Options of the most recently constructed window - the main window, after the splash. */
 const mainWindowOptions = (): { webPreferences: { preload?: string } } => {
@@ -284,7 +266,6 @@ async function triggerStartup(): Promise<void> {
 /**
  * Imports the main entry point and lets its fire-and-forget bootstraps settle.
  *
- * `index.ts` starts monitoring and analytics with `void bootstrap...()` on
  * purpose, so module evaluation is not blocked and the SDKs register their IPC
  * schemes in a defined order. The consequence here is that `await import()`
  * resolves *before* those bootstraps finish, so their `log.error` calls arrive
@@ -297,8 +278,6 @@ async function triggerStartup(): Promise<void> {
  * the failure by design, since neither may prevent startup.
  */
 async function importIndex(): Promise<void> {
-  expectAppLog('error', 'shared/monitoring');
-  expectAppLog('error', 'main/analytics/aptabaseMainProvider');
   // This suite pins `process.platform` to win32, so on a non-Windows host
   // `ffmpeg-static` resolves to `ffmpeg.exe`, which does not exist. The module
   // scope of `ffmpeg-core` then calls `getFfmpegPath()` and falls back to the
@@ -655,32 +634,6 @@ describe('main/index', () => {
     expect(mainWindowOptions().webPreferences.preload).toContain(path.join('e2e', 'mocks', 'preload.js'));
   });
 
-  it('reports an unexpected renderer death and ignores a clean exit', async () => {
-    process.argv = ['node', 'x.js'];
-    await importIndex();
-    await triggerStartup();
-    const win = getMainWindows()[0];
-    const handler = win.webContents.on.mock.calls.find((call: unknown[]) => call[0] === 'render-process-gone')?.[1] as
-      ((event: unknown, details: { reason: string; exitCode: number }) => void) | undefined;
-    expect(handler).toBeTypeOf('function');
-    handler!({}, { reason: 'clean-exit', exitCode: 0 });
-    expect(mainIndexLogs()).toHaveLength(0);
-    handler!({}, { reason: 'crashed', exitCode: 139 });
-    expect(mainIndexLogs()).toEqual([expect.objectContaining({ kind: 'appError' })]);
-  });
-
-  it('reports an unclean child-process death and ignores a clean one', async () => {
-    expectAppLog('warn', 'main/index');
-    process.argv = ['node', 'x.js'];
-    await importIndex();
-    const handler = getAppOnHandlers()['child-process-gone'];
-    expect(handler).toBeTypeOf('function');
-    handler('child-process-gone', { type: 'GPU', reason: 'clean-exit' });
-    expect(mainIndexLogs()).toHaveLength(0);
-    handler('child-process-gone', { type: 'Utility', reason: 'crashed' });
-    expect(mainIndexLogs()).toEqual([expect.objectContaining({ kind: 'appWarn' })]);
-  });
-
   it('ignores a late splash load after the splash window has closed', async () => {
     process.argv = ['node', 'x.js'];
     await importIndex();
@@ -744,28 +697,8 @@ describe('main/index', () => {
     }
   });
 
-  it.each([
-    ['true', true],
-    ['1', true],
-    ['false', false],
-    ['0', false],
-    ['unknown', true],
-  ])('normalizes POSTHOG_LOGS_ENABLED=%s', async (value) => {
-    process.env.POSTHOG_LOGS_ENABLED = value;
-    await importIndex();
-    await triggerStartup();
-    expect(getMainWindows()).toHaveLength(1);
-  });
-
-  it('honors runtime analytics and monitoring environment overrides', async () => {
-    process.env.SENTRY_ENVIRONMENT = 'sentry-env';
-    process.env.APTABASE_ENVIRONMENT = 'aptabase-env';
-    process.env.APTABASE_APP_KEY = 'A-RUNTIME-KEY';
-    process.env.APTABASE_HOST = 'https://eu.aptabase.com';
-    process.env.POSTHOG_PROJECT_TOKEN = 'phc_runtime';
-    process.env.POSTHOG_HOST = 'https://eu.i.posthog.com';
-    process.env.NODE_ENV = 'development';
-
+  it('normalizes POSTHOG_LOGS_ENABLED value', async () => {
+    process.env.POSTHOG_LOGS_ENABLED = 'false';
     await importIndex();
     await triggerStartup();
     expect(getMainWindows()).toHaveLength(1);

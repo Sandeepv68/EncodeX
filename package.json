@@ -18,7 +18,7 @@
     "encodex": "bin/encodex.js"
   },
   "scripts": {
-    "prepare": "node scripts/generate-sentry-config.mjs && node scripts/generate-aptabase-config.mjs && node scripts/generate-posthog-config.mjs",
+    "prepare": "node scripts/generate-posthog-config.mjs",
     "dev": "concurrently -k \"npm run dev:renderer\" \"npm run dev:main\"",
     "dev:renderer": "vite",
     "dev:main": "tsc -p tsconfig.main.json --watch",
@@ -26,7 +26,7 @@
     "build:mcp-ui": "node scripts/generate-mcp-ui-views.mjs",
     "build:main": "tsc -p tsconfig.main.json",
     "build:preload": "tsc -p tsconfig.preload.json",
-    "build": "npm run gen:sentry-config && npm run gen:aptabase-config && npm run gen:posthog-config && npm run build:renderer && npm run build:mcp-ui && npm run build:main && npm run build:preload",
+    "build": "npm run gen:posthog-config && npm run build:renderer && npm run build:mcp-ui && npm run build:main && npm run build:preload",
     "start": "electron .",
     "mcp": "node dist/mcp/index.js",
     "mcp:http": "node dist/mcp/http-server.js",
@@ -46,8 +46,6 @@
     "lint:types": "eslint -c scripts/eslint.types.config.mjs src",
     "lint:types:test": "node --test eslint-rules/no-local-types.test.mjs",
     "lint:regex": "eslint -c scripts/eslint.regex.config.mjs src",
-    "lint:aptabase": "eslint -c scripts/eslint.aptabase.config.mjs src",
-    "lint:aptabase:test": "node --test eslint-rules/no-direct-aptabase-import.test.mjs",
     "lint:strings": "eslint -c scripts/eslint.strings.config.mjs src/renderer",
     "lint:strings:test": "node --test eslint-rules/no-hardcoded-strings.test.mjs",
     "lint:unused": "eslint -c scripts/eslint.unused.config.mjs src/renderer",
@@ -97,8 +95,6 @@
     "fetch:binaries": "node scripts/fetch-media-binaries.mjs",
     "icons:generate": "electron scripts/generate-desktop-icons.mjs",
     "icons:store": "electron scripts/generate-store-assets.mjs",
-    "gen:sentry-config": "node scripts/generate-sentry-config.mjs",
-    "gen:aptabase-config": "node scripts/generate-aptabase-config.mjs",
     "gen:posthog-config": "node scripts/generate-posthog-config.mjs",
     "perf": "vitest run --config perf/vitest.perf.config.ts",
     "perf:phase1": "vitest run --config perf/vitest.perf.config.ts -- perf/conversion-benchmark.perf.test.ts perf/queue-concurrency.perf.test.ts perf/startup.perf.test.ts",
@@ -122,7 +118,6 @@
     "mcp:host-check": "node scripts/mcp-host-check.mjs"
   },
   "dependencies": {
-    "@aptabase/electron": "^0.3.1",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
@@ -148,7 +143,6 @@
     "@opentelemetry/resources": "^3.0.0",
     "@opentelemetry/sdk-logs": "^3.0.0",
     "@opentelemetry/sdk-node": "^0.300.0",
-    "@sentry/electron": "^7.17.0",
     "@tanstack/react-virtual": "^3.14.22",
     "@xyflow/react": "^13.0.2",
     "chalk": "4.1.2",
@@ -175,8 +169,8 @@
     "zustand": "^5.0.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.13",
     "@codecov/vite-plugin": "^2.0.1",
-    "@sentry/vite-plugin": "^5.4.0",
     "@stryker-mutator/core": "^10.0.0",
     "@stryker-mutator/vitest-runner": "^10.0.0",
     "@testing-library/dom": "^10.4.2",
@@ -221,12 +215,6 @@
     "dompurify": "^3.5.1",
     "tar": "^8.0.5",
     "qs": "^6.17.1",
-    "@sentry/bundler-plugins": {
-      "glob": {
-        ".": "^14.0.7",
-        "minimatch": "^11.0.10"
-      }
-    },
     "@stryker-mutator/core": {
       "minimatch": "^11.0.10"
     },

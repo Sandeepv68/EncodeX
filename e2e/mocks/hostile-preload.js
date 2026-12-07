@@ -117,8 +117,6 @@ const API_TABLE = {
   logsPublishEntries: { kind: 'send', channel: IPC.LOGS_PUBLISH, params: ['entries'] },
   logsClear: { kind: 'send', channel: IPC.LOGS_CLEAR, params: [] },
   setLaunchAtLogin: { kind: 'send', channel: IPC.SET_LAUNCH_AT_LOGIN, params: ['enabled'] },
-  monitoringGetState: { kind: 'invoke', channel: IPC.MONITORING_GET_STATE, params: [] },
-  monitoringSetEnabled: { kind: 'invoke', channel: IPC.MONITORING_SET_ENABLED, params: ['enabled'] },
   analyticsGetState: { kind: 'invoke', channel: IPC.ANALYTICS_GET_STATE, params: [] },
   analyticsSetEnabled: { kind: 'invoke', channel: IPC.ANALYTICS_SET_ENABLED, params: ['enabled'] },
   analyticsTrackEvent: { kind: 'invoke', channel: IPC.ANALYTICS_TRACK_EVENT, params: ['event'] },

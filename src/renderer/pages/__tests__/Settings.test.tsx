@@ -405,15 +405,15 @@ describe('Settings', () => {
   it('renders the error-reporting row and toggles consent via the main process', async () => {
     const spy = vi.fn().mockResolvedValue({ enabled: false, backend: 'noop' });
     Object.defineProperty(globalThis, 'electronAPI', {
-      value: { ...window.electronAPI, monitoringSetEnabled: spy },
+      value: { ...window.electronAPI, analyticsSetEnabled: spy },
       writable: true,
     });
     renderSettingsOn('advanced');
-    const monitoringSwitch = screen.getByTestId('settings-monitoring-error-reporting');
+    const monitoringSwitch = screen.getByTestId('settings-telemetry');
     expect(monitoringSwitch).toBeChecked();
     fireEvent.click(monitoringSwitch);
     expect(spy).toHaveBeenCalledWith(false);
-    await waitFor(() => expect(useSettingsStore.getState().monitoringEnabled).toBe(false));
+    await waitFor(() => expect(useSettingsStore.getState().analyticsEnabled).toBe(false));
     expect(monitoringSwitch).not.toBeChecked();
   });
 

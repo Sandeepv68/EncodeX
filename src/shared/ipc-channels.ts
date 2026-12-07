@@ -118,8 +118,6 @@
  * @property {string} UPDATE_PROGRESS - Push update download progress.
  * @property {string} UPDATE_DOWNLOADED - Notify that the installer finished downloading.
  * @property {string} UPDATE_ERROR - Notify that an update operation failed.
- * @property {string} MONITORING_GET_STATE - Query the monitoring consent state from main.
- * @property {string} MONITORING_SET_ENABLED - Update the monitoring consent (user toggle).
  * @property {string} ANALYTICS_GET_STATE - Query the usage-analytics consent state from main.
  * @property {string} ANALYTICS_SET_ENABLED - Update the usage-analytics consent (user toggle).
  * @property {string} ANALYTICS_TRACK_EVENT - Relay a renderer analytics event to the active main backend.
@@ -252,9 +250,6 @@ export const IPC = {
   UPDATE_PROGRESS: 'update-progress',
   UPDATE_DOWNLOADED: 'update-downloaded',
   UPDATE_ERROR: 'update-error',
-
-  MONITORING_GET_STATE: 'monitoring-get-state',
-  MONITORING_SET_ENABLED: 'monitoring-set-enabled',
 
   ANALYTICS_GET_STATE: 'analytics-get-state',
   ANALYTICS_SET_ENABLED: 'analytics-set-enabled',

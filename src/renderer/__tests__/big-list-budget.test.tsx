@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderPage, stubScrollIntoView } from '../../test-utils/page-render';
 import { expectAppLog, expectCrash } from '../../test-utils/crash-tripwire';

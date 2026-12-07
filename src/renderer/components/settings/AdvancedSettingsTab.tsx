@@ -40,7 +40,7 @@ export default function AdvancedSettingsTab() {
   const hardwareAcceleration = useSettingsStore((s) => s.hardwareAcceleration);
   const hwaccelMode = useSettingsStore((s) => s.hwaccelMode);
   const encoderType = useSettingsStore((s) => s.encoderType);
-  const monitoringEnabled = useSettingsStore((s) => s.monitoringEnabled);
+  const analyticsEnabled = useSettingsStore((s) => s.analyticsEnabled);
   const setHardwareAcceleration = useSettingsStore((s) => s.setHardwareAcceleration);
   const setHwaccelMode = useSettingsStore((s) => s.setHwaccelMode);
   const setEncoderType = useSettingsStore((s) => s.setEncoderType);
@@ -104,10 +104,10 @@ export default function AdvancedSettingsTab() {
       <SettingsSection>
         <ToggleRow>
           <Switch
-            checked={monitoringEnabled}
+            checked={analyticsEnabled}
             onChange={(e) => setTelemetryEnabled(e.target.checked)}
             slotProps={{
-              input: { 'aria-label': t('settings.telemetry'), 'data-testid': 'settings-monitoring-error-reporting' },
+              input: { 'aria-label': t('settings.telemetry'), 'data-testid': 'settings-telemetry' },
             }}
           />
           <SettingLabel text={t('settings.telemetry')} hint={t('settings.telemetryHint')} />

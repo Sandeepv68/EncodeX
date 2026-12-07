@@ -62,11 +62,6 @@ jobs:
             script: dist:store:arm64
     env:
       BUILD_NUMBER: ${{ inputs.build_number }}
-      APTABASE_APP_KEY: ${{ secrets.APTABASE_APP_KEY }}
-      APTABASE_HOST: ${{ secrets.APTABASE_HOST }}
-      APTABASE_ENVIRONMENT: ${{ secrets.APTABASE_ENVIRONMENT }}
-      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-      SENTRY_ENVIRONMENT: ${{ secrets.SENTRY_ENVIRONMENT }}
       POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
       POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
       POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}

@@ -162,12 +162,10 @@ async function collectSurfaces(): Promise<{
   apiKeys: string[];
 }> {
   const { registerIpcHandlers } = await import('../handlers');
-  const { registerMonitoringIpcBridge } = await import('../../monitoring/ipcBridge');
   const { registerAnalyticsIpcBridge } = await import('../../analytics/ipcBridge');
   const { registerMcpSettingsIpc } = await import('../../mcp/settings-ipc');
 
   registerIpcHandlers(makeFakeWindow() as never);
-  registerMonitoringIpcBridge({ userDataDir: mockUserDataDir(), consentEnabled: false });
   registerAnalyticsIpcBridge({ userDataDir: mockUserDataDir(), consentEnabled: false });
   registerMcpSettingsIpc({ userDataDir: mockUserDataDir() });
 

@@ -138,9 +138,8 @@ export interface SettingsState {
   setOutputFolder: (folder: string) => void;
   desktopNotificationsEnabled: boolean;
   setDesktopNotificationsEnabled: (enabled: boolean) => void;
-  monitoringEnabled: boolean;
-  setMonitoringEnabled: (enabled: boolean) => void;
   analyticsEnabled: boolean;
+  analyticsBackend: string;
   telemetryConsentAnswered: boolean;
   setTelemetryConsentAnswered: (answered: boolean) => void;
   setTelemetryEnabled: (enabled: boolean) => void;

@@ -12,16 +12,14 @@ import * as path from 'path';
 
 const handleSpy = vi.hoisted(() => vi.fn());
 const appMock = vi.hoisted(() => ({ isPackaged: true }));
-const aptabaseBuildConfigMock = vi.hoisted(() => ({
-  APTABASE_BUILD_CONFIG: { appKey: 'A-TEST', host: undefined, environment: 'development' as string | undefined },
+const posthogBuildConfigMock = vi.hoisted(() => ({
+  POSTHOG_BUILD_CONFIG: { appKey: 'A-TEST', host: undefined, environment: 'development' as string | undefined },
 }));
 
 vi.mock('electron', () => ({
   app: appMock,
   ipcMain: { handle: handleSpy },
 }));
-
-vi.mock('../../generated/aptabaseBuildConfig', () => aptabaseBuildConfigMock);
 
 const setEnabledMock = vi.hoisted(() => vi.fn());
 const getBackendNameMock = vi.hoisted(() => vi.fn());
@@ -54,7 +52,7 @@ describe('registerAnalyticsIpcBridge', () => {
     handlers = new Map();
     handleSpy.mockImplementation((channel: string, handler: (...args: unknown[]) => unknown) => handlers.set(channel, handler));
     setEnabledMock.mockResolvedValue(undefined);
-    getBackendNameMock.mockReturnValue('aptabase');
+    getBackendNameMock.mockReturnValue('posthog');
     getAllFeatureFlagsMock.mockReturnValue({ automations_page: false });
     registerAnalyticsIpcBridge({ userDataDir: dir, consentEnabled: true });
   });
@@ -96,7 +94,7 @@ describe('registerAnalyticsIpcBridge', () => {
     const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
     expect(state).toEqual({
       enabled: true,
-      backend: 'aptabase',
+      backend: 'posthog',
       consentAnswered: false,
       featureFlags: { automations_page: false },
     });
@@ -149,13 +147,13 @@ describe('registerAnalyticsIpcBridge', () => {
     expect(setEnabledMock).toHaveBeenCalledWith(false);
     expect(state).toEqual({
       enabled: false,
-      backend: 'aptabase',
+      backend: 'posthog',
       consentAnswered: true,
       featureFlags: { automations_page: false },
     });
     expect(handlers.get(IPC.ANALYTICS_GET_STATE)!()).toEqual({
       enabled: false,
-      backend: 'aptabase',
+      backend: 'posthog',
       consentAnswered: true,
       featureFlags: { automations_page: false },
     });
@@ -196,7 +194,7 @@ describe('registerAnalyticsIpcBridge', () => {
     const originalToken = process.env.POSTHOG_PROJECT_TOKEN;
     const originalHost = process.env.POSTHOG_HOST;
     const originalNodeEnv = process.env.NODE_ENV;
-    const originalAptabaseEnvironment = process.env.APTABASE_ENVIRONMENT;
+    const originalPosthogEnvironment = process.env.POSTHOG_ENVIRONMENT;
     const readConfig = () =>
       handlers.get(IPC.ANALYTICS_GET_POSTHOG_CONFIG)!() as {
         projectToken?: string;
@@ -208,7 +206,7 @@ describe('registerAnalyticsIpcBridge', () => {
 
     delete process.env.POSTHOG_SURVEYS_ENABLED;
     delete process.env.NODE_ENV;
-    process.env.APTABASE_ENVIRONMENT = 'production';
+    process.env.POSTHOG_ENVIRONMENT = 'production';
     const fallback = readConfig();
     expect(fallback.surveysEnabled).toBe(false);
     expect(fallback.environment).toBe('production');
@@ -219,7 +217,7 @@ describe('registerAnalyticsIpcBridge', () => {
       process.env.POSTHOG_HOST = 'https://eu.i.posthog.com';
       process.env.POSTHOG_SURVEYS_ENABLED = ' TRUE ';
       process.env.NODE_ENV = 'development';
-      process.env.APTABASE_ENVIRONMENT = 'development';
+      process.env.POSTHOG_ENVIRONMENT = 'development';
       const enabled = readConfig();
       expect(enabled.projectToken).toBe('runtime-token');
       expect(enabled.host).toBe('https://eu.i.posthog.com');
@@ -244,18 +242,18 @@ describe('registerAnalyticsIpcBridge', () => {
       else process.env.POSTHOG_HOST = originalHost;
       if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
       else process.env.NODE_ENV = originalNodeEnv;
-      if (originalAptabaseEnvironment === undefined) delete process.env.APTABASE_ENVIRONMENT;
-      else process.env.APTABASE_ENVIRONMENT = originalAptabaseEnvironment;
+      if (originalPosthogEnvironment === undefined) delete process.env.POSTHOG_ENVIRONMENT;
+      else process.env.POSTHOG_ENVIRONMENT = originalPosthogEnvironment;
     }
   });
 
   it('labels unpackaged runs as development even without NODE_ENV', () => {
     const originalNodeEnv = process.env.NODE_ENV;
-    const originalAptabaseEnvironment = process.env.APTABASE_ENVIRONMENT;
-    const originalBuildEnvironment = aptabaseBuildConfigMock.APTABASE_BUILD_CONFIG.environment;
+    const originalPosthogEnvironment = process.env.POSTHOG_ENVIRONMENT;
+    const originalBuildEnvironment = posthogBuildConfigMock.POSTHOG_BUILD_CONFIG.environment;
     delete process.env.NODE_ENV;
-    delete process.env.APTABASE_ENVIRONMENT;
-    aptabaseBuildConfigMock.APTABASE_BUILD_CONFIG.environment = undefined;
+    delete process.env.POSTHOG_ENVIRONMENT;
+    posthogBuildConfigMock.POSTHOG_BUILD_CONFIG.environment = undefined;
     appMock.isPackaged = false;
 
     try {
@@ -264,20 +262,20 @@ describe('registerAnalyticsIpcBridge', () => {
       expect(config.channel).toBe('dev');
     } finally {
       appMock.isPackaged = true;
-      aptabaseBuildConfigMock.APTABASE_BUILD_CONFIG.environment = originalBuildEnvironment;
+      posthogBuildConfigMock.POSTHOG_BUILD_CONFIG.environment = originalBuildEnvironment;
       if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
       else process.env.NODE_ENV = originalNodeEnv;
-      if (originalAptabaseEnvironment === undefined) delete process.env.APTABASE_ENVIRONMENT;
-      else process.env.APTABASE_ENVIRONMENT = originalAptabaseEnvironment;
+      if (originalPosthogEnvironment === undefined) delete process.env.POSTHOG_ENVIRONMENT;
+      else process.env.POSTHOG_ENVIRONMENT = originalPosthogEnvironment;
     }
   });
 
   it('derives the environment from NODE_ENV when no build-time label is set', () => {
     const originalNodeEnv = process.env.NODE_ENV;
-    const originalAptabaseEnvironment = process.env.APTABASE_ENVIRONMENT;
-    const originalBuildEnvironment = aptabaseBuildConfigMock.APTABASE_BUILD_CONFIG.environment;
-    delete process.env.APTABASE_ENVIRONMENT;
-    aptabaseBuildConfigMock.APTABASE_BUILD_CONFIG.environment = undefined;
+    const originalPosthogEnvironment = process.env.POSTHOG_ENVIRONMENT;
+    const originalBuildEnvironment = posthogBuildConfigMock.POSTHOG_BUILD_CONFIG.environment;
+    delete process.env.POSTHOG_ENVIRONMENT;
+    posthogBuildConfigMock.POSTHOG_BUILD_CONFIG.environment = undefined;
     process.env.NODE_ENV = 'production';
 
     try {
@@ -285,11 +283,11 @@ describe('registerAnalyticsIpcBridge', () => {
       expect(config.environment).toBe('production');
       expect(config.channel).toBe('prod');
     } finally {
-      aptabaseBuildConfigMock.APTABASE_BUILD_CONFIG.environment = originalBuildEnvironment;
+      posthogBuildConfigMock.POSTHOG_BUILD_CONFIG.environment = originalBuildEnvironment;
       if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
       else process.env.NODE_ENV = originalNodeEnv;
-      if (originalAptabaseEnvironment === undefined) delete process.env.APTABASE_ENVIRONMENT;
-      else process.env.APTABASE_ENVIRONMENT = originalAptabaseEnvironment;
+      if (originalPosthogEnvironment === undefined) delete process.env.POSTHOG_ENVIRONMENT;
+      else process.env.POSTHOG_ENVIRONMENT = originalPosthogEnvironment;
     }
   });
 });

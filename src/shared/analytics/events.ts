@@ -4,7 +4,7 @@
  * Defines every product event the application may emit, together with its
  * payload shape. The taxonomy is the single source of truth for the download ->
  * install -> first launch -> first conversion -> success -> repeat funnel
- * defined in `plans/APTABASE_ANALYTICS_PLAN.md` (§4, 16 user journeys J1-J16).
+ * defined for the app's analytics taxonomy.
  *
  * Privacy contract (non-negotiable):
  *  - NO payload field below may contain personal data, file paths, file names,

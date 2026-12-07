@@ -1,6 +1,6 @@
 # IPC-Kanäle & electronAPI
 
-<!-- drift:ipc-channels=137 -->
+<!-- drift:ipc-channels=135 -->
 
 Alle Kanalnamen sind in `src/shared/ipc-channels.ts` zentralisiert.
 
@@ -169,8 +169,6 @@ Das Preload-Skript stellt den gesamten IPC über `window.electronAPI` bereit (ty
 - `cancelRestartInstall() -> Promise<void>`
 - `getPendingInstall() -> Promise<PendingInstall | null>`
 - `rejectTerms() -> void`
-- `monitoringGetState() -> Promise<{ enabled }>`
-- `monitoringSetEnabled(enabled) -> Promise<{ enabled, backend }>`
 - `analyticsGetState() -> Promise<{ enabled, backend }>`
 - `analyticsSetEnabled(enabled) -> Promise<{ enabled, backend }>`
 - `mcpGetSettings() -> Promise<McpSettings>`

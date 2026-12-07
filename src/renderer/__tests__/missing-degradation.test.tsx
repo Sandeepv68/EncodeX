@@ -1,4 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it } from 'vitest';
+import { vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { PAGE_ROUTES, renderPage, stubScrollIntoView } from '../../test-utils/page-render';
 import { useErrorStore } from '../stores/errorStore';

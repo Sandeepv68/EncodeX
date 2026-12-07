@@ -4,7 +4,7 @@
  * These exist because of two Phase 3.4 findings, and each test is written so that reverting the fix
  * fails it:
  *
- * - `bootstrapRendererMonitoring` awaited `monitoringGetState()` with no bound, and React is mounted from
+ * - `renderer bootstrap` awaited `analyticsGetState()` with no bound, and React is mounted from
  *   its `.finally(...)`, so a promise that never settled left the app permanently blank.
  * - `App.tsx` called two fire-and-forget `send` methods unguarded, and `contextBridge` propagates a
  *   synchronous throw into the caller, so a throwing preload unmounted the tree on first paint.

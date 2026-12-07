@@ -10,7 +10,7 @@
       and the renderer can never run a frame without the header regardless of how it is loaded
       (packaged `file://`, dev server, splash). Keep that policy string and `src/renderer/
       __tests__/csp.test.ts` in sync - in particular `font-src 'self' data:` (bundled fonts are
-      inlined as data: URIs) and `connect-src 'self' aptabase-ipc:` (renderer analytics).
+      inlined as data: URIs) and `connect-src 'self'` (renderer analytics).
     -->
     <title>EncodeX</title>
   </head>

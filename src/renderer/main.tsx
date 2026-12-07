@@ -25,12 +25,9 @@ import '@fontsource/roboto/700.css';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '@xyflow/react/dist/style.css';
 import { Logger } from '../shared/logger';
-import { addMonitoringBreadcrumb, initMonitoring } from '../shared/monitoring/MonitoringService';
-import type { MonitoringConfig } from '../shared/monitoring/types';
 import { initAnalytics } from '../shared/analytics/AnalyticsService';
 import type { AnalyticsConfig } from '../shared/analytics/types';
 import { initPosthogSurveys } from './surveys/posthogSurveys';
-import { resolveRendererMonitorProvider } from './monitoring/providerFactory';
 import { resolveRendererAnalyticsProvider } from './analytics/providerFactory';
 import App from './App';
 import i18n from './i18n/config';
@@ -38,7 +35,6 @@ import { DirectionProvider } from './i18n/DirectionProvider';
 import { useLanguageDirection } from './useLanguageDirection';
 import { isDetachedMode, mirrorLogEntry } from './logs/detached';
 import { setupSessionCleanup } from './sessionCleanup';
-import { withBridgeTimeout } from './utils/bridge-call';
 import { LOG_MOUNTING_REACT_APP } from '../shared/log-constants';
 import type { ConsoleMethod } from './types';
 
@@ -133,46 +129,11 @@ if (!isDetachedMode()) {
 }
 log.info(LOG_MOUNTING_REACT_APP);
 
-/**
- * How long the first paint waits for renderer monitoring before giving up on early coverage.
- *
- * React is mounted from `bootstrapRendererMonitoring().finally(...)`, so this is a hard ceiling on how
- * long the user sees nothing. The original code had no ceiling at all: `bootstrapRendererMonitoring`
- * guards its bridge call with try/catch, which handles a *rejection* but not a promise that never
- * settles. `ipcRenderer.invoke` is a round-trip to another process and nothing guarantees an answer,
- * so a wedged main process produced a permanently blank window - no app, no error, no spinner, and
- * nothing in the log to explain it. Every other suite in this plan passed, because they only ever
- * supplied well-formed or fast-failing bridges.
- *
- * Bounding the read keeps the intent (monitoring is live before the first render, so errors thrown
- * during boot are captured) while making the worst case a late-but-working app instead of a white
- * screen. The bootstrap itself still runs to completion afterwards and wires its handlers, so coverage
- * improves as soon as main answers.
- *
- * @const {number}
- */
-const MONITORING_BOOT_TIMEOUT_MS = 2000;
-
-/**
- * Global slot holding the already created React root for the `#root` container.
- *
- * The renderer entry can be evaluated more than once in a single document
- * (Vite HMR re-executes the module on change, and any additional dynamic
- * import of the entry would do the same). `createRoot()` on a container that
- * already has a root makes React warn "You are calling ReactDOMClient.createRoot()
- * on a container that has already been passed to createRoot() before" and the
- * second root never gets the tree it was given.
- *
- * Keeping the root in a global slot lets a re-evaluation reuse the existing
- * root and simply render into it again.
- *
- * @const {ReactRoot | undefined}
- */
+/** Global slot holding the already created React root for the `#root` container. */
 const globalScope = globalThis as typeof globalThis & { __ENCODEX_REACT_ROOT__?: ReactRoot };
 
 /**
  * Returns the root for the `#root` container, creating it on first use.
- * @returns {ReactRoot} The root to render the application into.
  */
 function getOrCreateRoot(): ReactRoot {
   const container = document.getElementById('root');
@@ -181,37 +142,6 @@ function getOrCreateRoot(): ReactRoot {
   }
   globalScope.__ENCODEX_REACT_ROOT__ ??= createRoot(container);
   return globalScope.__ENCODEX_REACT_ROOT__;
-}
-
-/**
- * Initializes renderer-side monitoring before React mounts so early errors
- * are covered. The backend choice mirrors the main process (which owns the
- * DSN) via `window.electronAPI.monitoringGetState()`; consent is enforced
- * centrally by the facade. Each configured SDK installs its own global error
- * handlers, avoiding duplicate listeners and duplicate exception events.
- *
- * @returns {Promise<void>} Resolves once monitoring initialization settles.
- */
-async function bootstrapRendererMonitoring(): Promise<void> {
-  let backend = 'noop';
-  let enabled = false;
-  try {
-    const state = await withBridgeTimeout(window.electronAPI?.monitoringGetState(), MONITORING_BOOT_TIMEOUT_MS, undefined);
-    backend = state?.backend ?? 'noop';
-    enabled = state?.enabled === true;
-  } catch (err) {
-    log.warn('monitoringGetState failed, continuing without monitoring:', err);
-  }
-
-  await initMonitoring(
-    {
-      enabled,
-      provider: backend,
-    } satisfies MonitoringConfig,
-    resolveRendererMonitorProvider,
-  );
-
-  addMonitoringBreadcrumb({ category: 'app', message: 'renderer monitoring ready' });
 }
 
 /**
@@ -245,16 +175,14 @@ async function bootstrapRendererAnalytics(): Promise<void> {
 }
 
 /**
- * Boots monitoring and analytics first, then mounts React once monitoring
- * settles. Mounting inside `.finally` guarantees the app still renders even
- * if a bootstrap fails unexpectedly.
- * @constant
+ * Mounts React first, then boots analytics in the background. Analytics buffers
+ * events recorded before init settles, so mounting must never wait on a bridge
+ * call: a preload that never settles would otherwise leave the user with no
+ * window at all.
  */
-void bootstrapRendererAnalytics();
-void bootstrapRendererMonitoring().finally(() => {
-  getOrCreateRoot().render(
-    <React.StrictMode>
-      <Root />
-    </React.StrictMode>,
-  );
-});
+getOrCreateRoot().render(
+  <React.StrictMode>
+    <Root />
+  </React.StrictMode>,
+);
+void bootstrapRendererAnalytics().catch((err) => log.warn('Renderer analytics bootstrap failed:', err));

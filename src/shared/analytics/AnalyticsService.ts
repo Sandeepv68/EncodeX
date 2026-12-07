@@ -8,9 +8,9 @@
  * the provider factory.
  *
  * The taxonomy lives in {@link events.ts}; this module routes typed events to
- * the active provider. Design (documented in `plans/APTABASE_ANALYTICS_PLAN.md`):
+ * the active provider.
  *  - **Provider-agnostic.** Events ride a dedicated analytics channel owned by
- *    whichever provider the factory resolved (PostHog or Aptabase); the old
+ *    whichever provider the factory resolved (PostHog); the old
  *    breadcrumb coupling to the monitoring facade is gone.
  *  - **Consent is central.** When the user disabled telemetry
  *    (`analytics-consent.json` -> `{"enabled": false}`) every track is a
@@ -23,7 +23,7 @@
  *    the last `tool_opened`) is stamped onto outgoing props so per-journey
  *    breakdowns stay correct even if a call site forgets a prop.
  *
- * Guarantees provided to callers (mirrors `MonitoringService`):
+ * Guarantees provided to callers:
  *  - Every method is safe to call before {@link initAnalytics} completes:
  *    calls are absorbed by an internal no-op provider.
  *  - No method ever throws.
@@ -256,7 +256,7 @@ function badgeEvent(event: AnalyticsEvent): AnalyticsEvent {
   const stamped: Record<string, string> = {};
   if (route !== undefined) stamped['ctx.route'] = route;
   if (jobKind !== undefined) stamped['ctx.jobKind'] = jobKind;
-  // Stamped keys are plain string props (Aptabase-compatible); cast through
+  // Stamped keys are plain string props; cast through
   // the union because the taxonomy cannot statically name the dotted keys.
   return { ...event, props: { ...event.props, ...stamped } as AnalyticsEvent['props'] };
 }

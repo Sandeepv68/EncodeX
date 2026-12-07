@@ -119,8 +119,6 @@ const API_TABLE: Record<string, MethodEntry> = {
   logsGetHistory: { kind: 'invoke', params: [] },
   logsPublishEntries: { kind: 'send', params: ['entries'] },
   setLaunchAtLogin: { kind: 'send', params: ['enabled'] },
-  monitoringGetState: { kind: 'invoke', params: [] },
-  monitoringSetEnabled: { kind: 'invoke', params: ['enabled'] },
   analyticsGetState: { kind: 'invoke', params: [] },
   analyticsSetEnabled: { kind: 'invoke', params: ['enabled'] },
   analyticsTrackEvent: { kind: 'invoke', params: ['event'] },

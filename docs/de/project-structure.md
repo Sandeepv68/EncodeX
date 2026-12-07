@@ -29,9 +29,7 @@ src/
 │   ├── updater.ts                     # GitHub Releases update checker, download, install
 │   ├── ffprobe-static.d.ts            # Module declaration for ffprobe-static
 │   ├── generated/                     # Build-time generated configs (git-ignored)
-│   │   ├── sentryBuildConfig.ts       # Sentry DSN + release metadata (npm run gen:sentry-config)
-│   │   └── aptabaseBuildConfig.ts     # Aptabase app key + host (npm run gen:aptabase-config)
-│   ├── cli/                           # Commander-based CLI entry (subcommands)
+│   │   ├── │   │   └── │   ├── cli/                           # Commander-based CLI entry (subcommands)
 │   │   ├── cli.ts                     # Entry: legacy shim, subcommand dispatch, exit codes
 │   │   ├── cli-options.ts             # Shared global options + CliExitError
 │   │   ├── cli-ui.ts                  # Colors, spinners, progress bars, tables
@@ -69,8 +67,8 @@ src/
 │   │   ├── settings.ts                # AI settings persistence + secret encryption
 │   │   ├── settings-ipc.ts            # ai-settings-* / ai-connect-test / ai-models-list bridge
 │   │   └── types.ts                   # AI provider, model and operation contracts
-│   ├── analytics/                     # Aptabase usage-analytics adapters
-│   │   ├── aptabaseMainProvider.ts    # Aptabase provider
+│   ├── analytics/                     # PostHog usage-analytics adapters
+│   │   ├── posthogMainProvider.ts     # PostHog provider
 │   │   ├── consent.ts                 # userData analytics-consent.json load/save
 │   │   ├── ipcBridge.ts               # analytics-get-state / analytics-set-enabled handlers
 │   │   ├── providerFactory.ts         # Provider selection
@@ -85,10 +83,8 @@ src/
 │   │   └── types.ts                   # GUI-tool deps, HTTP server and local-client contracts
 │   ├── monitoring/                    # Error-monitoring adapters (main process)
 │   │   ├── types.ts                   # MonitorProvider contract for main
-│   │   ├── sentryMainProvider.ts      # Sentry adapter (crashes, tracing, profiler, ANR, screenshots)
-│   │   ├── providerFactory.ts         # Provider selection from env/DSN
-│   │   ├── ipcBridge.ts               # MONITORING_GET_STATE / MONITORING_SET_ENABLED handlers + consent wiring
-│   │   └── consent.ts                 # userData/monitoring-consent.json load/save
+│   │   ├── │   │   ├── providerFactory.ts         # Provider selection from env/DSN
+│   │   ├── │   │   └── consent.ts                 # userData/monitoring-consent.json load/save
 │   ├── player/
 │   │   ├── frame-decoder.ts           # Rawvideo frame + PCM audio pipe decoder
 │   │   └── types.ts                   # Decoded frame/audio structures + config types
@@ -146,11 +142,10 @@ src/
 │   ├── colors.ts                      # Shared color palette
 │   ├── electron-api.d.ts              # Global Window.electronAPI type declaration
 │   ├── monitoring/
-│   │   ├── sentryRendererProvider.ts  # Renderer Sentry adapter (events flow to main; DSN never in bundle)
-│   │   ├── providerFactory.ts         # Renderer provider selection (queries consent from main)
+│   │   ├── │   │   ├── providerFactory.ts         # Renderer provider selection (queries consent from main)
 │   │   └── types.ts                   # Monitoring renderer provider contracts
 │   ├── analytics/
-│   │   ├── aptabaseRendererProvider.ts # Renderer Aptabase adapter (events flow to main)
+│   │   ├── posthogRendererProvider.ts # Renderer PostHog adapter (events flow to main)
 │   │   ├── providerFactory.ts          # Renderer provider selection
 │   │   └── types.ts                    # Analytics renderer provider contracts
 │   ├── dev/
@@ -245,7 +240,6 @@ src/
     │   └── types.ts                   # Profile category metadata types
     ├── monitoring/                    # Provider-agnostic monitoring facade
     │   ├── types.ts                   # MonitorProvider contract ("port")
-    │   ├── MonitoringService.ts       # Facade singleton (initMonitoring / captureException / …)
     │   └── noopProvider.ts            # Safe no-op fallback
     └── analytics/                     # Lightweight analytics service + events
         ├── AnalyticsService.ts        # Facade singleton (initAnalytics / recordAnalyticsEvent / …)
@@ -323,9 +317,7 @@ scripts/                              # Build/CI helper scripts (lint configs, g
 ├── mcp-smoke.mjs                     # MCP stdio smoke test
 ├── mcp-full-test.mjs                 # MCP tool-catalogue regression run
 ├── perf-compare.mjs                  # Perf baseline comparison
-├── generate-sentry-config.mjs        # Bakes the Sentry DSN into src/main/generated/
-├── generate-aptabase-config.mjs      # Bakes the Aptabase app key into src/main/generated/
-├── generate-blog.mjs                 # Generates the release blog index
+├── ├── ├── generate-blog.mjs                 # Generates the release blog index
 ├── generate-rss.mjs                  # Generates the site feed
 ├── normalize-build.mjs               # Normalizes the built docs site
 ├── fetch-media-binaries.mjs          # Downloads platform ffmpeg/ffprobe binaries

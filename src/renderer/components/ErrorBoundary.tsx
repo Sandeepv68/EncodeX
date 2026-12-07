@@ -24,11 +24,11 @@ import { Button } from '@mui/material';
 import { faTriangleExclamation, faRotateRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Logger } from '../../shared/logger';
-import { captureException } from '../../shared/monitoring/MonitoringService';
 import i18n from '../i18n/config';
 import type { ErrorBoundaryProps, ErrorBoundaryState } from './types';
 import { FallbackBox, FallbackPaper, WarningIcon, FallbackTitle, FallbackDescription } from '../styles/ErrorBoundary.styles';
 import { LOG_ERROR_BOUNDARY_CAUGHT } from '../../shared/log-constants';
+import { captureAnalyticsException } from '../../shared/analytics/AnalyticsService';
 
 const log = new Logger('renderer/components/ErrorBoundary');
 
@@ -71,9 +71,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
    */
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     log.error(LOG_ERROR_BOUNDARY_CAUGHT, error.message, errorInfo.componentStack);
-    captureException(error, {
-      tags: { handler: 'react-error-boundary' },
-      extra: { componentStack: errorInfo.componentStack ?? '' },
+    void captureAnalyticsException({
+      name: error.name,
+      message: error.message,
+      stack: error.stack,
+      context: { tags: { handler: 'react-error-boundary' }, extra: { componentStack: errorInfo.componentStack ?? '' } },
     });
   }
 
