@@ -1,6 +1,6 @@
 # 🔌 IPC Channels & electronAPI
 
-<!-- drift:ipc-channels=137 -->
+<!-- drift:ipc-channels=135 -->
 
 All channel names are centralized in `src/shared/ipc-channels.ts`.
 

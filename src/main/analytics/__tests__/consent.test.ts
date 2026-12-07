@@ -1,16 +1,8 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-
-const { expectAppLog } = vi.hoisted(() => ({
-  expectAppLog: (level: 'info' | 'warn' | 'error', scope: string, message?: string, ...args: unknown[]) => {
-    const calls =
-      (globalThis as { __appLogCalls?: Array<{ level: string; scope: string; message?: unknown; args: unknown[] }> }).__appLogCalls ?? [];
-    expect(calls).toContainEqual(expect.objectContaining({ level, scope, message, args }));
-  },
-}));
-
+import { afterEach, describe, expect, it } from 'vitest';
+import { expectAppLog } from '../../../test-utils/crash-tripwire';
 import { ANALYTICS_CONSENT_FILENAME, hasAnalyticsConsentAnswer, readAnalyticsConsent, writeAnalyticsConsent } from '../consent';
 
 function makeTmpDir(): string {
@@ -29,7 +21,6 @@ describe('analytics consent', () => {
     } else {
       Object.defineProperty(process, 'windowsStore', { value: originalWindowsStore, configurable: true });
     }
-    vi.resetModules();
   });
 
   it('defaults to enabled when no file exists (non-store build)', () => {

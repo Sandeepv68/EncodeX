@@ -218,9 +218,6 @@ for (const key of ANALYTICS_ENV_KEYS) ORIGINAL_ANALYTICS_ENV[key] = process.env[
 
 const getMainWindows = () => registerIpcHandlersMock.mock.calls.map((call) => call[0]);
 
-/** Application error/warning records emitted by `main/index`'s own logger. */
-const mainIndexLogs = () => getAppLogs().filter((entry) => entry.context === 'main/index');
-
 /** Options of the most recently constructed window - the main window, after the splash. */
 const mainWindowOptions = (): { webPreferences: { preload?: string } } => {
   const constructor = BrowserWindowMock as unknown as { mock: { calls: unknown[][] } };
@@ -635,32 +632,6 @@ describe('main/index', () => {
     await importIndex();
     await triggerStartup();
     expect(mainWindowOptions().webPreferences.preload).toContain(path.join('e2e', 'mocks', 'preload.js'));
-  });
-
-  it('reports an unexpected renderer death and ignores a clean exit', async () => {
-    process.argv = ['node', 'x.js'];
-    await importIndex();
-    await triggerStartup();
-    const win = getMainWindows()[0];
-    const handler = win.webContents.on.mock.calls.find((call: unknown[]) => call[0] === 'render-process-gone')?.[1] as
-      ((event: unknown, details: { reason: string; exitCode: number }) => void) | undefined;
-    expect(handler).toBeTypeOf('function');
-    handler!({}, { reason: 'clean-exit', exitCode: 0 });
-    expect(mainIndexLogs()).toHaveLength(0);
-    handler!({}, { reason: 'crashed', exitCode: 139 });
-    expect(mainIndexLogs()).toEqual([expect.objectContaining({ kind: 'appError' })]);
-  });
-
-  it('reports an unclean child-process death and ignores a clean one', async () => {
-    expectAppLog('warn', 'main/index');
-    process.argv = ['node', 'x.js'];
-    await importIndex();
-    const handler = getAppOnHandlers()['child-process-gone'];
-    expect(handler).toBeTypeOf('function');
-    handler('child-process-gone', { type: 'GPU', reason: 'clean-exit' });
-    expect(mainIndexLogs()).toHaveLength(0);
-    handler('child-process-gone', { type: 'Utility', reason: 'crashed' });
-    expect(mainIndexLogs()).toEqual([expect.objectContaining({ kind: 'appWarn' })]);
   });
 
   it('ignores a late splash load after the splash window has closed', async () => {

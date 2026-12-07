@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { expectAppLog } from '../../../test-utils/crash-tripwire';
 
 const posthogMainProviderMock = vi.hoisted(() => ({ PostHogMainProvider: vi.fn() }));
 const noopProviderMock = vi.hoisted(() => ({ NoopProvider: vi.fn() }));
@@ -44,6 +45,7 @@ describe('resolveMainAnalyticsProvider', () => {
 
   it('returns null when posthog is requested but no token is available', () => {
     delete process.env[POSTHOG_PROJECT_TOKEN_ENV_VAR];
+    expectAppLog('warn', 'main/analytics/providerFactory');
     const result = resolveMainAnalyticsProvider(baseConfig({ provider: 'posthog' }));
     expect(result).toBeNull();
   });

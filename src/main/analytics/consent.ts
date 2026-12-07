@@ -28,7 +28,9 @@ const log = new Logger('main/analytics/consent');
  */
 export const ANALYTICS_CONSENT_FILENAME = 'analytics-consent.json';
 
-const isStoreManagedBuild = process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true;
+function isStoreManagedBuild(): boolean {
+  return process.platform === 'win32' && (process as NodeJS.Process & { windowsStore?: boolean }).windowsStore === true;
+}
 
 /**
  * Resolves the absolute path of the consent file.
@@ -59,13 +61,13 @@ export function hasAnalyticsConsentAnswer(userDataDir: string): boolean {
 export function readAnalyticsConsent(userDataDir: string): boolean {
   try {
     const filePath = consentFilePath(userDataDir);
-    if (!fs.existsSync(filePath)) return !isStoreManagedBuild;
+    if (!fs.existsSync(filePath)) return !isStoreManagedBuild();
     const raw = fs.readFileSync(filePath, 'utf-8');
     const parsed = JSON.parse(raw) as Partial<AnalyticsConsentFile>;
     return parsed.enabled !== false;
   } catch (err) {
     log.warn(LOG_FAILED_TO_READ_STORED_ANALYTICS_CONSENT, err);
-    return !isStoreManagedBuild;
+    return !isStoreManagedBuild();
   }
 }
 

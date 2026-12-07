@@ -44,7 +44,7 @@ Coverage reports are generated in `coverage/`:
 
 ## ✅ Test Suite
 
-The suite is run by Vitest 4 across **386 test/spec files** in `src/`. <!-- drift:test-files=418 --> Coverage uses the v8 provider.
+The suite is run by Vitest 4 across **386 test/spec files** in `src/`. <!-- drift:test-files=407 --> Coverage uses the v8 provider.
 
 Output-folder coverage includes per-OS defaults, persistence and creation in `src/main/__tests__/output-folder.test.ts`, IPC handlers in `src/main/ipc/__tests__/system.test.ts`, renderer path suggestions and settings hydration, MCP planner overrides, and the Settings/Convert E2E specs.
 
