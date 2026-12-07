@@ -51,4 +51,16 @@ describe('analytics consent', () => {
     expectAppLog('warn', 'main/analytics/consent');
     expect(readAnalyticsConsent(dir)).toBe(true);
   });
+
+  it('reports an unusable consent directory as unanswered', () => {
+    expect(hasAnalyticsConsentAnswer(null as unknown as string)).toBe(false);
+  });
+
+  it('logs instead of throwing when consent cannot be persisted', () => {
+    const dir = makeTmpDir();
+    const blocker = path.join(dir, 'blocker');
+    fs.writeFileSync(blocker, 'not a directory', 'utf-8');
+    expectAppLog('warn', 'main/analytics/consent');
+    expect(() => writeAnalyticsConsent(path.join(blocker, 'child'), true)).not.toThrow();
+  });
 });

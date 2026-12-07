@@ -175,13 +175,14 @@ async function bootstrapRendererAnalytics(): Promise<void> {
 }
 
 /**
- * Boots analytics, then mounts React. Mounting in `finally` guarantees the
- * app still renders even if analytics bootstrap fails unexpectedly.
+ * Mounts React first, then boots analytics in the background. Analytics buffers
+ * events recorded before init settles, so mounting must never wait on a bridge
+ * call: a preload that never settles would otherwise leave the user with no
+ * window at all.
  */
-void bootstrapRendererAnalytics().finally(() => {
-  getOrCreateRoot().render(
-    <React.StrictMode>
-      <Root />
-    </React.StrictMode>,
-  );
-});
+getOrCreateRoot().render(
+  <React.StrictMode>
+    <Root />
+  </React.StrictMode>,
+);
+void bootstrapRendererAnalytics().catch((err) => log.warn('Renderer analytics bootstrap failed:', err));
