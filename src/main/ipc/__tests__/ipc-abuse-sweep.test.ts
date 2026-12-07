@@ -290,7 +290,6 @@ vi.mock('../../../shared/analytics/AnalyticsService', () => ({
   setAnalyticsEnabled: async () => undefined,
 }));
 
-
 /** Minimal `BrowserWindow` double (registration-time surface only). */
 function makeFakeWindow(): unknown {
   return {

@@ -457,7 +457,8 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   setTelemetryEnabled: (enabled) => {
     log.debug(LOG_SET_TELEMETRY_ENABLED, enabled);
     const apply = async () => {
-      const analyticsState = await (window.electronAPI?.analyticsSetEnabled(enabled) ?? Promise.resolve({ enabled, backend: 'noop', consentAnswered: true }));
+      const analyticsState = await (window.electronAPI?.analyticsSetEnabled(enabled) ??
+        Promise.resolve({ enabled, backend: 'noop', consentAnswered: true }));
       await enableAnalyticsFacade(enabled);
       set({
         analyticsEnabled: analyticsState?.enabled === true,
@@ -575,7 +576,6 @@ function applyMcpSettings(patch: Partial<McpSettings>): void {
     .then((result) => useSettingsStore.setState({ mcpEnabled: result.enabled, mcpPort: result.port, mcpToken: result.token }))
     .catch((err) => log.warn(LOG_SET_MCP_ENABLED, 'failed:', err));
 }
-
 
 /**
  * Hydrates the usage-analytics consent flag from the main process, which owns

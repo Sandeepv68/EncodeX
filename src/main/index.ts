@@ -125,7 +125,6 @@ function resolveAnalyticsInstallId(userDataDir: string): string {
   return id;
 }
 
-
 function resolvePostHogLogsEnabled(): boolean {
   const value = process.env.POSTHOG_LOGS_ENABLED;
   if (value === undefined) return POSTHOG_BUILD_CONFIG.logsEnabled;

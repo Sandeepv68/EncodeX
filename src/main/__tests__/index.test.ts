@@ -212,11 +212,7 @@ const ORIGINAL_PLATFORM = process.platform;
 const ORIGINAL_LOG = console.log;
 const ORIGINAL_WARN = console.warn;
 const ORIGINAL_ERROR = console.error;
-const ANALYTICS_ENV_KEYS = [
-  'POSTHOG_LOGS_ENABLED',
-  'POSTHOG_PROJECT_TOKEN',
-  'POSTHOG_HOST',
-] as const;
+const ANALYTICS_ENV_KEYS = ['POSTHOG_LOGS_ENABLED', 'POSTHOG_PROJECT_TOKEN', 'POSTHOG_HOST'] as const;
 const ORIGINAL_ANALYTICS_ENV: Record<string, string | undefined> = {};
 for (const key of ANALYTICS_ENV_KEYS) ORIGINAL_ANALYTICS_ENV[key] = process.env[key];
 
@@ -877,5 +873,4 @@ describe('main/index', () => {
     getAppOnHandlers()['will-quit']!();
     await vi.waitFor(() => expect(handle.close).toHaveBeenCalled());
   });
-
 });

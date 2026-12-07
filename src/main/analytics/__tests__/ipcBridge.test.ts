@@ -21,7 +21,6 @@ vi.mock('electron', () => ({
   ipcMain: { handle: handleSpy },
 }));
 
-
 const setEnabledMock = vi.hoisted(() => vi.fn());
 const getBackendNameMock = vi.hoisted(() => vi.fn());
 const getAllFeatureFlagsMock = vi.hoisted(() => vi.fn());

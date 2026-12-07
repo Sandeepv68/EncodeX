@@ -5,7 +5,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { expectAppLog } = vi.hoisted(() => ({
   expectAppLog: (level: 'info' | 'warn' | 'error', scope: string, message?: string, ...args: unknown[]) => {
-    const calls = (globalThis as { __appLogCalls?: Array<{ level: string; scope: string; message?: unknown; args: unknown[] }> }).__appLogCalls ?? [];
+    const calls =
+      (globalThis as { __appLogCalls?: Array<{ level: string; scope: string; message?: unknown; args: unknown[] }> }).__appLogCalls ?? [];
     expect(calls).toContainEqual(expect.objectContaining({ level, scope, message, args }));
   },
 }));

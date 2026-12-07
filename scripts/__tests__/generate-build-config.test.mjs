@@ -67,7 +67,6 @@ describe('generate build config', () => {
     expect(out).not.toContain('phc_first');
   });
 
-  
   it('lets real environment variables win over .env', () => {
     const dir = makeWorkspace('POSTHOG_PROJECT_TOKEN=phc_from_file\nPOSTHOG_HOST=https://file.example\n');
     const out = runGenerator('generate-posthog-config.mjs', 'posthogBuildConfig.ts', dir, {

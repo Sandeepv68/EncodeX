@@ -1151,7 +1151,6 @@ const api = {
     return () => ipcRenderer.removeListener(IPC.NOTIFICATIONS_CLICKED, handler);
   },
 
-
   /**
    * Queries the current usage-analytics consent state. Logs the call at debug
    * level and invokes `IPC.ANALYTICS_GET_STATE` ('analytics-get-state').
