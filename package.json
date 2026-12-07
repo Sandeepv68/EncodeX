@@ -214,7 +214,7 @@
     "wait-on": "^9.1.0"
   },
   "optionalDependencies": {
-    "@posthog/rollup-plugin": "^1.6.4"
+    "@posthog/rollup-plugin": "^1.8.0"
   },
   "overrides": {
     "@docsearch/react": "^3.9.0",
