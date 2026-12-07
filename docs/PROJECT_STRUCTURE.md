@@ -25,10 +25,9 @@ src/
 │   ├── power-actions.ts               # Shutdown / sleep / hibernate when the queue drains
 │   ├── ai/                            # Copilot planning, provider connectors, AI settings
 │   │   └── types.ts                   # AI provider, model and operation contracts
-│   ├── analytics/                     # Aptabase usage-analytics provider + consent
+│   ├── analytics/                     # PostHog usage-analytics provider + consent
 │   │   └── types.ts                   # Analytics consent file shape
-│   ├── monitoring/                    # Sentry error-monitoring provider + consent
-│   │   └── types.ts                   # Monitoring consent and provider SDK shapes
+│   ├── │   │   └── types.ts                   # Monitoring consent and provider SDK shapes
 │   ├── security/                      # Content-Security-Policy and security policy
 │   ├── mcp/                           # Embedded HTTP server, GUI tools, MCP settings
 │   │   └── types.ts                   # GUI-tool deps, HTTP server and local-client contracts
@@ -39,9 +38,7 @@ src/
 │   ├── updater.ts                      # GitHub Releases update checker, download, install
 │   ├── ffprobe-static.d.ts            # Module declaration for ffprobe-static
 │   ├── generated/                     # Build-time generated config (git-ignored)
-│   │   ├── aptabaseBuildConfig.ts     # Analytics key/environment baked at build time
-│   │   └── sentryBuildConfig.ts       # Monitoring DSN baked at build time
-│   ├── ipc/                           # IPC handler modules (error-wrapped)
+│   │   ├── │   │   └── │   ├── ipc/                           # IPC handler modules (error-wrapped)
 │   │   ├── handlers.ts                # Central registration + error wrapper
 │   │   ├── dialogs.ts                 # select-file / select-files / select-folder-files / select-output / expand-paths
 │   │   ├── conversion.ts              # convert / cancel / pause / resume

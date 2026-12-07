@@ -108,13 +108,13 @@ describe('installContentSecurityPolicy', () => {
   it('allows the PostHog assets origin in script-src and connect-src', () => {
     const policy = buildContentSecurityPolicy('https://us.i.posthog.com');
     expect(policy).toContain("script-src 'self' https://us-assets.i.posthog.com");
-    expect(policy).toContain("connect-src 'self' aptabase-ipc: https://us.i.posthog.com https://us-assets.i.posthog.com");
+    expect(policy).toContain("connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com");
   });
 
   it('allows the PostHog assets origin in the dev policy too', () => {
     const policy = buildContentSecurityPolicy('https://us.i.posthog.com', true);
     expect(policy).toContain("script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com");
-    expect(policy).toContain("connect-src 'self' aptabase-ipc: https://us.i.posthog.com https://us-assets.i.posthog.com");
+    expect(policy).toContain("connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com");
   });
 
   it('derives the EU assets origin from the EU ingestion host', () => {

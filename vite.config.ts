@@ -1,18 +1,10 @@
 import { defineConfig, loadEnv, type PluginOption } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { codecovVitePlugin } from '@codecov/vite-plugin';
 
 export default defineConfig(async ({ mode }) => {
   process.env = { ...process.env, ...loadEnv(mode, process.cwd(), '') };
-
-  /**
-   * Sentry sourcemap upload is enabled only when CI provides the auth token
-   * (and org/project). Local builds stay plugin-free.
-   */
-  const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
-  const shouldUploadSourcemaps = Boolean(sentryAuthToken && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT);
 
   /**
    * Codecov bundle analysis uploads a bundle stats report at build time. It is
@@ -48,19 +40,6 @@ export default defineConfig(async ({ mode }) => {
     plugins: [
       react(),
       ...posthogPlugins,
-      ...(shouldUploadSourcemaps
-        ? [
-            sentryVitePlugin({
-              authToken: sentryAuthToken,
-              org: process.env.SENTRY_ORG,
-              project: process.env.SENTRY_PROJECT,
-              release: { name: `encodex@${process.env.VITE_APP_VERSION ?? 'dev'}` },
-              sourcemaps: {
-                assets: ['./dist/renderer/**'],
-              },
-            }),
-          ]
-        : []),
       ...(shouldUploadBundle
         ? [
             codecovVitePlugin({

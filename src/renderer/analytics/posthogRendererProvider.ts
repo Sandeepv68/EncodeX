@@ -3,7 +3,7 @@
  *
  * The PostHog project token never enters the renderer. Renderer events are
  * relayed over IPC to the active main-process backend, which owns the token
- * and performs delivery. This mirrors the Aptabase rule that backend
+ * and performs delivery. This mirrors the rule that backend
  * credentials stay in the main process.
  */
 

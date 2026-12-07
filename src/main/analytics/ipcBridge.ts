@@ -35,7 +35,6 @@ import {
 import { createErrorFromAnalyticsExceptionPayload, parseAnalyticsExceptionPayload } from '../../shared/analytics/sanitize';
 import type { AnalyticsState } from '../../shared/analytics/types';
 import { hasAnalyticsConsentAnswer, writeAnalyticsConsent } from './consent';
-import { APTABASE_BUILD_CONFIG } from '../generated/aptabaseBuildConfig';
 import { POSTHOG_BUILD_CONFIG } from '../generated/posthogBuildConfig';
 
 /** Per-module logger for the analytics IPC bridge. @const {Logger} */
@@ -140,8 +139,7 @@ export function registerAnalyticsIpcBridge(options: { userDataDir: string; conse
         projectToken: token,
         host,
         surveysEnabled: resolveSurveysEnabled(),
-        environment:
-          process.env.APTABASE_ENVIRONMENT || APTABASE_BUILD_CONFIG.environment || (isDevelopment ? 'development' : 'production'),
+        environment: process.env.POSTHOG_ENVIRONMENT || (isDevelopment ? 'development' : 'production'),
         channel: isDevelopment ? 'dev' : 'prod',
         appVersion: process.env.npm_package_version,
         platform: process.platform,

@@ -169,8 +169,6 @@ preload 脚本通过 `window.electronAPI` 暴露全部 IPC（类型定义在 `sr
 - `cancelRestartInstall() -> Promise<void>`
 - `getPendingInstall() -> Promise<PendingInstall | null>`
 - `rejectTerms() -> void`
-- `monitoringGetState() -> Promise<{ enabled }>`
-- `monitoringSetEnabled(enabled) -> Promise<{ enabled, backend }>`
 - `analyticsGetState() -> Promise<{ enabled, backend }>`
 - `analyticsSetEnabled(enabled) -> Promise<{ enabled, backend }>`
 - `mcpGetSettings() -> Promise<McpSettings>`

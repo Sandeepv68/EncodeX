@@ -9,13 +9,12 @@
  */
 
 import type { AnalyticsProvider, AnalyticsConfig } from '../../shared/analytics/types';
-import { AptabaseRendererProvider } from './aptabaseRendererProvider';
 import { PostHogRendererProvider } from './posthogRendererProvider';
 
 /**
  * Resolves the concrete renderer provider for the given configuration.
  * @param {AnalyticsConfig} config - Config whose `provider` field mirrors the
- *   active main-process backend ('posthog' | 'aptabase' | 'noop').
+ *   active main-process backend ('posthog' | 'noop').
  * @returns {AnalyticsProvider | null} The adapter instance, or null to request
  *   the facade's no-op fallback.
  */
@@ -23,9 +22,6 @@ export function resolveRendererAnalyticsProvider(config: AnalyticsConfig): Analy
   const requested = (config.provider || '').toLowerCase();
   if (requested === 'posthog') {
     return new PostHogRendererProvider();
-  }
-  if (requested === 'aptabase') {
-    return new AptabaseRendererProvider();
   }
   return null;
 }

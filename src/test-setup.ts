@@ -252,8 +252,6 @@ Object.defineProperty(globalThis, 'electronAPI', {
     onWindowCloseRequested: vi.fn(() => vi.fn()),
     windowSetAlwaysOnTop: vi.fn(),
     setLaunchAtLogin: vi.fn(),
-    monitoringGetState: vi.fn().mockResolvedValue({ enabled: true, backend: 'noop' }),
-    monitoringSetEnabled: vi.fn().mockResolvedValue({ enabled: true, backend: 'noop' }),
     analyticsGetState: vi.fn().mockResolvedValue({ enabled: true, backend: 'noop' }),
     analyticsSetEnabled: vi.fn().mockResolvedValue({ enabled: true, backend: 'noop' }),
     analyticsTrackEvent: vi.fn().mockResolvedValue(undefined),

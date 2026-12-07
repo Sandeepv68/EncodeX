@@ -169,8 +169,6 @@ O script preload expõe todo o IPC via `window.electronAPI` (tipada em `src/rend
 - `cancelRestartInstall() -> Promise<void>`
 - `getPendingInstall() -> Promise<PendingInstall | null>`
 - `rejectTerms() -> void`
-- `monitoringGetState() -> Promise<{ enabled }>`
-- `monitoringSetEnabled(enabled) -> Promise<{ enabled, backend }>`
 - `analyticsGetState() -> Promise<{ enabled, backend }>`
 - `analyticsSetEnabled(enabled) -> Promise<{ enabled, backend }>`
 - `mcpGetSettings() -> Promise<McpSettings>`

@@ -67,17 +67,7 @@ describe('generate build config', () => {
     expect(out).not.toContain('phc_first');
   });
 
-  it('resolves a duplicated .env key to its last value (Aptabase)', () => {
-    const dir = makeWorkspace(['APTABASE_APP_KEY=A-US-first', 'APTABASE_APP_KEY=A-US-second', ''].join('\n'));
-    const out = runGenerator('generate-aptabase-config.mjs', 'aptabaseBuildConfig.ts', dir, {
-      APTABASE_APP_KEY: '',
-      APTABASE_HOST: '',
-      APTABASE_ENVIRONMENT: '',
-    });
-    expect(out).toContain('"A-US-second"');
-    expect(out).not.toContain('A-US-first');
-  });
-
+  
   it('lets real environment variables win over .env', () => {
     const dir = makeWorkspace('POSTHOG_PROJECT_TOKEN=phc_from_file\nPOSTHOG_HOST=https://file.example\n');
     const out = runGenerator('generate-posthog-config.mjs', 'posthogBuildConfig.ts', dir, {

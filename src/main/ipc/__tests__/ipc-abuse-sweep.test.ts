@@ -290,10 +290,6 @@ vi.mock('../../../shared/analytics/AnalyticsService', () => ({
   setAnalyticsEnabled: async () => undefined,
 }));
 
-vi.mock('../../../shared/monitoring/MonitoringService', () => ({
-  getMonitoringBackendName: () => 'none',
-  setMonitoringEnabled: async () => undefined,
-}));
 
 /** Minimal `BrowserWindow` double (registration-time surface only). */
 function makeFakeWindow(): unknown {
@@ -320,13 +316,11 @@ function makeFakeWindow(): unknown {
 /** Runs every registrar the real app runs, then snapshots the request handlers. */
 async function registerEverything(): Promise<RequestChannel[]> {
   const { registerIpcHandlers } = await import('../handlers');
-  const { registerMonitoringIpcBridge } = await import('../../monitoring/ipcBridge');
   const { registerAnalyticsIpcBridge } = await import('../../analytics/ipcBridge');
   const { registerMcpSettingsIpc } = await import('../../mcp/settings-ipc');
 
   const win = makeFakeWindow() as never;
   registerIpcHandlers(win);
-  registerMonitoringIpcBridge({ userDataDir: mockUserDataDir(), consentEnabled: false });
   registerAnalyticsIpcBridge({ userDataDir: mockUserDataDir(), consentEnabled: false });
   registerMcpSettingsIpc({ userDataDir: mockUserDataDir() });
 

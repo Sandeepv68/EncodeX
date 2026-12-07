@@ -42,7 +42,6 @@ describe('settingsStore', () => {
       outputFolder: '',
       defaultOutputFolder: '',
       desktopNotificationsEnabled: false,
-      monitoringEnabled: true,
       analyticsEnabled: true,
       queueConcurrency: DEFAULT_QUEUE_CONCURRENCY,
       whenDone: DEFAULT_WHEN_DONE_ACTION,
@@ -205,49 +204,6 @@ describe('settingsStore', () => {
     expect(readStoredWhenDone()).toBe('none');
   });
 
-  it('defaults monitoring consent to enabled', () => {
-    expect(useSettingsStore.getState().monitoringEnabled).toBe(true);
-  });
-
-  it('setMonitoringEnabled forwards the flag and adopts the authoritative result', async () => {
-    const spy = vi
-      .fn()
-      .mockResolvedValueOnce({ enabled: false, backend: 'sentry' })
-      .mockResolvedValueOnce({ enabled: true, backend: 'sentry' });
-    Object.defineProperty(globalThis, 'electronAPI', {
-      value: { ...window.electronAPI, monitoringSetEnabled: spy },
-      writable: true,
-    });
-    await useSettingsStore.getState().setMonitoringEnabled(false);
-    expect(useSettingsStore.getState().monitoringEnabled).toBe(false);
-    expect(spy).toHaveBeenCalledWith(false);
-
-    await useSettingsStore.getState().setMonitoringEnabled(true);
-    expect(useSettingsStore.getState().monitoringEnabled).toBe(true);
-    expect(spy).toHaveBeenLastCalledWith(true);
-  });
-
-  it('keeps the previous consent when the main-process call fails', async () => {
-    expectAppLog('warn', 'renderer/stores/settingsStore');
-
-    Object.defineProperty(globalThis, 'electronAPI', {
-      value: { ...window.electronAPI, monitoringSetEnabled: vi.fn().mockRejectedValue(new Error('ipc down')) },
-      writable: true,
-    });
-    await useSettingsStore.getState().setMonitoringEnabled(false);
-    expect(useSettingsStore.getState().monitoringEnabled).toBe(true);
-  });
-
-  it('hydrates monitoring consent from the main process at load', async () => {
-    vi.resetModules();
-    Object.defineProperty(globalThis, 'electronAPI', {
-      value: { monitoringGetState: vi.fn().mockResolvedValue({ enabled: false, backend: 'noop' }) },
-      writable: true,
-    });
-    const { useSettingsStore: fresh } = await import('../settingsStore');
-    await vi.waitFor(() => expect(fresh.getState().monitoringEnabled).toBe(false));
-  });
-
   it('defaults the analytics consent to enabled', () => {
     expect(useSettingsStore.getState().analyticsEnabled).toBe(true);
   });
@@ -278,27 +234,19 @@ describe('settingsStore', () => {
   it('setTelemetryEnabled forwards the flag to both IPC channels and adopts both results', async () => {
     const analyticsSpy = vi
       .fn()
-      .mockResolvedValueOnce({ enabled: false, backend: 'aptabase' })
-      .mockResolvedValueOnce({ enabled: true, backend: 'aptabase' });
-    const monitoringSpy = vi
-      .fn()
-      .mockResolvedValueOnce({ enabled: false, backend: 'sentry' })
-      .mockResolvedValueOnce({ enabled: true, backend: 'sentry' });
+      .mockResolvedValueOnce({ enabled: false, backend: 'posthog' })
+      .mockResolvedValueOnce({ enabled: true, backend: 'posthog' });
     Object.defineProperty(globalThis, 'electronAPI', {
-      value: { ...window.electronAPI, analyticsSetEnabled: analyticsSpy, monitoringSetEnabled: monitoringSpy },
+      value: { ...window.electronAPI, analyticsSetEnabled: analyticsSpy },
       writable: true,
     });
     useSettingsStore.getState().setTelemetryEnabled(false);
     await vi.waitFor(() => expect(useSettingsStore.getState().analyticsEnabled).toBe(false));
-    expect(useSettingsStore.getState().monitoringEnabled).toBe(false);
     expect(analyticsSpy).toHaveBeenCalledWith(false);
-    expect(monitoringSpy).toHaveBeenCalledWith(false);
 
     useSettingsStore.getState().setTelemetryEnabled(true);
     await vi.waitFor(() => expect(useSettingsStore.getState().analyticsEnabled).toBe(true));
-    expect(useSettingsStore.getState().monitoringEnabled).toBe(true);
     expect(analyticsSpy).toHaveBeenLastCalledWith(true);
-    expect(monitoringSpy).toHaveBeenLastCalledWith(true);
   });
 
   it('keeps the previous telemetry consent when either main-process call fails', async () => {
@@ -308,14 +256,12 @@ describe('settingsStore', () => {
       value: {
         ...window.electronAPI,
         analyticsSetEnabled: vi.fn().mockRejectedValue(new Error('ipc down')),
-        monitoringSetEnabled: vi.fn().mockResolvedValue({ enabled: true, backend: 'sentry' }),
       },
       writable: true,
     });
     useSettingsStore.getState().setTelemetryEnabled(false);
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(useSettingsStore.getState().analyticsEnabled).toBe(true);
-    expect(useSettingsStore.getState().monitoringEnabled).toBe(true);
   });
 
   it('hydrates analytics consent from the main process at load', async () => {

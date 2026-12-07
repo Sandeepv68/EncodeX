@@ -4,12 +4,11 @@
  * These types define the "port" of a ports-and-adapters design for usage
  * analytics. Application code depends only on the {@link AnalyticsProvider}
  * interface (via the `analyticsService` facade in `AnalyticsService.ts`) and
- * never on a concrete backend such as PostHog or Aptabase. Swapping backends
+ * never on a concrete backend such as PostHog. Swapping backends
  * means implementing this interface once and registering it with the provider
  * factory - no call sites change.
  *
- * The contract mirrors the monitoring contracts in
- * `src/shared/monitoring/types.ts`: adapters are defensive (never throw),
+ * Adapters are defensive (never throw),
  * consent is enforced centrally by the facade, and everything that crosses
  * process boundaries stays JSON-serializable.
  */
@@ -22,7 +21,7 @@ import { ANALYTICS_SCHEMA_VERSION } from './events';
 export interface AnalyticsState {
   /** Whether usage analytics are consented/enabled for this installation. */
   enabled: boolean;
-  /** Active backend adapter name in main ('posthog' | 'aptabase' | 'noop'), so
+  /** Active backend adapter name in main ('posthog' | 'noop'), so
    *  the renderer initializes its matching counterpart or stays idle. */
   backend: string;
   /** Resolved PostHog feature flags/defaults exposed for UI gating. */
@@ -88,23 +87,12 @@ export interface AiSpan {
 }
 
 export interface AnalyticsConfig {
-  /**
-   * Explicit provider selection ('posthog' | 'aptabase' | 'noop'). When omitted
-   * the host factory auto-detects from other config (e.g. key presence).
-   */
-  provider?: string;
-  /** Backend project key (`A-{US|EU|DEV|SH}-...` for Aptabase). Absent
-   *  usually means "disabled". Kept main-process only by design - the
-   *  renderer never receives it. */
-  appKey?: string;
+  /** Explicit provider selection ('posthog' | 'noop'). */
+  provider?: 'posthog' | 'noop' | (string & {});
   /** PostHog public project token. Kept main-process only by design. */
   projectToken?: string;
-  /** Stable anonymous installation id used as the PostHog distinct id so
-   *  retention can be measured without attaching a user identity. */
+  /** Stable anonymous installation id used as the PostHog distinct id. */
   installId?: string;
-  /** Custom Aptabase ingest endpoint; required only for self-hosted (`A-SH-*`)
-   *  keys. */
-  host?: string;
   /** PostHog ingest endpoint (for example `https://us.i.posthog.com`). */
   posthogHost?: string;
   posthogLogsEnabled?: boolean;
@@ -137,7 +125,7 @@ export interface AnalyticsConfig {
  * calls, but adapters should uphold the same guarantee themselves.
  */
 export interface AnalyticsProvider {
-  /** Identifier of this adapter, e.g. 'noop' or 'aptabase'. */
+  /** Identifier of this adapter, e.g. 'noop' or 'posthog'. */
   readonly name: string;
 
   /**

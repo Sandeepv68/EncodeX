@@ -559,25 +559,10 @@ export interface ElectronAPI {
   notificationsSetEnabled(enabled: boolean): Promise<DesktopNotificationsSettings>;
   onNotificationClicked(cb: (payload: NotificationClickPayload) => void): () => void;
   /**
-   * Queries the current error-monitoring state from the main process over
-   * `IPC.MONITORING_GET_STATE` ('monitoring-get-state').
-   * @returns {Promise<{ enabled: boolean; backend: string }>} Consent flag and
-   *   active backend adapter name in main ('sentry' | 'noop').
-   */
-  monitoringGetState(): Promise<{ enabled: boolean; backend: string; consentAnswered?: boolean }>;
-  /**
-   * Updates the error-monitoring consent (Settings toggle). Persists the new
-   * state in the main process and live-toggles the backend over
-   * `IPC.MONITORING_SET_ENABLED` ('monitoring-set-enabled').
-   * @param {boolean} enabled - true to enable error reporting, false to disable.
-   * @returns {Promise<{ enabled: boolean; backend: string }>}> The resulting state.
-   */
-  monitoringSetEnabled(enabled: boolean): Promise<{ enabled: boolean; backend: string; consentAnswered?: boolean }>;
-  /**
    * Queries the current usage-analytics state from the main process over
    * `IPC.ANALYTICS_GET_STATE` ('analytics-get-state').
    * @returns {Promise<{ enabled: boolean; backend: string }>} Consent flag and
-   *   active backend adapter name in main ('posthog' | 'aptabase' | 'noop').
+   *   active backend adapter name in main ('posthog' | 'noop').
    */
   analyticsGetState(): Promise<{
     enabled: boolean;

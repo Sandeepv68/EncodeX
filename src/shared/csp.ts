@@ -14,8 +14,6 @@
  *   below its 4 KB asset limit as `data:` URIs, and without an explicit `font-src` they fall back to
  *   `default-src 'self'` and get blocked. That shipped a build where every label rendered in a
  *   fallback face while the console filled with CSP violations.
- * - `connect-src 'self' aptabase-ipc:` keeps the analytics channel working: the renderer adapter
- *   delivers events with a `fetch` to `aptabase-ipc://trackEvent`, which falls under `connect-src`.
  * - `DEV_CONTENT_SECURITY_POLICY` exists for one reason: in dev Vite injects the
  *   `@vitejs/plugin-react` refresh preamble as an *inline* module script, and `script-src 'self'`
  *   refuses it. The refusal surfaces as an uncaught `can't detect preamble` error, the module graph
@@ -57,7 +55,7 @@ export function buildContentSecurityPolicy(posthogHost?: string, dev = false): s
   const allowPosthog = origin ? ` ${origin}` : '';
   const allowPosthogAssets = assetOrigin ? ` ${assetOrigin}` : '';
   const scriptSrc = `${dev ? "script-src 'self' 'unsafe-inline'" : "script-src 'self'"}${allowPosthogAssets}`;
-  return `${POLICY_PREFIX}; ${scriptSrc}; ${POLICY_SUFFIX} connect-src 'self' aptabase-ipc:${allowPosthog}${allowPosthogAssets}`;
+  return `${POLICY_PREFIX}; ${scriptSrc}; ${POLICY_SUFFIX} connect-src 'self'${allowPosthog}${allowPosthogAssets}`;
 }
 
 /** The strict policy shipped in production builds. @const {string} */

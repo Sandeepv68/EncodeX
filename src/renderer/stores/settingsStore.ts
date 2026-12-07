@@ -99,7 +99,6 @@ import {
   LOG_SET_QUEUE_CONCURRENCY,
   LOG_SET_TRANSCODER,
   LOG_SET_WHEN_DONE,
-  LOG_SET_MONITORING_ENABLED,
   LOG_SET_TELEMETRY_ENABLED,
   LOG_SET_MCP_ENABLED,
   LOG_SET_MCP_PORT,
@@ -443,21 +442,8 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     fireAndForgetBridge(() => window.electronAPI?.notificationsSetEnabled(enabled), 'notificationsSetEnabled');
     set({ desktopNotificationsEnabled: enabled });
   },
-  monitoringEnabled: true,
-  /**
-   * Sets error-monitoring consent. Forwards the flag to the main process via
-   * window.electronAPI.monitoringSetEnabled, which persists consent to disk
-   * and live-toggles the backend, then adopts the authoritative result.
-   * @param {boolean} enabled - True to allow error reporting.
-   */
-  setMonitoringEnabled: (enabled) => {
-    log.debug(LOG_SET_MONITORING_ENABLED, enabled);
-    window.electronAPI
-      ?.monitoringSetEnabled(enabled)
-      .then((result) => set({ monitoringEnabled: result.enabled, telemetryConsentAnswered: result.consentAnswered ?? true }))
-      .catch((err) => log.warn(LOG_SET_MONITORING_ENABLED, 'failed:', err));
-  },
   analyticsEnabled: true,
+  analyticsBackend: 'noop',
   telemetryConsentAnswered: !(
     typeof window !== 'undefined' &&
     typeof window.electronAPI?.isStoreManagedBuild === 'function' &&
@@ -465,28 +451,18 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   ),
   setTelemetryConsentAnswered: (answered) => set({ telemetryConsentAnswered: answered === true }),
   /**
-   * Toggles the combined usage-telemetry consent (D1 single switch). Enabling
-   * persists consent via the main process and re-activates both the analytics
-   * and monitoring backends, then records the `telemetry_opt_in` event through
-   * the now-active facade. Disabling records `telemetry_opt_out` first (so the
-   * event is not lost once consent is off), then shuts both backends down. The
-   * authoritative results from both IPC calls are adopted into the store.
-   * @param {boolean} enabled - True to allow usage analytics + error reporting.
+   * Toggles usage-analytics consent. Persist via main process, then enable/disable
+   * the renderer analytics facade. Opt-out event is sent before disabling.
    */
   setTelemetryEnabled: (enabled) => {
     log.debug(LOG_SET_TELEMETRY_ENABLED, enabled);
     const apply = async () => {
-      const [analyticsState, monitoringState] = await Promise.all([
-        window.electronAPI?.analyticsSetEnabled(enabled) ?? Promise.resolve({ enabled, backend: 'noop' }),
-        window.electronAPI?.monitoringSetEnabled(enabled) ?? Promise.resolve({ enabled }),
-      ]);
+      const analyticsState = await (window.electronAPI?.analyticsSetEnabled(enabled) ?? Promise.resolve({ enabled, backend: 'noop', consentAnswered: true }));
       await enableAnalyticsFacade(enabled);
-      // Coerced, not adopted: a wrong-typed bridge result would otherwise store a non-boolean and the
-      // Settings toggles would render from garbage. See the module-scope hydrations below.
       set({
         analyticsEnabled: analyticsState?.enabled === true,
-        monitoringEnabled: monitoringState?.enabled === true,
-        telemetryConsentAnswered: analyticsState?.consentAnswered ?? monitoringState?.consentAnswered ?? true,
+        analyticsBackend: analyticsState?.backend ?? 'noop',
+        telemetryConsentAnswered: analyticsState?.consentAnswered ?? true,
       });
     };
     if (enabled) {
@@ -600,21 +576,6 @@ function applyMcpSettings(patch: Partial<McpSettings>): void {
     .catch((err) => log.warn(LOG_SET_MCP_ENABLED, 'failed:', err));
 }
 
-/**
- * Hydrates the monitoring consent flag from the main process, which owns the
- * persisted consent file. Runs once at module load; failures leave the
- * optimistic default (enabled) in place.
- */
-if (typeof window !== 'undefined' && window.electronAPI?.monitoringGetState) {
-  bridgePromise(() => window.electronAPI.monitoringGetState())
-    .then((state) =>
-      useSettingsStore.setState({
-        monitoringEnabled: state?.enabled === true,
-        telemetryConsentAnswered: state?.consentAnswered ?? useSettingsStore.getState().telemetryConsentAnswered,
-      }),
-    )
-    .catch((err) => log.warn('Failed to hydrate monitoring consent:', err));
-}
 
 /**
  * Hydrates the usage-analytics consent flag from the main process, which owns

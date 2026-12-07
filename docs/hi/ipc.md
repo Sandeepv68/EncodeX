@@ -88,7 +88,7 @@ Preload script केवल निम्नलिखित surface area expose �
 - Window controls: `minimizeWindow`, `maximizeWindow`, `closeWindow`, `setAlwaysOnTop`
 - Event subscriptions: `onConversionProgress`, `onLogMessage`, `onAuditEntry`, `onQueueEvent*`, `onPlayerFrame`, `onPlayerAudio`, `onWaveformProgress`, `onThumbnailProgress`, `onUpdate*`, `onCloseRequest`
 - Updates: `checkForUpdates`, `downloadUpdate`, `installUpdate`, `cancelDownload`, `scheduleInstallOnRestart`, `cancelRestartInstall`, `getPendingInstall`, `openReleaseNotes`
-- Terms और telemetry: `rejectTerms()`, `monitoringGetState`, `monitoringSetEnabled`, `analyticsGetState`, `analyticsSetEnabled`
+- Terms और telemetry: `rejectTerms()`, `analyticsGetState`, `analyticsSetEnabled`
 - MCP और AI settings: `mcpGetSettings`, `mcpSetSettings`, `aiGetSettings`, `aiSetSettings`, `aiConnectTest`, `aiListModels`
 - Developer: `captureDevScreenshot()`
 

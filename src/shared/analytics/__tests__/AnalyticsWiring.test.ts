@@ -21,7 +21,7 @@ import { ANALYTICS_EVENT_GROUP } from '../events';
  * Each entry documents WHY there is no call site.
  */
 const UNWIRED_BY_DESIGN: Record<string, string> = {
-  profile_reset: 'no reset-to-defaults profiles UI/action exists yet (see APTABASE_ANALYTICS_PLAN.md §4 J12)',
+    profile_reset: 'no reset-to-defaults profiles UI/action exists yet',
 };
 
 /** Recursively collects every `.ts`/`.tsx` file under a directory (tests excluded). */

@@ -71,43 +71,28 @@ import {
   LOG_MAIN_WINDOW_READY_SHOWING,
   LOG_SPLASH_WINDOW_CLOSED,
   LOG_STARTING_IN_CLI_MODE_ARGV,
-  LOG_MONITORING_RENDER_PROCESS_GONE,
-  LOG_MONITORING_CHILD_PROCESS_GONE,
   LOG_MCP_EMBEDDED_STARTING,
   LOG_MCP_EMBEDDED_START_FAILED,
   LOG_MCP_EMBEDDED_DISABLED,
 } from '../shared/log-constants';
-import { captureException, closeMonitoring, initMonitoring } from '../shared/monitoring/MonitoringService';
-import type { MonitoringConfig } from '../shared/monitoring/types';
 import { closeAnalytics, flushAnalytics, initAnalytics } from '../shared/analytics/AnalyticsService';
 import type { AnalyticsConfig } from '../shared/analytics/types';
 import { recordAnalyticsEvent } from '../shared/analytics/AnalyticsService';
 import { createAnalyticsEvent } from '../shared/analytics/events';
-import { SENTRY_BUILD_CONFIG } from './generated/sentryBuildConfig';
-import { APTABASE_BUILD_CONFIG } from './generated/aptabaseBuildConfig';
 import { POSTHOG_BUILD_CONFIG } from './generated/posthogBuildConfig';
 import { detectHardwareAcceleration } from './analytics/hardware';
-import { readMonitoringConsent } from './monitoring/consent';
-import { registerMonitoringIpcBridge } from './monitoring/ipcBridge';
 import { installContentSecurityPolicy } from './security/csp';
-import { resolveMainMonitorProvider } from './monitoring/providerFactory';
 import { readAnalyticsConsent } from './analytics/consent';
 import { registerAnalyticsIpcBridge } from './analytics/ipcBridge';
 import { resolveMainAnalyticsProvider } from './analytics/providerFactory';
 
 const log = new Logger('main/index');
 
-/** Consent state read during {@link bootstrapMonitoring}; consumed by the IPC bridge registration. @type {boolean} */
-let monitoringConsentAtBoot = true;
-
 /** Consent state read during {@link bootstrapAnalytics}; consumed by the analytics IPC bridge registration. @type {boolean} */
 let analyticsConsentAtBoot = true;
 
 /** Wall-clock timestamp when the process started; drives the app_quit session length. @type {number} */
 const SESSION_STARTED_AT = Date.now();
-
-/** Set when the renderer process dies unexpectedly during this session. @type {boolean} */
-let rendererCrashedDuringSession = false;
 
 /** userData-relative JSON file recording the version whose first run was already observed. @const {string} */
 const ANALYTICS_INSTALL_MARKER_FILE = 'analytics-install-marker.json';
@@ -140,40 +125,6 @@ function resolveAnalyticsInstallId(userDataDir: string): string {
   return id;
 }
 
-/**
- * Initializes the monitoring subsystem as early as possible in the main
- * process (both GUI and CLI modes share this path).
- *
- * Reads the persisted user consent (`userData/monitoring-consent.json`,
- * defaulting to enabled) and activates the provider resolved by
- * {@link resolveMainMonitorProvider} - Sentry when a DSN is configured, the
- * no-op fallback otherwise. Failures are swallowed: monitoring must never
- * prevent startup.
- *
- * @returns {Promise<void>} Resolves once initialization attempts have settled.
- */
-async function bootstrapMonitoring(): Promise<void> {
-  try {
-    const consent = readMonitoringConsent(app.getPath('userData'));
-    monitoringConsentAtBoot = consent;
-    const config: MonitoringConfig = {
-      enabled: consent,
-      // Runtime env wins; the generated build-time value covers packaged
-      // releases where end users cannot set SENTRY_DSN.
-      dsn: process.env.SENTRY_DSN ?? SENTRY_BUILD_CONFIG.dsn,
-      environment:
-        process.env.SENTRY_ENVIRONMENT ||
-        SENTRY_BUILD_CONFIG.environment ||
-        (process.env.NODE_ENV === 'development' ? 'development' : 'production'),
-      release: `encodex@${app.getVersion()}`,
-      // Set SENTRY_DEBUG=1 to watch the SDK log envelope delivery locally.
-      debug: process.env.SENTRY_DEBUG === '1',
-    };
-    await initMonitoring(config, resolveMainMonitorProvider);
-  } catch (err) {
-    log.error('Monitoring bootstrap failed:', err);
-  }
-}
 
 function resolvePostHogLogsEnabled(): boolean {
   const value = process.env.POSTHOG_LOGS_ENABLED;
@@ -188,14 +139,9 @@ function resolvePostHogLogsEnabled(): boolean {
  * Initializes the analytics subsystem as early as possible in the main
  * process (both GUI and CLI modes share this path).
  *
- * Reads the persisted user consent (`userData/analytics-consent.json`, seeded
- * from monitoring consent when missing and defaulting to enabled) and
+ * Reads the persisted user consent (`userData/analytics-consent.json`) and
  * activates the provider resolved by {@link resolveMainAnalyticsProvider} -
- * PostHog when its project token is configured, Aptabase when its App Key is
- * configured, and the no-op fallback otherwise.
- *
- * MUST be invoked before `app.whenReady()`: the Aptabase SDK registers its
- * custom `aptabase-ipc` scheme synchronously inside `initialize` (D7).
+ * PostHog when its project token is configured, or the no-op fallback.
  * Failures are swallowed: analytics must never prevent startup.
  *
  * @returns {Promise<void>} Resolves once initialization attempts have settled.
@@ -206,21 +152,13 @@ async function bootstrapAnalytics(): Promise<void> {
     analyticsConsentAtBoot = consent;
     const config: AnalyticsConfig = {
       enabled: consent,
-      // Runtime env wins; the generated build-time value covers packaged
-      // releases where end users cannot set APTABASE_APP_KEY.
-      appKey: process.env.APTABASE_APP_KEY ?? APTABASE_BUILD_CONFIG.appKey,
-      host: process.env.APTABASE_HOST ?? APTABASE_BUILD_CONFIG.host,
       posthogHost: process.env.POSTHOG_HOST ?? POSTHOG_BUILD_CONFIG.host,
       posthogLogsEnabled: resolvePostHogLogsEnabled(),
       projectToken: process.env.POSTHOG_PROJECT_TOKEN ?? POSTHOG_BUILD_CONFIG.projectToken,
       installId: resolveAnalyticsInstallId(app.getPath('userData')),
-      environment:
-        process.env.APTABASE_ENVIRONMENT ||
-        APTABASE_BUILD_CONFIG.environment ||
-        (process.env.NODE_ENV === 'development' ? 'development' : 'production'),
+      environment: process.env.POSTHOG_ENVIRONMENT || (process.env.NODE_ENV === 'development' ? 'development' : 'production'),
       release: `encodex@${app.getVersion()}`,
-      // Set APTABASE_DEBUG=1 to watch the SDK log event delivery locally.
-      debug: process.env.APTABASE_DEBUG === '1',
+      debug: process.env.POSTHOG_DEBUG === '1',
       mode: process.argv.includes('--cli') ? 'cli' : process.argv.includes('--mcp') ? 'mcp' : 'gui',
       channel: process.env.NODE_ENV === 'development' || !app.isPackaged ? 'dev' : 'prod',
       appVersion: app.getVersion(),
@@ -233,35 +171,8 @@ async function bootstrapAnalytics(): Promise<void> {
   }
 }
 
-/**
- * Reports unexpected Electron child-process deaths through the monitoring
- * facade. Node-level uncaught exceptions and unhandled rejections are left to
- * the active SDKs' built-in global handlers so each crash is captured once.
- *
- * @returns {void}
- */
-function registerChildProcessCrashHandler(): void {
-  app.on('child-process-gone', (_event, details) => {
-    if (details.reason === 'clean-exit') return;
-    log.warn(LOG_MONITORING_CHILD_PROCESS_GONE, details.type, details.reason);
-    captureException(new Error(`Child ${details.type} process gone: ${details.reason}`), {
-      tags: { handler: 'child-process-gone', processType: details.type, reason: details.reason },
-    });
-  });
-}
-
-// Start monitoring before anything else runs; do not block module execution.
-// Analytics is chained AFTER monitoring settles: Sentry's main SDK replaces the
-// privileged-scheme list during its own registration (installing a proxy so
-// later calls append). If Aptabase registered first, Sentry's replace would
-// drop `aptabase-ipc`, and renderer fetch() would fail with
-// "URL scheme aptabase-ipc is not supported" even though the handler exists.
-void bootstrapMonitoring().finally(() => {
-  // Start analytics before `app.whenReady()` (D7): the Aptabase SDK preregisters
-  // its custom protocol scheme synchronously inside initialize().
-  void bootstrapAnalytics();
-});
-registerChildProcessCrashHandler();
+// Start analytics early; do not block module execution.
+void bootstrapAnalytics();
 
 /**
  * Determines whether the app should start in CLI mode based on process args.
@@ -310,13 +221,10 @@ if (process.argv.includes('--mcp')) {
     try {
       await runMcpServer({ outputDir: resolveOutputFolder(app.getPath('userData'), app.getPath('videos')) });
       log.info('MCP server session ended, exiting');
-      await closeMonitoring();
       await closeAnalytics();
       app.exit(EXIT_CODES.SUCCESS);
     } catch (err) {
       log.error('MCP server failed:', err);
-      captureException(err, { tags: { handler: 'mcp', process: 'main' } });
-      await closeMonitoring();
       await closeAnalytics();
       app.exit(EXIT_CODES.ERROR);
     }
@@ -356,7 +264,6 @@ if (process.argv.includes('--mcp')) {
         // Drain any buffered pre-init analytics (e.g. `cli_invoked`) plus
         // in-flight requests before the process exits (Phase 5.4).
         await flushAnalytics(5000);
-        await closeMonitoring();
         await closeAnalytics();
         app.exit(EXIT_CODES.SUCCESS);
       })
@@ -366,7 +273,6 @@ if (process.argv.includes('--mcp')) {
         // diagnostic (including the normalized stack) stays behind `--verbose`.
         printCliError(cliErrorMessage(err));
         if (cliConfig.verbose) log.error(LOG_CLI_FAILED, err);
-        captureException(err, { tags: { handler: 'cli', process: 'main' } });
         recordAnalyticsEvent(
           createAnalyticsEvent('cli_completed', {
             subcommand: cliSubcommand,
@@ -374,7 +280,6 @@ if (process.argv.includes('--mcp')) {
             durationSec: Math.round((Date.now() - cliStartedAt) / 1000),
           }),
         );
-        await closeMonitoring();
         await closeAnalytics();
         app.exit(mapCliErrorToExitCode(err));
       });
@@ -577,22 +482,7 @@ if (process.argv.includes('--mcp')) {
       // HTTP server exposes: a view that cancels a job cancels the job the app's
       // queue shows.
       setLocalMcpClientProvider(() => getLocalMcpClient(() => createSessionMcpServer()));
-      registerMonitoringIpcBridge({ userDataDir: app.getPath('userData'), consentEnabled: monitoringConsentAtBoot });
       registerAnalyticsIpcBridge({ userDataDir: app.getPath('userData'), consentEnabled: analyticsConsentAtBoot });
-
-      /**
-       * Reports unexpected renderer deaths (crashes, OOM kills) through the
-       * monitoring facade. Clean exits are ignored.
-       */
-      mainWindow.webContents.on('render-process-gone', (_event, details) => {
-        if (details.reason === 'clean-exit') return;
-        rendererCrashedDuringSession = true;
-        log.error(LOG_MONITORING_RENDER_PROCESS_GONE, details.reason, details.exitCode);
-        captureException(new Error(`Renderer process gone: ${details.reason} (exitCode ${details.exitCode})`), {
-          tags: { handler: 'render-process-gone', reason: details.reason },
-          extra: { exitCode: details.exitCode },
-        });
-      });
 
       /**
        * Routes external http(s) links opened from the renderer (e.g. the GitHub
@@ -678,12 +568,9 @@ if (process.argv.includes('--mcp')) {
       recordAnalyticsEvent(
         createAnalyticsEvent('app_quit', {
           sessionSec: Math.round((Date.now() - SESSION_STARTED_AT) / 1000),
-          crashDuringSession: rendererCrashedDuringSession,
+          crashDuringSession: false,
         }),
       );
-      // Flush any queued monitoring events before the process dies. Fire-and-
-      // forget: quitting must never wait indefinitely on the network.
-      void closeMonitoring();
       // Drain pending usage-analytics requests, then shut analytics down too.
       void flushAnalytics(5000).finally(() => {
         void closeAnalytics();
