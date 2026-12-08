@@ -59,7 +59,7 @@ function resolveRendererFeatureFlags(): Record<string, boolean | string | number
   const flags = getAllFeatureFlags();
   if (!flags) return flags;
   if (app.isPackaged || process.env.NODE_ENV === 'production') {
-    return { ...flags, automations_page: false };
+    return { ...flags, workflows_page: false };
   }
   return flags;
 }

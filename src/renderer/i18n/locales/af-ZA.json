@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Outomatiseringe",
+    "workflows": "Outomatiseringe",
     "history": "Geskiedenis"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Oordra strome verliesvry na 'n nuwe houer",
     "descDemux": "Skei die strome van 'n lêer in afsonderlike uitvoerlêers",
     "descCopilot": "Beplan omskakelings deur 'n doel te beskryf",
-    "descAutomations": "Bou herbruikbare omskakelingspyplyne op 'n visuele doek",
+    "descWorkflows": "Bou herbruikbare omskakelingspyplyne op 'n visuele doek",
     "edit": {
       "edit": "Redigeer",
       "done": "Klaar",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Kies asseblief 'n invoerlêer voordat die omskakeling begin.",
       "OUTPUT_EXISTS": "Die uitvoerlêer bestaan reeds. Skakel oorskryf in om dit te vervang.",
       "INVALID_QUEUE_FILE": "Die waglys-lêer kon nie gelees word nie. Dit is dalk beskadig of in 'n onondersteunde formaat.",
-      "INVALID_AUTOMATION_FILE": "Die outomatiseringslêer kon nie gelees word nie. Dit is dalk beskadig of in 'n onondersteunde formaat.",
+      "INVALID_WORKFLOW_FILE": "Die outomatiseringslêer kon nie gelees word nie. Dit is dalk beskadig of in 'n onondersteunde formaat.",
       "FILTERS_REQUIRE_RE_ENCODE": "Videofilters vereis herkodering. Skakel verlieslose kopie (stroomkopie) af om filters toe te pas.",
       "INVALID_VIDEO_FILTERS": "Die videofilterketting of die voorinstelling is ongeldig. Kontroleer die filteruitdrukkings en die name van die voorinstellings.",
       "STREAM_NOT_FOUND": "Die gevraagde stroom bestaan nie in die bronlêer nie. Kontroleer die stroomkeuse.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Begin met ingeboude omskakelprofiele, of stoor jou eie",
     "featureBatch": "Laat bondeltake parallel loop met pouse, herrangskik, invoer/uitvoer, kragaksies wanneer klaar en opsionele werkskermkennisgewings",
     "featureHardware": "Gebruik GPU-enkodeerders soos NVENC, Quick Sync, AMF, VAAPI en VideoToolbox, outomaties bespeur",
-    "featureAutomation": "Gebruik die KI-Copilot om take te beplan en media te ontleed, te transkribeer, op te som of te vertaal, of skryf skripte vir EncodeX via die CLI en MCP-bediener",
+    "featureWorkflow": "Gebruik die KI-Copilot om take te beplan en media te ontleed, te transkribeer, op te som of te vertaal, of skryf skripte vir EncodeX via die CLI en MCP-bediener",
     "version": "Weergawe",
     "builtWith": "Gebou met",
     "authorTitle": "Skrywer & terugvoer",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/demux-tou voltooi",
     "muxQueueCompletedBody": "{{succeeded}} suksesvol, {{failed}} misluk."
   },
-  "automations": {
+  "workflows": {
     "title": "Outomatiseringe",
     "new": "Nuut",
     "save": "Stoor",
@@ -1720,11 +1720,11 @@
         "title": "Begin Jobs en sluit dan af",
         "description": "Laat die bondel klaarmaak en skakel dan die rekenaar af."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Bou outomatisering",
         "description": "Ontwerp 'n herbruikbare pyplyn vanaf media nodusse op 'n doek."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Begin outomatisering",
         "description": "Begin die geselekteerde outomatisering teen 'n invoerlêer."
       },
@@ -1732,7 +1732,7 @@
         "title": "Bekyk hardloopgeskiedenis",
         "description": "Hersien vorige outomatiseringslopies en hul resultate."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Stoor outomatiseringspyplyn",
         "description": "Stoor die pyplyn sodat jy dit later weer kan laat loop."
       },
@@ -1844,13 +1844,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Batch-waglys",
-      "automation": "Outomatisering",
+      "workflow": "Outomatisering",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Koppelvlak",
       "mcp": "MCP",
-      "automation": "Outomatisering"
+      "workflow": "Outomatisering"
     }
   },
   "telemetryConsent": {

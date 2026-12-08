@@ -207,35 +207,35 @@ seedOutputFolderFromUserData();
 
 const noop = () => {};
 
-const MOCK_AUTOMATION_SETTINGS = {
+const MOCK_WORKFLOW_SETTINGS = {
   defaultBackend: 'FFMPEG',
   tempDirectoryMode: 'app-data',
   keepIntermediateFiles: false,
   conflictPolicy: 'unique-suffix',
 };
 
-let mockAutomationCounter = 1;
+let mockWorkflowCounter = 1;
 
 function cloneMockValue(value) {
   return value === undefined || value === null ? value : JSON.parse(JSON.stringify(value));
 }
 
-function newMockAutomationId() {
-  const id = 'automation-mock-' + Date.now().toString(36) + '-' + mockAutomationCounter;
-  mockAutomationCounter += 1;
+function newMockWorkflowId() {
+  const id = 'workflow-mock-' + Date.now().toString(36) + '-' + mockWorkflowCounter;
+  mockWorkflowCounter += 1;
   return id;
 }
 
-function makeMockAutomation(name) {
+function makeMockWorkflow(name) {
   const now = Date.now();
   return {
-    id: newMockAutomationId(),
+    id: newMockWorkflowId(),
     name,
     version: 1,
     createdAt: now,
     updatedAt: now,
     graph: { nodes: [], edges: [] },
-    settings: { ...MOCK_AUTOMATION_SETTINGS },
+    settings: { ...MOCK_WORKFLOW_SETTINGS },
   };
 }
 
@@ -283,70 +283,70 @@ const api = {
   getVideoPreview: () => Promise.resolve(state.videoPreviewResult),
   getCapabilities: () => Promise.resolve(state.capabilitiesResult),
   compressImage: () => Promise.resolve(state.compressImageResult),
-  getBmfStatus: () => Promise.resolve(cloneMockValue(state.automationBmfStatus)),
+  getBmfStatus: () => Promise.resolve(cloneMockValue(state.workflowBmfStatus)),
 
-  automationList: () => Promise.resolve(cloneMockValue(state.automations)),
-  automationGet: (id) => Promise.resolve(cloneMockValue(state.automations.find((item) => item.id === id)) || null),
-  automationSave: (definition) => {
-    state.automationSaveCalls.push(cloneMockValue(definition));
+  workflowList: () => Promise.resolve(cloneMockValue(state.workflows)),
+  workflowGet: (id) => Promise.resolve(cloneMockValue(state.workflows.find((item) => item.id === id)) || null),
+  workflowSave: (definition) => {
+    state.workflowSaveCalls.push(cloneMockValue(definition));
     const now = Date.now();
     const saved = {
       ...cloneMockValue(definition),
-      id: definition && definition.id ? definition.id : newMockAutomationId(),
-      name: definition && definition.name ? definition.name : 'Automation',
+      id: definition && definition.id ? definition.id : newMockWorkflowId(),
+      name: definition && definition.name ? definition.name : 'Workflow',
       version: 1,
       createdAt: definition && definition.createdAt ? definition.createdAt : now,
       updatedAt: now,
       graph: definition && definition.graph ? cloneMockValue(definition.graph) : { nodes: [], edges: [] },
-      settings: definition && definition.settings ? cloneMockValue(definition.settings) : { ...MOCK_AUTOMATION_SETTINGS },
+      settings: definition && definition.settings ? cloneMockValue(definition.settings) : { ...MOCK_WORKFLOW_SETTINGS },
     };
-    const index = state.automations.findIndex((item) => item.id === saved.id);
-    if (index === -1) state.automations.push(saved);
-    else state.automations[index] = saved;
+    const index = state.workflows.findIndex((item) => item.id === saved.id);
+    if (index === -1) state.workflows.push(saved);
+    else state.workflows[index] = saved;
     return Promise.resolve(cloneMockValue(saved));
   },
-  automationDelete: (id) => {
-    const before = state.automations.length;
-    state.automations = state.automations.filter((item) => item.id !== id);
-    return Promise.resolve(state.automations.length !== before);
+  workflowDelete: (id) => {
+    const before = state.workflows.length;
+    state.workflows = state.workflows.filter((item) => item.id !== id);
+    return Promise.resolve(state.workflows.length !== before);
   },
-  automationDuplicate: (request) => {
-    const original = state.automations.find((item) => item.id === (request ? request.id : null));
+  workflowDuplicate: (request) => {
+    const original = state.workflows.find((item) => item.id === (request ? request.id : null));
     if (!original) return Promise.resolve(null);
     const now = Date.now();
     const duplicate = {
       ...cloneMockValue(original),
-      id: newMockAutomationId(),
+      id: newMockWorkflowId(),
       name: request && request.name ? request.name : original.name + ' Copy',
       createdAt: now,
       updatedAt: now,
     };
-    state.automations.push(duplicate);
+    state.workflows.push(duplicate);
     return Promise.resolve(cloneMockValue(duplicate));
   },
-  automationImport: () => {
-    const imported = state.automationImportResult
-      ? { ...cloneMockValue(state.automationImportResult), id: newMockAutomationId() }
-      : makeMockAutomation('Imported Automation');
-    state.automations.push(imported);
+  workflowImport: () => {
+    const imported = state.workflowImportResult
+      ? { ...cloneMockValue(state.workflowImportResult), id: newMockWorkflowId() }
+      : makeMockWorkflow('Imported Workflow');
+    state.workflows.push(imported);
     return Promise.resolve(cloneMockValue(imported));
   },
-  automationExport: (id) => {
-    const definition = state.automations.find((item) => item.id === id);
+  workflowExport: (id) => {
+    const definition = state.workflows.find((item) => item.id === id);
     if (!definition) return Promise.resolve(null);
     const dir = userDataDir();
-    const fileName = definition.id + '.automation.json';
+    const fileName = definition.id + '.workflow.json';
     return Promise.resolve(dir ? require('path').join(dir, fileName) : fileName);
   },
-  automationStart: (request) => {
-    state.automationStartCalls.push(cloneMockValue(request));
-    if (state.automationStartBehavior === 'reject') return Promise.reject(new Error('mock automation start failed'));
-    return Promise.resolve(state.automationStartRunId);
+  workflowStart: (request) => {
+    state.workflowStartCalls.push(cloneMockValue(request));
+    if (state.workflowStartBehavior === 'reject') return Promise.reject(new Error('mock workflow start failed'));
+    return Promise.resolve(state.workflowStartRunId);
   },
-  automationCancel: (runId) => {
+  workflowCancel: (runId) => {
     const id = typeof runId === 'string' ? runId : runId && runId.runId;
-    state.automationCancelCalls.push(id);
-    return Promise.resolve(state.automationCancelResult !== false);
+    state.workflowCancelCalls.push(id);
+    return Promise.resolve(state.workflowCancelResult !== false);
   },
 
   // --- Single-file conversion ------------------------------------------------
@@ -544,7 +544,7 @@ const api = {
   },
 
   // --- Usage analytics consent -------------------------------------------------
-  analyticsGetState: () => Promise.resolve({ enabled: true, backend: 'noop', featureFlags: { automations_page: true } }),
+  analyticsGetState: () => Promise.resolve({ enabled: true, backend: 'noop', featureFlags: { workflows_page: true } }),
   analyticsSetEnabled: (enabled) => {
     state.analyticsCalls = state.analyticsCalls || [];
     state.analyticsCalls.push(!!enabled);
@@ -691,9 +691,9 @@ const api = {
   onQueueProgress: (cb) => subscribe('queue-progress', cb),
   onQueueCancelled: (cb) => subscribe('queue-cancelled', cb),
   onQueueMoved: (cb) => subscribe('queue-moved', cb),
-  onAutomationStatus: (cb) => subscribe('automation-status', cb),
-  onAutomationProgress: (cb) => subscribe('automation-progress', cb),
-  onAutomationEvent: (cb) => subscribe('automation-event', cb),
+  onWorkflowStatus: (cb) => subscribe('workflow-status', cb),
+  onWorkflowProgress: (cb) => subscribe('workflow-progress', cb),
+  onWorkflowEvent: (cb) => subscribe('workflow-event', cb),
   onMuxQueueAdded: (cb) => subscribe('mux-queue-added', cb),
   onMuxQueueRemoved: (cb) => subscribe('mux-queue-removed', cb),
   onMuxQueueStatusChange: (cb) => subscribe('mux-queue-status-change', cb),
@@ -826,20 +826,20 @@ const api = {
     setThumbnails: (v) => {
       state.thumbnailsResult = v;
     },
-    setAutomations: (v) => {
-      state.automations = cloneMockValue(v || []);
+    setWorkflows: (v) => {
+      state.workflows = cloneMockValue(v || []);
     },
     setBmfStatus: (v) => {
-      state.automationBmfStatus = cloneMockValue(v || { available: true, missing: [] });
+      state.workflowBmfStatus = cloneMockValue(v || { available: true, missing: [] });
     },
-    setAutomationStartRunId: (v) => {
-      state.automationStartRunId = v;
+    setWorkflowStartRunId: (v) => {
+      state.workflowStartRunId = v;
     },
-    setAutomationStartBehavior: (v) => {
-      state.automationStartBehavior = v;
+    setWorkflowStartBehavior: (v) => {
+      state.workflowStartBehavior = v;
     },
-    setAutomationCancelResult: (v) => {
-      state.automationCancelResult = v;
+    setWorkflowCancelResult: (v) => {
+      state.workflowCancelResult = v;
     },
     emit: (channel, payload) => emit(channel, payload),
     setPendingInstall: (v) => {
@@ -882,11 +882,11 @@ const api = {
         mcpUiToolCalls,
         aiSetCalls,
         aiModelsResult,
-        automations,
-        automationBmfStatus,
-        automationSaveCalls,
-        automationStartCalls,
-        automationCancelCalls,
+        workflows,
+        workflowBmfStatus,
+        workflowSaveCalls,
+        workflowStartCalls,
+        workflowCancelCalls,
       } = state;
       return {
         windowCalls,
@@ -900,11 +900,11 @@ const api = {
         mcpUiToolCalls,
         aiSetCalls,
         aiModelsResult,
-        automations,
-        automationBmfStatus,
-        automationSaveCalls,
-        automationStartCalls,
-        automationCancelCalls,
+        workflows,
+        workflowBmfStatus,
+        workflowSaveCalls,
+        workflowStartCalls,
+        workflowCancelCalls,
       };
     },
   },

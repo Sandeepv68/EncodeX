@@ -10,7 +10,7 @@ Add a durable, unified operation history and a renderer page at `/history`.
 
 The page must let the user:
 
-- see all operations, not just queue or automation runs;
+- see all operations, not just queue or workflow runs;
 - distinguish succeeded, failed, and cancelled operations;
 - search by file name, output, error, or operation type;
 - filter by status, operation family, and source;
@@ -32,7 +32,7 @@ History is fragmented across short-lived or domain-specific stores:
 | Convert/audio/image/cut page state | renderer page stores | Lost on navigation/restart |
 | Batch queue jobs | `src/main/queue/job-queue.ts` | Active queue only; `clearCompleted()` removes DONE/ERROR entries at `455-462` |
 | Remux/demux queue jobs | `src/main/queue/mux-queue.ts` | Active queue only; `clearCompleted()` removes DONE/ERROR entries at `439-446` |
-| Automation runs | `src/renderer/stores/automationStore.ts` | In-memory and active-run trimmed |
+| Workflow runs | `src/renderer/stores/workflowStore.ts` | In-memory and active-run trimmed |
 | Errors | `src/renderer/stores/errorStore.ts` | Bounded error UI history only |
 | Logs / audit | `src/main/logs/log-hub.ts`, `src/shared/audit.ts` | Diagnostic events, not operation records |
 | Analytics | `src/shared/analytics/` | Consent-gated telemetry, not user-facing history |
@@ -44,7 +44,7 @@ Single-file conversion has no completed-operation record: `src/main/ipc/conversi
 
 - `QueueJob` at `src/shared/types.ts:424-436`: `id`, `input`, `output`, `options`, `transcoder`, `status`, `progress`, `error`, `createdAt`.
 - `MuxQueueJob` at `src/shared/types.ts:476-489`: `id`, `kind`, `input`, `output`, `targets`, `status`, `error`, etc.
-- Automation runs have `runId`, `automationId`, per-stage status, output paths, and errors in `src/main/automations/runner.ts`.
+- Workflow runs have `runId`, `workflowId`, per-stage status, output paths, and errors in `src/main/workflows/runner.ts`.
 
 These are useful capture sources but are not a history store.
 
@@ -74,7 +74,7 @@ Drawer test ids are derived as `nav-item-${to === '/' ? 'dashboard' : to.slice(1
 - Handlers are registered in `src/main/ipc/handlers.ts:53-74`.
 - Preload methods must be mirrored in `src/preload/index.ts`, `src/renderer/electron-api.d.ts`, `src/test-setup.ts`, and `src/test-utils/hostile-api.ts`.
 - One log constant per new IPC should be added to `src/shared/log-constants.ts`.
-- `src/main/automations/store.ts:41-173` is the best existing durable-store pattern: injectable `userDataDir`, versioned JSON, `.bak` recovery, bounded `fstat` reads, and atomic temp write + rename.
+- `src/main/workflows/store.ts:41-173` is the best existing durable-store pattern: injectable `userDataDir`, versioned JSON, `.bak` recovery, bounded `fstat` reads, and atomic temp write + rename.
 
 ## 3. Architecture
 
@@ -85,7 +85,7 @@ Record exactly one history entry per logical operation, in the main process, at 
 - Queued batch jobs are recorded by `JobQueue`, not by renderer actions.
 - Queued remux/demux jobs are recorded by `MuxQueue`.
 - Single-file conversions are recorded by the `CONVERT_FILE` main handler, with an optional renderer-supplied context tag.
-- Automation runs are recorded once in `finishRun`.
+- Workflow runs are recorded once in `finishRun`.
 - Renderer pages never write history directly.
 
 This avoids duplicates when multiple UI flows share the same main executor.
@@ -110,10 +110,10 @@ type HistoryFamily =
   | 'remux'
   | 'demux'
   | 'batch'
-  | 'automation'
+  | 'workflow'
   | 'mcp';
 
-type HistorySource = 'gui' | 'mcp' | 'automation';
+type HistorySource = 'gui' | 'mcp' | 'workflow';
 type HistoryStatus = 'succeeded' | 'failed' | 'cancelled';
 
 interface HistoryError {
@@ -205,7 +205,7 @@ Thumbnails are optional and best-effort.
 | Standalone remux/demux | Same hook; tag via renderer context | target container/family |
 | Batch queue | `src/main/queue/job-queue.ts:706-771` terminal branches | full `QueueJob` projection, family `batch` |
 | Remux/demux queue | `src/main/queue/mux-queue.ts:541-598` terminal handlers | full `MuxQueueJob` projection, family from `kind` |
-| Automations | `src/main/automations/runner.ts:164-169` `finishRun` | `runId`, `automationId`, outputs, error, stage metadata |
+| Workflows | `src/main/workflows/runner.ts:164-169` `finishRun` | `runId`, `workflowId`, outputs, error, stage metadata |
 | MCP async operations | Existing `JobQueue` hook | family `mcp`, source `mcp` |
 | Standalone MCP stdio | Deferred | See Non-goals |
 
@@ -334,7 +334,7 @@ Behavior:
 - search field with `data-testid="history-search"`;
 - status chips for all/succeeded/failed/cancelled;
 - family select for all operation families;
-- source select for all/gui/mcp/automation;
+- source select for all/gui/mcp/workflow;
 - sort select: newest, oldest, longest, shortest, name A-Z;
 - Refresh and Clear History buttons with confirmation for clear.
 
@@ -393,7 +393,7 @@ Do not add `/history` to `NUMBER_KEY_ROUTES`; the first eight shortcuts are alre
 
 Repoint the existing `review-operation-history` Quick Link from `/logs` to `/history`, keeping its id stable so saved dashboard layouts do not churn. Update its label/description keys to the new History copy.
 
-Leave the feature-flagged `view-run-history` Quick Link pointing to `/automations`; it is specifically about automation run details and remains gated by `automations_page`.
+Leave the feature-flagged `view-run-history` Quick Link pointing to `/workflows`; it is specifically about workflow run details and remains gated by `workflows_page`.
 
 ## 8. i18n
 
@@ -440,7 +440,7 @@ Known pre-existing noise: five unused dashboard keys and 148 stale-table audit i
 - `src/shared/history/__tests__/schema.test.ts`: validation, trimming, limits, bad values.
 - `src/main/history/__tests__/store.test.ts`: roundtrip, corrupt primary file, `.bak` recovery, bounded size, thumbnail cleanup, persistence failure does not throw.
 - `src/main/history/__tests__/recorder.test.ts`: normalization for every family and status; optional context sanitization.
-- Existing conversion/queue/mux/automation handler tests: assert a history entry is recorded exactly once on success, failure, and cancellation.
+- Existing conversion/queue/mux/workflow handler tests: assert a history entry is recorded exactly once on success, failure, and cancellation.
 - `src/main/ipc/__tests__/history.test.ts`: list, clear, remove, thumbnail, invalid id, event emission.
 - `src/preload/__tests__/index.test.ts`: all five new bridge methods.
 - `src/shared/__tests__/ipc-channels.test.ts`: five new channels.
@@ -482,7 +482,7 @@ Do not create `docs/ARCHITECTURE.md`; it does not exist in this repo.
 ## 11. Execution Order
 
 1. Phase A — shared model, schema, store, recorder, unit tests.
-2. Phase B — main capture hooks for queues and automations.
+2. Phase B — main capture hooks for queues and workflows.
 3. Phase C — conversion context and single-file capture hooks.
 4. Phase D — IPC, preload, d.ts, test stubs, hostile API map.
 5. Phase E — renderer store and History page UI.
@@ -495,10 +495,10 @@ Do not create `docs/ARCHITECTURE.md`; it does not exist in this repo.
 | Item | State | Notes |
 | --- | --- | --- |
 | A. Shared History model/schema | Not started | `src/shared/history/*` |
-| B. Durable main store + recorder | Not started | Mirror `AutomationStore` atomic write pattern |
+| B. Durable main store + recorder | Not started | Mirror `WorkflowStore` atomic write pattern |
 | C. Queue capture | Not started | `JobQueue`, `MuxQueue` terminal handlers |
 | D. Single-file capture | Not started | Optional `HistoryContext` on `convertFile` |
-| E. Automation capture | Not started | `finishRun` |
+| E. Workflow capture | Not started | `finishRun` |
 | F. IPC/preload surface | Not started | Five channels/events |
 | G. History page UI | Not started | Search/filter/sort/details/thumbnail |
 | H. Nav/dashboard/Quick Links | Not started | Repoint `review-operation-history` |

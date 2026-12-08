@@ -688,7 +688,7 @@ export function MediaInfoSkeleton() {
   );
 }
 
-export function AutomationsSkeleton() {
+export function WorkflowsSkeleton() {
   return (
     <SkeletonStatus>
       <PageRoot $hasAside={false} $fill>

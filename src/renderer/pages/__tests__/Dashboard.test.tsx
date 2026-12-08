@@ -56,7 +56,7 @@ beforeEach(() => {
   vi.mocked(window.electronAPI.analyticsGetState).mockResolvedValue({
     enabled: true,
     backend: 'noop',
-    featureFlags: { automations_page: true },
+    featureFlags: { workflows_page: true },
   });
 });
 
@@ -93,7 +93,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('nav.remux')).toBeInTheDocument();
     expect(screen.getByText('nav.demux')).toBeInTheDocument();
     expect(screen.getByText('nav.batchQueue')).toBeInTheDocument();
-    expect(screen.getByText('nav.automations')).toBeInTheDocument();
+    expect(screen.getByText('nav.workflows')).toBeInTheDocument();
     expect(screen.queryByText('nav.logs')).not.toBeInTheDocument();
     expect(screen.queryByText('nav.settings')).not.toBeInTheDocument();
     expect(screen.queryByText('nav.about')).not.toBeInTheDocument();
@@ -123,7 +123,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('dashboard.descRemux')).toBeInTheDocument();
     expect(screen.getByText('dashboard.descDemux')).toBeInTheDocument();
     expect(screen.getByText('dashboard.descBatch')).toBeInTheDocument();
-    expect(screen.getByText('dashboard.descAutomations')).toBeInTheDocument();
+    expect(screen.getByText('dashboard.descWorkflows')).toBeInTheDocument();
   });
 
   it('navigates to the convert page when 1 is pressed', async () => {
@@ -161,11 +161,11 @@ describe('Dashboard', () => {
     expect(screen.getByTestId('dashboard-shortcuts-hint')).toHaveTextContent('dashboard.shortcutsFooter');
   });
 
-  it('hides the automations card when the feature flag is disabled', async () => {
+  it('hides the workflows card when the feature flag is disabled', async () => {
     vi.mocked(window.electronAPI.analyticsGetState).mockResolvedValue({
       enabled: true,
       backend: 'noop',
-      featureFlags: { automations_page: false },
+      featureFlags: { workflows_page: false },
     });
     resetFeatureFlagsForTests();
 
@@ -173,7 +173,7 @@ describe('Dashboard', () => {
 
     await waitFor(() => expect(screen.getByText('dashboard.welcome 👋')).toBeInTheDocument());
     expect(screen.getByText('nav.convert')).toBeInTheDocument();
-    expect(screen.queryByText('nav.automations')).not.toBeInTheDocument();
+    expect(screen.queryByText('nav.workflows')).not.toBeInTheDocument();
   });
 
   it('renders icon-only view and edit actions', async () => {

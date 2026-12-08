@@ -3547,27 +3547,27 @@
           "branches": 0,
           "statements": 0
         },
-        "src/main/automations/events.ts": {
+        "src/main/workflows/events.ts": {
           "lines": 0,
           "branches": 100,
           "statements": 0
         },
-        "src/main/automations/runner.ts": {
+        "src/main/workflows/runner.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/main/automations/step-executors.ts": {
+        "src/main/workflows/step-executors.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/main/automations/store.ts": {
+        "src/main/workflows/store.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/main/automations/temp-files.ts": {
+        "src/main/workflows/temp-files.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
@@ -3627,7 +3627,7 @@
           "branches": 0,
           "statements": 0
         },
-        "src/main/ipc/automations.ts": {
+        "src/main/ipc/workflows.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
@@ -3932,67 +3932,67 @@
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationCanvas.tsx": {
+        "src/renderer/components/workflows/WorkflowCanvas.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationInspector.tsx": {
+        "src/renderer/components/workflows/WorkflowInspector.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationLibraryDrawer.tsx": {
+        "src/renderer/components/workflows/WorkflowLibraryDrawer.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationNode.types.ts": {
+        "src/renderer/components/workflows/WorkflowNode.types.ts": {
           "lines": 0,
           "branches": 100,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationNodePalette.tsx": {
+        "src/renderer/components/workflows/WorkflowNodePalette.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationOperationFields.tsx": {
+        "src/renderer/components/workflows/WorkflowOperationFields.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationRunPanel.tsx": {
+        "src/renderer/components/workflows/WorkflowRunPanel.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationStageList.tsx": {
+        "src/renderer/components/workflows/WorkflowStageList.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/AutomationToolbar.tsx": {
+        "src/renderer/components/workflows/WorkflowToolbar.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/nodes/InputNode.tsx": {
+        "src/renderer/components/workflows/nodes/InputNode.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/nodes/OperationNode.tsx": {
+        "src/renderer/components/workflows/nodes/OperationNode.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/nodes/OutputNode.tsx": {
+        "src/renderer/components/workflows/nodes/OutputNode.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/components/automations/nodes/StageNode.tsx": {
+        "src/renderer/components/workflows/nodes/StageNode.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
@@ -4397,7 +4397,7 @@
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/hooks/useAutomations.ts": {
+        "src/renderer/hooks/useWorkflows.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
@@ -4662,7 +4662,7 @@
           "branches": 0,
           "statements": 0
         },
-        "src/renderer/pages/Automations.tsx": {
+        "src/renderer/pages/Workflows.tsx": {
           "lines": 0,
           "branches": 0,
           "statements": 0
@@ -4747,7 +4747,7 @@
           "branches": 100,
           "statements": 0
         },
-        "src/renderer/stores/automationStore.ts": {
+        "src/renderer/stores/workflowStore.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
@@ -5072,42 +5072,42 @@
           "branches": 0,
           "statements": 0
         },
-        "src/shared/automations/compile.ts": {
+        "src/shared/workflows/compile.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/shared/automations/defaults.ts": {
+        "src/shared/workflows/defaults.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/shared/automations/limits.ts": {
+        "src/shared/workflows/limits.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/shared/automations/node-kinds.ts": {
+        "src/shared/workflows/node-kinds.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/shared/automations/references.ts": {
+        "src/shared/workflows/references.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/shared/automations/schema.ts": {
+        "src/shared/workflows/schema.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
         },
-        "src/shared/automations/types.ts": {
+        "src/shared/workflows/types.ts": {
           "lines": 0,
           "branches": 100,
           "statements": 0
         },
-        "src/shared/automations/validate.ts": {
+        "src/shared/workflows/validate.ts": {
           "lines": 0,
           "branches": 0,
           "statements": 0
@@ -5592,12 +5592,12 @@
           "branches": 100,
           "statements": 100
         },
-        "src/main/automations/index.ts": {
+        "src/main/workflows/index.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/main/automations/types.ts": {
+        "src/main/workflows/types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -5717,7 +5717,7 @@
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/components/automations/Automation.types.ts": {
+        "src/renderer/components/workflows/Workflow.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -5747,7 +5747,7 @@
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/hooks/useAutomations.types.ts": {
+        "src/renderer/hooks/useWorkflows.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -5787,7 +5787,7 @@
           "branches": 100,
           "statements": 100
         },
-        "src/renderer/styles/Automations.styles.types.ts": {
+        "src/renderer/styles/Workflows.styles.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
@@ -5847,12 +5847,12 @@
           "branches": 100,
           "statements": 100
         },
-        "src/shared/automations/electron-api.types.ts": {
+        "src/shared/workflows/electron-api.types.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100
         },
-        "src/shared/automations/index.ts": {
+        "src/shared/workflows/index.ts": {
           "lines": 100,
           "branches": 100,
           "statements": 100

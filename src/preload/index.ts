@@ -56,7 +56,7 @@ import { coalescingSubscription } from './coalesce';
 import { IPC } from '../shared/ipc-channels';
 import type { CopilotPlan, CopilotPlanRequest } from '../shared/copilot';
 import {
-  isAutomationProgressEvent,
+  isWorkflowProgressEvent,
   isBoolean,
   isConversionProgressEvent,
   isAuditEntry,
@@ -101,12 +101,12 @@ import type { HistoryContext, HistoryEntry } from '../shared/history/types';
 import type { AnalyticsEvent } from '../shared/analytics/events';
 import type { AnalyticsExceptionPayload } from '../shared/analytics/types';
 import type {
-  AutomationCancelRequest,
-  AutomationDefinition,
-  AutomationDuplicateRequest,
-  AutomationProgressEvent,
-  AutomationStartRequest,
-} from '../shared/automations/types';
+  WorkflowCancelRequest,
+  WorkflowDefinition,
+  WorkflowDuplicateRequest,
+  WorkflowProgressEvent,
+  WorkflowStartRequest,
+} from '../shared/workflows/types';
 import {
   LOG_ARROW,
   LOG_CANCEL_CONVERSION_CALLED,
@@ -203,11 +203,11 @@ import {
   LOG_IPC_AI_SET_SETTINGS,
   LOG_IPC_AI_CONNECT_TEST,
   LOG_IPC_AI_LIST_MODELS,
-  LOG_IPC_AUTOMATION_START,
-  LOG_IPC_AUTOMATION_CANCEL,
-  LOG_ON_AUTOMATION_STATUS,
-  LOG_ON_AUTOMATION_PROGRESS,
-  LOG_ON_AUTOMATION_EVENT,
+  LOG_IPC_WORKFLOW_START,
+  LOG_IPC_WORKFLOW_CANCEL,
+  LOG_ON_WORKFLOW_STATUS,
+  LOG_ON_WORKFLOW_PROGRESS,
+  LOG_ON_WORKFLOW_EVENT,
   LOG_LOGS_WINDOW_OPEN,
   LOG_LOGS_GET_HISTORY,
   LOG_LOGS_PUBLISH,
@@ -252,7 +252,7 @@ contextBridge.exposeInMainWorld(
 const EVENT_COALESCE_INTERVALS = {
   conversionProgress: 50,
   queueProgress: 50,
-  automationProgress: 50,
+  workflowProgress: 50,
   playerFrame: 16,
   playerAudio: 10,
 } as const;
@@ -538,23 +538,23 @@ const api = {
    * @returns {Promise<BmfStatus>} Availability plus the names of any missing executables.
    */
   getBmfStatus: () => ipcRenderer.invoke(IPC.GET_BMF_STATUS) as Promise<BmfStatus>,
-  automationList: () => ipcRenderer.invoke(IPC.AUTOMATION_LIST) as Promise<AutomationDefinition[]>,
-  automationGet: (id: string) => ipcRenderer.invoke(IPC.AUTOMATION_GET, id) as Promise<AutomationDefinition | null>,
-  automationSave: (definition: AutomationDefinition) =>
-    ipcRenderer.invoke(IPC.AUTOMATION_SAVE, definition) as Promise<AutomationDefinition>,
-  automationDelete: (id: string) => ipcRenderer.invoke(IPC.AUTOMATION_DELETE, id) as Promise<boolean>,
-  automationDuplicate: (request: AutomationDuplicateRequest) =>
-    ipcRenderer.invoke(IPC.AUTOMATION_DUPLICATE, request) as Promise<AutomationDefinition | null>,
-  automationImport: () => ipcRenderer.invoke(IPC.AUTOMATION_IMPORT) as Promise<AutomationDefinition | null>,
-  automationExport: (id: string) => ipcRenderer.invoke(IPC.AUTOMATION_EXPORT, id) as Promise<string | null>,
-  automationStart: (request: AutomationStartRequest) => {
-    log.debug(LOG_IPC_AUTOMATION_START, request?.definition?.id);
-    return ipcRenderer.invoke(IPC.AUTOMATION_START, request) as Promise<string>;
+  workflowList: () => ipcRenderer.invoke(IPC.WORKFLOW_LIST) as Promise<WorkflowDefinition[]>,
+  workflowGet: (id: string) => ipcRenderer.invoke(IPC.WORKFLOW_GET, id) as Promise<WorkflowDefinition | null>,
+  workflowSave: (definition: WorkflowDefinition) =>
+    ipcRenderer.invoke(IPC.WORKFLOW_SAVE, definition) as Promise<WorkflowDefinition>,
+  workflowDelete: (id: string) => ipcRenderer.invoke(IPC.WORKFLOW_DELETE, id) as Promise<boolean>,
+  workflowDuplicate: (request: WorkflowDuplicateRequest) =>
+    ipcRenderer.invoke(IPC.WORKFLOW_DUPLICATE, request) as Promise<WorkflowDefinition | null>,
+  workflowImport: () => ipcRenderer.invoke(IPC.WORKFLOW_IMPORT) as Promise<WorkflowDefinition | null>,
+  workflowExport: (id: string) => ipcRenderer.invoke(IPC.WORKFLOW_EXPORT, id) as Promise<string | null>,
+  workflowStart: (request: WorkflowStartRequest) => {
+    log.debug(LOG_IPC_WORKFLOW_START, request?.definition?.id);
+    return ipcRenderer.invoke(IPC.WORKFLOW_START, request) as Promise<string>;
   },
-  automationCancel: (runId: string) => {
-    const request: AutomationCancelRequest = { runId };
-    log.debug(LOG_IPC_AUTOMATION_CANCEL, runId);
-    return ipcRenderer.invoke(IPC.AUTOMATION_CANCEL, request) as Promise<boolean>;
+  workflowCancel: (runId: string) => {
+    const request: WorkflowCancelRequest = { runId };
+    log.debug(LOG_IPC_WORKFLOW_CANCEL, runId);
+    return ipcRenderer.invoke(IPC.WORKFLOW_CANCEL, request) as Promise<boolean>;
   },
   /**
    * Starts a single-file media conversion. Progress is reported asynchronously through
@@ -1559,62 +1559,62 @@ const api = {
     ipcRenderer.on(IPC.QUEUE_MOVED, handler);
     return () => ipcRenderer.removeListener(IPC.QUEUE_MOVED, handler);
   },
-  onAutomationStatus: (cb: (event: AutomationProgressEvent) => void) => {
+  onWorkflowStatus: (cb: (event: WorkflowProgressEvent) => void) => {
     const handler = (_event: IpcRendererEvent, data: unknown) => {
-      if (!isAutomationProgressEvent(data)) {
+      if (!isWorkflowProgressEvent(data)) {
         logDroppedPayload({
           log,
           constant: LOG_EVENT_PAYLOAD_INVALID,
           summaryConstant: LOG_EVENT_PAYLOAD_INVALID_SUPPRESSED,
-          channel: IPC.AUTOMATION_STATUS,
+          channel: IPC.WORKFLOW_STATUS,
           observed: typeof data,
         });
         return;
       }
-      log.debug(LOG_ON_AUTOMATION_STATUS, data.runId, data.status);
+      log.debug(LOG_ON_WORKFLOW_STATUS, data.runId, data.status);
       cb(data);
     };
-    ipcRenderer.on(IPC.AUTOMATION_STATUS, handler);
-    return () => ipcRenderer.removeListener(IPC.AUTOMATION_STATUS, handler);
+    ipcRenderer.on(IPC.WORKFLOW_STATUS, handler);
+    return () => ipcRenderer.removeListener(IPC.WORKFLOW_STATUS, handler);
   },
-  onAutomationProgress: (cb: (event: AutomationProgressEvent) => void) =>
-    coalescingSubscription((deliver: (event: AutomationProgressEvent) => void) => {
+  onWorkflowProgress: (cb: (event: WorkflowProgressEvent) => void) =>
+    coalescingSubscription((deliver: (event: WorkflowProgressEvent) => void) => {
       const handler = (_event: IpcRendererEvent, data: unknown) => {
-        if (!isAutomationProgressEvent(data)) {
+        if (!isWorkflowProgressEvent(data)) {
           logDroppedPayload({
             log,
             constant: LOG_EVENT_PAYLOAD_INVALID,
             summaryConstant: LOG_EVENT_PAYLOAD_INVALID_SUPPRESSED,
-            channel: IPC.AUTOMATION_PROGRESS,
+            channel: IPC.WORKFLOW_PROGRESS,
             observed: typeof data,
           });
           return;
         }
         deliver(data);
       };
-      ipcRenderer.on(IPC.AUTOMATION_PROGRESS, handler);
-      return () => ipcRenderer.removeListener(IPC.AUTOMATION_PROGRESS, handler);
-    }, EVENT_COALESCE_INTERVALS.automationProgress)((event: AutomationProgressEvent) => {
-      log.debug(LOG_ON_AUTOMATION_PROGRESS, event.runId, event.nodeId, event.progress);
+      ipcRenderer.on(IPC.WORKFLOW_PROGRESS, handler);
+      return () => ipcRenderer.removeListener(IPC.WORKFLOW_PROGRESS, handler);
+    }, EVENT_COALESCE_INTERVALS.workflowProgress)((event: WorkflowProgressEvent) => {
+      log.debug(LOG_ON_WORKFLOW_PROGRESS, event.runId, event.nodeId, event.progress);
       cb(event);
     }),
-  onAutomationEvent: (cb: (event: AutomationProgressEvent) => void) => {
+  onWorkflowEvent: (cb: (event: WorkflowProgressEvent) => void) => {
     const handler = (_event: IpcRendererEvent, data: unknown) => {
-      if (!isAutomationProgressEvent(data)) {
+      if (!isWorkflowProgressEvent(data)) {
         logDroppedPayload({
           log,
           constant: LOG_EVENT_PAYLOAD_INVALID,
           summaryConstant: LOG_EVENT_PAYLOAD_INVALID_SUPPRESSED,
-          channel: IPC.AUTOMATION_EVENT,
+          channel: IPC.WORKFLOW_EVENT,
           observed: typeof data,
         });
         return;
       }
-      log.debug(LOG_ON_AUTOMATION_EVENT, data.runId, data.status);
+      log.debug(LOG_ON_WORKFLOW_EVENT, data.runId, data.status);
       cb(data);
     };
-    ipcRenderer.on(IPC.AUTOMATION_EVENT, handler);
-    return () => ipcRenderer.removeListener(IPC.AUTOMATION_EVENT, handler);
+    ipcRenderer.on(IPC.WORKFLOW_EVENT, handler);
+    return () => ipcRenderer.removeListener(IPC.WORKFLOW_EVENT, handler);
   },
   /**
    * Subscribes to job-added events from the mux queue, pushed over

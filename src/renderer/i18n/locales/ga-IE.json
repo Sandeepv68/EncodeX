@@ -31,7 +31,7 @@
     "remux": "Athchumhdach",
     "demux": "Démhcseáil",
     "copilot": "Copilot",
-    "automations": "Uathoibríochtaí",
+    "workflows": "Uathoibríochtaí",
     "history": "Stair"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Aistríonn sruthanna gan chailliúint chuig coimeádán nua",
     "descDemux": "Deighileann sruthanna comhaid ina gcomhaid aschuir ar leith",
     "descCopilot": "Pleanáil tiontuithe trí chur síos a dhéanamh ar sprioc",
-    "descAutomations": "Cruthaigh píblínte comhshó in-athúsáidte ar chanbhás amhairc",
+    "descWorkflows": "Cruthaigh píblínte comhshó in-athúsáidte ar chanbhás amhairc",
     "edit": {
       "edit": "Cuir in eagar",
       "done": "Déanta",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Roghnaigh comhad ionchuir sula dtosaíonn an comhshó.",
       "OUTPUT_EXISTS": "Tá an comhad aschuir ann cheana féin. Cumasaigh an forscríobh chun é a athsholáthar.",
       "INVALID_QUEUE_FILE": "Níorbh fhéidir an comhad scuaine a léamh. B'fhéidir go bhfuil sé truaillithe nó i bhformáid nach dtacaítear léi.",
-      "INVALID_AUTOMATION_FILE": "Níorbh fhéidir an comhad uathoibrithe a léamh. B'fhéidir go bhfuil sé truaillithe nó i bhformáid nach dtacaítear léi.",
+      "INVALID_WORKFLOW_FILE": "Níorbh fhéidir an comhad uathoibrithe a léamh. B'fhéidir go bhfuil sé truaillithe nó i bhformáid nach dtacaítear léi.",
       "FILTERS_REQUIRE_RE_ENCODE": "Éilíonn scagairí físeáin athchódú. Díchumasaigh an chóipeáil gan chaillteanas (stream copy) chun na scagairí a chur i bhfeidhm.",
       "INVALID_VIDEO_FILTERS": "Tá slabhra scagairí físeáin nó an réamhshocrú neamhbhailí. Seiceáil na nathracha scagairí agus na hainmneacha réamhshocraithe.",
       "STREAM_NOT_FOUND": "Níl an sruth iarrtha sa chomhad foinse. Seiceáil roghnú an tsrutha.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Tosaigh ó phróifílí tiontaithe ionchuimsithe, nó sábháil do chuid féin",
     "featureBatch": "Rith jabanna baisce i gcomhthreo le sos, athordú, iompórtáil/easpórtáil, gníomhartha cumhachta nuair a chríochnaítear, agus fógraí deisce roghnacha",
     "featureHardware": "Úsáid ionchódóirí GPU mar NVENC, Quick Sync, AMF, VAAPI agus VideoToolbox, a aimsítear go huathoibríoch",
-    "featureAutomation": "Úsáid Copilot AI chun jabanna a phleanáil agus meáin a anailísiú, a thrascríobh, a achoimriú nó a aistriú, nó déan EncodeX a scriptiú ón CLI agus ón bhfreastalaí MCP",
+    "featureWorkflow": "Úsáid Copilot AI chun jabanna a phleanáil agus meáin a anailísiú, a thrascríobh, a achoimriú nó a aistriú, nó déan EncodeX a scriptiú ón CLI agus ón bhfreastalaí MCP",
     "version": "Leagan",
     "builtWith": "Tógtha le",
     "authorTitle": "Údar agus aiseolas",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Scuaine remux/demux críochnaithe",
     "muxQueueCompletedBody": "D'éirigh le {{succeeded}}, theip ar {{failed}}."
   },
-  "automations": {
+  "workflows": {
     "title": "Uathoibríochtaí",
     "new": "Nua",
     "save": "Sábháil",
@@ -1720,11 +1720,11 @@
         "title": "Rith Poist Ansin Múchadh",
         "description": "Lig don bhaisc críochnú agus ansin cumhacht as an ríomhaire."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Uathoibriú Tógáil",
         "description": "Dear píblíne ath-inúsáidte ó nóid meán ar chanbhás."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Rith Uathoibriú",
         "description": "Rith an uathoibriú roghnaithe i gcoinne comhad ionchuir."
       },
@@ -1732,7 +1732,7 @@
         "title": "Féach ar Stair Rith",
         "description": "Athbhreithnigh rití uathoibrithe san am a chuaigh thart agus a gcuid torthaí."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Sábháil Píblíne Uathoibrithe",
         "description": "Sábháil an phíblíne ionas gur féidir leat é a rith arís níos déanaí."
       },
@@ -1844,13 +1844,13 @@
       "remux": "Ath-ilphléacsáil",
       "demux": "Démultapléacsú",
       "batch": "Scuaine bhaisc",
-      "automation": "Uathoibriú",
+      "workflow": "Uathoibriú",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "@ info: tooltip interface type",
       "mcp": "MCP",
-      "automation": "uathoibriú"
+      "workflow": "uathoibriú"
     }
   },
   "telemetryConsent": {

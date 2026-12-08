@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Automatisierungen",
+    "workflows": "Automatisierungen",
     "history": "Geschichte"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Streams verlustfrei in einen neuen Container übertragen",
     "descDemux": "Streams einer Datei in einzelne Ausgabedateien aufteilen",
     "descCopilot": "Konvertierungen durch Beschreiben eines Ziels planen",
-    "descAutomations": "Erstelle wiederverwendbare Konvertierungs-Pipelines auf einer visuellen Arbeitsfläche",
+    "descWorkflows": "Erstelle wiederverwendbare Konvertierungs-Pipelines auf einer visuellen Arbeitsfläche",
     "edit": {
       "edit": "Bearbeiten",
       "done": "Fertig",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Bitte wählen Sie vor Beginn der Konvertierung eine Eingabedatei aus.",
       "OUTPUT_EXISTS": "Die Ausgabedatei ist bereits vorhanden. Aktivieren Sie das Überschreiben, um sie zu ersetzen.",
       "INVALID_QUEUE_FILE": "Die Warteschlangendatei konnte nicht gelesen werden. Sie ist möglicherweise beschädigt oder in einem nicht unterstützten Format.",
-      "INVALID_AUTOMATION_FILE": "Die Automatisierungsdatei konnte nicht gelesen werden. Sie ist möglicherweise beschädigt oder in einem nicht unterstützten Format.",
+      "INVALID_WORKFLOW_FILE": "Die Automatisierungsdatei konnte nicht gelesen werden. Sie ist möglicherweise beschädigt oder in einem nicht unterstützten Format.",
       "FILTERS_REQUIRE_RE_ENCODE": "Videofilter erfordern eine erneute Kodierung. Deaktivieren Sie die verlustfreie Kopie (Streamkopie), um Filter anzuwenden.",
       "INVALID_VIDEO_FILTERS": "Die Videofilterkette oder die Voreinstellung ist ungültig. Prüfen Sie die Filterausdrücke und Voreinstellungsnamen.",
       "STREAM_NOT_FOUND": "Der angeforderte Stream ist in der Quelldatei nicht vorhanden. Prüfen Sie die Stream-Auswahl.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Starten Sie mit integrierten Konvertierungsprofilen oder speichern Sie eigene",
     "featureBatch": "Führen Sie Stapelaufträge parallel aus – mit Pause, Neuordnung, Import/Export, Energieaktionen nach Abschluss und optionalen Desktop-Benachrichtigungen",
     "featureHardware": "Nutzen Sie GPU-Encoder wie NVENC, Quick Sync, AMF, VAAPI und VideoToolbox, die automatisch erkannt werden",
-    "featureAutomation": "Nutzen Sie den KI-Copilot, um Aufträge zu planen und Medien zu analysieren, zu transkribieren, zusammenzufassen oder zu übersetzen, oder automatisieren Sie EncodeX über CLI und MCP-Server",
+    "featureWorkflow": "Nutzen Sie den KI-Copilot, um Aufträge zu planen und Medien zu analysieren, zu transkribieren, zusammenzufassen oder zu übersetzen, oder automatisieren Sie EncodeX über CLI und MCP-Server",
     "version": "Version",
     "builtWith": "Erstellt mit",
     "authorTitle": "Autor & Feedback",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/Demux-Warteschlange abgeschlossen",
     "muxQueueCompletedBody": "{{succeeded}} erfolgreich, {{failed}} fehlgeschlagen."
   },
-  "automations": {
+  "workflows": {
     "title": "Automatisierungen",
     "new": "Neu",
     "save": "Speichern",
@@ -1720,11 +1720,11 @@
         "title": "Jobs ausführen und dann herunterfahren",
         "description": "Lassen Sie den Stapel fertigstellen und schalten Sie dann den Computer aus."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Build-Automatisierung",
         "description": "Entwerfen Sie eine wiederverwendbare Pipeline aus Medienknoten auf einer Leinwand."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Automatisierung ausführen",
         "description": "Führen Sie die ausgewählte Automatisierung für eine Eingabedatei aus."
       },
@@ -1732,7 +1732,7 @@
         "title": "Laufverlauf anzeigen",
         "description": "Überprüfen Sie vergangene Automatisierungsläufe und deren Ergebnisse."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Speichern Sie die Automatisierungspipeline",
         "description": "Speichern Sie die Pipeline, damit Sie sie später erneut ausführen können."
       },
@@ -1844,13 +1844,13 @@
       "remux": "Remuxen",
       "demux": "Demultiplexer",
       "batch": "Batch-Warteschlange",
-      "automation": "Automatisierung",
+      "workflow": "Automatisierung",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Schnittstelle",
       "mcp": "MCP",
-      "automation": "Automatisierung"
+      "workflow": "Automatisierung"
     }
   },
   "telemetryConsent": {

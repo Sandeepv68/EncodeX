@@ -9,7 +9,7 @@ import { describe, it, expect } from 'vitest';
 import {
   isArrayBuffer,
   isAuditEntry,
-  isAutomationProgressEvent,
+  isWorkflowProgressEvent,
   isBoolean,
   isConversionProgress,
   isConversionProgressEvent,
@@ -143,16 +143,16 @@ describe('event envelope guards', () => {
     expect(isQueueMovedEvent(null)).toBe(false);
   });
 
-  it('isAutomationProgressEvent checks routing keys and status', () => {
-    const event = { runId: 'run-1', automationId: 'auto-1', nodeId: 'node-1', status: 'running', progress: 50 };
-    expect(isAutomationProgressEvent(event)).toBe(true);
-    expect(isAutomationProgressEvent({ ...event, status: 'bogus' })).toBe(false);
-    expect(isAutomationProgressEvent({ ...event, runId: 1 })).toBe(false);
-    expect(isAutomationProgressEvent({ ...event, progress: '50' })).toBe(false);
-    expect(isAutomationProgressEvent({ ...event, stageId: 3 })).toBe(false);
-    expect(isAutomationProgressEvent({ ...event, message: 42 })).toBe(false);
-    expect(isAutomationProgressEvent({ ...event, error: {} })).toBe(false);
-    expect(isAutomationProgressEvent({ ...event, outputPath: false })).toBe(false);
-    expect(isAutomationProgressEvent(null)).toBe(false);
+  it('isWorkflowProgressEvent checks routing keys and status', () => {
+    const event = { runId: 'run-1', workflowId: 'auto-1', nodeId: 'node-1', status: 'running', progress: 50 };
+    expect(isWorkflowProgressEvent(event)).toBe(true);
+    expect(isWorkflowProgressEvent({ ...event, status: 'bogus' })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, runId: 1 })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, progress: '50' })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, stageId: 3 })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, message: 42 })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, error: {} })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, outputPath: false })).toBe(false);
+    expect(isWorkflowProgressEvent(null)).toBe(false);
   });
 });

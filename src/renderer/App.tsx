@@ -35,7 +35,7 @@ import { NavigationGuardProvider, useNavigationGuard } from './NavigationGuardCo
 import { ErrorBoundary } from './components/ErrorBoundary';
 import {
   AboutSkeleton,
-  AutomationsSkeleton,
+  WorkflowsSkeleton,
   AudioExtractSkeleton,
   BatchQueueSkeleton,
   ConvertSkeleton,
@@ -101,8 +101,8 @@ const loadRemux: PageLoader = () => import('./pages/Remux');
 const loadDemux: PageLoader = () => import('./pages/Demux');
 /** Loads the BatchQueue page chunk (the '/batch' route). @const {PageLoader} */
 const loadBatchQueue: PageLoader = () => import('./pages/BatchQueue');
-/** Loads the Automations page chunk (the '/automations' route). @const {PageLoader} */
-const loadAutomations: PageLoader = () => import('./pages/Automations');
+/** Loads the Workflows page chunk (the '/workflows' route). @const {PageLoader} */
+const loadWorkflows: PageLoader = () => import('./pages/Workflows');
 /** Loads the Copilot page chunk (the '/copilot' route). @const {PageLoader} */
 const loadCopilot: PageLoader = () => import('./pages/Copilot');
 /** Loads the Logs page chunk (the '/logs' route). @const {PageLoader} */
@@ -237,7 +237,7 @@ function AppLayout() {
   const location = useLocation();
   const ownsInternalScroll = ['/history', '/copilot', '/logs'].includes(location.pathname);
   const mainContentRef = useRef<HTMLElement>(null);
-  const automationsEnabled = useFeatureFlag('automations_page', import.meta.env.DEV);
+  const workflowsEnabled = useFeatureFlag('workflows_page', import.meta.env.DEV);
   // The guarded navigation is held in a ref so the effects that use it do not
   // have to re-subscribe whenever the route changes.
   const navigateRef = useRef(navigate);
@@ -375,9 +375,9 @@ function AppLayout() {
       { path: '/demux', element: <RouteLoader load={loadDemux} skeleton={<DemuxSkeleton />} /> },
       { path: '/batch', element: <RouteLoader load={loadBatchQueue} skeleton={<BatchQueueSkeleton />} /> },
       {
-        path: '/automations',
-        element: automationsEnabled ? (
-          <RouteLoader load={loadAutomations} skeleton={<AutomationsSkeleton />} />
+        path: '/workflows',
+        element: workflowsEnabled ? (
+          <RouteLoader load={loadWorkflows} skeleton={<WorkflowsSkeleton />} />
         ) : (
           <Navigate to="/" replace />
         ),
@@ -388,7 +388,7 @@ function AppLayout() {
       { path: '/settings', element: <RouteLoader load={loadSettings} skeleton={<SettingsSkeleton />} /> },
       { path: '/about', element: <RouteLoader load={loadAbout} skeleton={<AboutSkeleton />} /> },
     ],
-    [automationsEnabled, t],
+    [workflowsEnabled, t],
   );
 
   const drawerContent = (
@@ -418,7 +418,7 @@ function AppLayout() {
         <ColumnLayout>
           <MainContent
             ref={mainContentRef}
-            $flush={location.pathname === '/copilot' || location.pathname === '/automations'}
+            $flush={location.pathname === '/copilot' || location.pathname === '/workflows'}
             $scroll={!ownsInternalScroll}
           >
             {isMobile && !detached && (

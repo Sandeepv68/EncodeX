@@ -33,11 +33,11 @@ export const FEATURE_FLAGS: FeatureFlagDefinition[] = [
     purpose: 'Staged rollout of the embedded MCP server default-on behaviour.',
   },
   {
-    name: 'automations_page',
-    owner: 'automations',
-    defaultValue: SHARED_FEATURE_FLAG_DEFAULTS.automations_page as boolean,
+    name: 'workflows_page',
+    owner: 'workflows',
+    defaultValue: SHARED_FEATURE_FLAG_DEFAULTS.workflows_page as boolean,
     removeBy: '2027-06-01',
-    purpose: 'Gate the Automations page rollout; enabled in development, disabled by default in production.',
+    purpose: 'Gate the Workflows page rollout; enabled in development, disabled by default in production.',
   },
 ];
 

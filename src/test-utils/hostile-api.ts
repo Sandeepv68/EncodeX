@@ -131,15 +131,15 @@ const API_TABLE: Record<string, MethodEntry> = {
   aiResetSettings: { kind: 'invoke', params: [] },
   aiConnectTest: { kind: 'invoke', params: ['candidate'] },
   aiListModels: { kind: 'invoke', params: ['candidate'] },
-  automationList: { kind: 'invoke', params: [] },
-  automationGet: { kind: 'invoke', params: ['id'] },
-  automationSave: { kind: 'invoke', params: ['definition'] },
-  automationDelete: { kind: 'invoke', params: ['id'] },
-  automationDuplicate: { kind: 'invoke', params: ['request'] },
-  automationImport: { kind: 'invoke', params: [] },
-  automationExport: { kind: 'invoke', params: ['id'] },
-  automationStart: { kind: 'invoke', params: ['request'] },
-  automationCancel: { kind: 'invoke', params: ['runId'] },
+  workflowList: { kind: 'invoke', params: [] },
+  workflowGet: { kind: 'invoke', params: ['id'] },
+  workflowSave: { kind: 'invoke', params: ['definition'] },
+  workflowDelete: { kind: 'invoke', params: ['id'] },
+  workflowDuplicate: { kind: 'invoke', params: ['request'] },
+  workflowImport: { kind: 'invoke', params: [] },
+  workflowExport: { kind: 'invoke', params: ['id'] },
+  workflowStart: { kind: 'invoke', params: ['request'] },
+  workflowCancel: { kind: 'invoke', params: ['runId'] },
   captureDevScreenshot: { kind: 'invoke', params: [] },
   checkForUpdates: { kind: 'invoke', params: [] },
   downloadUpdate: { kind: 'invoke', params: [] },
@@ -167,9 +167,9 @@ const SUBSCRIBERS: readonly string[] = [
   'onQueueCancelled',
   'onHistoryUpdated',
   'onQueueMoved',
-  'onAutomationStatus',
-  'onAutomationProgress',
-  'onAutomationEvent',
+  'onWorkflowStatus',
+  'onWorkflowProgress',
+  'onWorkflowEvent',
   'onMuxQueueAdded',
   'onMuxQueueRemoved',
   'onMuxQueueStatusChange',
@@ -327,23 +327,23 @@ function benignResolveFor(name: string, args: readonly unknown[]): unknown {
       return { ok: false, message: '' };
     case 'aiListModels':
       return { ok: true, models: [] };
-    case 'automationList':
+    case 'workflowList':
       return [];
-    case 'automationGet':
+    case 'workflowGet':
       return null;
-    case 'automationSave':
+    case 'workflowSave':
       return args[0];
-    case 'automationDelete':
+    case 'workflowDelete':
       return false;
-    case 'automationDuplicate':
+    case 'workflowDuplicate':
       return null;
-    case 'automationImport':
+    case 'workflowImport':
       return null;
-    case 'automationExport':
+    case 'workflowExport':
       return null;
-    case 'automationStart':
+    case 'workflowStart':
       return 'run-mock';
-    case 'automationCancel':
+    case 'workflowCancel':
       return true;
     default:
       return undefined;

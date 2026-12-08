@@ -45,7 +45,7 @@ const ROUTES = [
   '/remux',
   '/demux',
   '/batch',
-  '/automations',
+  '/workflows',
   '/logs',
   '/history',
   '/settings',

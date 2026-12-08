@@ -17,7 +17,7 @@ All fifteen pages are code-split with a dynamic `import()` and loaded under a pe
 | Remux           | `/remux`       | Container change with stream copy + added streams/chapters     |
 | Demux           | `/demux`       | Per-stream extraction with optional per-kind conversion        |
 | BatchQueue      | `/batch`       | Queue management (add/remove/cancel-all)                       |
-| Automations     | `/automations` | Visual pipeline editor (palette, canvas, inspector, run panel) |
+| Workflows     | `/workflows` | Visual pipeline editor (palette, canvas, inspector, run panel) |
 | Copilot         | `/copilot`     | Natural-language planning with optional AI providers           |
 | Logs            | `/logs`        | Live log viewer with level filter + download                   |
 | History         | `/history`     | Browsable operation history with search, filters and details   |
@@ -31,7 +31,7 @@ All fifteen pages are code-split with a dynamic `import()` and loaded under a pe
 - `useErrorHandler` — error handling utilities.
 - `useFormErrors` — field-level validation errors.
 - `useCapabilities` — fetches encoder capabilities and applies encoder-type / hwaccel filters to the codec pickers.
-- `useAutomations` — single action surface for the Automations editor: graph edits, validation, library IPC, run start/cancel/rerun, media probing, and progress-event subscription.
+- `useWorkflows` — single action surface for the Workflows editor: graph edits, validation, library IPC, run start/cancel/rerun, media probing, and progress-event subscription.
 
 ## 📦 State Management
 
@@ -43,7 +43,7 @@ Zustand stores in `src/renderer/stores/`:
 | `audioExtractStore` | Audio extraction form state                                       |
 | `errorStore`      | `currentError` + `errorHistory` (cap 50), `showError`, `showErrorMessage`, clear actions |
 | `queueStore`      | Mirrors batch queue jobs from main-process events                   |
-| `automationStore` | Active automation definition, graph edits, validation, backend availability, run history and per-node/stage statuses |
+| `workflowStore` | Active workflow definition, graph edits, validation, backend availability, run history and per-node/stage statuses |
 | `settingsStore`   | Settings + `localStorage` persistence (`encodex-theme`, etc.)       |
 | `logStore`        | Aggregated log entries (cap 2000), filter state, download           |
 | `historyStore`    | Operation history entries, query/filter state, selected entry, thumbnail cache |
@@ -73,13 +73,13 @@ The Copilot page (`pages/Copilot.tsx`) turns a natural-language goal over files 
 
 The IPC layer (`ipc/queue.ts`) simply forwards queue events to the renderer over `queue-added`, `queue-removed`, `queue-status-change`, `queue-progress`, and `queue-cancelled`, and the `queueStore` mirrors them into React state.
 
-## 🔀 Automations Editor
+## 🔀 Workflows Editor
 
-`pages/Automations.tsx` renders the `/automations` route inside a `ReactFlowProvider`. `components/automations/` supplies `AutomationToolbar` (library, save, run/cancel), `AutomationNodePalette` (drag source), `AutomationCanvas` (React Flow canvas with custom edge), the four custom node renderers in `nodes/` (input, stage, operation, output), `AutomationInspector` (node options and backend), `AutomationStageList`, `AutomationRunPanel` (stage timeline, node badges, run console, rerun and runtime input override), and `AutomationLibraryDrawer`. Layout/grid styles live in `styles/Automations.styles.ts`.
+`pages/Workflows.tsx` renders the `/workflows` route inside a `ReactFlowProvider`. `components/workflows/` supplies `WorkflowToolbar` (library, save, run/cancel), `WorkflowNodePalette` (drag source), `WorkflowCanvas` (React Flow canvas with custom edge), the four custom node renderers in `nodes/` (input, stage, operation, output), `WorkflowInspector` (node options and backend), `WorkflowStageList`, `WorkflowRunPanel` (stage timeline, node badges, run console, rerun and runtime input override), and `WorkflowLibraryDrawer`. Layout/grid styles live in `styles/Workflows.styles.ts`.
 
-`hooks/useAutomations.ts` wraps `automationStore` edits with validation and bridge calls, converts failures into toasts/app errors, and subscribes to `onAutomationStatus` / `onAutomationProgress` / `onAutomationEvent`. Progress for a run that has not been registered locally yet is buffered (bounded per run and per run id) and flushed when `startRun` creates the run record. `probeInput` calls `getMediaInfo` to infer a media kind for dynamic operation filtering, and BMF is disabled when `getBmfStatus()` reports the tools missing.
+`hooks/useWorkflows.ts` wraps `workflowStore` edits with validation and bridge calls, converts failures into toasts/app errors, and subscribes to `onWorkflowStatus` / `onWorkflowProgress` / `onWorkflowEvent`. Progress for a run that has not been registered locally yet is buffered (bounded per run and per run id) and flushed when `startRun` creates the run record. `probeInput` calls `getMediaInfo` to infer a media kind for dynamic operation filtering, and BMF is disabled when `getBmfStatus()` reports the tools missing.
 
-`stores/automationStore.ts` holds the active definition, dirty state, validation issues, backend availability, and a bounded run history with per-node and per-stage status maps; `updateRun()` folds every `AutomationProgressEvent` into that state. Definitions themselves are persisted in the main process, not in `localStorage`.
+`stores/workflowStore.ts` holds the active definition, dirty state, validation issues, backend availability, and a bounded run history with per-node and per-stage status maps; `updateRun()` folds every `WorkflowProgressEvent` into that state. Definitions themselves are persisted in the main process, not in `localStorage`.
 
 ## 🎬 Video Player
 
@@ -173,11 +173,11 @@ flowchart LR
     A["QueueJob card"] --> B["electronAPI.queueAdd"] --> C["JobQueue.addJob"] --> D4["processNext()"] --> E["transcoder.convert()"] --> F["progress / end / error events"] --> G["queue events"] --> H["IPC events"] --> I["queueStore"] --> J["QueueJobCard"]
 ```
 
-### Automation run
+### Workflow run
 
 ```mermaid
 flowchart LR
-    A["Automations page"] --> B["useAutomations + automationStore"] --> C["automationSave / automationStart"] --> D["ipc/automations.ts<br/>AutomationStore + AutomationRunner"] --> E["executeAutomationStep<br/>ITranscoder.convert()"] --> F["AutomationEventBus<br/>status / progress / event"] --> G["automation-status / automation-progress / automation-event"] --> H["onAutomation* listeners<br/>updateRun"] --> I["node badges / stage timeline / run console"]
+    A["Workflows page"] --> B["useWorkflows + workflowStore"] --> C["workflowSave / workflowStart"] --> D["ipc/workflows.ts<br/>WorkflowStore + WorkflowRunner"] --> E["executeWorkflowStep<br/>ITranscoder.convert()"] --> F["WorkflowEventBus<br/>status / progress / event"] --> G["workflow-status / workflow-progress / workflow-event"] --> H["onWorkflow* listeners<br/>updateRun"] --> I["node badges / stage timeline / run console"]
 ```
 
 ### Video playback

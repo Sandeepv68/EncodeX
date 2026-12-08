@@ -1,5 +1,5 @@
 /**
- * @fileoverview End-to-end automation for the Terms & Conditions gate.
+ * @fileoverview End-to-end workflow for the Terms & Conditions gate.
  *
  * Tier A (mock preload, controlled by `ENCODEX_TERMS_GATE=show`): the gate
  * renders on first launch, blocks the app until accepted, persists consent,

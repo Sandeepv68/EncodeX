@@ -36,7 +36,7 @@ import { ColorModeProvider } from '../renderer/ColorModeContext';
 import { THEME_STORAGE_KEY } from '../shared/app-constants';
 import type { ThemeId } from '../renderer/types';
 import About from '../renderer/pages/About';
-import Automations from '../renderer/pages/Automations';
+import Workflows from '../renderer/pages/Workflows';
 import AudioExtract from '../renderer/pages/AudioExtract';
 import BatchQueue from '../renderer/pages/BatchQueue';
 import Convert from '../renderer/pages/Convert';
@@ -86,7 +86,7 @@ export const PAGE_ROUTES: readonly PageSpec[] = [
   { name: 'Remux', path: '/remux', Page: Remux },
   { name: 'Demux', path: '/demux', Page: Demux },
   { name: 'BatchQueue', path: '/batch', Page: BatchQueue },
-  { name: 'Automations', path: '/automations', Page: Automations },
+  { name: 'Workflows', path: '/workflows', Page: Workflows },
   { name: 'Copilot', path: '/copilot', Page: Copilot },
   { name: 'Logs', path: '/logs', Page: Logs },
   { name: 'History', path: '/history', Page: History },

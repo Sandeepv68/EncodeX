@@ -51,7 +51,7 @@ const FEATURE_DESC_KEYS: readonly string[] = [
   'about.featureProfiles',
   'about.featureBatch',
   'about.featureHardware',
-  'about.featureAutomation',
+  'about.featureWorkflow',
 ];
 
 /**

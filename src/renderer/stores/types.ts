@@ -49,18 +49,18 @@ import type { AiSettingsView } from '../../shared/ai/settings';
 import type { AIProviderId } from '../../shared/ai/types';
 import type { ConversationMessage } from '../components/copilot/types';
 import type {
-  AutomationBackend,
-  AutomationDefinition,
-  AutomationEdge,
-  AutomationIssue,
-  AutomationMediaKind,
-  AutomationNode,
-  AutomationNodeKind,
-  AutomationPosition,
-  AutomationProgressEvent,
-  AutomationRunState,
-  AutomationStartRequest,
-} from '../../shared/automations/types';
+  WorkflowBackend,
+  WorkflowDefinition,
+  WorkflowEdge,
+  WorkflowIssue,
+  WorkflowMediaKind,
+  WorkflowNode,
+  WorkflowNodeKind,
+  WorkflowPosition,
+  WorkflowProgressEvent,
+  WorkflowRunState,
+  WorkflowStartRequest,
+} from '../../shared/workflows/types';
 import type { HistoryEntry, HistoryFamily, HistorySource, HistoryStatus } from '../../shared/history/types';
 
 /**
@@ -300,68 +300,68 @@ export interface QueueState {
   clearJobs: () => void;
 }
 
-export interface AutomationBridge {
-  automationList?: () => Promise<AutomationDefinition[]>;
-  automationGet?: (id: string) => Promise<AutomationDefinition | null>;
-  automationSave?: (definition: AutomationDefinition) => Promise<AutomationDefinition>;
-  automationDelete?: (id: string) => Promise<boolean>;
-  automationDuplicate?: (request: { id: string; name?: string }) => Promise<AutomationDefinition | null>;
-  automationImport?: () => Promise<AutomationDefinition | null>;
-  automationExport?: (id: string) => Promise<string | null>;
-  automationStart?: (request: AutomationStartRequest) => Promise<string>;
-  automationCancel?: (runId: string) => Promise<boolean>;
-  onAutomationStatus?: (cb: (event: AutomationProgressEvent) => void) => () => void;
-  onAutomationProgress?: (cb: (event: AutomationProgressEvent) => void) => () => void;
-  onAutomationEvent?: (cb: (event: AutomationProgressEvent) => void) => () => void;
+export interface WorkflowBridge {
+  workflowList?: () => Promise<WorkflowDefinition[]>;
+  workflowGet?: (id: string) => Promise<WorkflowDefinition | null>;
+  workflowSave?: (definition: WorkflowDefinition) => Promise<WorkflowDefinition>;
+  workflowDelete?: (id: string) => Promise<boolean>;
+  workflowDuplicate?: (request: { id: string; name?: string }) => Promise<WorkflowDefinition | null>;
+  workflowImport?: () => Promise<WorkflowDefinition | null>;
+  workflowExport?: (id: string) => Promise<string | null>;
+  workflowStart?: (request: WorkflowStartRequest) => Promise<string>;
+  workflowCancel?: (runId: string) => Promise<boolean>;
+  onWorkflowStatus?: (cb: (event: WorkflowProgressEvent) => void) => () => void;
+  onWorkflowProgress?: (cb: (event: WorkflowProgressEvent) => void) => () => void;
+  onWorkflowEvent?: (cb: (event: WorkflowProgressEvent) => void) => () => void;
 }
 
 /**
- * State of the Automations graph editor store.
+ * State of the Workflows graph editor store.
  *
  * Holds the saved definition library, the graph currently being edited,
  * validation issues, selection state, and local run progress. Library
  * operations are routed through the preload bridge with in-memory fallbacks.
- * @interface AutomationState
+ * @interface WorkflowState
  */
-export interface AutomationState {
-  definitions: AutomationDefinition[];
-  activeDefinition: AutomationDefinition | null;
+export interface WorkflowState {
+  definitions: WorkflowDefinition[];
+  activeDefinition: WorkflowDefinition | null;
   selectedNodeId: string | null;
-  validationIssues: AutomationIssue[];
+  validationIssues: WorkflowIssue[];
   isDirty: boolean;
   isInitialized: boolean;
-  runs: Record<string, AutomationRunState>;
+  runs: Record<string, WorkflowRunState>;
   runtimeInputPath: string | null;
-  detectedMediaKind: AutomationMediaKind | null;
+  detectedMediaKind: WorkflowMediaKind | null;
   selectedRunId: string | null;
-  backendStatus: Record<AutomationBackend, boolean>;
-  setDefinitions: (definitions: AutomationDefinition[]) => void;
-  initialize: () => Promise<AutomationDefinition[]>;
-  newAutomation: () => void;
-  loadAutomation: (id: string) => Promise<AutomationDefinition | null>;
-  saveAutomation: () => Promise<AutomationDefinition | null>;
-  saveAutomationAs: (name: string) => Promise<AutomationDefinition | null>;
-  deleteAutomation: (id: string) => Promise<boolean>;
-  duplicateAutomation: (id: string) => Promise<AutomationDefinition | null>;
-  importAutomation: () => Promise<AutomationDefinition | null>;
-  exportAutomation: (id: string) => Promise<string | null>;
-  renameAutomation: (name: string) => void;
+  backendStatus: Record<WorkflowBackend, boolean>;
+  setDefinitions: (definitions: WorkflowDefinition[]) => void;
+  initialize: () => Promise<WorkflowDefinition[]>;
+  newWorkflow: () => void;
+  loadWorkflow: (id: string) => Promise<WorkflowDefinition | null>;
+  saveWorkflow: () => Promise<WorkflowDefinition | null>;
+  saveWorkflowAs: (name: string) => Promise<WorkflowDefinition | null>;
+  deleteWorkflow: (id: string) => Promise<boolean>;
+  duplicateWorkflow: (id: string) => Promise<WorkflowDefinition | null>;
+  importWorkflow: () => Promise<WorkflowDefinition | null>;
+  exportWorkflow: (id: string) => Promise<string | null>;
+  renameWorkflow: (name: string) => void;
   selectNode: (id: string | null) => void;
-  addNode: (kind: AutomationNodeKind, position: AutomationPosition, stageId?: string) => string;
+  addNode: (kind: WorkflowNodeKind, position: WorkflowPosition, stageId?: string) => string;
   removeNode: (id: string) => void;
-  updateNode: (id: string, patch: Partial<AutomationNode>) => void;
-  addEdge: (edge: AutomationEdge) => void;
+  updateNode: (id: string, patch: Partial<WorkflowNode>) => void;
+  addEdge: (edge: WorkflowEdge) => void;
   removeEdge: (id: string) => void;
   addStage: (name: string) => string;
   renameStage: (id: string, name: string) => void;
-  validate: () => AutomationIssue[];
-  setBackendStatus: (backend: AutomationBackend, available: boolean) => void;
+  validate: () => WorkflowIssue[];
+  setBackendStatus: (backend: WorkflowBackend, available: boolean) => void;
   setRuntimeInputPath: (path: string | null) => void;
-  setDetectedMediaKind: (mediaKind: AutomationMediaKind | null) => void;
+  setDetectedMediaKind: (mediaKind: WorkflowMediaKind | null) => void;
   selectRun: (runId: string | null) => void;
   clearRuns: () => void;
-  startRun: (runId: string, automationId?: string, automationName?: string) => void;
-  updateRun: (event: AutomationProgressEvent) => void;
+  startRun: (runId: string, workflowId?: string, workflowName?: string) => void;
+  updateRun: (event: WorkflowProgressEvent) => void;
 }
 
 /**
@@ -1134,7 +1134,7 @@ export type QuickLinkIconKey =
   | 'about'
   | 'ai'
   | 'audio'
-  | 'automation'
+  | 'workflow'
   | 'bolt'
   | 'caption'
   | 'chat'

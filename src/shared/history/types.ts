@@ -6,13 +6,13 @@ export const HISTORY_FAMILIES = [
   'remux',
   'demux',
   'batch',
-  'automation',
+  'workflow',
   'mcp',
 ] as const;
 
 export const HISTORY_CONVERSION_FAMILIES = ['convert', 'audio-extract', 'image-compress', 'video-cut', 'remux', 'demux', 'mcp'] as const;
 
-export const HISTORY_SOURCES = ['gui', 'mcp', 'automation'] as const;
+export const HISTORY_SOURCES = ['gui', 'mcp', 'workflow'] as const;
 
 export const HISTORY_STATUSES = ['succeeded', 'failed', 'cancelled'] as const;
 

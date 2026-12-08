@@ -82,7 +82,7 @@ const navKeyMap: Record<string, string> = {
   '/audio-extract': 'audio',
   '/image-compress': 'image',
   '/batch': 'batchQueue',
-  '/automations': 'automations',
+  '/workflows': 'workflows',
   '/media-info': 'mediaInfo',
   '/settings': 'settings',
   '/about': 'about',
@@ -141,7 +141,7 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
   const { navigate } = useNavigationGuard();
   const location = useLocation();
   const { t } = useTranslation();
-  const automationsEnabled = useFeatureFlag('automations_page', import.meta.env.DEV);
+  const workflowsEnabled = useFeatureFlag('workflows_page', import.meta.env.DEV);
   const isConverting = useConversionStore((s) => s.isConverting);
   const convertInput = useConversionStore((s) => s.inputFile);
   const convertProgress = useConversionStore((s) => s.progress);
@@ -396,7 +396,7 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
       <DrawerNav component="nav" aria-label={t('app.navigation')}>
         <NavScrollRegion $hasMore={hasMoreNavItems} data-testid="nav-scroll-region">
           <NavList ref={navListRef} onScroll={updateNavScrollHint} data-testid="nav-list">
-            {NAV_ITEMS.filter((item) => !(logsWindowOpen && item.to === '/logs') && (automationsEnabled || item.to !== '/automations')).map(
+            {NAV_ITEMS.filter((item) => !(logsWindowOpen && item.to === '/logs') && (workflowsEnabled || item.to !== '/workflows')).map(
               (item, index) => {
                 const label = t(`nav.${navKeyMap[item.to]}`);
                 // The job popover already names the page it is anchored to and pins to

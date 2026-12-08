@@ -53,13 +53,13 @@ describe('IPC channels', () => {
     expect(IPC.LOG_MESSAGE).toBe('log-message');
     expect(IPC.AUDIT_ENTRY).toBe('audit-entry');
     expect(IPC.WINDOW_CLOSE_REQUESTED).toBe('window-close-requested');
-    expect(IPC.AUTOMATION_STATUS).toBe('automation-status');
-    expect(IPC.AUTOMATION_PROGRESS).toBe('automation-progress');
-    expect(IPC.AUTOMATION_EVENT).toBe('automation-event');
+    expect(IPC.WORKFLOW_STATUS).toBe('workflow-status');
+    expect(IPC.WORKFLOW_PROGRESS).toBe('workflow-progress');
+    expect(IPC.WORKFLOW_EVENT).toBe('workflow-event');
   });
 
-  it('defines automation request channels', () => {
-    expect(IPC.AUTOMATION_START).toBe('automation-start');
-    expect(IPC.AUTOMATION_CANCEL).toBe('automation-cancel');
+  it('defines workflow request channels', () => {
+    expect(IPC.WORKFLOW_START).toBe('workflow-start');
+    expect(IPC.WORKFLOW_CANCEL).toBe('workflow-cancel');
   });
 });

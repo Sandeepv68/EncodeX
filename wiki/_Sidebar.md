@@ -4,7 +4,7 @@
 * [[Features]]
 * [[CLI-Usage]]
 
-**AI & Automation**
+**AI & Workflow**
 * [[MCP]]
 
 **Internals**

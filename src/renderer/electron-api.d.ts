@@ -35,7 +35,7 @@ import type { McpSettings } from '../shared/mcp-settings';
 import type { AiConnectTestResult, AiModelsListResult, AiSettingsUpdate, AiSettingsView } from '../shared/ai/settings';
 import type { AuditEntry } from '../shared/audit';
 import type { HistoryContext, HistoryEntry } from '../shared/history/types';
-import type { AutomationProgressEvent, AutomationStartRequest } from '../shared/automations/types';
+import type { WorkflowProgressEvent, WorkflowStartRequest } from '../shared/workflows/types';
 import type { CopilotPlan, CopilotPlanRequest } from '../shared/copilot';
 import type { AnalyticsEvent } from '../shared/analytics/events';
 import type { AnalyticsExceptionPayload } from '../shared/analytics/types';
@@ -738,11 +738,11 @@ export interface ElectronAPI {
    * @returns {() => void} An unsubscribe function that removes the listener.
    */
   onQueueMoved(cb: (data: { id: string; toPosition: number }) => void): () => void;
-  automationStart(request: AutomationStartRequest): Promise<string>;
-  automationCancel(runId: string): Promise<boolean>;
-  onAutomationStatus(cb: (event: AutomationProgressEvent) => void): () => void;
-  onAutomationProgress(cb: (event: AutomationProgressEvent) => void): () => void;
-  onAutomationEvent(cb: (event: AutomationProgressEvent) => void): () => void;
+  workflowStart(request: WorkflowStartRequest): Promise<string>;
+  workflowCancel(runId: string): Promise<boolean>;
+  onWorkflowStatus(cb: (event: WorkflowProgressEvent) => void): () => void;
+  onWorkflowProgress(cb: (event: WorkflowProgressEvent) => void): () => void;
+  onWorkflowEvent(cb: (event: WorkflowProgressEvent) => void): () => void;
   /**
    * Subscribes to job-added events from the mux queue, pushed from the main
    * process over `IPC.MUX_QUEUE_ADDED` ('mux-queue-added').

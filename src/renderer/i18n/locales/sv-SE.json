@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Automatiseringar",
+    "workflows": "Automatiseringar",
     "history": "Historia"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "För över strömmar förlustfritt till en ny container",
     "descDemux": "Delar en fils strömmar i separata utdatafiler",
     "descCopilot": "Planera konverteringar genom att beskriva ett mål",
-    "descAutomations": "Bygg återanvändbara konverteringspipelines på en visuell arbetsyta",
+    "descWorkflows": "Bygg återanvändbara konverteringspipelines på en visuell arbetsyta",
     "edit": {
       "edit": "Redigera",
       "done": "Klara",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Vänligen välj en indatafil innan konverteringen börjar.",
       "OUTPUT_EXISTS": "Utdatafilen finns redan. Aktivera överskrivning för att ersätta den.",
       "INVALID_QUEUE_FILE": "Köfilen kunde inte läsas. Den kan vara skadad eller i ett format som inte stöds.",
-      "INVALID_AUTOMATION_FILE": "Automatiseringsfilen kunde inte läsas. Den kan vara skadad eller i ett format som inte stöds.",
+      "INVALID_WORKFLOW_FILE": "Automatiseringsfilen kunde inte läsas. Den kan vara skadad eller i ett format som inte stöds.",
       "FILTERS_REQUIRE_RE_ENCODE": "Videofilter kräver omkodning. Inaktivera förlustfri kopiering (stream copy) för att tillämpa filtren.",
       "INVALID_VIDEO_FILTERS": "Videofilterkedjan eller förinställningen är ogiltig. Kontrollera filteruttrycken och förinställningsnamnen.",
       "STREAM_NOT_FOUND": "Den begärda strömmen finns inte i källfilen. Kontrollera strömvalet.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Börja med inbyggda konverteringsprofiler eller spara egna",
     "featureBatch": "Kör batchjobb parallellt med paus, omordning, import/export, strömåtgärder vid slutförande och valfria skrivbordsaviseringar",
     "featureHardware": "Använd GPU-kodare som NVENC, Quick Sync, AMF, VAAPI och VideoToolbox, som identifieras automatiskt",
-    "featureAutomation": "Använd AI-Copilot för att planera jobb och analysera, transkribera, sammanfatta eller översätta media, eller skripta EncodeX från CLI och MCP-servern",
+    "featureWorkflow": "Använd AI-Copilot för att planera jobb och analysera, transkribera, sammanfatta eller översätta media, eller skripta EncodeX från CLI och MCP-servern",
     "version": "Version",
     "builtWith": "Byggt med",
     "authorTitle": "Författare och feedback",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/demux-kö klar",
     "muxQueueCompletedBody": "{{succeeded}} lyckades, {{failed}} misslyckades."
   },
-  "automations": {
+  "workflows": {
     "title": "Automatiseringar",
     "new": "Ny",
     "save": "Spara",
@@ -1720,11 +1720,11 @@
         "title": "Kör jobb och stäng sedan av",
         "description": "Låt batchen slutföras och stäng sedan av datorn."
       },
-      "buildAutomation": {
-        "title": "Bygg automation",
+      "buildWorkflow": {
+        "title": "Bygg workflow",
         "description": "Designa en återanvändbar pipeline från medianoder på en duk."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Kör automatisering",
         "description": "Kör den valda automatiseringen mot en indatafil."
       },
@@ -1732,8 +1732,8 @@
         "title": "Visa körhistorik",
         "description": "Granska tidigare automatiseringskörningar och deras resultat."
       },
-      "saveAutomationPipeline": {
-        "title": "Spara Automation Pipeline",
+      "saveWorkflowPipeline": {
+        "title": "Spara Workflow Pipeline",
         "description": "Spara pipelinen så att du kan köra den igen senare."
       },
       "inspectMediaFile": {
@@ -1844,13 +1844,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Batchkö",
-      "automation": "Automatisering",
+      "workflow": "Automatisering",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Gränssnitt",
       "mcp": "MCP",
-      "automation": "Automatisering"
+      "workflow": "Automatisering"
     }
   },
   "telemetryConsent": {

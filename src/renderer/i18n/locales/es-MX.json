@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copiloto",
-    "automations": "Automatizaciones",
+    "workflows": "Automatizaciones",
     "history": "Historial"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Transfiere los flujos sin pérdidas a un nuevo contenedor",
     "descDemux": "Divide los flujos de un archivo en archivos de salida separados",
     "descCopilot": "Planifica conversiones describiendo un objetivo",
-    "descAutomations": "Crea flujos de conversión reutilizables en un lienzo visual",
+    "descWorkflows": "Crea flujos de conversión reutilizables en un lienzo visual",
     "edit": {
       "edit": "Editar",
       "done": "Listo",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Seleccione un archivo de entrada antes de iniciar la conversión.",
       "OUTPUT_EXISTS": "El archivo de salida ya existe. Habilite la sobrescritura para reemplazarlo.",
       "INVALID_QUEUE_FILE": "No se pudo leer el archivo de cola. Puede estar dañado o tener un formato no compatible.",
-      "INVALID_AUTOMATION_FILE": "No se pudo leer el archivo de automatización. Puede estar dañado o tener un formato no compatible.",
+      "INVALID_WORKFLOW_FILE": "No se pudo leer el archivo de automatización. Puede estar dañado o tener un formato no compatible.",
       "FILTERS_REQUIRE_RE_ENCODE": "Los filtros de vídeo requieren recodificación. Desactive la copia sin pérdida (stream copy) para aplicar los filtros.",
       "INVALID_VIDEO_FILTERS": "La cadena de filtros de vídeo o el preajuste no es válido. Compruebe las expresiones de filtro y los nombres de los preajustes.",
       "STREAM_NOT_FOUND": "El flujo solicitado no existe en el archivo de origen. Compruebe la selección de flujos.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Empieza con perfiles de conversión integrados o guarda los tuyos",
     "featureBatch": "Ejecuta trabajos por lotes en paralelo con pausa, reordenamiento, importación/exportación, acciones de energía al finalizar y notificaciones de escritorio opcionales",
     "featureHardware": "Usa codificadores por GPU como NVENC, Quick Sync, AMF, VAAPI y VideoToolbox, detectados automáticamente",
-    "featureAutomation": "Usa el Copilot de IA para planificar trabajos y analizar, transcribir, resumir o traducir medios, o automatiza EncodeX desde la CLI y el servidor MCP",
+    "featureWorkflow": "Usa el Copilot de IA para planificar trabajos y analizar, transcribir, resumir o traducir medios, o automatiza EncodeX desde la CLI y el servidor MCP",
     "version": "Versión",
     "builtWith": "Hecho con",
     "authorTitle": "Autor y comentarios",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Cola de remux/demux completada",
     "muxQueueCompletedBody": "{{succeeded}} completada(s), {{failed}} fallida(s)."
   },
-  "automations": {
+  "workflows": {
     "title": "Automatizaciones",
     "new": "Nueva",
     "save": "Guardar",
@@ -1720,11 +1720,11 @@
         "title": "Ejecute trabajos y luego apáguelos",
         "description": "Deje que termine el lote y luego apague la computadora."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Construir automatización",
         "description": "Diseñe una tubería reutilizable a partir de nodos de medios en un lienzo."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Ejecutar automatización",
         "description": "Ejecute la automatización seleccionada contra un archivo de entrada."
       },
@@ -1732,7 +1732,7 @@
         "title": "Ver historial de ejecución",
         "description": "Revise ejecuciones de automatización anteriores y sus resultados."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Guardar canalización de automatización",
         "description": "Guarde la canalización para poder ejecutarla nuevamente más tarde."
       },
@@ -1844,13 +1844,13 @@
       "remux": "Remultiplexar",
       "demux": "demultiplexor",
       "batch": "Cola de lotes",
-      "automation": "Automatización",
+      "workflow": "Automatización",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Interfaz",
       "mcp": "MCP",
-      "automation": "Automatización"
+      "workflow": "Automatización"
     }
   },
   "telemetryConsent": {

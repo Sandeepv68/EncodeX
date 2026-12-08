@@ -42,7 +42,7 @@ const TITLES: Record<string, string | RegExp> = {
   Remux: 'remux.title',
   Demux: 'demux.title',
   BatchQueue: 'batchQueue.title',
-  Automations: 'automations.title',
+  Workflows: 'workflows.title',
   Copilot: /copilot\.welcome/,
   Logs: 'logs.noEntries',
   History: 'history.title',

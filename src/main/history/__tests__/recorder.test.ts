@@ -87,8 +87,8 @@ describe('HistoryRecorder', () => {
       onEntry,
     });
 
-    const entry = await recorder.record({ family: 'automation', source: 'automation', status: 'succeeded', startedAt: 0 });
-    expect(entry.family).toBe('automation');
+    const entry = await recorder.record({ family: 'workflow', source: 'workflow', status: 'succeeded', startedAt: 0 });
+    expect(entry.family).toBe('workflow');
     expect(onEntry).toHaveBeenCalledWith(entry);
   });
 });

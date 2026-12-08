@@ -88,15 +88,15 @@ All channel names are centralized in `src/shared/ipc-channels.ts`.
 | `ai-settings-set`              | `update`                                 | `AiSettingsView`                               |
 | `ai-connect-test`              | `candidate?`                             | `AiConnectTestResult`                          |
 | `ai-models-list`               | `candidate?`                             | `AiModelsListResult`                           |
-| `automation-list`              | —                                        | `AutomationDefinition[]`                       |
-| `automation-get`               | `id`                                     | `AutomationDefinition \| null`                 |
-| `automation-save`              | `definition`                             | `AutomationDefinition`                         |
-| `automation-delete`            | `id`                                     | `boolean`                                      |
-| `automation-duplicate`         | `{ id, name? }`                          | `AutomationDefinition \| null`                 |
-| `automation-import`            | —                                        | `AutomationDefinition \| null` (native dialog) |
-| `automation-export`            | `id`                                     | `string \| null` (path, native dialog)         |
-| `automation-start`             | `AutomationStartRequest`                 | `string` (run id)                              |
-| `automation-cancel`            | `{ runId }`                              | `boolean`                                      |
+| `workflow-list`              | —                                        | `WorkflowDefinition[]`                       |
+| `workflow-get`               | `id`                                     | `WorkflowDefinition \| null`                 |
+| `workflow-save`              | `definition`                             | `WorkflowDefinition`                         |
+| `workflow-delete`            | `id`                                     | `boolean`                                      |
+| `workflow-duplicate`         | `{ id, name? }`                          | `WorkflowDefinition \| null`                 |
+| `workflow-import`            | —                                        | `WorkflowDefinition \| null` (native dialog) |
+| `workflow-export`            | `id`                                     | `string \| null` (path, native dialog)         |
+| `workflow-start`             | `WorkflowStartRequest`                 | `string` (run id)                              |
+| `workflow-cancel`            | `{ runId }`                              | `boolean`                                      |
 | `dev-capture-screenshot`       | —                                        | `string` (PNG path)                            |
 | `logs-history`                 | —                                        | `LogEntry[]`                                   |
 
@@ -138,9 +138,9 @@ All channel names are centralized in `src/shared/ipc-channels.ts`.
 | `player-error`             | `string`                              |
 | `log-message`              | `LogEntry`                            |
 | `audit-entry`              | `AuditEntry`                          |
-| `automation-status`        | `AutomationProgressEvent`             |
-| `automation-progress`      | `AutomationProgressEvent`             |
-| `automation-event`         | `AutomationProgressEvent`             |
+| `workflow-status`        | `WorkflowProgressEvent`             |
+| `workflow-progress`      | `WorkflowProgressEvent`             |
+| `workflow-event`         | `WorkflowProgressEvent`             |
 | `logs-window-state`        | `number \| null` (detached window id) |
 | `logs-cleared`             | —                                     |
 | `notifications-clicked`    | `{ target }`                          |
@@ -238,15 +238,15 @@ The preload script exposes all IPC via `window.electronAPI` (typed in `src/rende
 - `aiSetSettings(update) -> Promise<AiSettingsView>`
 - `aiConnectTest(candidate?) -> Promise<AiConnectTestResult>`
 - `aiListModels(candidate?) -> Promise<AiModelsListResult>`
-- `automationList() -> Promise<AutomationDefinition[]>`
-- `automationGet(id) -> Promise<AutomationDefinition | null>`
-- `automationSave(definition) -> Promise<AutomationDefinition>`
-- `automationDelete(id) -> Promise<boolean>`
-- `automationDuplicate({ id, name? }) -> Promise<AutomationDefinition | null>`
-- `automationImport() -> Promise<AutomationDefinition | null>`
-- `automationExport(id) -> Promise<string | null>`
-- `automationStart(request) -> Promise<string>`
-- `automationCancel(runId) -> Promise<boolean>`
+- `workflowList() -> Promise<WorkflowDefinition[]>`
+- `workflowGet(id) -> Promise<WorkflowDefinition | null>`
+- `workflowSave(definition) -> Promise<WorkflowDefinition>`
+- `workflowDelete(id) -> Promise<boolean>`
+- `workflowDuplicate({ id, name? }) -> Promise<WorkflowDefinition | null>`
+- `workflowImport() -> Promise<WorkflowDefinition | null>`
+- `workflowExport(id) -> Promise<string | null>`
+- `workflowStart(request) -> Promise<string>`
+- `workflowCancel(runId) -> Promise<boolean>`
 - `captureDevScreenshot() -> Promise<string>`
 - `openLogsWindow() -> void`
 - `logsGetHistory() -> Promise<LogEntry[]>`
@@ -264,9 +264,9 @@ The preload script exposes all IPC via `window.electronAPI` (typed in `src/rende
 - `onQueueProgress(cb) -> () => void`
 - `onQueueCancelled(cb) -> () => void`
 - `onQueueMoved(cb) -> () => void`
-- `onAutomationStatus(cb) -> () => void`
-- `onAutomationProgress(cb) -> () => void`
-- `onAutomationEvent(cb) -> () => void`
+- `onWorkflowStatus(cb) -> () => void`
+- `onWorkflowProgress(cb) -> () => void`
+- `onWorkflowEvent(cb) -> () => void`
 - `onMuxQueueAdded(cb) -> () => void`
 - `onMuxQueueRemoved(cb) -> () => void`
 - `onMuxQueueStatusChange(cb) -> () => void`

@@ -203,16 +203,16 @@ describe('5.3 focus order: real Tab navigation on the shipped renderer', () => {
     console.log(`remux focus chain: ${fmtStops(stops)}`);
   });
 
-  it('tabs the Automations toolbar controls inside main without losing focus (light 1440)', { timeout: 120_000 }, async () => {
-    await gotoRoute(session, 'nav-item-automations', '/automations');
-    await session.page.locator('[data-testid="automation-run"]').waitFor({ state: 'visible', timeout: 15_000 });
+  it('tabs the Workflows toolbar controls inside main without losing focus (light 1440)', { timeout: 120_000 }, async () => {
+    await gotoRoute(session, 'nav-item-workflows', '/workflows');
+    await session.page.locator('[data-testid="workflow-run"]').waitFor({ state: 'visible', timeout: 15_000 });
     await session.page.setViewportSize({ width: 1440, height: HEIGHT });
     await session.page.waitForTimeout(200);
     await resetFocus(session);
 
-    const run = await tabUntil(session, (s) => s.testid === 'automation-run', 40);
-    expect(run.reached, `Automations run button must be keyboard-addressable (${fmtStops(run.stops)})`).toBe(true);
-    assertNoLostFocus(run.stops, 'automations Tab');
+    const run = await tabUntil(session, (s) => s.testid === 'workflow-run', 40);
+    expect(run.reached, `Workflows run button must be keyboard-addressable (${fmtStops(run.stops)})`).toBe(true);
+    assertNoLostFocus(run.stops, 'workflows Tab');
     expect(run.stops.filter((s) => s.landmark === 'main').length).toBeGreaterThanOrEqual(2);
   });
 

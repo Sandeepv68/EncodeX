@@ -10,7 +10,7 @@
  * 2. **Preload** - the `api` object handed to `contextBridge.exposeInMainWorld`,
  *    which is what the renderer can actually reach.
  * 3. **Types** - the `ElectronAPI` interface in `src/renderer/electron-api.d.ts`,
- *    plus the `AutomationElectronApi` module augmentation in `src/shared`.
+ *    plus the `WorkflowElectronApi` module augmentation in `src/shared`.
  *
  * Nothing in the type system spans that boundary, so drift in either direction
  * is silent: a channel added to `IPC` and never registered fails only at
@@ -212,13 +212,13 @@ function interfaceMethodNames(source: string, interfaceName: string): string[] {
 /** Reads declared API members from the renderer declaration and shared augmentations. */
 function declaredApiKeys(): string[] {
   const base = readFileSync(resolve(__dirname, '../../../renderer/electron-api.d.ts'), 'utf8');
-  const automation = readFileSync(resolve(__dirname, '../../../shared/automations/electron-api.types.ts'), 'utf8');
+  const workflow = readFileSync(resolve(__dirname, '../../../shared/workflows/electron-api.types.ts'), 'utf8');
   const baseKeys = interfaceMethodNames(base, 'ElectronAPI');
   expect(baseKeys.length, 'ElectronAPI interface not found in electron-api.d.ts').toBeGreaterThan(0);
-  expect(interfaceMethodNames(automation, 'AutomationElectronApi').length, 'AutomationElectronApi augmentation not found').toBeGreaterThan(
+  expect(interfaceMethodNames(workflow, 'WorkflowElectronApi').length, 'WorkflowElectronApi augmentation not found').toBeGreaterThan(
     0,
   );
-  return [...new Set([...baseKeys, ...interfaceMethodNames(automation, 'AutomationElectronApi')])].sort();
+  return [...new Set([...baseKeys, ...interfaceMethodNames(workflow, 'WorkflowElectronApi')])].sort();
 }
 
 /** Memoized so the registrars run once per file; i.mock is hoisted above. */
