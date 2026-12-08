@@ -215,9 +215,7 @@ function declaredApiKeys(): string[] {
   const workflow = readFileSync(resolve(__dirname, '../../../shared/workflows/electron-api.types.ts'), 'utf8');
   const baseKeys = interfaceMethodNames(base, 'ElectronAPI');
   expect(baseKeys.length, 'ElectronAPI interface not found in electron-api.d.ts').toBeGreaterThan(0);
-  expect(interfaceMethodNames(workflow, 'WorkflowElectronApi').length, 'WorkflowElectronApi augmentation not found').toBeGreaterThan(
-    0,
-  );
+  expect(interfaceMethodNames(workflow, 'WorkflowElectronApi').length, 'WorkflowElectronApi augmentation not found').toBeGreaterThan(0);
   return [...new Set([...baseKeys, ...interfaceMethodNames(workflow, 'WorkflowElectronApi')])].sort();
 }
 

@@ -22,10 +22,7 @@ function connectedDefinition(): ReturnType<typeof createWorkflowDefinition> {
 function oversizedDefinition(): ReturnType<typeof createWorkflowDefinition> {
   const options = () =>
     Object.fromEntries(
-      Array.from({ length: WORKFLOW_LIMITS.maxOptionsKeys }, (_, index) => [
-        `key-${index}`,
-        'x'.repeat(WORKFLOW_LIMITS.maxStringLength),
-      ]),
+      Array.from({ length: WORKFLOW_LIMITS.maxOptionsKeys }, (_, index) => [`key-${index}`, 'x'.repeat(WORKFLOW_LIMITS.maxStringLength)]),
     );
   return createWorkflowDefinition('huge', 'Huge', 1000, {
     graph: {

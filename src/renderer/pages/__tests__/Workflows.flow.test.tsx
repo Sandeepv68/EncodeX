@@ -13,18 +13,9 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderPage } from '../../../test-utils/page-render';
 import { useWorkflowStore } from '../../stores/workflowStore';
 import { useToastStore } from '../../stores/toastStore';
-import {
-  WORKFLOW_BACKENDS,
-  createWorkflowDefinition,
-  createWorkflowEdge,
-  createWorkflowNode,
-} from '../../../shared/workflows/defaults';
+import { WORKFLOW_BACKENDS, createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
-import type {
-  WorkflowBackend,
-  WorkflowDefinition,
-  WorkflowProgressEvent,
-} from '../../../shared/workflows/types';
+import type { WorkflowBackend, WorkflowDefinition, WorkflowProgressEvent } from '../../../shared/workflows/types';
 
 const electronApi = window.electronAPI as unknown as Record<string, unknown>;
 const originalMethods = { ...electronApi };
@@ -58,24 +49,14 @@ function stagedDefinition(): WorkflowDefinition {
           { x: 0, y: 0 },
           { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'video' } },
         ),
-        createWorkflowNode(
-          's1',
-          WORKFLOW_KIND.STAGE,
-          { x: 1, y: 0 },
-          { data: { kind: WORKFLOW_KIND.STAGE, name: 'Stage One' } },
-        ),
+        createWorkflowNode('s1', WORKFLOW_KIND.STAGE, { x: 1, y: 0 }, { data: { kind: WORKFLOW_KIND.STAGE, name: 'Stage One' } }),
         createWorkflowNode(
           'op1',
           WORKFLOW_KIND.TRANSCODE,
           { x: 2, y: 0 },
           { stageId: 's1', data: { kind: WORKFLOW_KIND.TRANSCODE, backend: 'FFMPEG', options: {} } },
         ),
-        createWorkflowNode(
-          'n2',
-          WORKFLOW_KIND.OUTPUT,
-          { x: 3, y: 0 },
-          { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.mp4' } },
-        ),
+        createWorkflowNode('n2', WORKFLOW_KIND.OUTPUT, { x: 3, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.mp4' } }),
       ],
       edges: [createWorkflowEdge('n1', 'op1'), createWorkflowEdge('op1', 'n2')],
     },
@@ -93,12 +74,7 @@ function unsafeOutputDefinition(): WorkflowDefinition {
           { x: 0, y: 0 },
           { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'video' } },
         ),
-        createWorkflowNode(
-          'n2',
-          WORKFLOW_KIND.OUTPUT,
-          { x: 1, y: 0 },
-          { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out?.mp4' } },
-        ),
+        createWorkflowNode('n2', WORKFLOW_KIND.OUTPUT, { x: 1, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out?.mp4' } }),
       ],
       edges: [createWorkflowEdge('n1', 'n2')],
     },
@@ -137,9 +113,15 @@ describe('Workflows user flow', () => {
       backendStatus: backendStatus(),
     });
     useToastStore.setState({ toasts: [] });
-    vi.mocked(window.electronAPI.onWorkflowStatus).mockReset().mockImplementation(() => vi.fn());
-    vi.mocked(window.electronAPI.onWorkflowProgress).mockReset().mockImplementation(() => vi.fn());
-    vi.mocked(window.electronAPI.onWorkflowEvent).mockReset().mockImplementation(() => vi.fn());
+    vi.mocked(window.electronAPI.onWorkflowStatus)
+      .mockReset()
+      .mockImplementation(() => vi.fn());
+    vi.mocked(window.electronAPI.onWorkflowProgress)
+      .mockReset()
+      .mockImplementation(() => vi.fn());
+    vi.mocked(window.electronAPI.onWorkflowEvent)
+      .mockReset()
+      .mockImplementation(() => vi.fn());
     bridge().getBmfStatus = vi.fn().mockResolvedValue({ available: true, missing: [] });
     bridge().workflowList = vi.fn().mockResolvedValue([]);
     bridge().workflowGet = vi.fn().mockResolvedValue(null);
@@ -184,15 +166,9 @@ describe('Workflows user flow', () => {
 
     await waitFor(() => expect(useWorkflowStore.getState().runs['run-flow']?.nodeStatuses['op1']).toBe(WORKFLOW_RUN_STATUS.RUNNING));
     expect(useWorkflowStore.getState().runs['run-flow']?.stageStatuses['s1']).toBe(WORKFLOW_RUN_STATUS.RUNNING);
-    await waitFor(() =>
-      expect(screen.getByTestId('workflow-canvas-node-op1').textContent).toContain('workflows.status.running'),
-    );
-    await waitFor(() =>
-      expect(screen.getByTestId('workflow-canvas-node-s1').textContent).toContain('workflows.status.running'),
-    );
-    await waitFor(() =>
-      expect(screen.getByTestId('workflow-stage-s1').textContent).toContain('workflows.status.running'),
-    );
+    await waitFor(() => expect(screen.getByTestId('workflow-canvas-node-op1').textContent).toContain('workflows.status.running'));
+    await waitFor(() => expect(screen.getByTestId('workflow-canvas-node-s1').textContent).toContain('workflows.status.running'));
+    await waitFor(() => expect(screen.getByTestId('workflow-stage-s1').textContent).toContain('workflows.status.running'));
 
     pushEvent(progress, {
       runId: 'run-flow',
@@ -205,12 +181,8 @@ describe('Workflows user flow', () => {
     });
 
     await waitFor(() => expect(useWorkflowStore.getState().runs['run-flow']?.status).toBe(WORKFLOW_RUN_STATUS.SUCCEEDED));
-    await waitFor(() =>
-      expect(screen.getByTestId('workflow-canvas-node-op1').textContent).toContain('workflows.status.succeeded'),
-    );
-    await waitFor(() =>
-      expect(screen.getByTestId('workflow-run-status-live').textContent).toContain('workflows.status.succeeded'),
-    );
+    await waitFor(() => expect(screen.getByTestId('workflow-canvas-node-op1').textContent).toContain('workflows.status.succeeded'));
+    await waitFor(() => expect(screen.getByTestId('workflow-run-status-live').textContent).toContain('workflows.status.succeeded'));
     expect(screen.getByTestId('workflow-run-output-path').textContent).toContain('/out.mp4');
   });
 
@@ -222,9 +194,7 @@ describe('Workflows user flow', () => {
 
     fireEvent.click(screen.getByTestId('workflow-run'));
 
-    await waitFor(() =>
-      expect(screen.getByTestId('workflow-issue-invalid_output_path_template')).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByTestId('workflow-issue-invalid_output_path_template')).toBeInTheDocument());
     expect(start).not.toHaveBeenCalled();
     expect(useWorkflowStore.getState().validationIssues).toEqual(
       expect.arrayContaining([expect.objectContaining({ code: 'invalid_output_path_template', nodeId: 'n2' })]),

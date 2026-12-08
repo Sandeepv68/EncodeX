@@ -540,8 +540,7 @@ const api = {
   getBmfStatus: () => ipcRenderer.invoke(IPC.GET_BMF_STATUS) as Promise<BmfStatus>,
   workflowList: () => ipcRenderer.invoke(IPC.WORKFLOW_LIST) as Promise<WorkflowDefinition[]>,
   workflowGet: (id: string) => ipcRenderer.invoke(IPC.WORKFLOW_GET, id) as Promise<WorkflowDefinition | null>,
-  workflowSave: (definition: WorkflowDefinition) =>
-    ipcRenderer.invoke(IPC.WORKFLOW_SAVE, definition) as Promise<WorkflowDefinition>,
+  workflowSave: (definition: WorkflowDefinition) => ipcRenderer.invoke(IPC.WORKFLOW_SAVE, definition) as Promise<WorkflowDefinition>,
   workflowDelete: (id: string) => ipcRenderer.invoke(IPC.WORKFLOW_DELETE, id) as Promise<boolean>,
   workflowDuplicate: (request: WorkflowDuplicateRequest) =>
     ipcRenderer.invoke(IPC.WORKFLOW_DUPLICATE, request) as Promise<WorkflowDefinition | null>,

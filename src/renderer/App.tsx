@@ -376,11 +376,7 @@ function AppLayout() {
       { path: '/batch', element: <RouteLoader load={loadBatchQueue} skeleton={<BatchQueueSkeleton />} /> },
       {
         path: '/workflows',
-        element: workflowsEnabled ? (
-          <RouteLoader load={loadWorkflows} skeleton={<WorkflowsSkeleton />} />
-        ) : (
-          <Navigate to="/" replace />
-        ),
+        element: workflowsEnabled ? <RouteLoader load={loadWorkflows} skeleton={<WorkflowsSkeleton />} /> : <Navigate to="/" replace />,
       },
       { path: '/copilot', element: <RouteLoader load={loadCopilot} skeleton={<CopilotSkeleton />} /> },
       { path: '/logs', element: <RouteLoader load={loadLogs} skeleton={<LogsSkeleton />} /> },

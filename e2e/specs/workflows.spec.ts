@@ -90,9 +90,7 @@ describe.runIf(IS_E2E)('Workflows', () => {
     await session.page.getByTestId('workflow-name-input').fill('E2E Built');
     await session.page.getByTestId('workflow-save').click();
 
-    await expect
-      .poll(async () => (await mockApi.get(session.page)).workflows.map((definition) => definition.name))
-      .toEqual(['E2E Built']);
+    await expect.poll(async () => (await mockApi.get(session.page)).workflows.map((definition) => definition.name)).toEqual(['E2E Built']);
     const saved = (await mockApi.get(session.page)).workflows[0];
     await openDefinition(session.page, saved.id);
     await expect.poll(() => session.page.getByTestId('workflow-name-input').inputValue()).toBe('E2E Built');

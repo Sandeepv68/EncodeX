@@ -1,11 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useWorkflowStore } from '../workflowStore';
-import {
-  WORKFLOW_BACKENDS,
-  createWorkflowDefinition,
-  createWorkflowEdge,
-  createWorkflowNode,
-} from '../../../shared/workflows/defaults';
+import { WORKFLOW_BACKENDS, createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import type { WorkflowBackend, WorkflowDefinition } from '../../../shared/workflows/types';
 

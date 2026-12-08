@@ -88,11 +88,9 @@ export default function WorkflowInspector() {
         </>
       )}
 
-      {node.data.kind !== WORKFLOW_KIND.INPUT &&
-        node.data.kind !== WORKFLOW_KIND.STAGE &&
-        node.data.kind !== WORKFLOW_KIND.OUTPUT && (
-          <WorkflowOperationFields node={node} defaultBackend={activeDefinition?.settings.defaultBackend ?? WORKFLOW_BACKENDS[0]} />
-        )}
+      {node.data.kind !== WORKFLOW_KIND.INPUT && node.data.kind !== WORKFLOW_KIND.STAGE && node.data.kind !== WORKFLOW_KIND.OUTPUT && (
+        <WorkflowOperationFields node={node} defaultBackend={activeDefinition?.settings.defaultBackend ?? WORKFLOW_BACKENDS[0]} />
+      )}
 
       {node.data.kind === WORKFLOW_KIND.INPUT && (
         <FormControl size="small" fullWidth>

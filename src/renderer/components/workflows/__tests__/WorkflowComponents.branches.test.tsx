@@ -1,12 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import {
-  WORKFLOW_BACKENDS,
-  createWorkflowDefinition,
-  createWorkflowEdge,
-  createWorkflowNode,
-} from '../../../../shared/workflows/defaults';
+import { WORKFLOW_BACKENDS, createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../../shared/workflows/defaults';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../../shared/workflows/types';
 import type { WorkflowBackend, WorkflowDefinition } from '../../../../shared/workflows/types';
 import { useWorkflowStore } from '../../../stores/workflowStore';

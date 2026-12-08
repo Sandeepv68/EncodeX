@@ -4,12 +4,7 @@ import { useWorkflows } from '../useWorkflows';
 import { useWorkflowStore } from '../../stores/workflowStore';
 import { useErrorStore } from '../../stores/errorStore';
 import { useToastStore } from '../../stores/toastStore';
-import {
-  WORKFLOW_BACKENDS,
-  createWorkflowDefinition,
-  createWorkflowEdge,
-  createWorkflowNode,
-} from '../../../shared/workflows/defaults';
+import { WORKFLOW_BACKENDS, createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import type { WorkflowBackend, WorkflowDefinition, WorkflowProgressEvent } from '../../../shared/workflows/types';
 

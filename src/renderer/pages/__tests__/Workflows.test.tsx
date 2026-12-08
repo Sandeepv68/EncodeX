@@ -5,12 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { renderPage } from '../../../test-utils/page-render';
 import { useWorkflowStore } from '../../stores/workflowStore';
 import { useToastStore } from '../../stores/toastStore';
-import {
-  WORKFLOW_BACKENDS,
-  createWorkflowDefinition,
-  createWorkflowEdge,
-  createWorkflowNode,
-} from '../../../shared/workflows/defaults';
+import { WORKFLOW_BACKENDS, createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 import type { WorkflowBackend, WorkflowDefinition, WorkflowProgressEvent } from '../../../shared/workflows/types';
 import type { MediaInfo } from '../../../shared/types';

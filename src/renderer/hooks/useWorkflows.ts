@@ -16,12 +16,7 @@ import { bridgePromise } from '../utils/bridge-call';
 import { openFileDialog } from '../utils/fileDialog';
 import { WORKFLOW_BACKENDS } from '../../shared/workflows/defaults';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
-import type {
-  WorkflowMediaKind,
-  WorkflowProgressEvent,
-  WorkflowRuntime,
-  WorkflowStartRequest,
-} from '../../shared/workflows/types';
+import type { WorkflowMediaKind, WorkflowProgressEvent, WorkflowRuntime, WorkflowStartRequest } from '../../shared/workflows/types';
 import { validateWorkflow } from '../../shared/workflows/validate';
 import { isImageFile } from '../../shared/file-extensions';
 import type { MediaInfo } from '../../shared/types';

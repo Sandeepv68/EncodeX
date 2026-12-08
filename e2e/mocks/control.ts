@@ -80,10 +80,8 @@ export const mockApi = {
   setWorkflowStartBehavior: (page: Page, v: 'resolve' | 'reject') => invoke(page, 'setWorkflowStartBehavior', [v]),
   setWorkflowCancelResult: (page: Page, v: boolean) => invoke(page, 'setWorkflowCancelResult', [v]),
   getWorkflowSaveCalls: (page: Page) => invoke(page, 'get', []).then((snapshot) => (snapshot as TestSnapshot).workflowSaveCalls ?? []),
-  getWorkflowStartCalls: (page: Page) =>
-    invoke(page, 'get', []).then((snapshot) => (snapshot as TestSnapshot).workflowStartCalls ?? []),
-  getWorkflowCancelCalls: (page: Page) =>
-    invoke(page, 'get', []).then((snapshot) => (snapshot as TestSnapshot).workflowCancelCalls ?? []),
+  getWorkflowStartCalls: (page: Page) => invoke(page, 'get', []).then((snapshot) => (snapshot as TestSnapshot).workflowStartCalls ?? []),
+  getWorkflowCancelCalls: (page: Page) => invoke(page, 'get', []).then((snapshot) => (snapshot as TestSnapshot).workflowCancelCalls ?? []),
   setCompressImageResult: (page: Page, v: { savingPath: string; originalSizeBytes: number; compressedSizeBytes: number } | null) =>
     invoke(page, 'setCompressImageResult', [v]),
   setConvertBehavior: (page: Page, v: 'resolve' | 'reject' | 'hold') => invoke(page, 'setConvertBehavior', [v]),

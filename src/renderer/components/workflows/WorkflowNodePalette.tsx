@@ -1,11 +1,7 @@
 /** Draggable palette of node kinds for the Workflows canvas. */
 
 import { useTranslation } from 'react-i18next';
-import {
-  WORKFLOW_NODE_KINDS,
-  workflowOperationSupportsMedia,
-  isExecutableWorkflowNodeKind,
-} from '../../../shared/workflows/node-kinds';
+import { WORKFLOW_NODE_KINDS, workflowOperationSupportsMedia, isExecutableWorkflowNodeKind } from '../../../shared/workflows/node-kinds';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import type { WorkflowMediaKind } from '../../../shared/workflows/types';
 import { useWorkflowStore } from '../../stores/workflowStore';

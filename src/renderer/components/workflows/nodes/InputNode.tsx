@@ -12,12 +12,7 @@ import { KindBadge, NodeCard, NodeHeader, StatusChip } from '../../../styles/Wor
 export default function InputNode({ id, data, selected }: NodeProps<WorkflowFlowNode>) {
   const { t } = useTranslation();
   return (
-    <NodeCard
-      data-testid={`workflow-canvas-node-${id}`}
-      $selected={selected}
-      $status={data.status}
-      $hasIssue={data.issueCodes.length > 0}
-    >
+    <NodeCard data-testid={`workflow-canvas-node-${id}`} $selected={selected} $status={data.status} $hasIssue={data.issueCodes.length > 0}>
       <Handle type="source" position={Position.Right} />
       <NodeHeader>
         <Typography variant="subtitle2">{data.label}</Typography>

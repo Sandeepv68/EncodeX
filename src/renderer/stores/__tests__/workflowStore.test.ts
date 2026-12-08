@@ -40,10 +40,10 @@ describe('workflowStore', () => {
       runtimeInputPath: null,
       detectedMediaKind: null,
       selectedRunId: null,
-      backendStatus: WORKFLOW_BACKENDS.reduce<Record<string, boolean>>(
-        (status, backend) => ({ ...status, [backend]: true }),
-        {},
-      ) as Record<(typeof WORKFLOW_BACKENDS)[number], boolean>,
+      backendStatus: WORKFLOW_BACKENDS.reduce<Record<string, boolean>>((status, backend) => ({ ...status, [backend]: true }), {}) as Record<
+        (typeof WORKFLOW_BACKENDS)[number],
+        boolean
+      >,
     });
   });
 
