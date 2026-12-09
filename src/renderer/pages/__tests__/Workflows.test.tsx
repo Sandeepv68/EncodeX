@@ -70,6 +70,18 @@ function hasToast(message: string): boolean {
   return useToastStore.getState().toasts.some((toast) => toast.message === message);
 }
 
+/**
+ * Opens a MUI select and picks the option whose visible text matches.
+ * The settings dialog renders its selects with a label, so the combobox is
+ * looked up inside the select's own container.
+ */
+async function chooseSettingsOption(testId: string, optionText: string): Promise<void> {
+  fireEvent.mouseDown(within(screen.getByTestId(testId)).getByRole('combobox'));
+  const options = await screen.findAllByRole('option');
+  const option = options.find((candidate) => candidate.textContent === optionText);
+  fireEvent.click(option ?? options[0]);
+}
+
 describe('Workflows page', () => {
   beforeEach(() => {
     useWorkflowStore.setState({
@@ -178,6 +190,41 @@ describe('Workflows page', () => {
 
     expect(useWorkflowStore.getState().activeDefinition?.settings.keepIntermediateFiles).toBe(true);
     expect(useWorkflowStore.getState().isDirty).toBe(true);
+  });
+
+  it('applies the backend, temp mode, and conflict policy selected in the settings dialog', async () => {
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    fireEvent.click(screen.getByTestId('workflow-settings'));
+    const dialog = await screen.findByTestId('workflow-settings-dialog');
+
+    await chooseSettingsOption('workflow-settings-backend', 'BMF');
+    await chooseSettingsOption('workflow-settings-temp-mode', 'workflows.tempDirectoryOption.systemTemp');
+    await chooseSettingsOption('workflow-settings-conflict-policy', 'workflows.conflictPolicyOption.overwrite');
+
+    expect(useWorkflowStore.getState().activeDefinition?.settings).toMatchObject({
+      defaultBackend: 'BMF',
+      tempDirectoryMode: 'system-temp',
+      conflictPolicy: 'overwrite',
+    });
+    expect(useWorkflowStore.getState().isDirty).toBe(true);
+    expect(dialog).toBeInTheDocument();
+  });
+
+  it('closes the settings dialog from the backdrop and the close button', async () => {
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    fireEvent.click(screen.getByTestId('workflow-settings'));
+    await screen.findByTestId('workflow-settings-dialog');
+    fireEvent.click(document.querySelector('.MuiBackdrop-root') as Element);
+    await waitFor(() => expect(screen.queryByTestId('workflow-settings-dialog')).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByTestId('workflow-settings'));
+    await screen.findByTestId('workflow-settings-dialog');
+    fireEvent.click(screen.getByTestId('workflow-settings-close'));
+    await waitFor(() => expect(screen.queryByTestId('workflow-settings-dialog')).not.toBeInTheDocument());
   });
 
   it('saves a copy from the Save As dialog', async () => {

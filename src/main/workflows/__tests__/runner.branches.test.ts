@@ -249,6 +249,19 @@ describe('workflow runner branch coverage', () => {
     }
   });
 
+  it('gives up on the unique-suffix policy once every candidate is taken', () => {
+    // Every candidate name is taken, so the probe loop runs out of attempts.
+    expect(() => resolveWorkflowOutputPath('/out.mp4', 'unique-suffix', () => true)).toThrow(/already exists/);
+    try {
+      resolveWorkflowOutputPath('/out.mp4', 'unique-suffix', () => true);
+    } catch (err) {
+      expect(err).toMatchObject({
+        code: 'OUTPUT_EXISTS',
+        detail: expect.stringContaining('could not find an available unique output file name'),
+      });
+    }
+  });
+
   it('rewrites an existing final output to a unique suffix before running', async () => {
     const outputDirectory = join(userDataDir, 'exports');
     mkdirSync(outputDirectory, { recursive: true });

@@ -6,9 +6,6 @@ const DEFAULT_FLAGS: Record<string, boolean | string | number> = {
   workflows_page: import.meta.env.DEV || window.__ENCODEX_E2E__ === true,
 };
 
-const DEV_FLAGS: Record<string, boolean | string | number> =
-  import.meta.env.DEV && window.__ENCODEX_E2E__ !== true ? { workflows_page: true } : {};
-
 const PRODUCTION_FLAGS: Record<string, boolean | string | number> =
   import.meta.env.PROD && window.__ENCODEX_E2E__ !== true ? { workflows_page: false } : {};
 
@@ -21,9 +18,9 @@ async function loadFeatureFlags(): Promise<Record<string, boolean | string | num
   inflight = (async () => {
     try {
       const state = await window.electronAPI?.analyticsGetState?.();
-      cachedFlags = { ...DEFAULT_FLAGS, ...(state?.featureFlags ?? {}), ...DEV_FLAGS, ...PRODUCTION_FLAGS, ...E2E_FLAGS };
+      cachedFlags = { ...DEFAULT_FLAGS, ...(state?.featureFlags ?? {}), ...PRODUCTION_FLAGS, ...E2E_FLAGS };
     } catch {
-      cachedFlags = { ...DEFAULT_FLAGS, ...DEV_FLAGS, ...PRODUCTION_FLAGS, ...E2E_FLAGS };
+      cachedFlags = { ...DEFAULT_FLAGS, ...PRODUCTION_FLAGS, ...E2E_FLAGS };
     } finally {
       inflight = null;
     }

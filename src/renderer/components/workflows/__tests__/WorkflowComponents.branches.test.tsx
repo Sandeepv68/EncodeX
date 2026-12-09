@@ -42,6 +42,9 @@ interface CanvasProps {
   onDrop?: (event: Record<string, unknown>) => void;
   onNodeClick?: (event: unknown, node: { id: string }) => void;
   onPaneClick?: () => void;
+  onNodeDragStart?: () => void;
+  onNodeDragStop?: () => void;
+  nodes?: Array<{ id: string; position: { x: number; y: number } }>;
   ariaLabelConfig?: Record<string, unknown>;
   deleteKeyCode?: unknown;
 }
@@ -252,6 +255,47 @@ describe('workflow component branches', () => {
     const created = state.activeDefinition?.graph.nodes.at(-1);
     expect(created?.stageId).toBe('stage-1');
     expect(state.activeDefinition?.graph.edges.some((edge) => edge.source === 'stage-1' && edge.target === created?.id)).toBe(true);
+  });
+
+  it('rewires the incoming edges when a node is inserted before the selected output node', () => {
+    const definition = graphDefinition();
+    definition.graph.edges = [createWorkflowEdge('input-1', 'op-1', 'edge-1'), createWorkflowEdge('op-1', 'output-1', 'edge-2')];
+    resetStore(definition);
+    render(<WorkflowNodePalette />);
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'output-1' }));
+    fireEvent.click(screen.getByTestId('workflow-palette-transcode'));
+
+    const state = useWorkflowStore.getState();
+    const created = state.activeDefinition?.graph.nodes.at(-1);
+    const edges = state.activeDefinition?.graph.edges ?? [];
+    expect(created?.kind).toBe('transcode');
+    // The old edge into the output node is replaced by an edge into the new node.
+    expect(edges.some((edge) => edge.source === 'op-1' && edge.target === created?.id)).toBe(true);
+    // The new node then feeds the output node it was inserted in front of.
+    expect(edges.some((edge) => edge.source === created?.id && edge.target === 'output-1')).toBe(true);
+    expect(edges.some((edge) => edge.source === 'op-1' && edge.target === 'output-1')).toBe(false);
+  });
+
+  it('holds the canvas in place during a drag and resyncs once the drag ends', () => {
+    render(<WorkflowCanvas />);
+    const props = flow.props as CanvasProps;
+
+    act(() => {
+      props.onNodeDragStart?.();
+      // The store moves underneath the canvas while the drag is in flight.
+      useWorkflowStore.getState().updateNode('stage-1', { position: { x: 42, y: 43 } });
+    });
+
+    // A drag in progress keeps the local copy, so the canvas does not jump.
+    const duringDrag = (flow.props as CanvasProps).nodes?.find((node) => node.id === 'stage-1');
+    expect(duringDrag?.position).toEqual({ x: 1, y: 0 });
+
+    act(() => {
+      (flow.props as CanvasProps).onNodeDragStop?.();
+    });
+
+    const afterDrag = (flow.props as CanvasProps).nodes?.find((node) => node.id === 'stage-1');
+    expect(afterDrag?.position).toEqual({ x: 42, y: 43 });
   });
 
   it('edits operation fields and backend selection', async () => {
