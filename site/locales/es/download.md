@@ -11,6 +11,18 @@ Instala la aplicación, arrastra un video o una imagen a la ventana, elige un pe
 
 ## <OsIcon name="windows" /> Windows
 
+### Instalar desde Microsoft Store
+
+EncodeX está disponible en **Microsoft Store** para Windows 10 y 11. Las instalaciones desde la Store están firmadas y distribuidas por Microsoft, y las actualizaciones llegan automáticamente. La advertencia de SmartScreen de abajo solo se aplica a las descargas directas.
+
+<div class="download-store-badge-row">
+  <MicrosoftStoreBadge />
+</div>
+
+¿Prefieres la versión más reciente, una instalación portable o **Windows ARM64**? Usa la descarga directa.
+
+### Descarga directa
+
 **Windows 10/11 · 64-bit** — lo adecuado para casi todos.
 
 <LatestDownloads platform="windows" />
@@ -83,7 +95,12 @@ EncodeX sugiere una carpeta de salida compartida para los archivos convertidos y
 
 ## Mantenerlo actualizado
 
-Cuando sale una versión nueva, EncodeX consulta las versiones de GitHub y te avisa dentro de la app. Tú eliges si descargarla e instalarla, o instalarla en el próximo reinicio. Las actualizaciones no se instalan automáticamente, así que no hace falta volver a esta página.
+Cómo recibes las actualizaciones depende de cómo instalaste EncodeX:
+
+- **Microsoft Store:** las actualizaciones las entrega e instala Microsoft Store.
+- **Descarga directa:** cuando sale una versión nueva, EncodeX consulta las versiones de GitHub y te avisa dentro de la app. Tú eliges si descargarla e instalarla, o instalarla en el próximo reinicio. Estas actualizaciones no se instalan automáticamente.
+
+En cualquier caso, no hace falta volver a esta página.
 
 ## Versiones anteriores
 
@@ -101,7 +118,7 @@ Entendemos que la confianza importa. Cada conversión ocurre en tu computadora y
 
 ## Seguridad
 
-Cada versión publica [sumas de verificación SHA-256](/es/security) junto a los instaladores, y si encuentras un problema, puedes reportarlo de forma privada. Las compilaciones de versión no están firmadas ni notarizadas. Consulta la [página de seguridad](/es/security) para más detalles.
+Cada versión publica [sumas de verificación SHA-256](/es/security) junto a los instaladores, y si encuentras un problema, puedes reportarlo de forma privada. Las compilaciones distribuidas por GitHub no están firmadas ni notarizadas; la compilación de Microsoft Store está firmada y distribuida por Microsoft. Consulta la [página de seguridad](/es/security) para más detalles.
 
 ## Para desarrolladores: compílelo tú mismo
 

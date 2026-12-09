@@ -11,6 +11,18 @@ Installez l'application, glissez une vidéo ou une image dans la fenêtre, chois
 
 ## <OsIcon name="windows" /> Windows
 
+### Installer depuis le Microsoft Store
+
+EncodeX est disponible sur le **Microsoft Store** pour Windows 10 et 11. Les installations depuis le Store sont signées et distribuées par Microsoft, et les mises à jour arrivent automatiquement. L'avertissement SmartScreen ci-dessous ne concerne que les téléchargements directs.
+
+<div class="download-store-badge-row">
+  <MicrosoftStoreBadge />
+</div>
+
+Vous préférez la dernière version, une installation portable ou **Windows ARM64** ? Utilisez le téléchargement direct.
+
+### Téléchargement direct
+
 **Windows 10/11 · 64-bit** — convient à presque tout le monde.
 
 <LatestDownloads platform="windows" />
@@ -83,7 +95,12 @@ EncodeX propose un dossier de sortie commun pour les fichiers convertis et extra
 
 ## Rester à jour
 
-Quand une nouvelle version sort, EncodeX consulte GitHub Releases et vous prévient dans l'appli. Vous choisissez de télécharger et d'installer la mise à jour, ou de l'installer au prochain redémarrage. Les mises à jour ne sont jamais installées automatiquement : inutile de revenir sur cette page.
+La façon dont vous recevez les mises à jour dépend de votre installation :
+
+- **Microsoft Store :** les mises à jour sont fournies et installées par le Microsoft Store.
+- **Téléchargement direct :** quand une nouvelle version sort, EncodeX consulte GitHub Releases et vous prévient dans l'appli. Vous choisissez de télécharger et d'installer la mise à jour, ou de l'installer au prochain redémarrage. Ces mises à jour ne sont jamais installées automatiquement.
+
+Dans tous les cas, inutile de revenir sur cette page.
 
 ## Versions précédentes
 
@@ -101,7 +118,7 @@ Nous comprenons que la confiance compte. Chaque conversion se fait sur votre ord
 
 ## Sécurité
 
-Chaque version publie des [sommes de contrôle SHA-256](/fr/security) à côté des installateurs, et si vous trouvez un problème, vous pouvez le signaler de manière privée. Les versions ne sont pas signées numériquement ni notariées. Consultez la [page sécurité](/fr/security) pour plus de détails.
+Chaque version publie des [sommes de contrôle SHA-256](/fr/security) à côté des installateurs, et si vous trouvez un problème, vous pouvez le signaler de manière privée. Les versions distribuées via GitHub ne sont pas signées numériquement ni notariées ; la version du Microsoft Store est signée et distribuée par Microsoft. Consultez la [page sécurité](/fr/security) pour plus de détails.
 
 ## Pour les développeurs : compilez-le vous-même
 

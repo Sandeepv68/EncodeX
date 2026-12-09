@@ -1,6 +1,6 @@
 ﻿---
 title: "Download EncodeX — Free FFmpeg GUI for Windows, Mac & Linux"
-description: "Download EncodeX for free — a free, open-source FFmpeg GUI for Windows, macOS and Linux. Convert videos, extract audio, trim clips, and compress photos. No signup, no watermarks."
+description: "Download EncodeX for free — a free, open-source FFmpeg GUI for Windows, macOS and Linux, available as a direct download or from the Microsoft Store. Convert videos, extract audio, trim clips, and compress photos. No signup, no watermarks."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 ---
 
@@ -9,7 +9,7 @@ ogImage: "https://encodex.in/images/home_dashboard.webp"
 EncodeX is **free & open source** and works on Windows, Mac, and Linux. It's an FFmpeg GUI with no accounts, no watermarks, and no file-size limits — everything runs on your computer.
 
 ::: tip First time here? Here's what happens next
-Install the app, drag a video or image into the window, pick a profile (like MP4 or "smaller file"), and hit Convert — you're done. Everything runs locally on your computer.
+Install the app — from the Microsoft Store or a direct download — then drag a video or image into the window, pick a profile (like MP4 or "smaller file"), and hit Convert — you're done. Everything runs locally on your computer.
 
 - **New to EncodeX?** See [examples of what you can do](/use-cases) or [browse the tools](/features).
 - **Stuck?** Most conversions need just one file drop + one profile click. The in-app "Getting Started" card on your Dashboard walks you through picking a goal.
@@ -21,7 +21,19 @@ Install the app, drag a video or image into the window, pick a profile (like MP4
 
 ## <OsIcon name="windows" /> Windows
 
-The download button above is right for almost everyone — **Windows 10/11 · 64-bit**.
+### Install from the Microsoft Store
+
+EncodeX is available in the **Microsoft Store** for Windows 10 and 11. Store installs are signed and delivered by Microsoft, and updates arrive automatically through the Microsoft Store — the simplest option if you want updates handled for you.
+
+<div class="download-store-badge-row">
+  <MicrosoftStoreBadge />
+</div>
+
+Prefer the newest build, a portable install, or need **Windows ARM64**? Use the direct downloads below — same app, delivered by us.
+
+### Direct download
+
+For a direct download, the button above is right for almost everyone — **Windows 10/11 · 64-bit**.
 
 **Not sure? Download x64 — Recommended for most Windows PCs.**
 
@@ -29,8 +41,8 @@ The download button above is right for almost everyone — **Windows 10/11 · 64
 
 Not sure which one to pick? Go with the recommended one — if it doesn't match, Windows will tell you. Under **Other downloads** you'll also find a **Windows ARM64** build (Snapdragon laptops).
 
-::: warning First run on Windows — one extra click
-EncodeX releases are not code-signed, so Windows SmartScreen may show a "Windows protected your PC" warning with an "Unknown publisher" message. This is expected and does not mean the download is corrupt. To continue:
+::: warning First run on a direct download — one extra click
+Direct downloads from GitHub are not code-signed, so Windows SmartScreen may show a "Windows protected your PC" warning with an "Unknown publisher" message. This is expected and does not mean the download is corrupt. The Microsoft Store version is signed and delivered by Microsoft, so it does not show this warning. To continue:
 
 1. Click **More info** in the warning
 2. Click **Run anyway**
@@ -91,7 +103,12 @@ EncodeX suggests a shared output folder for converted and extracted files: `C:\U
 
 ## Keeping It Up to Date
 
-When a new version comes out, EncodeX checks GitHub Releases and lets you know inside the app. You choose whether to download and install it, or install it on the next restart. Updates are not installed automatically, so there's no need to revisit this page.
+How you get updates depends on how you installed EncodeX:
+
+- **Microsoft Store:** updates are delivered and installed by the Microsoft Store.
+- **Direct download:** when a new version comes out, EncodeX checks GitHub Releases and lets you know inside the app. You choose whether to download and install it, or install it on the next restart. These updates are never installed automatically.
+
+Either way, there's no need to revisit this page.
 
 ## Previous Versions
 
@@ -109,7 +126,7 @@ We understand trust matters. Every conversion happens on your computer, and your
 
 ## Security
 
-Each release publishes [SHA-256 checksums](/security) alongside the installers, and if you find a problem, you can report it privately. Release builds are not code-signed or notarized. See the [security page](/security) for details.
+Each release publishes [SHA-256 checksums](/security) alongside the installers, and if you find a problem, you can report it privately. Release builds distributed through GitHub are not code-signed or notarized; the Microsoft Store build is signed and delivered by Microsoft. See the [security page](/security) for details.
 
 ## Learn More
 

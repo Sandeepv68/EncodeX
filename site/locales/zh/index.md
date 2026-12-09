@@ -1,7 +1,7 @@
 ---
 layout: home
 title: "EncodeX — 免费 FFmpeg 视频转换器，适用于 Windows、Mac 和 Linux"
-description: "EncodeX 是一款适用于 Windows、macOS 和 Linux 的免费开源 FFmpeg 图形界面。您可以转换视频和音频、压缩文件、裁剪片段、提取音乐——全程在您的电脑上完成，无需命令行。内置 MCP 服务器，专为 AI 助手打造。"
+description: "EncodeX 是一款适用于 Windows、macOS 和 Linux 的免费开源 FFmpeg 图形界面。您可以转换视频和音频、压缩文件、裁剪片段、提取音乐——全程在您的电脑上完成，无需命令行。内置 MCP 服务器，专为 AI 助手打造。也可直接下载，或从 Microsoft Store 安装。"
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:
@@ -18,6 +18,11 @@ hero:
     - theme: alt
       text: 在 GitHub 上查看 →
       link: https://github.com/Sandeepv68/EncodeX
+    - theme: alt
+      text: Microsoft Store
+      link: https://apps.microsoft.com/detail/9NWL11S50L1F
+      target: _blank
+      rel: noopener noreferrer
 
 ---
 
