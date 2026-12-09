@@ -1456,7 +1456,11 @@
       "startTime": "Tempo de início",
       "endTime": "Tempo de fim",
       "copy": "Copiar fluxos",
-      "mediaKind": "Tipo de mídia"
+      "mediaKind": "Tipo de mídia",
+      "defaultBackend": "Backend padrão",
+      "tempDirectoryMode": "Arquivos temporários",
+      "keepIntermediateFiles": "Manter arquivos intermediários",
+      "conflictPolicy": "Quando a saída já existe"
     },
     "node": {
       "input": "Entrada",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Pressione Enter ou Espaço para selecionar um nó. Depois, use as teclas de seta para mover o nó. Pressione Delete para removê-lo e Esc para cancelar.",
     "canvasNodeMove": "Nó selecionado movido {{direction}}. Nova posição, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Pressione Enter ou Espaço para selecionar uma conexão. Depois, pressione Delete para removê-la ou Esc para cancelar.",
-    "canvasHandleLabel": "Conector"
+    "canvasHandleLabel": "Conector",
+    "deleteNode": "Excluir nó",
+    "settings": "Configurações",
+    "settingsTitle": "Configurações das automações",
+    "tempDirectoryOption": {
+      "appData": "Pasta de dados do aplicativo",
+      "systemTemp": "Pasta temporária do sistema"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Sobrescrever arquivos existentes",
+      "uniqueSuffix": "Adicionar um sufixo exclusivo",
+      "prompt": "Perguntar antes de substituir"
+    }
   },
   "quickLinks": {
     "title": "Links rápidos",

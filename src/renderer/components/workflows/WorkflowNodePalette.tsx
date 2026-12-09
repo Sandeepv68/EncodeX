@@ -29,8 +29,47 @@ export default function WorkflowNodePalette() {
   };
 
   const handleAdd = (kind: string) => {
-    const count = activeDefinition?.graph.nodes.length ?? 0;
-    addNode(kind as (typeof WORKFLOW_NODE_KINDS)[number], { x: 1, y: count * 2 });
+    const state = useWorkflowStore.getState();
+    const definition = state.activeDefinition;
+    if (!definition) return;
+    const selected = state.selectedNodeId
+      ? definition.graph.nodes.find((workflowNode) => workflowNode.id === state.selectedNodeId)
+      : undefined;
+    const stageId = selected ? (selected.kind === WORKFLOW_KIND.STAGE ? selected.id : selected.stageId) : undefined;
+    const position = selected
+      ? { x: selected.position.x + 1, y: selected.position.y }
+      : { x: 1, y: definition.graph.nodes.length * 2 };
+    const id = addNode(kind as (typeof WORKFLOW_NODE_KINDS)[number], position, stageId);
+    if (!selected || !id) return;
+
+    if (selected.kind === WORKFLOW_KIND.OUTPUT) {
+      const incoming = definition.graph.edges.filter((edge) => edge.target === selected.id);
+      for (const edge of incoming) state.removeEdge(edge.id);
+      for (const edge of incoming) {
+        state.addEdge({
+          id: '',
+          source: edge.source,
+          target: id,
+          sourceHandle: edge.sourceHandle,
+          targetHandle: undefined,
+        });
+      }
+      state.addEdge({ id: '', source: id, target: selected.id });
+      return;
+    }
+
+    const outgoing = definition.graph.edges.filter((edge) => edge.source === selected.id);
+    for (const edge of outgoing) state.removeEdge(edge.id);
+    state.addEdge({ id: '', source: selected.id, target: id });
+    for (const edge of outgoing) {
+      state.addEdge({
+        id: '',
+        source: id,
+        target: edge.target,
+        sourceHandle: undefined,
+        targetHandle: edge.targetHandle,
+      });
+    }
   };
 
   return (

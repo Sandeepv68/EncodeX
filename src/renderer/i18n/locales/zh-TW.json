@@ -1456,7 +1456,11 @@
       "startTime": "開始時間",
       "endTime": "結束時間",
       "copy": "複製串流",
-      "mediaKind": "媒體類型"
+      "mediaKind": "媒體類型",
+      "defaultBackend": "預設後端",
+      "tempDirectoryMode": "暫存檔案",
+      "keepIntermediateFiles": "保留中間檔案",
+      "conflictPolicy": "當輸出已存在時"
     },
     "node": {
       "input": "輸入",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "按 Enter 或空白鍵選取節點，接著可用方向鍵移動節點。按 Delete 鍵移除，按 Esc 鍵取消。",
     "canvasNodeMove": "已將選取的節點往{{direction}}移動。新位置：x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "按 Enter 或空白鍵選取連線。按 Delete 鍵移除，或按 Esc 鍵取消。",
-    "canvasHandleLabel": "控制點"
+    "canvasHandleLabel": "控制點",
+    "deleteNode": "刪除節點",
+    "settings": "設定",
+    "settingsTitle": "自動化設定",
+    "tempDirectoryOption": {
+      "appData": "應用程式資料夾",
+      "systemTemp": "系統暫存資料夾"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "覆寫現有檔案",
+      "uniqueSuffix": "附加唯一後綴",
+      "prompt": "取代前詢問"
+    }
   },
   "quickLinks": {
     "title": "快速連結",

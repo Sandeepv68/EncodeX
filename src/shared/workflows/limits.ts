@@ -44,6 +44,9 @@ function isPlainObject(value: object): boolean {
 
 function visitBoundedValue(value: unknown, depth: number, ancestors: WeakSet<object>, budget: { nodes: number }): boolean {
   if (value === null) return true;
+  // IPC carries structured-clone `undefined` for omitted optional fields (for
+  // example `runtime.mediaKind` before an input is probed); treat it as absent.
+  if (value === undefined) return true;
   if (typeof value === 'boolean') return true;
   if (typeof value === 'string') return value.length <= WORKFLOW_LIMITS.maxStringLength;
   if (typeof value === 'number') {

@@ -104,4 +104,16 @@ describe('workflow schema bounds', () => {
     expect(() => parseWorkflowStartRequest({ definition, runtime: { mediaKind: 'document' } })).toThrow();
     expect(() => parseWorkflowCancelRequest({ runId: 'run-1', extra: true })).toThrow();
   });
+
+  it('treats structured-clone undefined optional fields as absent', () => {
+    expect(isBoundedWorkflowJsonValue({ present: undefined })).toBe(true);
+
+    const seen = parseWorkflowStartRequest({
+      definition,
+      runtime: { inputPath: 'C:/in.mov', outputPath: 'C:/out.mp4', mediaKind: undefined },
+    });
+    expect(seen.runtime?.mediaKind).toBeUndefined();
+
+    expect(isWorkflowDefinition({ ...definition, description: undefined })).toBe(true);
+  });
 });

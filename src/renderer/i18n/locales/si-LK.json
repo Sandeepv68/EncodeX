@@ -1456,7 +1456,11 @@
       "startTime": "ආරම්භක වේලාව",
       "endTime": "අවසන් වේලාව",
       "copy": "ප්‍රවාහ පිටපත් කරන්න",
-      "mediaKind": "මාධ්‍ය වර්ගය"
+      "mediaKind": "මාධ්‍ය වර්ගය",
+      "defaultBackend": "පෙරනිමි බැක්එන්ඩ්",
+      "tempDirectoryMode": "තාවකාලික ගොනු",
+      "keepIntermediateFiles": "අතරමැදි ගොනු තබා ගන්න",
+      "conflictPolicy": "ප්‍රතිදානය දැනටමත් පවතින විට"
     },
     "node": {
       "input": "ආදානය",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "නෝඩයක් තේරීමට Enter හෝ Space ඔබන්න. ඉන්පසු ඊතල යතුරු භාවිතයෙන් නෝඩය එහා මෙහා ගෙන යා හැක. එය ඉවත් කිරීමට Delete ද අවලංගු කිරීමට Escape ද ඔබන්න.",
     "canvasNodeMove": "තෝරාගත් නෝඩය {{direction}} ගෙන යන ලදී. නව ස්ථානය, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "දාරක් තේරීමට Enter හෝ Space ඔබන්න. ඉන්පසු එය ඉවත් කිරීමට Delete හෝ අවලංගු කිරීමට Escape ඔබන්න.",
-    "canvasHandleLabel": "හසුරුව"
+    "canvasHandleLabel": "හසුරුව",
+    "deleteNode": "නෝඩය මකන්න",
+    "settings": "සැකසුම්",
+    "settingsTitle": "ස්වයංක්‍රීයකරණ සැකසුම්",
+    "tempDirectoryOption": {
+      "appData": "යෙදුම් දත්ත ෆෝල්ඩරය",
+      "systemTemp": "පද්ධති තාවකාලික ෆෝල්ඩරය"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "පවතින ගොනු උඩ ලියන්න",
+      "uniqueSuffix": "අද්විතීය ප්‍රත්‍යයක් එකතු කරන්න",
+      "prompt": "ප්‍රතිස්ථාපනයට පෙර අසන්න"
+    }
   },
   "quickLinks": {
     "title": "ඉක්මන් සබැඳි",

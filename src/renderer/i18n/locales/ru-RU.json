@@ -1456,7 +1456,11 @@
       "startTime": "Время начала",
       "endTime": "Время окончания",
       "copy": "Копировать потоки",
-      "mediaKind": "Тип носителя"
+      "mediaKind": "Тип носителя",
+      "defaultBackend": "Бэкенд по умолчанию",
+      "tempDirectoryMode": "Временные файлы",
+      "keepIntermediateFiles": "Сохранять промежуточные файлы",
+      "conflictPolicy": "Если выходной файл уже существует"
     },
     "node": {
       "input": "Вход",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Нажмите Enter или пробел, чтобы выбрать узел. Затем можно использовать клавиши со стрелками для перемещения узла. Нажмите Delete, чтобы удалить его, или Escape, чтобы отменить.",
     "canvasNodeMove": "Выбранный узел перемещён {{direction}}. Новая позиция: x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Нажмите Enter или пробел, чтобы выбрать соединение. Затем можно нажать Delete, чтобы удалить его, или Escape, чтобы отменить.",
-    "canvasHandleLabel": "Маркер"
+    "canvasHandleLabel": "Маркер",
+    "deleteNode": "Удалить узел",
+    "settings": "Настройки",
+    "settingsTitle": "Настройки автоматизаций",
+    "tempDirectoryOption": {
+      "appData": "Папка данных приложения",
+      "systemTemp": "Системная временная папка"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Перезаписывать существующие файлы",
+      "uniqueSuffix": "Добавить уникальный суффикс",
+      "prompt": "Спрашивать перед заменой"
+    }
   },
   "quickLinks": {
     "title": "Быстрые ссылки",

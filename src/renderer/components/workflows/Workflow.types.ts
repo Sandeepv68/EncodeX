@@ -15,6 +15,7 @@ export interface WorkflowToolbarProps {
   onImport: () => void;
   onExport: () => void;
   onSelectInput: () => void;
+  onSettings: () => void;
   onRun: () => void;
   isRunning: boolean;
   onCancel: () => void;

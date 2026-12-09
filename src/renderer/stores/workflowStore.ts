@@ -29,6 +29,7 @@ import type {
   WorkflowRuntime,
   WorkflowRunLogEntry,
   WorkflowRunState,
+  WorkflowSettings,
 } from '../../shared/workflows/types';
 import { validateWorkflow } from '../../shared/workflows/validate';
 
@@ -420,13 +421,24 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
       isDirty: state.activeDefinition ? true : state.isDirty,
     })),
 
+  updateSettings: (patch: Partial<WorkflowSettings>) =>
+    set((state) => {
+      if (!state.activeDefinition) return {};
+      const settings: WorkflowSettings = { ...state.activeDefinition.settings };
+      for (const [key, value] of Object.entries(patch)) {
+        if (value !== undefined) (settings as unknown as Record<string, unknown>)[key] = value;
+      }
+      const activeDefinition = { ...state.activeDefinition, settings, updatedAt: Date.now() };
+      return { activeDefinition, validationIssues: issuesForState(state, activeDefinition), isDirty: true };
+    }),
+
   selectNode: (id) => set({ selectedNodeId: id }),
 
   addNode: (kind, position, stageId) => {
     const state = get();
     if (!state.activeDefinition) return '';
     const id = newWorkflowNodeId();
-    const node = createWorkflowNode(id, kind, position, stageId ? { stageId } : {});
+    const node = createWorkflowNode(id, kind, position, kind === WORKFLOW_KIND.STAGE ? { stageId: id } : stageId ? { stageId } : {});
     const graph = {
       ...state.activeDefinition.graph,
       nodes: [...state.activeDefinition.graph.nodes, node],

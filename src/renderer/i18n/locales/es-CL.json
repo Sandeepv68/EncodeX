@@ -1456,7 +1456,11 @@
       "startTime": "Tiempo de inicio",
       "endTime": "Tiempo de fin",
       "copy": "Copiar flujos",
-      "mediaKind": "Tipo de medio"
+      "mediaKind": "Tipo de medio",
+      "defaultBackend": "Backend predeterminado",
+      "tempDirectoryMode": "Archivos temporales",
+      "keepIntermediateFiles": "Conservar archivos intermedios",
+      "conflictPolicy": "Cuando la salida ya existe"
     },
     "node": {
       "input": "Entrada",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Pulsa Intro o Espacio para seleccionar un nodo. Después puedes usar las teclas de flecha para mover el nodo. Pulsa Supr para eliminarlo y Esc para cancelar.",
     "canvasNodeMove": "Nodo seleccionado movido {{direction}}. Nueva posición, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Pulsa Intro o Espacio para seleccionar una conexión. Después puedes pulsar Supr para eliminarla o Esc para cancelar.",
-    "canvasHandleLabel": "Conector"
+    "canvasHandleLabel": "Conector",
+    "deleteNode": "Eliminar nodo",
+    "settings": "Configuración",
+    "settingsTitle": "Configuración de las automatizaciones",
+    "tempDirectoryOption": {
+      "appData": "Carpeta de datos de la aplicación",
+      "systemTemp": "Carpeta temporal del sistema"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Sobrescribir archivos existentes",
+      "uniqueSuffix": "Añadir un sufijo único",
+      "prompt": "Preguntar antes de reemplazar"
+    }
   },
   "quickLinks": {
     "title": "Accesos rápidos",

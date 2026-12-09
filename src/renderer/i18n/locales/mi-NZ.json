@@ -1456,7 +1456,11 @@
       "startTime": "W? t?mata",
       "endTime": "W? mutunga",
       "copy": "T?rua rerenga",
-      "mediaKind": "Momo p?p?ho"
+      "mediaKind": "Momo p?p?ho",
+      "defaultBackend": "Pūmuri taunoa",
+      "tempDirectoryMode": "Ngā kōnae rangitahi",
+      "keepIntermediateFiles": "Puritia ngā kōnae takawaenga",
+      "conflictPolicy": "Ina noho ana te putanga"
     },
     "node": {
       "input": "T?uru",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "P?hia Enter, Mokow? r?nei hei t?pako k?puku. K?tahi ka taea te whakamahi i ng? p?tuhi pere hei neke i te k?puku. P?hia Delete hei tango, Escape r?nei hei whakakore.",
     "canvasNodeMove": "Kua nekehia te k?puku kua t?pakohia ki {{direction}}. T?nga h?u, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "P?hia Enter, Mokow? r?nei hei t?pako tapa. K?tahi ka taea te p?hi Delete hei tango, Escape r?nei hei whakakore.",
-    "canvasHandleLabel": "Kakau"
+    "canvasHandleLabel": "Kakau",
+    "deleteNode": "Mukua te kōpuku",
+    "settings": "Ngā tautuhinga",
+    "settingsTitle": "Ngā tautuhinga aunoatanga",
+    "tempDirectoryOption": {
+      "appData": "Kōpaki raraunga taupānga",
+      "systemTemp": "Kōpaki rangitahi o te pūnaha"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Tuhia ki runga i ngā kōnae o nāianei",
+      "uniqueSuffix": "Tāpirihia he kūmuri ahurei",
+      "prompt": "Pātai i mua i te whakakapi"
+    }
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",

@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EventEmitter } from 'events';
-import { mkdtempSync, rmSync } from 'fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../shared/workflows/defaults';
 import { expectAppLog } from '../../../test-utils/crash-tripwire';
 import { WorkflowRunner, forwardWorkflowEvents } from '../runner';
+import { resolveWorkflowOutputPath } from '../output-path';
 import { WorkflowEventBus } from '../events';
 import { IPC } from '../../../shared/ipc-channels';
 import type { WorkflowDefinition, WorkflowProgressEvent, WorkflowRuntime } from '../../../shared/workflows/types';
@@ -16,12 +17,14 @@ import type { ITranscoder } from '../../transcoders/types';
 class BranchTranscoder implements ITranscoder {
   static instances: BranchTranscoder[] = [];
   readonly emitter = new EventEmitter();
+  readonly calls: Array<{ input: string; output: string }> = [];
   behavior: 'succeed' | 'cancel-after-resolve' | 'cancelled-error' = 'succeed';
   cancelCount = 0;
   constructor() {
     BranchTranscoder.instances.push(this);
   }
-  convert(): EventEmitter {
+  convert(input: string, output: string): EventEmitter {
+    this.calls.push({ input, output });
     queueMicrotask(() => {
       this.emitter.emit('progress', { percent: 25, time: '00:01' } as ConversionProgress);
       if (this.behavior === 'cancelled-error') {
@@ -228,6 +231,62 @@ describe('workflow runner branch coverage', () => {
   it('rejects inline temp roots through runtime validation', () => {
     const runtime: WorkflowRuntime = { inputPath: '/in.mov', tempRoot: '..' };
     expect(() => runner().start(definition(), runtime)).toThrow(/temp root|relative directory/i);
+  });
+
+  it('resolves output conflicts according to the persisted policy', () => {
+    const exists = (path: string) => path === '/out.mp4' || path === '/out-1.mp4';
+    expect(resolveWorkflowOutputPath('/out.mp4', 'overwrite', exists)).toBe('/out.mp4');
+    expect(resolveWorkflowOutputPath('/out.mp4', 'unique-suffix', exists)).toBe('/out-2.mp4');
+    expect(resolveWorkflowOutputPath('/out.mp4', 'unique-suffix', (path) => path !== '/out.mp4')).toBe('/out.mp4');
+    expect(resolveWorkflowOutputPath('/out', 'unique-suffix', (path) => path === '/out')).toBe('/out-1');
+    expect(resolveWorkflowOutputPath(undefined, 'unique-suffix', exists)).toBeUndefined();
+    expect(resolveWorkflowOutputPath('/out.mp4', 'prompt', () => false)).toBe('/out.mp4');
+    expect(() => resolveWorkflowOutputPath('/out.mp4', 'prompt', exists)).toThrow(/already exists/);
+    try {
+      resolveWorkflowOutputPath('/out.mp4', 'prompt', exists);
+    } catch (err) {
+      expect(err).toMatchObject({ code: 'OUTPUT_EXISTS', detail: expect.stringContaining('prompt') });
+    }
+  });
+
+  it('rewrites an existing final output to a unique suffix before running', async () => {
+    const outputDirectory = join(userDataDir, 'exports');
+    mkdirSync(outputDirectory, { recursive: true });
+    const outputPath = join(outputDirectory, 'final.mp4');
+    writeFileSync(outputPath, 'existing', 'utf8');
+    const target = definition();
+    target.graph.nodes.find((node) => node.id === 'out')!.data = { kind: 'output', path: outputPath };
+
+    const instance = runner();
+    instance.start(target);
+    await waitFor(() => statuses(events, 'succeeded').length > 0);
+
+    const finalCall = BranchTranscoder.instances.at(-1)?.calls.at(-1);
+    expect(finalCall?.output).toBe(join(outputDirectory, 'final-1.mp4'));
+    expect(existsSync(outputPath)).toBe(true);
+  });
+
+  it('refuses to overwrite when the policy is prompt', () => {
+    const outputPath = join(userDataDir, 'prompt.mp4');
+    writeFileSync(outputPath, 'existing', 'utf8');
+    const target = definition();
+    target.graph.nodes.find((node) => node.id === 'out')!.data = { kind: 'output', path: outputPath };
+    target.settings.conflictPolicy = 'prompt';
+
+    expect(() => runner().start(target)).toThrow(/already exists/);
+  });
+
+  it('creates missing output directories before the final step runs', async () => {
+    const outputPath = join(userDataDir, 'fresh', 'nested', 'final.mp4');
+    const target = definition();
+    target.graph.nodes.find((node) => node.id === 'out')!.data = { kind: 'output', path: outputPath };
+
+    const instance = runner();
+    instance.start(target);
+    await waitFor(() => statuses(events, 'succeeded').length > 0);
+
+    expect(existsSync(join(userDataDir, 'fresh', 'nested'))).toBe(true);
+    expect(BranchTranscoder.instances.at(-1)?.calls.at(-1)?.output).toBe(outputPath);
   });
 
   it('logs crashes thrown from the run bootstrap before the plan body', async () => {

@@ -1456,7 +1456,11 @@
       "startTime": "Startzeit",
       "endTime": "Endzeit",
       "copy": "Streams kopieren",
-      "mediaKind": "Medienart"
+      "mediaKind": "Medienart",
+      "defaultBackend": "Standard-Backend",
+      "tempDirectoryMode": "Temporäre Dateien",
+      "keepIntermediateFiles": "Zwischendateien behalten",
+      "conflictPolicy": "Wenn die Ausgabe bereits existiert"
     },
     "node": {
       "input": "Eingabe",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Drücke Enter oder Leertaste, um einen Knoten auszuwählen. Anschließend kannst du den Knoten mit den Pfeiltasten verschieben. Drücke Entf, um ihn zu entfernen, und Escape zum Abbrechen.",
     "canvasNodeMove": "Ausgewählten Knoten {{direction}} verschoben. Neue Position: x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Drücke Enter oder Leertaste, um eine Verbindung auszuwählen. Anschließend kannst du Entf zum Entfernen oder Escape zum Abbrechen drücken.",
-    "canvasHandleLabel": "Anschlusspunkt"
+    "canvasHandleLabel": "Anschlusspunkt",
+    "deleteNode": "Knoten löschen",
+    "settings": "Einstellungen",
+    "settingsTitle": "Einstellungen für Automatisierungen",
+    "tempDirectoryOption": {
+      "appData": "Anwendungsdatenordner",
+      "systemTemp": "Temporärer Systemordner"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Vorhandene Dateien überschreiben",
+      "uniqueSuffix": "Eindeutiges Suffix anhängen",
+      "prompt": "Vor dem Ersetzen nachfragen"
+    }
   },
   "quickLinks": {
     "title": "Schnellzugriff",

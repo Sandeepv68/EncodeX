@@ -43,6 +43,7 @@ interface CanvasProps {
   onNodeClick?: (event: unknown, node: { id: string }) => void;
   onPaneClick?: () => void;
   ariaLabelConfig?: Record<string, unknown>;
+  deleteKeyCode?: unknown;
 }
 
 function backendStatus(): Record<WorkflowBackend, boolean> {
@@ -134,6 +135,7 @@ describe('workflow component branches', () => {
   it('commits canvas node, edge, connect, drop, click, and accessibility callbacks', () => {
     render(<WorkflowCanvas />);
     const props = flow.props as CanvasProps;
+    expect(props.deleteKeyCode).toBe('Delete');
 
     act(() => {
       props.onNodesChange?.([
@@ -216,6 +218,42 @@ describe('workflow component branches', () => {
     expect(nodes[1].data).toEqual({ kind: 'stage', name: 'Stage B' });
     expect(nodes[3].data).toEqual({ kind: 'output', path: '/final.m4a', extension: 'm4a' });
     expect(nodes.some((node) => node.id === 'op-1')).toBe(true);
+  });
+
+  it('deletes the selected node from the inspector', () => {
+    render(<WorkflowInspector />);
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'op-1' }));
+    fireEvent.click(screen.getByTestId('workflow-delete-node'));
+
+    expect(useWorkflowStore.getState().activeDefinition?.graph.nodes.some((node) => node.id === 'op-1')).toBe(false);
+    expect(useWorkflowStore.getState().selectedNodeId).toBeNull();
+  });
+
+  it('inserts a palette node downstream of the selected node', () => {
+    render(<WorkflowNodePalette />);
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'input-1' }));
+    fireEvent.click(screen.getByTestId('workflow-palette-transcode'));
+
+    const state = useWorkflowStore.getState();
+    const created = state.activeDefinition?.graph.nodes.at(-1);
+    expect(created?.kind).toBe('transcode');
+    const edges = state.activeDefinition?.graph.edges ?? [];
+    expect(edges.some((edge) => edge.source === 'input-1' && edge.target === created?.id)).toBe(true);
+    expect(edges.some((edge) => edge.source === created?.id && edge.target === 'op-1')).toBe(true);
+    expect(edges.some((edge) => edge.source === 'input-1' && edge.target === 'op-1')).toBe(false);
+  });
+
+  it('assigns the selected stage to a palette node', () => {
+    render(<WorkflowNodePalette />);
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'stage-1' }));
+    fireEvent.click(screen.getByTestId('workflow-palette-transcode'));
+
+    const state = useWorkflowStore.getState();
+    const created = state.activeDefinition?.graph.nodes.at(-1);
+    expect(created?.stageId).toBe('stage-1');
+    expect(state.activeDefinition?.graph.edges.some((edge) => edge.source === 'stage-1' && edge.target === created?.id)).toBe(
+      true,
+    );
   });
 
   it('edits operation fields and backend selection', async () => {
@@ -321,8 +359,9 @@ describe('workflow component branches', () => {
     expect(state.selectedNodeId).toBe('stage-1');
   });
 
-  it('renames an workflow from the toolbar', () => {
+  it('renames an workflow from the toolbar and opens settings', () => {
     const onRename = vi.fn();
+    const onSettings = vi.fn();
     render(
       <WorkflowToolbar
         name="Pipeline"
@@ -339,6 +378,7 @@ describe('workflow component branches', () => {
         onImport={vi.fn()}
         onExport={vi.fn()}
         onSelectInput={vi.fn()}
+        onSettings={onSettings}
         onRun={vi.fn()}
         isRunning={false}
         onCancel={vi.fn()}
@@ -346,6 +386,8 @@ describe('workflow component branches', () => {
     );
     fireEvent.change(screen.getByTestId('workflow-name-input'), { target: { value: 'Renamed' } });
     expect(onRename).toHaveBeenCalledWith('Renamed');
+    fireEvent.click(screen.getByTestId('workflow-settings'));
+    expect(onSettings).toHaveBeenCalled();
   });
 
   it('renders a selected stage node with issue badge', () => {

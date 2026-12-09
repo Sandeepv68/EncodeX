@@ -1456,7 +1456,11 @@
       "startTime": "Oras ng simula",
       "endTime": "Oras ng pagtatapos",
       "copy": "Kopyahin ang mga stream",
-      "mediaKind": "Uri ng media"
+      "mediaKind": "Uri ng media",
+      "defaultBackend": "Default na backend",
+      "tempDirectoryMode": "Mga pansamantalang file",
+      "keepIntermediateFiles": "Panatilihin ang mga intermediate na file",
+      "conflictPolicy": "Kapag mayroon nang output"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Pindutin ang enter o space upang pumili ng node. Pagkatapos, maaari mong gamitin ang mga arrow key upang ilipat ang node. Pindutin ang delete upang alisin ito at escape upang kanselahin.",
     "canvasNodeMove": "Inilipat ang napiling node {{direction}}. Bagong posisyon, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Pindutin ang enter o space upang pumili ng edge. Pagkatapos, maaari mong pindutin ang delete upang alisin ito o escape upang kanselahin.",
-    "canvasHandleLabel": "Hawakan"
+    "canvasHandleLabel": "Hawakan",
+    "deleteNode": "Tanggalin ang node",
+    "settings": "Mga setting",
+    "settingsTitle": "Mga setting ng awtomasyon",
+    "tempDirectoryOption": {
+      "appData": "Folder ng data ng app",
+      "systemTemp": "Pansamantalang folder ng system"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "I-overwrite ang mga umiiral na file",
+      "uniqueSuffix": "Magdagdag ng natatanging hulapi",
+      "prompt": "Magtanong bago palitan"
+    }
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

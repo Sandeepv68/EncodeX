@@ -1456,7 +1456,11 @@
       "startTime": "Thời gian bắt đầu",
       "endTime": "Thời gian kết thúc",
       "copy": "Sao chép luồng",
-      "mediaKind": "Loại phương tiện"
+      "mediaKind": "Loại phương tiện",
+      "defaultBackend": "Backend mặc định",
+      "tempDirectoryMode": "Tệp tạm thời",
+      "keepIntermediateFiles": "Giữ lại tệp trung gian",
+      "conflictPolicy": "Khi đầu ra đã tồn tại"
     },
     "node": {
       "input": "Đầu vào",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Nhấn enter hoặc space để chọn một node. Sau đó bạn có thể dùng các phím mũi tên để di chuyển node. Nhấn delete để xóa nó và escape để hủy.",
     "canvasNodeMove": "Đã di chuyển node đã chọn {{direction}}. Vị trí mới, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Nhấn enter hoặc space để chọn một cạnh. Sau đó bạn có thể nhấn delete để xóa nó hoặc escape để hủy.",
-    "canvasHandleLabel": "Điểm kết nối"
+    "canvasHandleLabel": "Điểm kết nối",
+    "deleteNode": "Xóa nút",
+    "settings": "Cài đặt",
+    "settingsTitle": "Cài đặt tự động hóa",
+    "tempDirectoryOption": {
+      "appData": "Thư mục dữ liệu ứng dụng",
+      "systemTemp": "Thư mục tạm hệ thống"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Ghi đè tệp hiện có",
+      "uniqueSuffix": "Thêm hậu tố duy nhất",
+      "prompt": "Hỏi trước khi thay thế"
+    }
   },
   "quickLinks": {
     "title": "Liên kết nhanh",

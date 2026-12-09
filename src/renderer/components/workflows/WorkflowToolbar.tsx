@@ -9,6 +9,7 @@ import {
   faFloppyDisk,
   faFolder,
   faFolderOpen,
+  faGear,
   faPlay,
   faPlus,
   faTrash,
@@ -34,6 +35,7 @@ export default function WorkflowToolbar({
   onImport,
   onExport,
   onSelectInput,
+  onSettings,
   onRun,
   isRunning,
   onCancel,
@@ -136,6 +138,16 @@ export default function WorkflowToolbar({
         disabled={!hasDefinition}
       >
         {t('workflows.selectInput')}
+      </ToolbarActionButton>
+      <ToolbarActionButton
+        data-testid="workflow-settings"
+        size="small"
+        variant="outlined"
+        startIcon={<FontAwesomeIcon icon={faGear} />}
+        onClick={onSettings}
+        disabled={!hasDefinition}
+      >
+        {t('workflows.settings')}
       </ToolbarActionButton>
       <Button
         data-testid="workflow-run"

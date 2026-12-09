@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { compileWorkflow, workflowTempPath } from '../compile';
+import { applyWorkflowOutputExtension, compileWorkflow, resolveWorkflowOutputTemplate, workflowTempPath } from '../compile';
 import { resolveWorkflowReferences, workflowReferences, isValidWorkflowId } from '../references';
 import { createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../defaults';
 import type { WorkflowDefinition } from '../types';
@@ -83,6 +83,48 @@ describe('compileWorkflow', () => {
     const plan = compileWorkflow(definition, { tempRoot: 'C:/tmp/workflows' });
     expect(plan.steps[0].outputPath).toBe('C:/tmp/workflows/step-000-op-1.m4a');
     expect(plan.steps[1].outputPath).toBe('C:/final.m4a');
+  });
+
+  it('appends the output-node extension to a final path without one', () => {
+    const definition = twoStageDefinition();
+    definition.graph.nodes.find((node) => node.id === 'output-1')!.data = { kind: 'output', path: 'C:/final', extension: 'MP4' };
+    const plan = compileWorkflow(definition, { tempRoot: 'C:/tmp/workflows' });
+    expect(plan.outputPath).toBe('C:/final.mp4');
+    expect(plan.steps[1].outputPath).toBe('C:/final.mp4');
+  });
+
+  it('leaves final paths unchanged when they already have an extension or the extension is unusable', () => {
+    expect(applyWorkflowOutputExtension('C:/final.m4a', 'mp4')).toBe('C:/final.m4a');
+    expect(applyWorkflowOutputExtension('C:/final', '../bad')).toBe('C:/final');
+    expect(applyWorkflowOutputExtension('C:/final', undefined)).toBe('C:/final');
+    expect(applyWorkflowOutputExtension(undefined, 'mp4')).toBeUndefined();
+  });
+
+  it('applies a normalized per-node output template for intermediate steps', () => {
+    const definition = twoStageDefinition();
+    definition.graph.nodes.find((node) => node.id === 'op-1')!.data = {
+      kind: 'transcode',
+      options: {},
+      outputTemplate: '{{inputName}}-{{stageId}}-{{nodeId}}.{{ext}}',
+    };
+    const plan = compileWorkflow(definition, { tempRoot: 'C:/tmp/workflows' });
+    expect(plan.steps[0].outputPath).toBe('C:/tmp/workflows/source-stage-1-op-1.bin');
+  });
+
+  it('keeps output templates inside the temp root and appends a missing extension', () => {
+    expect(resolveWorkflowOutputTemplate('../../evil/{{nodeId}}', { nodeId: 'op-1' })).toBe('evil/op-1');
+    expect(resolveWorkflowOutputTemplate('{{workflowName}}/clip', { workflowName: 'a/b' })).toBe('a/b/clip');
+    expect(resolveWorkflowOutputTemplate('', {})).toBeUndefined();
+
+    const definition = twoStageDefinition();
+    definition.graph.nodes.find((node) => node.id === 'output-1')!.data = { kind: 'output', path: 'C:/final.m4a', extension: 'mp4' };
+    definition.graph.nodes.find((node) => node.id === 'op-1')!.data = {
+      kind: 'transcode',
+      options: {},
+      outputTemplate: 'nested/{{nodeId}}',
+    };
+    const plan = compileWorkflow(definition, { tempRoot: 'C:/tmp/workflows' });
+    expect(plan.steps[0].outputPath).toBe('C:/tmp/workflows/nested/op-1.mp4');
   });
 });
 

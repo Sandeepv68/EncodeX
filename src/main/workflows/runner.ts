@@ -2,9 +2,11 @@
  * @fileoverview Executes compiled workflow plans in the main process.
  */
 
+import { isAbsolute } from 'path';
 import { Logger } from '../../shared/logger';
 import { LOG_HISTORY_RECORD_FAILED } from '../../shared/log-constants';
 import { IPC } from '../../shared/ipc-channels';
+import { ensureOutputDirectory } from '../fs/ensure-output-dir';
 import { aggregateProgress } from '../queue/mux-job-runner';
 import { checkBmfAvailable } from '../transcoders/bmf-availability';
 import { compileWorkflow } from '../../shared/workflows/compile';
@@ -22,6 +24,7 @@ import type {
   WorkflowStep,
 } from '../../shared/workflows/types';
 import { WorkflowEventBus } from './events';
+import { resolveWorkflowOutputPath } from './output-path';
 import { executeWorkflowStep } from './step-executors';
 import { cleanupWorkflowRunDirectory, ensureWorkflowRunDirectory, resolveWorkflowRunDirectory } from './temp-files';
 import type { ActiveWorkflowRun, WorkflowForwardSender, WorkflowRunnerOptions, WorkflowTranscoderFactory } from './types';
@@ -106,6 +109,13 @@ export class WorkflowRunner {
     const plan = compileWorkflow(parsed, { ...runtime, tempRoot: runDirectory });
     if (!plan.valid) {
       throw formatPlanError(plan);
+    }
+
+    const resolvedOutput = resolveWorkflowOutputPath(plan.outputPath, parsed.settings.conflictPolicy);
+    if (resolvedOutput && resolvedOutput !== plan.outputPath) {
+      plan.outputPath = resolvedOutput;
+      const finalStep = plan.steps[plan.steps.length - 1];
+      if (finalStep) finalStep.outputPath = resolvedOutput;
     }
 
     const bmfStatus = this.checkBmfAvailability();
@@ -253,6 +263,7 @@ export class WorkflowRunner {
         }
 
         this.emitNode(active, step, 'running', { progress: aggregateProgress(index, plan.steps.length, 0) });
+        if (step.outputPath && isAbsolute(step.outputPath)) ensureOutputDirectory(step.outputPath);
         const execution = executeWorkflowStep(
           step,
           currentInput,

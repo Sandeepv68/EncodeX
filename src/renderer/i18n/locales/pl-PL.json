@@ -1456,7 +1456,11 @@
       "startTime": "Czas początku",
       "endTime": "Czas końca",
       "copy": "Kopiuj strumienie",
-      "mediaKind": "Rodzaj mediów"
+      "mediaKind": "Rodzaj mediów",
+      "defaultBackend": "Domyślny backend",
+      "tempDirectoryMode": "Pliki tymczasowe",
+      "keepIntermediateFiles": "Zachowaj pliki pośrednie",
+      "conflictPolicy": "Gdy dane wyjściowe już istnieją"
     },
     "node": {
       "input": "Wejście",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Naciśnij Enter lub spację, aby zaznaczyć węzeł. Następnie możesz użyć klawiszy strzałek, aby go przesunąć. Naciśnij Delete, aby go usunąć, lub Escape, aby anulować.",
     "canvasNodeMove": "Przesunięto zaznaczony węzeł {{direction}}. Nowa pozycja, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Naciśnij Enter lub spację, aby zaznaczyć połączenie. Następnie możesz nacisnąć Delete, aby je usunąć, lub Escape, aby anulować.",
-    "canvasHandleLabel": "Uchwyt"
+    "canvasHandleLabel": "Uchwyt",
+    "deleteNode": "Usuń węzeł",
+    "settings": "Ustawienia",
+    "settingsTitle": "Ustawienia automatyzacji",
+    "tempDirectoryOption": {
+      "appData": "Folder danych aplikacji",
+      "systemTemp": "Tymczasowy folder systemowy"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Nadpisuj istniejące pliki",
+      "uniqueSuffix": "Dodaj unikalny przyrostek",
+      "prompt": "Pytaj przed zastąpieniem"
+    }
   },
   "quickLinks": {
     "title": "Szybkie linki",

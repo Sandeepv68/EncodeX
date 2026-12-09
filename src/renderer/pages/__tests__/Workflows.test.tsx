@@ -168,6 +168,18 @@ describe('Workflows page', () => {
     expect(hasToast('workflows.saveSuccess')).toBe(true);
   });
 
+  it('updates workflow settings from the settings dialog', async () => {
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    fireEvent.click(screen.getByTestId('workflow-settings'));
+    const dialog = await screen.findByTestId('workflow-settings-dialog');
+    fireEvent.click(within(dialog).getByTestId('workflow-settings-keep-intermediate'));
+
+    expect(useWorkflowStore.getState().activeDefinition?.settings.keepIntermediateFiles).toBe(true);
+    expect(useWorkflowStore.getState().isDirty).toBe(true);
+  });
+
   it('saves a copy from the Save As dialog', async () => {
     const persist = vi.fn().mockImplementation((candidate: WorkflowDefinition) => Promise.resolve(candidate));
     bridge().workflowSave = persist;

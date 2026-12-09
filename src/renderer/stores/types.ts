@@ -59,6 +59,7 @@ import type {
   WorkflowPosition,
   WorkflowProgressEvent,
   WorkflowRunState,
+  WorkflowSettings,
   WorkflowStartRequest,
 } from '../../shared/workflows/types';
 import type { HistoryEntry, HistoryFamily, HistorySource, HistoryStatus } from '../../shared/history/types';
@@ -346,6 +347,7 @@ export interface WorkflowState {
   importWorkflow: () => Promise<WorkflowDefinition | null>;
   exportWorkflow: (id: string) => Promise<string | null>;
   renameWorkflow: (name: string) => void;
+  updateSettings: (patch: Partial<WorkflowSettings>) => void;
   selectNode: (id: string | null) => void;
   addNode: (kind: WorkflowNodeKind, position: WorkflowPosition, stageId?: string) => string;
   removeNode: (id: string) => void;

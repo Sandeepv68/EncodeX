@@ -1456,7 +1456,11 @@
       "startTime": "Час початку",
       "endTime": "Час закінчення",
       "copy": "Копіювати потоки",
-      "mediaKind": "Тип медіа"
+      "mediaKind": "Тип медіа",
+      "defaultBackend": "Бекенд за замовчуванням",
+      "tempDirectoryMode": "Тимчасові файли",
+      "keepIntermediateFiles": "Зберігати проміжні файли",
+      "conflictPolicy": "Коли вихідний файл уже існує"
     },
     "node": {
       "input": "Вхід",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Натисніть Enter або пробіл, щоб вибрати вузол. Потім можна використовувати клавіші зі стрілками для переміщення вузла. Натисніть Delete, щоб видалити його, або Escape, щоб скасувати.",
     "canvasNodeMove": "Вибраний вузол переміщено {{direction}}. Нова позиція: x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Натисніть Enter або пробіл, щоб вибрати з'єднання. Потім можна натиснути Delete, щоб видалити його, або Escape, щоб скасувати.",
-    "canvasHandleLabel": "Маркер"
+    "canvasHandleLabel": "Маркер",
+    "deleteNode": "Видалити вузол",
+    "settings": "Налаштування",
+    "settingsTitle": "Налаштування автоматизацій",
+    "tempDirectoryOption": {
+      "appData": "Тека даних програми",
+      "systemTemp": "Системна тимчасова тека"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Перезаписувати наявні файли",
+      "uniqueSuffix": "Додати унікальний суфікс",
+      "prompt": "Запитувати перед заміною"
+    }
   },
   "quickLinks": {
     "title": "Швидкі посилання",

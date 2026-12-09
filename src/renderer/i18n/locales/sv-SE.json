@@ -1456,7 +1456,11 @@
       "startTime": "Starttid",
       "endTime": "Sluttid",
       "copy": "Kopiera strömmar",
-      "mediaKind": "Medietyp"
+      "mediaKind": "Medietyp",
+      "defaultBackend": "Standardbackend",
+      "tempDirectoryMode": "Tillfälliga filer",
+      "keepIntermediateFiles": "Behåll mellanliggande filer",
+      "conflictPolicy": "När utdata redan finns"
     },
     "node": {
       "input": "Indata",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Tryck på Enter eller blanksteg för att välja en nod. Du kan sedan använda piltangenterna för att flytta noden. Tryck på Delete för att ta bort den och Escape för att avbryta.",
     "canvasNodeMove": "Flyttade vald nod {{direction}}. Ny position, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Tryck på Enter eller blanksteg för att välja en koppling. Du kan sedan trycka på Delete för att ta bort den eller Escape för att avbryta.",
-    "canvasHandleLabel": "Handtag"
+    "canvasHandleLabel": "Handtag",
+    "deleteNode": "Ta bort nod",
+    "settings": "Inställningar",
+    "settingsTitle": "Inställningar för automatiseringar",
+    "tempDirectoryOption": {
+      "appData": "Programmets datamapp",
+      "systemTemp": "Systemets tillfälliga mapp"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Skriv över befintliga filer",
+      "uniqueSuffix": "Lägg till en unik ändelse",
+      "prompt": "Fråga innan ersättning"
+    }
   },
   "quickLinks": {
     "title": "Snabblänkar",

@@ -1564,6 +1564,7 @@
     "cancel": "Cancel",
     "duplicate": "Duplicate",
     "delete": "Delete",
+    "deleteNode": "Delete node",
     "import": "Import",
     "export": "Export",
     "saveSuccess": "Workflow saved",
@@ -1582,6 +1583,8 @@
     "exportFailed": "Could not export the workflow",
     "exportDefinition": "Export {{name}}",
     "close": "Close",
+    "settings": "Settings",
+    "settingsTitle": "Workflow settings",
     "openLibrary": "Open library",
     "selectInput": "Select input",
     "run": "Run",
@@ -1660,7 +1663,20 @@
       "startTime": "Start time",
       "endTime": "End time",
       "copy": "Copy streams",
-      "mediaKind": "Media kind"
+      "mediaKind": "Media kind",
+      "defaultBackend": "Default backend",
+      "tempDirectoryMode": "Temporary files",
+      "keepIntermediateFiles": "Keep intermediate files",
+      "conflictPolicy": "When the output exists"
+    },
+    "tempDirectoryOption": {
+      "appData": "Application data folder",
+      "systemTemp": "System temp folder"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Overwrite the existing file",
+      "uniqueSuffix": "Append a unique suffix",
+      "prompt": "Prompt before replacing"
     },
     "node": {
       "input": "Input",

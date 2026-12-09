@@ -1456,7 +1456,11 @@
       "startTime": "Aallartiffik piffissaq",
       "endTime": "Naaffiffik piffissaq",
       "copy": "Koorit assiliorlugit",
-      "mediaKind": "Media-it suussusaa"
+      "mediaKind": "Media-it suussusaa",
+      "defaultBackend": "Nammineq tunuliaqut",
+      "tempDirectoryMode": "Nalunngiorissat fiilit",
+      "keepIntermediateFiles": "Akornat fiilit pigit",
+      "conflictPolicy": "Anisussaq najugaqartillugu"
     },
     "node": {
       "input": "Isissutissaq",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Enter imaluunniit Space tooruk node toqqarniarlugu. Kingorna qarsoqut nuussut atorsinnaavat node nuussinniarlugu. Delete tooruk peersinniarlugu Escape-luuni atorunnaarsinniarlugu.",
     "canvasNodeMove": "Node toqqakkat {{direction}}-mut nuunneqarpoq. Sumiiffik nutaaq, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Enter imaluunniit Space tooruk sinaaq toqqarniarlugu. Kingorna Delete tooruk peersinniarlugu Escape-luuni atorunnaarsinniarlugu.",
-    "canvasHandleLabel": "Tigusiffik"
+    "canvasHandleLabel": "Tigusiffik",
+    "deleteNode": "Nodip peeruk",
+    "settings": "Inissiissutit",
+    "settingsTitle": "Nammineersinnaasut inissiissutai",
+    "tempDirectoryOption": {
+      "appData": "Applikationip data-mappi",
+      "systemTemp": "Systemip nalunngiorissami mappi"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Filiussat pioreersut allaguk",
+      "uniqueSuffix": "Suffiksi nammineq ilannguk",
+      "prompt": "Allaanginnermi aperuk"
+    }
   },
   "quickLinks": {
     "title": "Attaveqaat akikkaartut",

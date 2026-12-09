@@ -1456,7 +1456,11 @@
       "startTime": "सुरु समय",
       "endTime": "अन्त्य समय",
       "copy": "स्ट्रिमहरू प्रतिलिपि गर्नुहोस्",
-      "mediaKind": "मिडिया प्रकार"
+      "mediaKind": "मिडिया प्रकार",
+      "defaultBackend": "डिफल्ट ब्याकइन्ड",
+      "tempDirectoryMode": "अस्थायी फाइलहरू",
+      "keepIntermediateFiles": "मध्यवर्ती फाइलहरू राख्नुहोस्",
+      "conflictPolicy": "जब आउटपुट पहिले नै अवस्थित छ"
     },
     "node": {
       "input": "इनपुट",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "नोड छान्न Enter वा Space थिच्नुहोस्। त्यसपछि तीर कुञ्जीहरूले नोडलाई यताउता सार्न सक्नुहुन्छ। हटाउन Delete र रद्द गर्न Escape थिच्नुहोस्।",
     "canvasNodeMove": "छानिएको नोड {{direction}} सारियो। नयाँ स्थिति, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "एज छान्न Enter वा Space थिच्नुहोस्। त्यसपछि हटाउन Delete वा रद्द गर्न Escape थिच्नुहोस्।",
-    "canvasHandleLabel": "ह्यान्डल"
+    "canvasHandleLabel": "ह्यान्डल",
+    "deleteNode": "नोड मेटाउनुहोस्",
+    "settings": "सेटिङहरू",
+    "settingsTitle": "अटोमेशन सेटिङहरू",
+    "tempDirectoryOption": {
+      "appData": "एप्लिकेसन डेटा फोल्डर",
+      "systemTemp": "प्रणालीको अस्थायी फोल्डर"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "अवस्थित फाइलहरू ओभरराइट गर्नुहोस्",
+      "uniqueSuffix": "अद्वितीय प्रत्यय थप्नुहोस्",
+      "prompt": "प्रतिस्थापन गर्नु अघि सोध्नुहोस्"
+    }
   },
   "quickLinks": {
     "title": "द्रुत लिङ्कहरू",

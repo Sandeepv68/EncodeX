@@ -1,8 +1,10 @@
 /** Inspector for the selected node on the Workflows canvas. */
 
 import { useTranslation } from 'react-i18next';
-import { FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
+import { Button, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import type { WorkflowMediaKind } from '../../../shared/workflows/types';
 import { WORKFLOW_BACKENDS } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
@@ -16,6 +18,7 @@ export default function WorkflowInspector() {
   const activeDefinition = useWorkflowStore((state) => state.activeDefinition);
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
   const updateNode = useWorkflowStore((state) => state.updateNode);
+  const removeNode = useWorkflowStore((state) => state.removeNode);
   const detectedMediaKind = useWorkflowStore((state) => state.detectedMediaKind);
   const node = activeDefinition?.graph.nodes.find((item) => item.id === selectedNodeId);
 
@@ -114,6 +117,17 @@ export default function WorkflowInspector() {
           </Select>
         </FormControl>
       )}
+
+      <Button
+        data-testid="workflow-delete-node"
+        size="small"
+        variant="outlined"
+        color="error"
+        startIcon={<FontAwesomeIcon icon={faTrash} />}
+        onClick={() => removeNode(node.id)}
+      >
+        {t('workflows.deleteNode')}
+      </Button>
     </EditorPanel>
   );
 }

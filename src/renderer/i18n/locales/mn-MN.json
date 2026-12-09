@@ -1456,7 +1456,11 @@
       "startTime": "Эхлэх цаг",
       "endTime": "Дуусах цаг",
       "copy": "Урсгалуудыг хуулах",
-      "mediaKind": "Медиа төрөл"
+      "mediaKind": "Медиа төрөл",
+      "defaultBackend": "Өгөгдмөл бэкэнд",
+      "tempDirectoryMode": "Түр файлууд",
+      "keepIntermediateFiles": "Завсрын файлуудыг хадгалах",
+      "conflictPolicy": "Гаралт аль хэдийн байгаа үед"
     },
     "node": {
       "input": "Оролт",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Зангилаа сонгохын тулд Enter эсвэл Space дарна уу. Дараа нь суман товчнуудаар зангилааг зөөж болно. Устгахын тулд Delete, цуцлахын тулд Escape дарна уу.",
     "canvasNodeMove": "Сонгосон зангилааг {{direction}} зөөлөө. Шинэ байрлал, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Холбоос сонгохын тулд Enter эсвэл Space дарна уу. Дараа нь устгахын тулд Delete, цуцлахын тулд Escape дарна уу.",
-    "canvasHandleLabel": "Бариул"
+    "canvasHandleLabel": "Бариул",
+    "deleteNode": "Зангилаа устгах",
+    "settings": "Тохиргоо",
+    "settingsTitle": "Автоматжуулалтын тохиргоо",
+    "tempDirectoryOption": {
+      "appData": "Аппликейшны өгөгдлийн хавтас",
+      "systemTemp": "Системийн түр хавтас"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Одоо байгаа файлуудыг дарж бичих",
+      "uniqueSuffix": "Өвөрмөц дагавар нэмэх",
+      "prompt": "Солихоос өмнө асуух"
+    }
   },
   "quickLinks": {
     "title": "Түргэн холбоос",

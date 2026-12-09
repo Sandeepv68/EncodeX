@@ -1456,7 +1456,11 @@
       "startTime": "Am tosaithe",
       "endTime": "Am críochnaithe",
       "copy": "Cóipeáil sruthanna",
-      "mediaKind": "Cineál meáin"
+      "mediaKind": "Cineál meáin",
+      "defaultBackend": "Backend réamhshocraithe",
+      "tempDirectoryMode": "Comhaid shealadacha",
+      "keepIntermediateFiles": "Coinnigh comhaid idirmheánacha",
+      "conflictPolicy": "Nuair a bhíonn an t-aschur ann cheana"
     },
     "node": {
       "input": "Ionchur",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Brúigh Enter nó spás chun nód a roghnú. Is féidir leat na saigheada a úsáid ansin chun an nód a bhogadh. Brúigh Delete chun é a bhaint nó Escape chun cealú.",
     "canvasNodeMove": "Bogadh an nód roghnaithe {{direction}}. Suíomh nua, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Brúigh Enter nó spás chun nasc a roghnú. Is féidir leat Delete a bhrú chun é a bhaint nó Escape chun cealú.",
-    "canvasHandleLabel": "Láimhseáil"
+    "canvasHandleLabel": "Láimhseáil",
+    "deleteNode": "Scrios an nód",
+    "settings": "Socruithe",
+    "settingsTitle": "Socruithe uathoibríochta",
+    "tempDirectoryOption": {
+      "appData": "Fillteán sonraí an fheidhmchláir",
+      "systemTemp": "Fillteán sealadach an chórais"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Scríobh thar comhaid reatha",
+      "uniqueSuffix": "Cuir iarmhír uathúil leis",
+      "prompt": "Fiafraigh roimh athsholáthar"
+    }
   },
   "quickLinks": {
     "title": "Naisc thapa",

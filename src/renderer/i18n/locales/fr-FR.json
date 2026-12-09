@@ -1456,7 +1456,11 @@
       "startTime": "Temps de début",
       "endTime": "Temps de fin",
       "copy": "Copier les flux",
-      "mediaKind": "Type de média"
+      "mediaKind": "Type de média",
+      "defaultBackend": "Backend par défaut",
+      "tempDirectoryMode": "Fichiers temporaires",
+      "keepIntermediateFiles": "Conserver les fichiers intermédiaires",
+      "conflictPolicy": "Lorsque la sortie existe déjà"
     },
     "node": {
       "input": "Entrée",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Appuyez sur Entrée ou Espace pour sélectionner un nœud. Vous pouvez ensuite utiliser les touches fléchées pour déplacer le nœud. Appuyez sur Suppr pour le supprimer et Échap pour annuler.",
     "canvasNodeMove": "Nœud sélectionné déplacé {{direction}}. Nouvelle position, x : {{x}}, y : {{y}}",
     "canvasEdgeDescription": "Appuyez sur Entrée ou Espace pour sélectionner une arête. Vous pouvez ensuite appuyer sur Suppr pour la supprimer ou Échap pour annuler.",
-    "canvasHandleLabel": "Connecteur"
+    "canvasHandleLabel": "Connecteur",
+    "deleteNode": "Supprimer le nœud",
+    "settings": "Paramètres",
+    "settingsTitle": "Paramètres des automatisations",
+    "tempDirectoryOption": {
+      "appData": "Dossier de données de l'application",
+      "systemTemp": "Dossier temporaire du système"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Écraser les fichiers existants",
+      "uniqueSuffix": "Ajouter un suffixe unique",
+      "prompt": "Demander avant de remplacer"
+    }
   },
   "quickLinks": {
     "title": "Liens rapides",

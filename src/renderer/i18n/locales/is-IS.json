@@ -1456,7 +1456,11 @@
       "startTime": "Upphafstími",
       "endTime": "Loktími",
       "copy": "Afrita strauma",
-      "mediaKind": "Miðiltegund"
+      "mediaKind": "Miðiltegund",
+      "defaultBackend": "Sjálfgefið bakendi",
+      "tempDirectoryMode": "Tímabundnar skrár",
+      "keepIntermediateFiles": "Halda milliskrám",
+      "conflictPolicy": "Þegar úttakið er þegar til"
     },
     "node": {
       "input": "Inntak",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Ýttu á Enter eða bil til að velja hnút. Þú getur síðan notað örvatakkana til að færa hnútinn. Ýttu á Delete til að fjarlægja hann og Escape til að hætta.",
     "canvasNodeMove": "Færði valinn hnút {{direction}}. Ný staða, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Ýttu á Enter eða bil til að velja tengingu. Þú getur síðan ýtt á Delete til að fjarlægja hana eða Escape til að hætta.",
-    "canvasHandleLabel": "Handfang"
+    "canvasHandleLabel": "Handfang",
+    "deleteNode": "Eyða hnút",
+    "settings": "Stillingar",
+    "settingsTitle": "Stillingar sjálfvirkni",
+    "tempDirectoryOption": {
+      "appData": "Gagnamappa forritsins",
+      "systemTemp": "Tímabundin kerfismappa"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Skrifa yfir núverandi skrár",
+      "uniqueSuffix": "Bæta við einstöku viðskeyti",
+      "prompt": "Spyrja fyrir yfirskrift"
+    }
   },
   "quickLinks": {
     "title": "Flýtileiðir",

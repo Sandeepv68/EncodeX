@@ -1456,7 +1456,11 @@
       "startTime": "เวลาเริ่มต้น",
       "endTime": "เวลาสิ้นสุด",
       "copy": "คัดลอกสตรีม",
-      "mediaKind": "ชนิดสื่อ"
+      "mediaKind": "ชนิดสื่อ",
+      "defaultBackend": "แบ็กเอนด์เริ่มต้น",
+      "tempDirectoryMode": "ไฟล์ชั่วคราว",
+      "keepIntermediateFiles": "เก็บไฟล์กลางไว้",
+      "conflictPolicy": "เมื่อมีเอาต์พุตอยู่แล้ว"
     },
     "node": {
       "input": "อินพุต",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "กด enter หรือ space เพื่อเลือกโหนด จากนั้นใช้ปุ่มลูกศรเพื่อเลื่อนโหนด กด delete เพื่อลบ และ escape เพื่อยกเลิก",
     "canvasNodeMove": "ย้ายโหนดที่เลือก {{direction}} แล้ว ตำแหน่งใหม่ x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "กด enter หรือ space เพื่อเลือกเส้นเชื่อม จากนั้นกด delete เพื่อลบ หรือ escape เพื่อยกเลิก",
-    "canvasHandleLabel": "จุดเชื่อมต่อ"
+    "canvasHandleLabel": "จุดเชื่อมต่อ",
+    "deleteNode": "ลบโหนด",
+    "settings": "การตั้งค่า",
+    "settingsTitle": "การตั้งค่าระบบอัตโนมัติ",
+    "tempDirectoryOption": {
+      "appData": "โฟลเดอร์ข้อมูลแอปพลิเคชัน",
+      "systemTemp": "โฟลเดอร์ชั่วคราวของระบบ"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "เขียนทับไฟล์ที่มีอยู่",
+      "uniqueSuffix": "เพิ่มคำต่อท้ายที่ไม่ซ้ำ",
+      "prompt": "ถามก่อนแทนที่"
+    }
   },
   "quickLinks": {
     "title": "ลิงก์ด่วน",

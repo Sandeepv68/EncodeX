@@ -1456,7 +1456,11 @@
       "startTime": "Starttijd",
       "endTime": "Eindtijd",
       "copy": "Streams kopiëren",
-      "mediaKind": "Mediatype"
+      "mediaKind": "Mediatype",
+      "defaultBackend": "Standaardbackend",
+      "tempDirectoryMode": "Tijdelijke bestanden",
+      "keepIntermediateFiles": "Tussenbestanden bewaren",
+      "conflictPolicy": "Wanneer de uitvoer al bestaat"
     },
     "node": {
       "input": "Invoer",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Druk op Enter of spatie om een knoop te selecteren. Daarna kun je de pijltjestoetsen gebruiken om de knoop te verplaatsen. Druk op Delete om hem te verwijderen en op Escape om te annuleren.",
     "canvasNodeMove": "Geselecteerde knoop {{direction}} verplaatst. Nieuwe positie, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Druk op Enter of spatie om een verbinding te selecteren. Daarna kun je op Delete drukken om hem te verwijderen of op Escape om te annuleren.",
-    "canvasHandleLabel": "Handgreep"
+    "canvasHandleLabel": "Handgreep",
+    "deleteNode": "Knooppunt verwijderen",
+    "settings": "Instellingen",
+    "settingsTitle": "Instellingen voor automatiseringen",
+    "tempDirectoryOption": {
+      "appData": "Map met toepassingsgegevens",
+      "systemTemp": "Tijdelijke systeemmap"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Bestaande bestanden overschrijven",
+      "uniqueSuffix": "Een uniek achtervoegsel toevoegen",
+      "prompt": "Vragen voordat wordt vervangen"
+    }
   },
   "quickLinks": {
     "title": "Snelkoppelingen",

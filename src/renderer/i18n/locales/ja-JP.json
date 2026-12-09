@@ -1456,7 +1456,11 @@
       "startTime": "開始時間",
       "endTime": "終了時間",
       "copy": "ストリームをコピー",
-      "mediaKind": "メディアの種類"
+      "mediaKind": "メディアの種類",
+      "defaultBackend": "デフォルトのバックエンド",
+      "tempDirectoryMode": "一時ファイル",
+      "keepIntermediateFiles": "中間ファイルを保持",
+      "conflictPolicy": "出力が既に存在する場合"
     },
     "node": {
       "input": "入力",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Enter または Space でノードを選択します。矢印キーでノードを移動できます。Delete で削除し、Escape でキャンセルします。",
     "canvasNodeMove": "選択したノードを {{direction}} に移動しました。新しい位置: x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Enter または Space で接続線を選択します。Delete で削除するか、Escape でキャンセルできます。",
-    "canvasHandleLabel": "ハンドル"
+    "canvasHandleLabel": "ハンドル",
+    "deleteNode": "ノードを削除",
+    "settings": "設定",
+    "settingsTitle": "オートメーション設定",
+    "tempDirectoryOption": {
+      "appData": "アプリケーションデータフォルダー",
+      "systemTemp": "システム一時フォルダー"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "既存ファイルを上書き",
+      "uniqueSuffix": "一意のサフィックスを追加",
+      "prompt": "置き換える前に確認"
+    }
   },
   "quickLinks": {
     "title": "クイックリンク",

@@ -1456,7 +1456,11 @@
       "startTime": "प्रारंभ समय",
       "endTime": "समाप्ति समय",
       "copy": "स्ट्रीम कॉपी करें",
-      "mediaKind": "मीडिया प्रकार"
+      "mediaKind": "मीडिया प्रकार",
+      "defaultBackend": "डिफ़ॉल्ट बैकएंड",
+      "tempDirectoryMode": "अस्थायी फ़ाइलें",
+      "keepIntermediateFiles": "मध्यवर्ती फ़ाइलें रखें",
+      "conflictPolicy": "जब आउटपुट पहले से मौजूद हो"
     },
     "node": {
       "input": "इनपुट",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "नोड चुनने के लिए Enter या Space दबाएँ। फिर तीर कुंजियों से नोड को इधर-उधर ले जा सकते हैं। हटाने के लिए Delete और रद्द करने के लिए Escape दबाएँ।",
     "canvasNodeMove": "चयनित नोड {{direction}} ले जाया गया। नई स्थिति, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "एज चुनने के लिए Enter या Space दबाएँ। फिर हटाने के लिए Delete या रद्द करने के लिए Escape दबाएँ।",
-    "canvasHandleLabel": "हैंडल"
+    "canvasHandleLabel": "हैंडल",
+    "deleteNode": "नोड हटाएँ",
+    "settings": "सेटिंग्स",
+    "settingsTitle": "ऑटोमेशन सेटिंग्स",
+    "tempDirectoryOption": {
+      "appData": "एप्लिकेशन डेटा फ़ोल्डर",
+      "systemTemp": "सिस्टम अस्थायी फ़ोल्डर"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "मौजूदा फ़ाइलें अधिलेखित करें",
+      "uniqueSuffix": "एक अद्वितीय सफ़िक्स जोड़ें",
+      "prompt": "बदलने से पहले पूछें"
+    }
   },
   "quickLinks": {
     "title": "त्वरित लिंक",

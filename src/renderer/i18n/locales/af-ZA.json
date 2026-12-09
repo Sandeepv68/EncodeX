@@ -1456,7 +1456,11 @@
       "startTime": "Begyntyd",
       "endTime": "Eindtyd",
       "copy": "Kopieer strome",
-      "mediaKind": "Mediatipe"
+      "mediaKind": "Mediatipe",
+      "defaultBackend": "Standaard-backend",
+      "tempDirectoryMode": "Tydelike lêers",
+      "keepIntermediateFiles": "Behou tussentydse lêers",
+      "conflictPolicy": "Wanneer die uitset reeds bestaan"
     },
     "node": {
       "input": "Invoer",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Druk Enter of spasie om 'n knooppunt te kies. U kan dan die pyltjiesleutels gebruik om die knooppunt te skuif. Druk Delete om dit te verwyder en Escape om te kanselleer.",
     "canvasNodeMove": "Gekose knooppunt geskuif {{direction}}. Nuwe posisie, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Druk Enter of spasie om 'n rand te kies. U kan dan Delete druk om dit te verwyder of Escape om te kanselleer.",
-    "canvasHandleLabel": "Handvatsel"
+    "canvasHandleLabel": "Handvatsel",
+    "deleteNode": "Vee node uit",
+    "settings": "Instellings",
+    "settingsTitle": "Instellings vir outomatiseringe",
+    "tempDirectoryOption": {
+      "appData": "Toepassingsdata-lêergids",
+      "systemTemp": "Stelsel se tydelike lêergids"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Oorskryf bestaande lêers",
+      "uniqueSuffix": "Voeg 'n unieke agtervoegsel by",
+      "prompt": "Vra voordat daar vervang word"
+    }
   },
   "quickLinks": {
     "title": "Vinnige skakels",

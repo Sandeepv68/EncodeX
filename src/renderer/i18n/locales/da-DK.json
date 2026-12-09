@@ -1456,7 +1456,11 @@
       "startTime": "Starttidspunkt",
       "endTime": "Sluttidspunkt",
       "copy": "Kopiér streams",
-      "mediaKind": "Medietype"
+      "mediaKind": "Medietype",
+      "defaultBackend": "Standard-backend",
+      "tempDirectoryMode": "Midlertidige filer",
+      "keepIntermediateFiles": "Behold mellemliggende filer",
+      "conflictPolicy": "Når outputtet allerede findes"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Tryk på Enter eller mellemrum for at vælge en node. Du kan derefter bruge piltasterne til at flytte noden. Tryk på Delete for at fjerne den, og Escape for at annullere.",
     "canvasNodeMove": "Flyttet valgt node {{direction}}. Ny position, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Tryk på Enter eller mellemrum for at vælge en kant. Du kan derefter trykke på Delete for at fjerne den eller Escape for at annullere.",
-    "canvasHandleLabel": "Håndtag"
+    "canvasHandleLabel": "Håndtag",
+    "deleteNode": "Slet node",
+    "settings": "Indstillinger",
+    "settingsTitle": "Indstillinger for automatiseringer",
+    "tempDirectoryOption": {
+      "appData": "Programmets datamappe",
+      "systemTemp": "Systemets midlertidige mappe"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Overskriv eksisterende filer",
+      "uniqueSuffix": "Tilføj et unikt suffiks",
+      "prompt": "Spørg før erstatning"
+    }
   },
   "quickLinks": {
     "title": "Hurtige links",

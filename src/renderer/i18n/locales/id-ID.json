@@ -1456,7 +1456,11 @@
       "startTime": "Waktu mulai",
       "endTime": "Waktu selesai",
       "copy": "Salin stream",
-      "mediaKind": "Jenis media"
+      "mediaKind": "Jenis media",
+      "defaultBackend": "Backend bawaan",
+      "tempDirectoryMode": "File sementara",
+      "keepIntermediateFiles": "Simpan file perantara",
+      "conflictPolicy": "Saat output sudah ada"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Tekan enter atau spasi untuk memilih node. Anda kemudian dapat menggunakan tombol panah untuk memindahkan node. Tekan delete untuk menghapusnya dan escape untuk membatalkan.",
     "canvasNodeMove": "Node yang dipilih dipindahkan {{direction}}. Posisi baru, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Tekan enter atau spasi untuk memilih garis penghubung. Anda kemudian dapat menekan delete untuk menghapusnya atau escape untuk membatalkan.",
-    "canvasHandleLabel": "Titik sambung"
+    "canvasHandleLabel": "Titik sambung",
+    "deleteNode": "Hapus node",
+    "settings": "Pengaturan",
+    "settingsTitle": "Pengaturan otomatisasi",
+    "tempDirectoryOption": {
+      "appData": "Folder data aplikasi",
+      "systemTemp": "Folder sementara sistem"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Timpa file yang ada",
+      "uniqueSuffix": "Tambahkan akhiran unik",
+      "prompt": "Tanyakan sebelum mengganti"
+    }
   },
   "quickLinks": {
     "title": "Tautan cepat",

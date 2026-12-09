@@ -1,9 +1,9 @@
 /** React Flow canvas for the Workflows graph editor. */
 
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
 import { Background, Controls, MiniMap, ReactFlow, useReactFlow } from '@xyflow/react';
-import type { Edge, NodeTypes, OnConnect, OnEdgesChange, OnNodesChange } from '@xyflow/react';
+import type { Edge, NodeChange, NodeTypes, OnConnect, OnEdgesChange, OnNodesChange } from '@xyflow/react';
 import { useTranslation } from 'react-i18next';
 import { CanvasSurface } from '../../styles/Workflows.styles';
 import { currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
@@ -29,6 +29,25 @@ const nodeTypes: NodeTypes = {
   output: OutputNode,
 };
 
+/**
+ * Applies React Flow node changes to a local copy so the canvas reflects drag
+ * movement immediately while the store commit happens alongside it.
+ */
+function applyLocalNodeChanges(nodes: WorkflowFlowNode[], changes: Iterable<NodeChange<WorkflowFlowNode>>): WorkflowFlowNode[] {
+  let next = nodes;
+  for (const change of changes) {
+    if (change.type === 'position' && change.position) {
+      const position = change.position;
+      next = next.map((node) => (node.id === change.id ? { ...node, position } : node));
+    } else if (change.type === 'select') {
+      next = next.map((node) => (node.id === change.id ? { ...node, selected: change.selected } : node));
+    } else if (change.type === 'remove') {
+      next = next.filter((node) => node.id !== change.id);
+    }
+  }
+  return next;
+}
+
 /** Renders the visual graph and commits user edits to the workflow store. */
 export default function WorkflowCanvas() {
   const { t } = useTranslation();
@@ -44,7 +63,7 @@ export default function WorkflowCanvas() {
   const removeEdge = useWorkflowStore((state) => state.removeEdge);
   const addNode = useWorkflowStore((state) => state.addNode);
 
-  const nodes = useMemo<WorkflowFlowNode[]>(() => {
+  const storeNodes = useMemo<WorkflowFlowNode[]>(() => {
     if (!activeDefinition) return [];
     return activeDefinition.graph.nodes.map((workflowNode) => ({
       id: workflowNode.id,
@@ -63,10 +82,19 @@ export default function WorkflowCanvas() {
     }));
   }, [activeDefinition, currentRun, selectedNodeId, validationIssues]);
 
+  const [flowNodes, setFlowNodes] = useState<WorkflowFlowNode[]>(storeNodes);
+  const draggingRef = useRef(false);
+  const [dragVersion, setDragVersion] = useState(0);
+
+  useEffect(() => {
+    if (!draggingRef.current) setFlowNodes(storeNodes);
+  }, [storeNodes, dragVersion]);
+
   const edges = useMemo<Edge[]>(() => activeDefinition?.graph.edges ?? [], [activeDefinition]);
 
   const onNodesChange = useCallback<OnNodesChange<WorkflowFlowNode>>(
     (changes) => {
+      setFlowNodes((previous) => applyLocalNodeChanges(previous, changes));
       for (const change of changes) {
         if (change.type === 'position' && change.position) {
           updateNode(change.id, { position: change.position });
@@ -122,7 +150,7 @@ export default function WorkflowCanvas() {
   return (
     <CanvasSurface data-testid="workflow-canvas">
       <ReactFlow<WorkflowFlowNode>
-        nodes={nodes}
+        nodes={flowNodes}
         edges={edges}
         nodeTypes={nodeTypes}
         onNodesChange={onNodesChange}
@@ -130,10 +158,17 @@ export default function WorkflowCanvas() {
         onConnect={onConnect}
         onNodeClick={(_, node) => selectNode(node.id)}
         onPaneClick={() => selectNode(null)}
+        onNodeDragStart={() => {
+          draggingRef.current = true;
+        }}
+        onNodeDragStop={() => {
+          draggingRef.current = false;
+          setDragVersion((version) => version + 1);
+        }}
         onDragOver={onDragOver}
         onDrop={onDrop}
         fitView
-        deleteKeyCode={null}
+        deleteKeyCode="Delete"
         proOptions={{ hideAttribution: true }}
         aria-label={t('workflows.canvasLabel')}
         ariaLabelConfig={{

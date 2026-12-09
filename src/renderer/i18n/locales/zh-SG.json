@@ -1456,7 +1456,11 @@
       "startTime": "开始时间",
       "endTime": "结束时间",
       "copy": "复制流",
-      "mediaKind": "媒体类型"
+      "mediaKind": "媒体类型",
+      "defaultBackend": "默认后端",
+      "tempDirectoryMode": "临时文件",
+      "keepIntermediateFiles": "保留中间文件",
+      "conflictPolicy": "当输出已存在时"
     },
     "node": {
       "input": "输入",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "按回车键或空格键选择节点，然后可用方向键移动节点。按 Delete 键删除，按 Esc 键取消。",
     "canvasNodeMove": "已将所选节点向{{direction}}移动。新位置：x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "按回车键或空格键选择连线。按 Delete 键删除，或按 Esc 键取消。",
-    "canvasHandleLabel": "连接点"
+    "canvasHandleLabel": "连接点",
+    "deleteNode": "删除节点",
+    "settings": "设置",
+    "settingsTitle": "自动化设置",
+    "tempDirectoryOption": {
+      "appData": "应用数据文件夹",
+      "systemTemp": "系统临时文件夹"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "覆盖现有文件",
+      "uniqueSuffix": "追加唯一后缀",
+      "prompt": "替换前询问"
+    }
   },
   "quickLinks": {
     "title": "快捷链接",

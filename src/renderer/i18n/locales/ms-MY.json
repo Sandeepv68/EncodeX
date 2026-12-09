@@ -1456,7 +1456,11 @@
       "startTime": "Masa mula",
       "endTime": "Masa tamat",
       "copy": "Salin strim",
-      "mediaKind": "Jenis media"
+      "mediaKind": "Jenis media",
+      "defaultBackend": "Backend lalai",
+      "tempDirectoryMode": "Fail sementara",
+      "keepIntermediateFiles": "Kekalkan fail perantaraan",
+      "conflictPolicy": "Apabila output sudah wujud"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Tekan enter atau ruang untuk memilih nod. Anda kemudian boleh menggunakan kekunci anak panah untuk menggerakkan nod. Tekan delete untuk memadamnya dan escape untuk membatalkan.",
     "canvasNodeMove": "Nod terpilih digerakkan {{direction}}. Kedudukan baharu, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Tekan enter atau ruang untuk memilih garis sambungan. Anda kemudian boleh menekan delete untuk memadamnya atau escape untuk membatalkan.",
-    "canvasHandleLabel": "Titik sambungan"
+    "canvasHandleLabel": "Titik sambungan",
+    "deleteNode": "Padam nod",
+    "settings": "Tetapan",
+    "settingsTitle": "Tetapan automasi",
+    "tempDirectoryOption": {
+      "appData": "Folder data aplikasi",
+      "systemTemp": "Folder sementara sistem"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Tindih fail sedia ada",
+      "uniqueSuffix": "Tambah akhiran unik",
+      "prompt": "Tanya sebelum menggantikan"
+    }
   },
   "quickLinks": {
     "title": "Pautan pantas",

@@ -1456,7 +1456,11 @@
       "startTime": "Alkamisaika",
       "endTime": "Päättymisaika",
       "copy": "Kopioi virrat",
-      "mediaKind": "Mediatyyppi"
+      "mediaKind": "Mediatyyppi",
+      "defaultBackend": "Oletusbackend",
+      "tempDirectoryMode": "Väliaikaiset tiedostot",
+      "keepIntermediateFiles": "Säilytä välitiedostot",
+      "conflictPolicy": "Kun tuloste on jo olemassa"
     },
     "node": {
       "input": "Syöte",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Valitse solmu painamalla Enteriä tai välilyöntiä. Voit sitten siirtää sitä nuolinäppäimillä. Poista se Delete-näppäimellä tai peruuta Esc-näppäimellä.",
     "canvasNodeMove": "Valittu solmu siirretty {{direction}}. Uusi sijainti, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Valitse yhteys painamalla Enteriä tai välilyöntiä. Voit sitten poistaa sen Delete-näppäimellä tai peruuttaa Esc-näppäimellä.",
-    "canvasHandleLabel": "Kahva"
+    "canvasHandleLabel": "Kahva",
+    "deleteNode": "Poista solmu",
+    "settings": "Asetukset",
+    "settingsTitle": "Automaatioiden asetukset",
+    "tempDirectoryOption": {
+      "appData": "Sovelluksen datakansio",
+      "systemTemp": "Järjestelmän väliaikainen kansio"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Kirjoita olemassa olevien tiedostojen päälle",
+      "uniqueSuffix": "Lisää yksilöllinen pääte",
+      "prompt": "Kysy ennen korvaamista"
+    }
   },
   "quickLinks": {
     "title": "Pikalinkit",
