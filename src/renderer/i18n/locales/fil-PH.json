@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Awtomasyon",
+    "workflows": "Awtomasyon",
     "history": "KASAYSAYAN"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Inililipat nang walang kabawasang-kalidad ang mga stream sa bagong container",
     "descDemux": "Hinahati ang mga stream ng isang file sa magkakahiwalay na output na file",
     "descCopilot": "Magplano ng mga conversion sa pamamagitan ng paglalarawan ng layunin",
-    "descAutomations": "Bumuo ng mga magagamit muli na pipeline ng conversion sa isang visual na canvas",
+    "descWorkflows": "Bumuo ng mga magagamit muli na pipeline ng conversion sa isang visual na canvas",
     "edit": {
       "edit": "I-edit",
       "done": "Tapos",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Pumili ng input file bago simulan ang pag-convert.",
       "OUTPUT_EXISTS": "Mayroon na ang output file. Paganahin ang overwrite upang palitan ito.",
       "INVALID_QUEUE_FILE": "Hindi mabasa ang queue file. Maaaring sira ito o nasa hindi suportadong format.",
-      "INVALID_AUTOMATION_FILE": "Hindi mabasa ang automation file. Maaaring sira ito o nasa hindi suportadong format.",
+      "INVALID_WORKFLOW_FILE": "Hindi mabasa ang workflow file. Maaaring sira ito o nasa hindi suportadong format.",
       "FILTERS_REQUIRE_RE_ENCODE": "Nangangailangan ng muling pag-encode ang mga video filter. I-disable ang lossless copy (stream copy) upang mailapat ang mga filter.",
       "INVALID_VIDEO_FILTERS": "Hindi wasto ang chain ng video filter o ang preset. Suriin ang mga filter expression at pangalan ng preset.",
       "STREAM_NOT_FOUND": "Hindi umiiral ang hiniling na stream sa source file. Suriin ang pagpili ng stream.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Magsimula sa mga built-in na conversion profile, o i-save ang sarili mo",
     "featureBatch": "Magpatakbo ng mga batch na trabaho nang sabay-sabay na may pause, pag-aayos muli, import/export, mga power action kapag tapos na, at opsyonal na desktop notification",
     "featureHardware": "Gumamit ng GPU encoder tulad ng NVENC, Quick Sync, AMF, VAAPI, at VideoToolbox na awtomatikong natutukoy",
-    "featureAutomation": "Gamitin ang AI Copilot para magplano ng mga trabaho at mag-analyze, mag-transcribe, mag-summarize, o magsalin ng media, o i-script ang EncodeX mula sa CLI at MCP server",
+    "featureWorkflow": "Gamitin ang AI Copilot para magplano ng mga trabaho at mag-analyze, mag-transcribe, mag-summarize, o magsalin ng media, o i-script ang EncodeX mula sa CLI at MCP server",
     "version": "Bersyon",
     "builtWith": "Binuo gamit ang",
     "authorTitle": "May-akda at feedback",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Tapos na ang pila ng remux/demux",
     "muxQueueCompletedBody": "{{succeeded}} matagumpay, {{failed}} nabigo."
   },
-  "automations": {
+  "workflows": {
     "title": "Awtomasyon",
     "new": "Bago",
     "save": "I-save",
@@ -1456,7 +1456,11 @@
       "startTime": "Oras ng simula",
       "endTime": "Oras ng pagtatapos",
       "copy": "Kopyahin ang mga stream",
-      "mediaKind": "Uri ng media"
+      "mediaKind": "Uri ng media",
+      "defaultBackend": "Default na backend",
+      "tempDirectoryMode": "Mga pansamantalang file",
+      "keepIntermediateFiles": "Panatilihin ang mga intermediate na file",
+      "conflictPolicy": "Kapag mayroon nang output"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Pindutin ang enter o space para pumili ng node. Pagkatapos, maaari mong gamitin ang mga arrow key para ilipat ang node. Pindutin ang delete para alisin ito at escape para kanselahin.",
     "canvasNodeMove": "Inilipat ang napiling node {{direction}}. Bagong posisyon, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Pindutin ang enter o space para pumili ng edge. Pagkatapos, maaari mong pindutin ang delete para alisin ito o escape para kanselahin.",
-    "canvasHandleLabel": "Hawakan"
+    "canvasHandleLabel": "Hawakan",
+    "deleteNode": "I-delete ang node",
+    "settings": "Mga setting",
+    "settingsTitle": "Mga setting ng awtomasyon",
+    "tempDirectoryOption": {
+      "appData": "Folder ng data ng app",
+      "systemTemp": "Pansamantalang folder ng system"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "I-overwrite ang mga umiiral na file",
+      "uniqueSuffix": "Magdagdag ng natatanging hulapi",
+      "prompt": "Magtanong bago palitan"
+    }
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",
@@ -1720,20 +1736,20 @@
         "title": "Patakbuhin ang Mga Trabaho Pagkatapos Isara",
         "description": "Hayaang matapos ang batch at pagkatapos ay patayin ang computer."
       },
-      "buildAutomation": {
-        "title": "Bumuo ng Automation",
+      "buildWorkflow": {
+        "title": "Bumuo ng Workflow",
         "description": "Magdisenyo ng magagamit muli na pipeline mula sa mga media node sa isang canvas."
       },
-      "runAutomation": {
-        "title": "Patakbuhin ang Automation",
-        "description": "Patakbuhin ang napiling automation laban sa isang input file."
+      "runWorkflow": {
+        "title": "Patakbuhin ang Workflow",
+        "description": "Patakbuhin ang napiling workflow laban sa isang input file."
       },
       "viewRunHistory": {
         "title": "Tingnan ang Run History",
-        "description": "Suriin ang mga nakaraang pagtakbo ng automation at ang kanilang mga resulta."
+        "description": "Suriin ang mga nakaraang pagtakbo ng workflow at ang kanilang mga resulta."
       },
-      "saveAutomationPipeline": {
-        "title": "I-save ang Automation Pipeline",
+      "saveWorkflowPipeline": {
+        "title": "I-save ang Workflow Pipeline",
         "description": "I-save ang pipeline para mapatakbo mo itong muli sa ibang pagkakataon."
       },
       "inspectMediaFile": {
@@ -1844,13 +1860,13 @@
       "remux": "I-remux",
       "demux": "Demux",
       "batch": "Batch queue",
-      "automation": "Konting-konting",
+      "workflow": "Konting-konting",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Interface",
       "mcp": "MCP",
-      "automation": "Konting-konting"
+      "workflow": "Konting-konting"
     }
   },
   "telemetryConsent": {

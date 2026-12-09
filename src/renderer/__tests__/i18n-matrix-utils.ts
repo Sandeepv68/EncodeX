@@ -179,8 +179,8 @@ const COGNATE_IDENTICAL: Record<string, Set<string>> = {
   'history.source': new Set(['fr-BE', 'fr-CA', 'fr-FR']),
   'history.input': new Set(['ms-MY', 'ms-SG', 'sv-SE', 'tl-PH']),
   'history.familyLabels.batch': new Set(['fil-PH', 'tl-PH']),
-  'history.familyLabels.automation': new Set(['tl-PH']),
-  'history.sourceLabels.automation': new Set(['tl-PH']),
+  'history.familyLabels.workflow': new Set(['tl-PH']),
+  'history.sourceLabels.workflow': new Set(['tl-PH']),
 };
 
 /**

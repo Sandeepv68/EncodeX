@@ -1,0 +1,605 @@
+/**
+ * @fileoverview Zustand store for the Workflows graph editor.
+ *
+ * Definitions, selection, validation results, and local run state live in
+ * memory; library persistence is routed through the preload bridge when it is
+ * available and falls back to the in-memory library otherwise.
+ */
+
+import { create } from 'zustand';
+import { Logger } from '../../shared/logger';
+import { bridgePromise } from '../utils/bridge-call';
+import type { WorkflowBridge, WorkflowState } from './types';
+import {
+  WORKFLOW_BACKENDS,
+  DEFAULT_WORKFLOW_NAME,
+  createWorkflowDefinition,
+  createWorkflowNode,
+  newWorkflowId,
+  newWorkflowNodeId,
+} from '../../shared/workflows/defaults';
+import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
+import type {
+  WorkflowBackend,
+  WorkflowDefinition,
+  WorkflowGraph,
+  WorkflowIssue,
+  WorkflowMediaKind,
+  WorkflowProgressEvent,
+  WorkflowRuntime,
+  WorkflowRunLogEntry,
+  WorkflowRunState,
+  WorkflowSettings,
+} from '../../shared/workflows/types';
+import { validateWorkflow } from '../../shared/workflows/validate';
+
+/** Per-store logger. @const {Logger} */
+const log = new Logger('renderer/stores/workflowStore');
+
+const MAX_RUN_HISTORY = 20;
+const MAX_RUN_EVENTS = 80;
+
+/** Builds a fresh backend availability map with every backend enabled. */
+function initialBackendStatus(): Record<WorkflowBackend, boolean> {
+  return WORKFLOW_BACKENDS.reduce<Record<WorkflowBackend, boolean>>(
+    (status, backend) => {
+      status[backend] = true;
+      return status;
+    },
+    {} as Record<WorkflowBackend, boolean>,
+  );
+}
+
+/** Deep-enough copy of a definition so editing never mutates a saved library entry. */
+function cloneDefinition(definition: WorkflowDefinition): WorkflowDefinition {
+  return {
+    ...definition,
+    graph: {
+      nodes: definition.graph.nodes.map((node) => ({ ...node, position: { ...node.position }, data: { ...node.data } })),
+      edges: definition.graph.edges.map((edge) => ({ ...edge })),
+    },
+    settings: { ...definition.settings },
+  };
+}
+
+function workflowBridge(): WorkflowBridge | null {
+  if (typeof window === 'undefined') return null;
+  return (window as unknown as { electronAPI?: WorkflowBridge }).electronAPI ?? null;
+}
+
+function upsertDefinition(definitions: WorkflowDefinition[], definition: WorkflowDefinition): WorkflowDefinition[] {
+  const index = definitions.findIndex((item) => item.id === definition.id);
+  if (index === -1) return [...definitions, cloneDefinition(definition)];
+  return definitions.map((item) => (item.id === definition.id ? cloneDefinition(definition) : item));
+}
+
+function activationPatch(state: WorkflowState, definition: WorkflowDefinition, dirty: boolean): Partial<WorkflowState> {
+  const activeDefinition = cloneDefinition(definition);
+  return {
+    activeDefinition,
+    selectedNodeId: null,
+    validationIssues: issuesForState(state, activeDefinition),
+    isDirty: dirty,
+  };
+}
+
+function effectiveMediaKind(state: WorkflowState, definition: WorkflowDefinition | null): WorkflowMediaKind | undefined {
+  if (state.detectedMediaKind && state.detectedMediaKind !== 'unknown') return state.detectedMediaKind;
+  const input = definition?.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
+  if (input?.data.kind === WORKFLOW_KIND.INPUT && input.data.mediaKind && input.data.mediaKind !== 'unknown') {
+    return input.data.mediaKind;
+  }
+  return undefined;
+}
+
+function issuesForState(state: WorkflowState, definition: WorkflowDefinition | null = state.activeDefinition): WorkflowIssue[] {
+  if (!definition) return [];
+  const availableBackends = WORKFLOW_BACKENDS.filter((backend) => state.backendStatus[backend]);
+  const runtime: WorkflowRuntime = {
+    inputPath: state.runtimeInputPath ?? undefined,
+    mediaKind: effectiveMediaKind(state, definition),
+  };
+  return validateWorkflow(definition, { ...runtime, availableBackends });
+}
+
+function pruneRuns(
+  runs: Record<string, WorkflowRunState>,
+  selectedRunId: string | null,
+): { runs: Record<string, WorkflowRunState>; selectedRunId: string | null } {
+  const ids = Object.keys(runs);
+  if (ids.length <= MAX_RUN_HISTORY) return { runs, selectedRunId };
+  const ordered = ids
+    .map((id, index) => ({ run: runs[id], index }))
+    .sort((a, b) => b.run.updatedAt - a.run.updatedAt || b.run.startedAt - a.run.startedAt || b.index - a.index)
+    .map(({ run }) => run);
+  const retained = new Set(ordered.slice(0, MAX_RUN_HISTORY).map((run) => run.runId));
+  const next: Record<string, WorkflowRunState> = {};
+  for (const id of ids) {
+    if (retained.has(id)) next[id] = runs[id];
+  }
+  return {
+    runs: next,
+    selectedRunId: selectedRunId && retained.has(selectedRunId) ? selectedRunId : (ordered[0]?.runId ?? null),
+  };
+}
+
+function isMeaningfulRunEvent(
+  previous: WorkflowRunState,
+  event: WorkflowProgressEvent,
+  next: Pick<WorkflowRunState, 'message' | 'outputPath' | 'error' | 'nodeStatuses' | 'stageStatuses'>,
+): boolean {
+  return (
+    previous.status !== event.status ||
+    event.status === WORKFLOW_RUN_STATUS.SUCCEEDED ||
+    event.status === WORKFLOW_RUN_STATUS.FAILED ||
+    event.status === WORKFLOW_RUN_STATUS.CANCELLED ||
+    (Boolean(event.nodeId) && previous.nodeStatuses[event.nodeId] !== event.status) ||
+    (Boolean(event.stageId) && previous.stageStatuses[event.stageId ?? ''] !== event.status) ||
+    next.message !== previous.message ||
+    next.outputPath !== previous.outputPath ||
+    next.error !== previous.error
+  );
+}
+
+function createRunLogEntry(event: WorkflowProgressEvent, timestamp: number): WorkflowRunLogEntry {
+  const message = event.message ?? event.error;
+  return {
+    timestamp,
+    status: event.status,
+    ...(message !== undefined ? { message } : {}),
+    ...(event.nodeId ? { nodeId: event.nodeId } : {}),
+    ...(event.stageId ? { stageId: event.stageId } : {}),
+  };
+}
+
+function isActiveWorkflowRun(run: WorkflowRunState): boolean {
+  return run.status === WORKFLOW_RUN_STATUS.QUEUED || run.status === WORKFLOW_RUN_STATUS.RUNNING;
+}
+
+export function latestWorkflowRun(state: WorkflowState): WorkflowRunState | undefined {
+  const ids = Object.keys(state.runs);
+  let latest: WorkflowRunState | undefined;
+  for (const id of ids) {
+    const run = state.runs[id];
+    if (!latest) {
+      latest = run;
+      continue;
+    }
+    if (run.updatedAt > latest.updatedAt || (run.updatedAt === latest.updatedAt && run.startedAt >= latest.startedAt)) {
+      latest = run;
+    }
+  }
+  return latest;
+}
+
+export function currentWorkflowRun(state: WorkflowState): WorkflowRunState | undefined {
+  if (state.selectedRunId) {
+    const selected = state.runs[state.selectedRunId];
+    if (selected) return selected;
+  }
+  return latestWorkflowRun(state);
+}
+
+let initialization: Promise<WorkflowDefinition[]> | null = null;
+
+/** Produces the state patch shared by all graph mutations. */
+function graphPatch(
+  state: WorkflowState,
+  graph: WorkflowGraph,
+  selectedNodeId: string | null = state.selectedNodeId,
+): Partial<WorkflowState> {
+  const activeDefinition = state.activeDefinition ? { ...state.activeDefinition, graph, updatedAt: Date.now() } : state.activeDefinition;
+  if (!activeDefinition) return {};
+  return {
+    activeDefinition,
+    selectedNodeId,
+    validationIssues: issuesForState(state, activeDefinition),
+    isDirty: true,
+  };
+}
+
+/** Zustand store backing the Workflows editor. @const */
+export const useWorkflowStore = create<WorkflowState>((set, get) => ({
+  definitions: [],
+  activeDefinition: null,
+  selectedNodeId: null,
+  validationIssues: [],
+  isDirty: false,
+  isInitialized: false,
+  runs: {},
+  runtimeInputPath: null,
+  detectedMediaKind: null,
+  selectedRunId: null,
+  backendStatus: initialBackendStatus(),
+
+  setDefinitions: (definitions) => set({ definitions }),
+
+  initialize: () => {
+    if (initialization) return initialization;
+    const invoke = workflowBridge()?.workflowList;
+    const task = (async () => {
+      let definitions = get().definitions.map(cloneDefinition);
+      if (invoke) {
+        try {
+          const listed = await bridgePromise(() => invoke());
+          if (Array.isArray(listed)) definitions = listed.map(cloneDefinition);
+        } catch (err) {
+          log.debug('workflowList failed', err);
+        }
+      }
+      set({ definitions, isInitialized: true });
+      return definitions;
+    })();
+    initialization = task;
+    void task.then(
+      () => {
+        if (initialization === task) initialization = null;
+      },
+      () => {
+        if (initialization === task) initialization = null;
+      },
+    );
+    return task;
+  },
+
+  newWorkflow: () => {
+    const activeDefinition = createWorkflowDefinition(newWorkflowId(), DEFAULT_WORKFLOW_NAME);
+    log.info(activeDefinition.id);
+    set({ activeDefinition, selectedNodeId: null, validationIssues: issuesForState(get(), activeDefinition), isDirty: true });
+  },
+
+  loadWorkflow: async (id) => {
+    const local = get().definitions.find((definition) => definition.id === id);
+    const fallback = local ? cloneDefinition(local) : null;
+    if (fallback) set(activationPatch(get(), fallback, false));
+    const invoke = workflowBridge()?.workflowGet;
+    if (!invoke) return fallback;
+    try {
+      const remote = await bridgePromise(() => invoke(id));
+      if (!remote) return fallback;
+      const definition = cloneDefinition(remote);
+      set((state) => ({ definitions: upsertDefinition(state.definitions, definition), ...activationPatch(state, definition, false) }));
+      return cloneDefinition(definition);
+    } catch (err) {
+      log.debug('workflowGet failed', err);
+      return fallback;
+    }
+  },
+
+  saveWorkflow: async () => {
+    const previous = get();
+    const active = previous.activeDefinition;
+    if (!active) return null;
+    const saved = { ...cloneDefinition(active), updatedAt: Date.now() };
+    set({
+      definitions: upsertDefinition(previous.definitions, saved),
+      activeDefinition: cloneDefinition(saved),
+      isDirty: false,
+    });
+    const invoke = workflowBridge()?.workflowSave;
+    if (!invoke) return cloneDefinition(saved);
+    try {
+      const persisted = await bridgePromise(() => invoke(cloneDefinition(saved)));
+      const definition = cloneDefinition(persisted);
+      set((state) => ({
+        definitions: upsertDefinition(state.definitions, definition),
+        activeDefinition: cloneDefinition(definition),
+        isDirty: false,
+      }));
+      log.info(definition.id);
+      return cloneDefinition(definition);
+    } catch (err) {
+      set({
+        definitions: previous.definitions,
+        activeDefinition: previous.activeDefinition,
+        selectedNodeId: previous.selectedNodeId,
+        validationIssues: previous.validationIssues,
+        isDirty: previous.isDirty,
+      });
+      log.debug('workflowSave failed', err);
+      return null;
+    }
+  },
+
+  saveWorkflowAs: async (name) => {
+    const trimmed = name.trim();
+    const previous = get();
+    const active = previous.activeDefinition;
+    if (!trimmed || !active) return null;
+    const now = Date.now();
+    const saved: WorkflowDefinition = {
+      ...cloneDefinition(active),
+      id: newWorkflowId(),
+      name: trimmed,
+      createdAt: now,
+      updatedAt: now,
+    };
+    set({
+      definitions: upsertDefinition(previous.definitions, saved),
+      activeDefinition: cloneDefinition(saved),
+      isDirty: false,
+    });
+    const invoke = workflowBridge()?.workflowSave;
+    if (!invoke) return cloneDefinition(saved);
+    try {
+      const persisted = await bridgePromise(() => invoke(cloneDefinition(saved)));
+      const definition = cloneDefinition(persisted);
+      set((state) => ({
+        definitions: upsertDefinition(state.definitions, definition),
+        activeDefinition: cloneDefinition(definition),
+        isDirty: false,
+      }));
+      return cloneDefinition(definition);
+    } catch (err) {
+      set({
+        definitions: previous.definitions,
+        activeDefinition: previous.activeDefinition,
+        selectedNodeId: previous.selectedNodeId,
+        validationIssues: previous.validationIssues,
+        isDirty: previous.isDirty,
+      });
+      log.debug('workflowSaveAs failed', err);
+      return null;
+    }
+  },
+
+  deleteWorkflow: async (id) => {
+    const invoke = workflowBridge()?.workflowDelete;
+    if (!invoke) return false;
+    try {
+      const deleted = await bridgePromise(() => invoke(id));
+      if (!deleted) return false;
+      set((state) => {
+        const definitions = state.definitions.filter((definition) => definition.id !== id);
+        if (state.activeDefinition?.id !== id) return { definitions };
+        const activeDefinition = createWorkflowDefinition(newWorkflowId(), DEFAULT_WORKFLOW_NAME);
+        return {
+          definitions,
+          activeDefinition,
+          selectedNodeId: null,
+          validationIssues: issuesForState(state, activeDefinition),
+          isDirty: true,
+        };
+      });
+      return true;
+    } catch (err) {
+      log.debug('workflowDelete failed', err);
+      return false;
+    }
+  },
+
+  duplicateWorkflow: async (id) => {
+    const invoke = workflowBridge()?.workflowDuplicate;
+    if (!invoke) return null;
+    try {
+      const duplicated = await bridgePromise(() => invoke({ id }));
+      if (!duplicated) return null;
+      const definition = cloneDefinition(duplicated);
+      set((state) => ({
+        definitions: upsertDefinition(state.definitions, definition),
+        ...activationPatch(state, definition, false),
+      }));
+      return cloneDefinition(definition);
+    } catch (err) {
+      log.debug('workflowDuplicate failed', err);
+      return null;
+    }
+  },
+
+  importWorkflow: async () => {
+    const invoke = workflowBridge()?.workflowImport;
+    if (!invoke) return null;
+    try {
+      const imported = await bridgePromise(() => invoke());
+      if (!imported) return null;
+      const definition = cloneDefinition(imported);
+      set((state) => ({
+        definitions: upsertDefinition(state.definitions, definition),
+        ...activationPatch(state, definition, false),
+      }));
+      return cloneDefinition(definition);
+    } catch (err) {
+      log.debug('workflowImport failed', err);
+      return null;
+    }
+  },
+
+  exportWorkflow: async (id) => {
+    const invoke = workflowBridge()?.workflowExport;
+    if (!invoke || !id) return null;
+    try {
+      return (await bridgePromise(() => invoke(id))) ?? null;
+    } catch (err) {
+      log.debug('workflowExport failed', err);
+      return null;
+    }
+  },
+
+  renameWorkflow: (name) =>
+    set((state) => ({
+      activeDefinition: state.activeDefinition ? { ...state.activeDefinition, name, updatedAt: Date.now() } : null,
+      isDirty: state.activeDefinition ? true : state.isDirty,
+    })),
+
+  updateSettings: (patch: Partial<WorkflowSettings>) =>
+    set((state) => {
+      if (!state.activeDefinition) return {};
+      const settings: WorkflowSettings = { ...state.activeDefinition.settings };
+      for (const [key, value] of Object.entries(patch)) {
+        if (value !== undefined) (settings as unknown as Record<string, unknown>)[key] = value;
+      }
+      const activeDefinition = { ...state.activeDefinition, settings, updatedAt: Date.now() };
+      return { activeDefinition, validationIssues: issuesForState(state, activeDefinition), isDirty: true };
+    }),
+
+  selectNode: (id) => set({ selectedNodeId: id }),
+
+  addNode: (kind, position, stageId) => {
+    const state = get();
+    if (!state.activeDefinition) return '';
+    const id = newWorkflowNodeId();
+    const node = createWorkflowNode(id, kind, position, kind === WORKFLOW_KIND.STAGE ? { stageId: id } : stageId ? { stageId } : {});
+    const graph = {
+      ...state.activeDefinition.graph,
+      nodes: [...state.activeDefinition.graph.nodes, node],
+    };
+    set(graphPatch(state, graph, id));
+    return id;
+  },
+
+  removeNode: (id) => {
+    const state = get();
+    if (!state.activeDefinition) return;
+    const graph = {
+      nodes: state.activeDefinition.graph.nodes.filter((node) => node.id !== id),
+      edges: state.activeDefinition.graph.edges.filter((edge) => edge.source !== id && edge.target !== id),
+    };
+    set(graphPatch(state, graph, state.selectedNodeId === id ? null : state.selectedNodeId));
+  },
+
+  updateNode: (id, patch) => {
+    const state = get();
+    if (!state.activeDefinition) return;
+    const graph = {
+      ...state.activeDefinition.graph,
+      nodes: state.activeDefinition.graph.nodes.map((node) => (node.id === id ? { ...node, ...patch, id: node.id } : node)),
+    };
+    set(graphPatch(state, graph));
+  },
+
+  addEdge: (edge) => {
+    const state = get();
+    if (!state.activeDefinition) return;
+    const exists = state.activeDefinition.graph.edges.some((current) => current.source === edge.source && current.target === edge.target);
+    if (exists) return;
+    const graph = {
+      ...state.activeDefinition.graph,
+      edges: [...state.activeDefinition.graph.edges, { ...edge, id: edge.id || newWorkflowNodeId() }],
+    };
+    set(graphPatch(state, graph));
+  },
+
+  removeEdge: (id) => {
+    const state = get();
+    if (!state.activeDefinition) return;
+    const graph = {
+      ...state.activeDefinition.graph,
+      edges: state.activeDefinition.graph.edges.filter((edge) => edge.id !== id),
+    };
+    set(graphPatch(state, graph));
+  },
+
+  addStage: (name) => {
+    const state = get();
+    if (!state.activeDefinition) return '';
+    const id = newWorkflowNodeId();
+    const node = createWorkflowNode(
+      id,
+      WORKFLOW_KIND.STAGE,
+      {
+        x: 0,
+        y: state.activeDefinition.graph.nodes.length * 2,
+      },
+      { stageId: id, data: { kind: WORKFLOW_KIND.STAGE, name } },
+    );
+    const graph = { ...state.activeDefinition.graph, nodes: [...state.activeDefinition.graph.nodes, node] };
+    set(graphPatch(state, graph, id));
+    return id;
+  },
+
+  renameStage: (id, name) => {
+    get().updateNode(id, { label: name, data: { kind: WORKFLOW_KIND.STAGE, name } });
+  },
+
+  validate: () => {
+    const state = get();
+    if (!state.activeDefinition) {
+      set({ validationIssues: [] });
+      return [];
+    }
+    const issues = issuesForState(state);
+    set({ validationIssues: issues });
+    return issues;
+  },
+
+  setBackendStatus: (backend, available) =>
+    set((state) => {
+      const backendStatus = { ...state.backendStatus, [backend]: available };
+      const activeDefinition = state.activeDefinition;
+      return {
+        backendStatus,
+        validationIssues: issuesForState({ ...state, backendStatus }, activeDefinition),
+      };
+    }),
+
+  setRuntimeInputPath: (path) =>
+    set((state) => ({
+      runtimeInputPath: path,
+      detectedMediaKind: null,
+      validationIssues: issuesForState({ ...state, runtimeInputPath: path, detectedMediaKind: null }),
+    })),
+
+  setDetectedMediaKind: (mediaKind) =>
+    set((state) => ({
+      detectedMediaKind: mediaKind,
+      validationIssues: issuesForState({ ...state, detectedMediaKind: mediaKind }),
+    })),
+
+  selectRun: (runId) => set({ selectedRunId: runId }),
+
+  clearRuns: () =>
+    set((state) => {
+      const runs = Object.fromEntries(Object.entries(state.runs).filter(([, run]) => isActiveWorkflowRun(run)));
+      const selectedRunId = state.selectedRunId && runs[state.selectedRunId] ? state.selectedRunId : null;
+      return { runs, selectedRunId };
+    }),
+
+  startRun: (runId, workflowId, workflowName) =>
+    set((state) => {
+      const timestamp = Date.now();
+      const run: WorkflowRunState = {
+        runId,
+        status: WORKFLOW_RUN_STATUS.QUEUED,
+        progress: 0,
+        workflowId: workflowId ?? state.activeDefinition?.id ?? '',
+        workflowName: workflowName ?? state.activeDefinition?.name ?? '',
+        startedAt: timestamp,
+        updatedAt: timestamp,
+        nodeStatuses: {},
+        stageStatuses: {},
+        events: [],
+        ...(state.runtimeInputPath ? { runtimeInputPath: state.runtimeInputPath } : {}),
+      };
+      return pruneRuns({ ...state.runs, [runId]: run }, runId);
+    }),
+
+  updateRun: (event) =>
+    set((state) => {
+      const previous = state.runs[event.runId];
+      if (!previous) return {};
+      const timestamp = Date.now();
+      const nodeStatuses = event.nodeId ? { ...previous.nodeStatuses, [event.nodeId]: event.status } : previous.nodeStatuses;
+      const stageStatuses = event.stageId ? { ...previous.stageStatuses, [event.stageId]: event.status } : previous.stageStatuses;
+      const message = event.message !== undefined ? event.message : previous.message;
+      const outputPath = event.outputPath !== undefined ? event.outputPath : previous.outputPath;
+      const error = event.error !== undefined ? event.error : previous.error;
+      const nextDetails = { message, outputPath, error, nodeStatuses, stageStatuses };
+      const events = isMeaningfulRunEvent(previous, event, nextDetails)
+        ? [...previous.events, createRunLogEntry(event, timestamp)].slice(-MAX_RUN_EVENTS)
+        : previous.events.slice(-MAX_RUN_EVENTS);
+      const run: WorkflowRunState = {
+        ...previous,
+        status: event.status,
+        progress: event.progress ?? previous.progress,
+        workflowId: previous.workflowId || event.workflowId,
+        message,
+        outputPath,
+        error,
+        nodeStatuses,
+        stageStatuses,
+        events,
+        updatedAt: timestamp,
+      };
+      return pruneRuns({ ...state.runs, [event.runId]: run }, state.selectedRunId);
+    }),
+}));

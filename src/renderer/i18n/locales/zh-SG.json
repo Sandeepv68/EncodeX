@@ -31,7 +31,7 @@
     "remux": "封装",
     "demux": "解复用",
     "copilot": "Copilot",
-    "automations": "自动化",
+    "workflows": "自动化",
     "history": "历史"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "将流无损转移到新的容器中",
     "descDemux": "将文件的各个流拆分到独立的输出文件",
     "descCopilot": "通过描述目标来规划转换",
-    "descAutomations": "在可视化画布上搭建可复用的转码流水线",
+    "descWorkflows": "在可视化画布上搭建可复用的转码流水线",
     "edit": {
       "edit": "编辑",
       "done": "已完成",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "请在开始转换前选择输入文件。",
       "OUTPUT_EXISTS": "输出文件已存在。请启用覆盖以替换该文件。",
       "INVALID_QUEUE_FILE": "无法读取队列文件。文件可能已损坏或格式不受支持。",
-      "INVALID_AUTOMATION_FILE": "无法读取自动化文件。文件可能已损坏或格式不受支持。",
+      "INVALID_WORKFLOW_FILE": "无法读取自动化文件。文件可能已损坏或格式不受支持。",
       "FILTERS_REQUIRE_RE_ENCODE": "视频滤镜需要重新编码。请禁用无损复制（stream copy）以应用滤镜。",
       "INVALID_VIDEO_FILTERS": "视频滤镜链或预设无效。请检查滤镜表达式和预设名称。",
       "STREAM_NOT_FOUND": "源文件中不存在请求的流。请检查流选择。",
@@ -893,7 +893,7 @@
     "featureProfiles": "从内置转换配置文件开始，或保存您自己的配置",
     "featureBatch": "并行运行批处理任务，支持暂停、重新排序、导入/导出、完成后的电源操作和可选桌面通知",
     "featureHardware": "自动检测并使用 NVENC、Quick Sync、AMF、VAAPI、VideoToolbox 等 GPU 编码器",
-    "featureAutomation": "使用 AI Copilot 规划任务并分析、转录、总结或翻译媒体，或通过 CLI 和 MCP 服务器编写 EncodeX 脚本",
+    "featureWorkflow": "使用 AI Copilot 规划任务并分析、转录、总结或翻译媒体，或通过 CLI 和 MCP 服务器编写 EncodeX 脚本",
     "version": "版本",
     "builtWith": "基于",
     "authorTitle": "作者与反馈",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "混流/分离队列完成",
     "muxQueueCompletedBody": "成功 {{succeeded}} 个，失败 {{failed}} 个。"
   },
-  "automations": {
+  "workflows": {
     "title": "自动化",
     "new": "新建",
     "save": "保存",
@@ -1456,7 +1456,11 @@
       "startTime": "开始时间",
       "endTime": "结束时间",
       "copy": "复制流",
-      "mediaKind": "媒体类型"
+      "mediaKind": "媒体类型",
+      "defaultBackend": "默认后端",
+      "tempDirectoryMode": "临时文件",
+      "keepIntermediateFiles": "保留中间文件",
+      "conflictPolicy": "当输出已存在时"
     },
     "node": {
       "input": "输入",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "按回车键或空格键选择节点，然后可用方向键移动节点。按 Delete 键删除，按 Esc 键取消。",
     "canvasNodeMove": "已将所选节点向{{direction}}移动。新位置：x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "按回车键或空格键选择连线。按 Delete 键删除，或按 Esc 键取消。",
-    "canvasHandleLabel": "连接点"
+    "canvasHandleLabel": "连接点",
+    "deleteNode": "删除节点",
+    "settings": "设置",
+    "settingsTitle": "自动化设置",
+    "tempDirectoryOption": {
+      "appData": "应用数据文件夹",
+      "systemTemp": "系统临时文件夹"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "覆盖现有文件",
+      "uniqueSuffix": "追加唯一后缀",
+      "prompt": "替换前询问"
+    }
   },
   "quickLinks": {
     "title": "快捷链接",
@@ -1720,11 +1736,11 @@
         "title": "运行作业然后关闭",
         "description": "让批处理完成，然后关闭计算机。"
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "构建自动化",
         "description": "从画布上的媒体节点设计可重用的管道。"
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "运行自动化",
         "description": "针对输入文件运行选定的自动化。"
       },
@@ -1732,7 +1748,7 @@
         "title": "查看运行历史记录",
         "description": "查看过去的自动化运行及其结果。"
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "保存自动化管道",
         "description": "保存管道，以便稍后可以再次运行它。"
       },
@@ -1844,13 +1860,13 @@
       "remux": "混用器",
       "demux": "解复用器",
       "batch": "批量队列",
-      "automation": "自动化",
+      "workflow": "自动化",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "界面",
       "mcp": "MCP",
-      "automation": "自动化"
+      "workflow": "自动化"
     }
   },
   "telemetryConsent": {

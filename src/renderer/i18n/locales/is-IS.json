@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Sjálfvirkni",
+    "workflows": "Sjálfvirkni",
     "history": "Ferill"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Flytur strauma taplaus í nýja gáma",
     "descDemux": "Skiptir straumum skráar í sérstakar útaplás",
     "descCopilot": "Skipuleggðu umbreytingar með því að lýsa markmiði",
-    "descAutomations": "Byggðu endurnýtanlegar umbreytingarleiðslur á sjónrænu vinnusvæði",
+    "descWorkflows": "Byggðu endurnýtanlegar umbreytingarleiðslur á sjónrænu vinnusvæði",
     "edit": {
       "edit": "Breyta",
       "done": "Lokið",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Vinsamlegast veljið inntaksskrá áður en umbreyting hefst.",
       "OUTPUT_EXISTS": "Úttaksskráin er þegar til. Virkjið yfirritun til að skipta henni út.",
       "INVALID_QUEUE_FILE": "Ekki tókst að lesa biðraðarskrána. Hún gæti verið skemmd eða í óstuttu sniði.",
-      "INVALID_AUTOMATION_FILE": "Ekki tókst að lesa sjálfvirkniskrána. Hún gæti verið skemmd eða í óstuttu sniði.",
+      "INVALID_WORKFLOW_FILE": "Ekki tókst að lesa sjálfvirkniskrána. Hún gæti verið skemmd eða í óstuttu sniði.",
       "FILTERS_REQUIRE_RE_ENCODE": "Myndsíur krefjast endurumbreytingar. Slökkvið á afritun án taps (stream copy) til að nota síurnar.",
       "INVALID_VIDEO_FILTERS": "Myndsíukeðjan eða forstillan er ógild. Athugið síusegðirnar og heiti forstillana.",
       "STREAM_NOT_FOUND": "Óskað straumur er ekki til í upprunaskránni. Athugið straumvalið.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Byrjaðu á innbyggðum umbreytingarsniðum eða vistaðu þín eigin",
     "featureBatch": "Keyrðu runuvinnslu samhliða með hléi, endurröðun, inn-/útflutningi, orkuaðgerðum að loknu verki og valkvæðum skjáborðstilkynningum",
     "featureHardware": "Notaðu GPU-kóðara eins og NVENC, Quick Sync, AMF, VAAPI og VideoToolbox sem finnast sjálfkrafa",
-    "featureAutomation": "Notaðu gervigreindar-Copilot til að skipuleggja verk og greina, umrita, draga saman eða þýða efni, eða skrifaðu EncodeX með CLI og MCP-þjóni",
+    "featureWorkflow": "Notaðu gervigreindar-Copilot til að skipuleggja verk og greina, umrita, draga saman eða þýða efni, eða skrifaðu EncodeX með CLI og MCP-þjóni",
     "version": "Útgáfa",
     "builtWith": "Búið til með",
     "authorTitle": "Höfundur og endurgjöf",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/demux biðröð lokið",
     "muxQueueCompletedBody": "{{succeeded}} tókst, {{failed}} mistókst."
   },
-  "automations": {
+  "workflows": {
     "title": "Sjálfvirkni",
     "new": "Nýtt",
     "save": "Vista",
@@ -1456,7 +1456,11 @@
       "startTime": "Upphafstími",
       "endTime": "Loktími",
       "copy": "Afrita strauma",
-      "mediaKind": "Miðiltegund"
+      "mediaKind": "Miðiltegund",
+      "defaultBackend": "Sjálfgefið bakendi",
+      "tempDirectoryMode": "Tímabundnar skrár",
+      "keepIntermediateFiles": "Halda milliskrám",
+      "conflictPolicy": "Þegar úttakið er þegar til"
     },
     "node": {
       "input": "Inntak",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Ýttu á Enter eða bil til að velja hnút. Þú getur síðan notað örvatakkana til að færa hnútinn. Ýttu á Delete til að fjarlægja hann og Escape til að hætta.",
     "canvasNodeMove": "Færði valinn hnút {{direction}}. Ný staða, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Ýttu á Enter eða bil til að velja tengingu. Þú getur síðan ýtt á Delete til að fjarlægja hana eða Escape til að hætta.",
-    "canvasHandleLabel": "Handfang"
+    "canvasHandleLabel": "Handfang",
+    "deleteNode": "Eyða hnút",
+    "settings": "Stillingar",
+    "settingsTitle": "Stillingar sjálfvirkni",
+    "tempDirectoryOption": {
+      "appData": "Gagnamappa forritsins",
+      "systemTemp": "Tímabundin kerfismappa"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Skrifa yfir núverandi skrár",
+      "uniqueSuffix": "Bæta við einstöku viðskeyti",
+      "prompt": "Spyrja fyrir yfirskrift"
+    }
   },
   "quickLinks": {
     "title": "Flýtileiðir",
@@ -1720,11 +1736,11 @@
         "title": "Keyrðu störf og lokaðu síðan",
         "description": "Láttu lotuna klára og slökktu síðan á tölvunni."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Byggja sjálfvirkni",
         "description": "Hannaðu endurnýtanlega leiðslu úr miðlunarhnútum á striga."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Keyra sjálfvirkni",
         "description": "Keyrðu valda sjálfvirkni gegn inntaksskrá."
       },
@@ -1732,7 +1748,7 @@
         "title": "Skoða hlaupasögu",
         "description": "Skoðaðu fyrri sjálfvirknikeyrslur og niðurstöður þeirra."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Vista sjálfvirkni leiðsla",
         "description": "Vistaðu leiðsluna svo þú getir keyrt hana aftur síðar."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Endurblöndun",
       "demux": "Afkóðun",
       "batch": "Biðröð lotna",
-      "automation": "Sjálfvirkni",
+      "workflow": "Sjálfvirkni",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Notendaviðmót",
       "mcp": "MCP",
-      "automation": "Sjálfvirkni"
+      "workflow": "Sjálfvirkni"
     }
   },
   "telemetryConsent": {

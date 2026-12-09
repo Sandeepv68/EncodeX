@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Automaatiot",
+    "workflows": "Automaatiot",
     "history": "Historia"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Siirtää virrat häviöttömästi uuteen säilöön",
     "descDemux": "Jakaa tiedoston virrat erillisiin tulostiedostoihin",
     "descCopilot": "Suunnittele muunnokset kuvailemalla tavoite",
-    "descAutomations": "Rakenna uudelleenkäytettäviä muunnosputkia visuaalisella työtilalla",
+    "descWorkflows": "Rakenna uudelleenkäytettäviä muunnosputkia visuaalisella työtilalla",
     "edit": {
       "edit": "Muokkaa",
       "done": "Valmis",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Valitse syötetiedosto ennen muunnoksen aloittamista.",
       "OUTPUT_EXISTS": "Tulostiedosto on jo olemassa. Ota ylikirjoitus käyttöön sen korvaamiseksi.",
       "INVALID_QUEUE_FILE": "Jonotiedostoa ei voitu lukea. Se saattaa olla vioittunut tai tukemattomassa muodossa.",
-      "INVALID_AUTOMATION_FILE": "Automaatiotiedostoa ei voitu lukea. Se saattaa olla vioittunut tai tukemattomassa muodossa.",
+      "INVALID_WORKFLOW_FILE": "Automaatiotiedostoa ei voitu lukea. Se saattaa olla vioittunut tai tukemattomassa muodossa.",
       "FILTERS_REQUIRE_RE_ENCODE": "Videosuodattimet vaativat uudelleenkoodauksen. Poista häviötön kopiointi (stream copy) käytöstä suodattimien käyttämiseksi.",
       "INVALID_VIDEO_FILTERS": "Videosuodattimien ketju tai esiasetus on virheellinen. Tarkista suodatinlausekkeet ja esiasetusten nimet.",
       "STREAM_NOT_FOUND": "Pyydettyä striimiä ei ole lähdetiedostossa. Tarkista striimin valinta.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Aloita sisäänrakennetuista muunnosprofiileista tai tallenna omasi",
     "featureBatch": "Suorita erätehtäviä rinnakkain tauolla, uudelleenjärjestelyllä, tuonnilla/viennillä, virtatoiminnoilla valmistuttua ja valinnaisilla työpöytäilmoituksilla",
     "featureHardware": "Käytä GPU-enkoodereita, kuten NVENC, Quick Sync, AMF, VAAPI ja VideoToolbox, jotka tunnistetaan automaattisesti",
-    "featureAutomation": "Käytä tekoäly-Copilotia tehtävien suunnitteluun ja median analysointiin, litterointiin, tiivistämiseen tai kääntämiseen, tai automatisoi EncodeX CLI:n ja MCP-palvelimen kautta",
+    "featureWorkflow": "Käytä tekoäly-Copilotia tehtävien suunnitteluun ja median analysointiin, litterointiin, tiivistämiseen tai kääntämiseen, tai automatisoi EncodeX CLI:n ja MCP-palvelimen kautta",
     "version": "Versio",
     "builtWith": "Rakennettu",
     "authorTitle": "Tekijä & palaute",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/demux-jono valmis",
     "muxQueueCompletedBody": "{{succeeded}} onnistui, {{failed}} epäonnistui."
   },
-  "automations": {
+  "workflows": {
     "title": "Automaatiot",
     "new": "Uusi",
     "save": "Tallenna",
@@ -1456,7 +1456,11 @@
       "startTime": "Alkamisaika",
       "endTime": "Päättymisaika",
       "copy": "Kopioi virrat",
-      "mediaKind": "Mediatyyppi"
+      "mediaKind": "Mediatyyppi",
+      "defaultBackend": "Oletusbackend",
+      "tempDirectoryMode": "Väliaikaiset tiedostot",
+      "keepIntermediateFiles": "Säilytä välitiedostot",
+      "conflictPolicy": "Kun tuloste on jo olemassa"
     },
     "node": {
       "input": "Syöte",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Valitse solmu painamalla Enteriä tai välilyöntiä. Voit sitten siirtää sitä nuolinäppäimillä. Poista se Delete-näppäimellä tai peruuta Esc-näppäimellä.",
     "canvasNodeMove": "Valittu solmu siirretty {{direction}}. Uusi sijainti, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Valitse yhteys painamalla Enteriä tai välilyöntiä. Voit sitten poistaa sen Delete-näppäimellä tai peruuttaa Esc-näppäimellä.",
-    "canvasHandleLabel": "Kahva"
+    "canvasHandleLabel": "Kahva",
+    "deleteNode": "Poista solmu",
+    "settings": "Asetukset",
+    "settingsTitle": "Automaatioiden asetukset",
+    "tempDirectoryOption": {
+      "appData": "Sovelluksen datakansio",
+      "systemTemp": "Järjestelmän väliaikainen kansio"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Kirjoita olemassa olevien tiedostojen päälle",
+      "uniqueSuffix": "Lisää yksilöllinen pääte",
+      "prompt": "Kysy ennen korvaamista"
+    }
   },
   "quickLinks": {
     "title": "Pikalinkit",
@@ -1720,11 +1736,11 @@
         "title": "Suorita työt ja sulje sitten",
         "description": "Anna erän valmistua ja sammuta sitten tietokone."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Rakenna automaatio",
         "description": "Suunnittele uudelleen käytettävä liukuhihna mediasolmuista kankaalle."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Suorita automaatio",
         "description": "Suorita valittu automaatio syötetiedostoa vastaan."
       },
@@ -1732,7 +1748,7 @@
         "title": "Näytä ajohistoria",
         "description": "Tarkista aiemmat automaatioajot ja niiden tulokset."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Tallenna automaatioputki",
         "description": "Tallenna putki, jotta voit suorittaa sen myöhemmin uudelleen."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remuksaa",
       "demux": "demultiplekseri",
       "batch": "Eräjono",
-      "automation": "Automatisointi",
+      "workflow": "Automatisointi",
       "mcp": "CD46-antigeenit"
     },
     "sourceLabels": {
       "gui": "Liitäntä",
       "mcp": "CD46-antigeenit",
-      "automation": "Automatisointi"
+      "workflow": "Automatisointi"
     }
   },
   "telemetryConsent": {

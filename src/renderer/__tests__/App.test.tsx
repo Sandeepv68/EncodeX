@@ -357,17 +357,17 @@ describe('App', () => {
     );
   });
 
-  it('redirects away from automations when the feature flag is disabled', async () => {
+  it('redirects away from workflows when the feature flag is disabled', async () => {
     vi.mocked(window.electronAPI.analyticsGetState).mockResolvedValue({
       enabled: true,
       backend: 'noop',
-      featureFlags: { automations_page: false },
+      featureFlags: { workflows_page: false },
     });
     resetFeatureFlagsForTests();
 
-    renderApp(['/automations']);
+    renderApp(['/workflows']);
 
     expect(await screen.findByText('dashboard.welcome 👋', {}, { timeout: 10000 })).toBeInTheDocument();
-    expect(screen.queryByText('automations.title')).not.toBeInTheDocument();
+    expect(screen.queryByText('workflows.title')).not.toBeInTheDocument();
   });
 });

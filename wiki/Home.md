@@ -13,7 +13,7 @@ EncodeX is a cross-platform multimedia conversion tool that brings the power of 
 - [[CLI-Usage]] — Command-line interface documentation (including `--mcp` mode)
 - [Documentation Site](https://encodex.in/) — VitePress site with features tour, guides, and release blog
 
-## ⚙️ AI & Automation
+## ⚙️ AI & Workflow
 
 - [[MCP]] — Model Context Protocol server: drive EncodeX from Claude, Cursor, VS Code, or custom agents
 

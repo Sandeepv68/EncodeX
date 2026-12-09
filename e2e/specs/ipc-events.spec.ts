@@ -67,10 +67,10 @@ const SESSION_OPTIONS = { mock: false, env: { E2E_REAL: '1' } } as const;
 /** Every `IPC` member the built preload subscribes to with `ipcRenderer.on`. */
 const EXPECTED_PUSH_CONSTANTS = [
   'AUDIT_ENTRY',
-  'AUTOMATION_EVENT',
+  'WORKFLOW_EVENT',
   'HISTORY_UPDATED',
-  'AUTOMATION_PROGRESS',
-  'AUTOMATION_STATUS',
+  'WORKFLOW_PROGRESS',
+  'WORKFLOW_STATUS',
   'CONVERSION_PROGRESS',
   'LOG_MESSAGE',
   'LOGS_CLEARED',
@@ -117,7 +117,7 @@ const ROUTES = [
   { path: '/remux', testId: 'nav-item-remux' },
   { path: '/demux', testId: 'nav-item-demux' },
   { path: '/batch', testId: 'nav-item-batch' },
-  { path: '/automations', testId: 'nav-item-automations' },
+  { path: '/workflows', testId: 'nav-item-workflows' },
   { path: '/logs', testId: 'nav-item-logs' },
   { path: '/history', testId: 'nav-item-history' },
   { path: '/settings', testId: 'nav-item-settings' },
@@ -280,7 +280,7 @@ const INTERACTIVE_BUDGET_MS = 2_000;
  * absorbs it without letting a renderer that never settles pass.
  */
 const ROUTE_BUDGET_MS: Record<string, number> = {
-  '/automations': 6_000,
+  '/workflows': 6_000,
   '/batch': 5_000,
   '/logs': 6_000,
   '/media-info': 3_000,

@@ -42,7 +42,7 @@ const ROUTES = [
   { path: '/remux', testId: 'nav-item-remux' },
   { path: '/demux', testId: 'nav-item-demux' },
   { path: '/batch', testId: 'nav-item-batch' },
-  { path: '/automations', testId: 'nav-item-automations' },
+  { path: '/workflows', testId: 'nav-item-workflows' },
   { path: '/logs', testId: 'nav-item-logs' },
   { path: '/history', testId: 'nav-item-history' },
   { path: '/settings', testId: 'nav-item-settings' },

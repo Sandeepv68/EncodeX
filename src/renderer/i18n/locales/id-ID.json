@@ -31,7 +31,7 @@
     "remux": "Remuks",
     "demux": "Demuks",
     "copilot": "Copilot",
-    "automations": "Otomatisasi",
+    "workflows": "Otomatisasi",
     "history": "Riwayat"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Memindahkan aliran tanpa kehilangan kualitas ke wadah baru",
     "descDemux": "Memisahkan aliran sebuah file menjadi file keluaran terpisah",
     "descCopilot": "Rencanakan konversi dengan menjelaskan sebuah tujuan",
-    "descAutomations": "Bangun alur konversi yang dapat digunakan kembali di kanvas visual",
+    "descWorkflows": "Bangun alur konversi yang dapat digunakan kembali di kanvas visual",
     "edit": {
       "edit": "Edit",
       "done": "Selesai",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Pilih file input sebelum memulai konversi.",
       "OUTPUT_EXISTS": "File output sudah ada. Aktifkan overwrite untuk menggantinya.",
       "INVALID_QUEUE_FILE": "File antrean tidak dapat dibaca. File mungkin rusak atau berformat yang tidak didukung.",
-      "INVALID_AUTOMATION_FILE": "File otomatisasi tidak dapat dibaca. File mungkin rusak atau berformat yang tidak didukung.",
+      "INVALID_WORKFLOW_FILE": "File otomatisasi tidak dapat dibaca. File mungkin rusak atau berformat yang tidak didukung.",
       "FILTERS_REQUIRE_RE_ENCODE": "Filter video memerlukan enkode ulang. Nonaktifkan lossless copy (stream copy) untuk menerapkan filter.",
       "INVALID_VIDEO_FILTERS": "Rantai filter video atau preset tidak valid. Periksa ekspresi filter dan nama preset.",
       "STREAM_NOT_FOUND": "Stream yang diminta tidak ada dalam file sumber. Periksa pemilihan stream.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Mulai dari profil konversi bawaan, atau simpan profil Anda sendiri",
     "featureBatch": "Jalankan pekerjaan batch secara paralel dengan jeda, pengurutan ulang, impor/ekspor, tindakan daya saat selesai, dan notifikasi desktop opsional",
     "featureHardware": "Gunakan encoder GPU seperti NVENC, Quick Sync, AMF, VAAPI, dan VideoToolbox yang terdeteksi otomatis",
-    "featureAutomation": "Gunakan AI Copilot untuk merencanakan pekerjaan dan menganalisis, mentranskrip, meringkas, atau menerjemahkan media, atau skrip EncodeX dari CLI dan server MCP",
+    "featureWorkflow": "Gunakan AI Copilot untuk merencanakan pekerjaan dan menganalisis, mentranskrip, meringkas, atau menerjemahkan media, atau skrip EncodeX dari CLI dan server MCP",
     "version": "Versi",
     "builtWith": "Dibangun dengan",
     "authorTitle": "Penulis & umpan balik",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Antrean remux/demux selesai",
     "muxQueueCompletedBody": "{{succeeded}} berhasil, {{failed}} gagal."
   },
-  "automations": {
+  "workflows": {
     "title": "Otomatisasi",
     "new": "Baru",
     "save": "Simpan",
@@ -1456,7 +1456,11 @@
       "startTime": "Waktu mulai",
       "endTime": "Waktu selesai",
       "copy": "Salin stream",
-      "mediaKind": "Jenis media"
+      "mediaKind": "Jenis media",
+      "defaultBackend": "Backend bawaan",
+      "tempDirectoryMode": "File sementara",
+      "keepIntermediateFiles": "Simpan file perantara",
+      "conflictPolicy": "Saat output sudah ada"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Tekan enter atau spasi untuk memilih node. Anda kemudian dapat menggunakan tombol panah untuk memindahkan node. Tekan delete untuk menghapusnya dan escape untuk membatalkan.",
     "canvasNodeMove": "Node yang dipilih dipindahkan {{direction}}. Posisi baru, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Tekan enter atau spasi untuk memilih garis penghubung. Anda kemudian dapat menekan delete untuk menghapusnya atau escape untuk membatalkan.",
-    "canvasHandleLabel": "Titik sambung"
+    "canvasHandleLabel": "Titik sambung",
+    "deleteNode": "Hapus node",
+    "settings": "Pengaturan",
+    "settingsTitle": "Pengaturan otomatisasi",
+    "tempDirectoryOption": {
+      "appData": "Folder data aplikasi",
+      "systemTemp": "Folder sementara sistem"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Timpa file yang ada",
+      "uniqueSuffix": "Tambahkan akhiran unik",
+      "prompt": "Tanyakan sebelum mengganti"
+    }
   },
   "quickLinks": {
     "title": "Tautan cepat",
@@ -1720,11 +1736,11 @@
         "title": "Jalankan Pekerjaan Lalu Matikan",
         "description": "Biarkan batch selesai lalu matikan komputer."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Bangun Otomatisasi",
         "description": "Rancang alur yang dapat digunakan kembali dari node media di kanvas."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Jalankan Otomatisasi",
         "description": "Jalankan otomatisasi yang dipilih terhadap file input."
       },
@@ -1732,7 +1748,7 @@
         "title": "Lihat Riwayat Jalankan",
         "description": "Tinjau proses otomatisasi sebelumnya dan hasilnya."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Simpan Saluran Otomasi",
         "description": "Simpan alur agar Anda dapat menjalankannya lagi nanti."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Antrean batch",
-      "automation": "Otomatisasi",
+      "workflow": "Otomatisasi",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Antarmuka",
       "mcp": "MCP",
-      "automation": "Otomatisasi"
+      "workflow": "Otomatisasi"
     }
   },
   "telemetryConsent": {

@@ -9,7 +9,7 @@ import { render } from '@testing-library/react';
 import { ColorModeProvider } from '../../ColorModeContext';
 import {
   AboutSkeleton,
-  AutomationsSkeleton,
+  WorkflowsSkeleton,
   AudioExtractSkeleton,
   BatchQueueSkeleton,
   ConvertSkeleton,
@@ -32,7 +32,7 @@ const SKELETONS: Array<[string, ComponentType]> = [
   ['ImageCompress', ImageCompressSkeleton],
   ['VideoCut', VideoCutSkeleton],
   ['BatchQueue', BatchQueueSkeleton],
-  ['Automations', AutomationsSkeleton],
+  ['Workflows', WorkflowsSkeleton],
   ['Logs', LogsSkeleton],
   ['Settings', SettingsSkeleton],
   ['About', AboutSkeleton],

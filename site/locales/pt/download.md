@@ -11,6 +11,18 @@ Instale o aplicativo, arraste um vídeo ou uma imagem para a janela, escolha um 
 
 ## <OsIcon name="windows" /> Windows
 
+### Instalar pela Microsoft Store
+
+O EncodeX está disponível na **Microsoft Store** para Windows 10 e 11. As instalações pela Store são assinadas e distribuídas pela Microsoft, e as atualizações chegam automaticamente. O aviso do SmartScreen abaixo vale apenas para downloads diretos.
+
+<div class="download-store-badge-row">
+  <MicrosoftStoreBadge />
+</div>
+
+Prefere a versão mais recente, uma instalação portátil ou **Windows ARM64**? Use o download direto.
+
+### Download direto
+
 **Windows 10/11 · 64 bits** — serve para quase todo mundo.
 
 <LatestDownloads platform="windows" />
@@ -82,7 +94,12 @@ O EncodeX sugere uma pasta de saída compartilhada para arquivos convertidos e e
 
 ## Mantendo tudo atualizado
 
-Quando sai uma versão nova, o EncodeX avisa dentro do app e pode baixar e iniciar a atualização por você — sem precisar voltar a esta página.
+Como você recebe atualizações depende de como instalou o EncodeX:
+
+- **Microsoft Store:** as atualizações são entregues e instaladas pela Microsoft Store.
+- **Download direto:** quando sai uma versão nova, o EncodeX avisa dentro do app e pode baixar e iniciar a atualização por você. Essas atualizações não são instaladas automaticamente.
+
+De qualquer forma, não precisa voltar a esta página.
 
 ## Versões anteriores
 
@@ -100,7 +117,7 @@ Sabemos que a confiança importa. Cada conversão acontece no seu computador —
 
 ## Segurança
 
-Cada versão inclui [checksums SHA-256 verificáveis](/pt/security) — as builds não são assinados por código nem notarizados, e se você encontrar um problema, pode reportá-lo de forma privada. Veja a [página de segurança](/pt/security) para detalhes.
+Cada versão inclui [checksums SHA-256 verificáveis](/pt/security) — as builds distribuídas pelo GitHub não são assinadas por código nem notarizadas; a build da Microsoft Store é assinada e distribuída pela Microsoft, e se você encontrar um problema, pode reportá-lo de forma privada. Veja a [página de segurança](/pt/security) para detalhes.
 
 ## Para desenvolvedores: compile você mesmo
 

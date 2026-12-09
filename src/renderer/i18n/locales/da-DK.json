@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Automatiseringer",
+    "workflows": "Automatiseringer",
     "history": "Historie"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Overfører streams tabsfrit til en ny container",
     "descDemux": "Opdeler en fils streams i separate outputfiler",
     "descCopilot": "Planlæg konverteringer ved at beskrive et mål",
-    "descAutomations": "Byg genbrugelige konverteringspipelines på et visuelt lærred",
+    "descWorkflows": "Byg genbrugelige konverteringspipelines på et visuelt lærred",
     "edit": {
       "edit": "Rediger",
       "done": "Færdig",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Vælg venligst en inddatafil, før konverteringen starter.",
       "OUTPUT_EXISTS": "Uddatafilen findes allerede. Aktivér overskrivning for at erstatte den.",
       "INVALID_QUEUE_FILE": "Køfilen kunne ikke læses. Den kan være beskadiget eller i et format, der ikke understøttes.",
-      "INVALID_AUTOMATION_FILE": "Automatiseringsfilen kunne ikke læses. Den kan være beskadiget eller i et format, der ikke understøttes.",
+      "INVALID_WORKFLOW_FILE": "Automatiseringsfilen kunne ikke læses. Den kan være beskadiget eller i et format, der ikke understøttes.",
       "FILTERS_REQUIRE_RE_ENCODE": "Videofiltre kræver genkodning. Deaktiver kopiering uden tab (stream copy) for at anvende filtre.",
       "INVALID_VIDEO_FILTERS": "Videofilterkæden eller forudindstillingen er ugyldig. Kontrollér filterudtrykkene og forudindstillingsnavnene.",
       "STREAM_NOT_FOUND": "Den ønskede stream findes ikke i kildefilen. Kontrollér streamvalget.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Start fra indbyggede konverteringsprofiler, eller gem dine egne",
     "featureBatch": "Kør batchjob parallelt med pause, omorganisering, import/eksport, strømhandlinger ved afslutning og valgfrie skrivebordsnotifikationer",
     "featureHardware": "Brug GPU-encodere som NVENC, Quick Sync, AMF, VAAPI og VideoToolbox, der registreres automatisk",
-    "featureAutomation": "Brug AI-Copilot til at planlægge job og analysere, transskribere, opsummere eller oversætte medier, eller script EncodeX via CLI'en og MCP-serveren",
+    "featureWorkflow": "Brug AI-Copilot til at planlægge job og analysere, transskribere, opsummere eller oversætte medier, eller script EncodeX via CLI'en og MCP-serveren",
     "version": "Version",
     "builtWith": "Bygget med",
     "authorTitle": "Forfatter & feedback",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/demux-kø fuldført",
     "muxQueueCompletedBody": "{{succeeded}} gennemført, {{failed}} mislykkedes."
   },
-  "automations": {
+  "workflows": {
     "title": "Automatiseringer",
     "new": "Ny",
     "save": "Gem",
@@ -1456,7 +1456,11 @@
       "startTime": "Starttidspunkt",
       "endTime": "Sluttidspunkt",
       "copy": "Kopiér streams",
-      "mediaKind": "Medietype"
+      "mediaKind": "Medietype",
+      "defaultBackend": "Standard-backend",
+      "tempDirectoryMode": "Midlertidige filer",
+      "keepIntermediateFiles": "Behold mellemliggende filer",
+      "conflictPolicy": "Når outputtet allerede findes"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Tryk på Enter eller mellemrum for at vælge en node. Du kan derefter bruge piltasterne til at flytte noden. Tryk på Delete for at fjerne den, og Escape for at annullere.",
     "canvasNodeMove": "Flyttet valgt node {{direction}}. Ny position, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Tryk på Enter eller mellemrum for at vælge en kant. Du kan derefter trykke på Delete for at fjerne den eller Escape for at annullere.",
-    "canvasHandleLabel": "Håndtag"
+    "canvasHandleLabel": "Håndtag",
+    "deleteNode": "Slet node",
+    "settings": "Indstillinger",
+    "settingsTitle": "Indstillinger for automatiseringer",
+    "tempDirectoryOption": {
+      "appData": "Programmets datamappe",
+      "systemTemp": "Systemets midlertidige mappe"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Overskriv eksisterende filer",
+      "uniqueSuffix": "Tilføj et unikt suffiks",
+      "prompt": "Spørg før erstatning"
+    }
   },
   "quickLinks": {
     "title": "Hurtige links",
@@ -1720,11 +1736,11 @@
         "title": "Kør job og luk ned",
         "description": "Lad batchen afslutte, og sluk derefter computeren."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Byg automatisering",
         "description": "Design en genanvendelig pipeline fra medieknuder på et lærred."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Kør automatisering",
         "description": "Kør den valgte automatisering mod en inputfil."
       },
@@ -1732,8 +1748,8 @@
         "title": "Se Kørselshistorik",
         "description": "Gennemgå tidligere automatiseringskørsler og deres resultater."
       },
-      "saveAutomationPipeline": {
-        "title": "Gem Automation Pipeline",
+      "saveWorkflowPipeline": {
+        "title": "Gem Workflow Pipeline",
         "description": "Gem pipelinen, så du kan køre den igen senere."
       },
       "inspectMediaFile": {
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Batchkø",
-      "automation": "Automatisering",
+      "workflow": "Automatisering",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Interface",
       "mcp": "MCP",
-      "automation": "Automatisering"
+      "workflow": "Automatisering"
     }
   },
   "telemetryConsent": {

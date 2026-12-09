@@ -1,7 +1,7 @@
 ---
 layout: home
 title: "EncodeX — Conversor de vídeo gratuito com FFmpeg para Windows, Mac e Linux"
-description: "O EncodeX é uma interface gráfica FFmpeg gratuita e de código aberto para Windows, macOS e Linux. Converta vídeo e áudio, comprima arquivos, corte clipes e extraia música — tudo no seu computador, sem linha de comando. Inclui um servidor MCP integrado para assistentes de IA."
+description: "O EncodeX é uma interface gráfica FFmpeg gratuita e de código aberto para Windows, macOS e Linux. Converta vídeo e áudio, comprima arquivos, corte clipes e extraia música — tudo no seu computador, sem linha de comando. Inclui um servidor MCP integrado para assistentes de IA. Também disponível como download direto ou na Microsoft Store."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:
@@ -18,6 +18,11 @@ hero:
     - theme: alt
       text: Ver no GitHub →
       link: https://github.com/Sandeepv68/EncodeX
+    - theme: alt
+      text: Microsoft Store
+      link: https://apps.microsoft.com/detail/9NWL11S50L1F
+      target: _blank
+      rel: noopener noreferrer
 
 ---
 

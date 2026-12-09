@@ -31,7 +31,7 @@
     "remux": "리멀텍스",
     "demux": "디멀텍스",
     "copilot": "코파일롯",
-    "automations": "자동화",
+    "workflows": "자동화",
     "history": "역사"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "스트림을 무손실 상태로 새 컨테이너에 담습니다",
     "descDemux": "파일의 스트림을 개별 출력 파일로 분리합니다",
     "descCopilot": "목표를 설명하여 변환 계획 세우기",
-    "descAutomations": "시각적 캔버스에서 재사용 가능한 변환 파이프라인을 만드세요",
+    "descWorkflows": "시각적 캔버스에서 재사용 가능한 변환 파이프라인을 만드세요",
     "edit": {
       "edit": "편집",
       "done": "완료",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "변환을 시작하기 전에 입력 파일을 선택하세요.",
       "OUTPUT_EXISTS": "출력 파일이 이미 있습니다. 덮어쓰기를 활성화하여 교체하세요.",
       "INVALID_QUEUE_FILE": "큐 파일을 읽을 수 없습니다. 파일이 손상되었거나 지원되지 않는 형식일 수 있습니다.",
-      "INVALID_AUTOMATION_FILE": "자동화 파일을 읽을 수 없습니다. 파일이 손상되었거나 지원되지 않는 형식일 수 있습니다.",
+      "INVALID_WORKFLOW_FILE": "자동화 파일을 읽을 수 없습니다. 파일이 손상되었거나 지원되지 않는 형식일 수 있습니다.",
       "FILTERS_REQUIRE_RE_ENCODE": "동영상 필터에는 다시 인코딩이 필요합니다. 필터를 적용하려면 lossless copy (stream copy)를 비활성화하세요.",
       "INVALID_VIDEO_FILTERS": "동영상 필터 체인 또는 프리셋이 잘못되었습니다. 필터 식과 프리셋 이름을 확인하세요.",
       "STREAM_NOT_FOUND": "요청한 스트림이 원본 파일에 없습니다. 스트림 선택을 확인하세요.",
@@ -893,7 +893,7 @@
     "featureProfiles": "기본 제공 변환 프로필로 시작하거나 직접 만든 프로필을 저장합니다",
     "featureBatch": "일시 중지, 순서 변경, 가져오기/내보내기, 완료 후 전원 작업, 선택적 데스크톱 알림을 지원하며 배치 작업을 병렬로 실행",
     "featureHardware": "NVENC, Quick Sync, AMF, VAAPI, VideoToolbox 같은 GPU 인코더를 자동으로 감지해 사용합니다",
-    "featureAutomation": "AI Copilot으로 작업을 계획하고 미디어를 분석·전사·요약·번역하거나 CLI 및 MCP 서버에서 EncodeX를 스크립트로 제어",
+    "featureWorkflow": "AI Copilot으로 작업을 계획하고 미디어를 분석·전사·요약·번역하거나 CLI 및 MCP 서버에서 EncodeX를 스크립트로 제어",
     "version": "버전",
     "builtWith": "사용한 기술",
     "authorTitle": "작성자 및 피드백",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "리먹스/디먹스 대기열 완료",
     "muxQueueCompletedBody": "성공 {{succeeded}}건, 실패 {{failed}}건."
   },
-  "automations": {
+  "workflows": {
     "title": "자동화",
     "new": "새로 만들기",
     "save": "저장",
@@ -1456,7 +1456,11 @@
       "startTime": "시작 시간",
       "endTime": "종료 시간",
       "copy": "스트림 복사",
-      "mediaKind": "미디어 종류"
+      "mediaKind": "미디어 종류",
+      "defaultBackend": "기본 백엔드",
+      "tempDirectoryMode": "임시 파일",
+      "keepIntermediateFiles": "중간 파일 유지",
+      "conflictPolicy": "출력이 이미 존재할 때"
     },
     "node": {
       "input": "입력",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Enter 또는 Space 키로 노드를 선택하세요. 화살표 키로 노드를 이동할 수 있습니다. Delete 키로 삭제하고 Escape 키로 취소합니다.",
     "canvasNodeMove": "선택한 노드를 {{direction}}(으)로 이동했습니다. 새 위치: x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Enter 또는 Space 키로 연결선을 선택하세요. Delete 키로 삭제하거나 Escape 키로 취소할 수 있습니다.",
-    "canvasHandleLabel": "핸들"
+    "canvasHandleLabel": "핸들",
+    "deleteNode": "노드 삭제",
+    "settings": "설정",
+    "settingsTitle": "자동화 설정",
+    "tempDirectoryOption": {
+      "appData": "애플리케이션 데이터 폴더",
+      "systemTemp": "시스템 임시 폴더"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "기존 파일 덮어쓰기",
+      "uniqueSuffix": "고유 접미사 추가",
+      "prompt": "교체하기 전에 확인"
+    }
   },
   "quickLinks": {
     "title": "빠른 링크",
@@ -1720,11 +1736,11 @@
         "title": "작업 실행 후 종료",
         "description": "배치가 완료되도록 한 다음 컴퓨터 전원을 끕니다."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "빌드 자동화",
         "description": "캔버스의 미디어 노드에서 재사용 가능한 파이프라인을 디자인합니다."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "자동화 실행",
         "description": "입력 파일에 대해 선택한 자동화를 실행합니다."
       },
@@ -1732,7 +1748,7 @@
         "title": "실행 기록 보기",
         "description": "과거 자동화 실행 및 결과를 검토합니다."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "자동화 파이프라인 저장",
         "description": "나중에 다시 실행할 수 있도록 파이프라인을 저장합니다."
       },
@@ -1844,13 +1860,13 @@
       "remux": "리먹스",
       "demux": "디먹스",
       "batch": "일괄 대기열",
-      "automation": "자동화",
+      "workflow": "자동화",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "인터페이스",
       "mcp": "MCP",
-      "automation": "오토메이션"
+      "workflow": "오토메이션"
     }
   },
   "telemetryConsent": {

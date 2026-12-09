@@ -7,12 +7,12 @@ describe('useFeatureFlag', () => {
     resetFeatureFlagsForTests();
     delete (window as any).__ENCODEX_E2E__;
     (window as any).electronAPI = {
-      analyticsGetState: vi.fn().mockResolvedValue({ enabled: true, backend: 'posthog', featureFlags: { automations_page: false } }),
+      analyticsGetState: vi.fn().mockResolvedValue({ enabled: true, backend: 'posthog', featureFlags: { workflows_page: false } }),
     };
   });
 
   it('returns fallback then resolved flag value', async () => {
-    const { result } = renderHook(() => useFeatureFlag('automations_page', true));
+    const { result } = renderHook(() => useFeatureFlag('workflows_page', true));
     expect(result.current).toBe(true);
     await waitFor(() => {
       expect(result.current).toBe(false);
@@ -23,13 +23,13 @@ describe('useFeatureFlag', () => {
     (window as any).electronAPI.analyticsGetState = vi.fn().mockRejectedValue(new Error('bridge boom'));
     const { result } = renderHook(() => useFeatureFlags());
     await waitFor(() => {
-      expect(result.current).toEqual({ automations_page: import.meta.env.DEV });
+      expect(result.current).toEqual({ workflows_page: import.meta.env.DEV });
     });
   });
 
-  it('enables automations in E2E builds even when the bridge reports it off', async () => {
+  it('enables workflows in E2E builds even when the bridge reports it off', async () => {
     (window as any).__ENCODEX_E2E__ = true;
-    const { result } = renderHook(() => useFeatureFlag('automations_page'));
+    const { result } = renderHook(() => useFeatureFlag('workflows_page'));
     await waitFor(() => {
       expect(result.current).toBe(true);
     });

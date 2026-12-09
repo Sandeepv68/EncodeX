@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Automatiseringen",
+    "workflows": "Automatiseringen",
     "history": "Geschiedenis"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Verplaatst streams verliesvrij naar een nieuwe container",
     "descDemux": "Splitst de streams van een bestand in afzonderlijke uitvoerbestanden",
     "descCopilot": "Conversies plannen door een doel te beschrijven",
-    "descAutomations": "Bouw herbruikbare conversiepipelines op een visueel canvas",
+    "descWorkflows": "Bouw herbruikbare conversiepipelines op een visueel canvas",
     "edit": {
       "edit": "Bewerken",
       "done": "Klaar",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Selecteer alstublieft een invoerbestand voordat de conversie start.",
       "OUTPUT_EXISTS": "Het uitvoerbestand bestaat al. Schakel overschrijven in om het te vervangen.",
       "INVALID_QUEUE_FILE": "Het wachtrijbestand kon niet worden gelezen. Het is mogelijk beschadigd of in een niet-ondersteund formaat.",
-      "INVALID_AUTOMATION_FILE": "Het automatiseringsbestand kon niet worden gelezen. Het is mogelijk beschadigd of in een niet-ondersteund formaat.",
+      "INVALID_WORKFLOW_FILE": "Het automatiseringsbestand kon niet worden gelezen. Het is mogelijk beschadigd of in een niet-ondersteund formaat.",
       "FILTERS_REQUIRE_RE_ENCODE": "Videofilters vereisen hercoderen. Schakel verliesloze kopie (stream copy) uit om filters toe te passen.",
       "INVALID_VIDEO_FILTERS": "De videofilterketen of de preset is ongeldig. Controleer de filterexpressies en de presetnamen.",
       "STREAM_NOT_FOUND": "De gevraagde stream bestaat niet in het bronbestand. Controleer de streamselectie.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Begin met ingebouwde conversieprofielen, of sla je eigen profielen op",
     "featureBatch": "Voer batchtaken parallel uit met pauzeren, herschikken, import/export, stroomacties na voltooiing en optionele bureaubladmeldingen",
     "featureHardware": "Gebruik GPU-encoders zoals NVENC, Quick Sync, AMF, VAAPI en VideoToolbox, die automatisch worden gedetecteerd",
-    "featureAutomation": "Gebruik de AI Copilot om taken te plannen en media te analyseren, transcriberen, samenvatten of vertalen, of script EncodeX via de CLI en MCP-server",
+    "featureWorkflow": "Gebruik de AI Copilot om taken te plannen en media te analyseren, transcriberen, samenvatten of vertalen, of script EncodeX via de CLI en MCP-server",
     "version": "Versie",
     "builtWith": "Gebouwd met",
     "authorTitle": "Auteur en feedback",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/demux-wachtrij voltooid",
     "muxQueueCompletedBody": "{{succeeded}} geslaagd, {{failed}} mislukt."
   },
-  "automations": {
+  "workflows": {
     "title": "Automatiseringen",
     "new": "Nieuw",
     "save": "Opslaan",
@@ -1456,7 +1456,11 @@
       "startTime": "Starttijd",
       "endTime": "Eindtijd",
       "copy": "Streams kopiëren",
-      "mediaKind": "Mediatype"
+      "mediaKind": "Mediatype",
+      "defaultBackend": "Standaardbackend",
+      "tempDirectoryMode": "Tijdelijke bestanden",
+      "keepIntermediateFiles": "Tussenbestanden bewaren",
+      "conflictPolicy": "Wanneer de uitvoer al bestaat"
     },
     "node": {
       "input": "Invoer",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Druk op Enter of spatie om een knoop te selecteren. Daarna kun je de pijltjestoetsen gebruiken om de knoop te verplaatsen. Druk op Delete om hem te verwijderen en op Escape om te annuleren.",
     "canvasNodeMove": "Geselecteerde knoop {{direction}} verplaatst. Nieuwe positie, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Druk op Enter of spatie om een verbinding te selecteren. Daarna kun je op Delete drukken om hem te verwijderen of op Escape om te annuleren.",
-    "canvasHandleLabel": "Handgreep"
+    "canvasHandleLabel": "Handgreep",
+    "deleteNode": "Knooppunt verwijderen",
+    "settings": "Instellingen",
+    "settingsTitle": "Instellingen voor automatiseringen",
+    "tempDirectoryOption": {
+      "appData": "Map met toepassingsgegevens",
+      "systemTemp": "Tijdelijke systeemmap"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Bestaande bestanden overschrijven",
+      "uniqueSuffix": "Een uniek achtervoegsel toevoegen",
+      "prompt": "Vragen voordat wordt vervangen"
+    }
   },
   "quickLinks": {
     "title": "Snelkoppelingen",
@@ -1720,11 +1736,11 @@
         "title": "Taken uitvoeren en vervolgens afsluiten",
         "description": "Laat de batch eindigen en schakel vervolgens de computer uit."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Automatisering bouwen",
         "description": "Ontwerp een herbruikbare pijplijn vanuit mediaknooppunten op een canvas."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Voer automatisering uit",
         "description": "Voer de geselecteerde automatisering uit op basis van een invoerbestand."
       },
@@ -1732,7 +1748,7 @@
         "title": "Bekijk de rungeschiedenis",
         "description": "Bekijk eerdere automatiseringsruns en hun resultaten."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Bewaar de automatiseringspijplijn",
         "description": "Sla de pijplijn op, zodat u deze later opnieuw kunt uitvoeren."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Batch-wachtrij",
-      "automation": "Automatisering",
+      "workflow": "Automatisering",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Interface",
       "mcp": "MCP",
-      "automation": "Automatisering"
+      "workflow": "Automatisering"
     }
   },
   "telemetryConsent": {

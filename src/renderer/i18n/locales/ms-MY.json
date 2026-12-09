@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Automasi",
+    "workflows": "Automasi",
     "history": "Sejarah"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Pindahkan strim tanpa-rugi ke bekas baharu",
     "descDemux": "Pisahkan strim fail kepada fail output berasingan",
     "descCopilot": "Rancang penukaran dengan menerangkan matlamat",
-    "descAutomations": "Bina saluran penukaran boleh guna semula pada kanvas visual",
+    "descWorkflows": "Bina saluran penukaran boleh guna semula pada kanvas visual",
     "edit": {
       "edit": "Edit",
       "done": "Selesai",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Pilih fail input sebelum memulakan penukaran.",
       "OUTPUT_EXISTS": "Fail output sudah wujud. Dayakan overwrite untuk menggantikannya.",
       "INVALID_QUEUE_FILE": "Fail giliran tidak dapat dibaca. Fail mungkin rosak atau dalam format yang tidak disokong.",
-      "INVALID_AUTOMATION_FILE": "Fail automasi tidak dapat dibaca. Fail mungkin rosak atau dalam format yang tidak disokong.",
+      "INVALID_WORKFLOW_FILE": "Fail automasi tidak dapat dibaca. Fail mungkin rosak atau dalam format yang tidak disokong.",
       "FILTERS_REQUIRE_RE_ENCODE": "Penapis video memerlukan pengekodan semula. Nyahdayakan lossless copy (stream copy) untuk menggunakan penapis.",
       "INVALID_VIDEO_FILTERS": "Rantaian penapis video atau preset tidak sah. Semak ungkapan penapis dan nama preset.",
       "STREAM_NOT_FOUND": "Strim yang diminta tidak wujud dalam fail sumber. Semak pemilihan strim.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Mulakan dengan profil penukaran terbina dalam, atau simpan profil anda sendiri",
     "featureBatch": "Jalankan tugas kelompok secara selari dengan jeda, susun semula, import/eksport, tindakan kuasa apabila selesai dan pemberitahuan desktop pilihan",
     "featureHardware": "Gunakan pengekod GPU seperti NVENC, Quick Sync, AMF, VAAPI dan VideoToolbox yang dikesan secara automatik",
-    "featureAutomation": "Gunakan AI Copilot untuk merancang tugas dan menganalisis, mentranskrip, meringkaskan atau menterjemah media, atau skrip EncodeX daripada CLI dan pelayan MCP",
+    "featureWorkflow": "Gunakan AI Copilot untuk merancang tugas dan menganalisis, mentranskrip, meringkaskan atau menterjemah media, atau skrip EncodeX daripada CLI dan pelayan MCP",
     "version": "Versi",
     "builtWith": "Dibina dengan",
     "authorTitle": "Penulis & maklum balas",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Baris gilir remux/demux selesai",
     "muxQueueCompletedBody": "{{succeeded}} berjaya, {{failed}} gagal."
   },
-  "automations": {
+  "workflows": {
     "title": "Automasi",
     "new": "Baharu",
     "save": "Simpan",
@@ -1456,7 +1456,11 @@
       "startTime": "Masa mula",
       "endTime": "Masa tamat",
       "copy": "Salin strim",
-      "mediaKind": "Jenis media"
+      "mediaKind": "Jenis media",
+      "defaultBackend": "Backend lalai",
+      "tempDirectoryMode": "Fail sementara",
+      "keepIntermediateFiles": "Kekalkan fail perantaraan",
+      "conflictPolicy": "Apabila output sudah wujud"
     },
     "node": {
       "input": "Input",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Tekan enter atau ruang untuk memilih nod. Anda kemudian boleh menggunakan kekunci anak panah untuk menggerakkan nod. Tekan delete untuk memadamnya dan escape untuk membatalkan.",
     "canvasNodeMove": "Nod terpilih digerakkan {{direction}}. Kedudukan baharu, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Tekan enter atau ruang untuk memilih garis sambungan. Anda kemudian boleh menekan delete untuk memadamnya atau escape untuk membatalkan.",
-    "canvasHandleLabel": "Titik sambungan"
+    "canvasHandleLabel": "Titik sambungan",
+    "deleteNode": "Padam nod",
+    "settings": "Tetapan",
+    "settingsTitle": "Tetapan automasi",
+    "tempDirectoryOption": {
+      "appData": "Folder data aplikasi",
+      "systemTemp": "Folder sementara sistem"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Tindih fail sedia ada",
+      "uniqueSuffix": "Tambah akhiran unik",
+      "prompt": "Tanya sebelum menggantikan"
+    }
   },
   "quickLinks": {
     "title": "Pautan pantas",
@@ -1720,11 +1736,11 @@
         "title": "Jalankan Pekerjaan Kemudian Tutup",
         "description": "Biarkan kumpulan itu selesai dan kemudian matikan komputer."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Bina Automasi",
         "description": "Reka bentuk saluran paip boleh guna semula daripada nod media pada kanvas."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Jalankan Automasi",
         "description": "Jalankan automasi yang dipilih terhadap fail input."
       },
@@ -1732,7 +1748,7 @@
         "title": "Lihat Sejarah Larian",
         "description": "Semak larian automasi yang lalu dan keputusannya."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Simpan Saluran Paip Automasi",
         "description": "Simpan saluran paip supaya anda boleh menjalankannya semula kemudian."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Barisan berkelompok",
-      "automation": "Automasi",
+      "workflow": "Automasi",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Antara muka",
       "mcp": "MCP",
-      "automation": "Automasi"
+      "workflow": "Automasi"
     }
   },
   "telemetryConsent": {

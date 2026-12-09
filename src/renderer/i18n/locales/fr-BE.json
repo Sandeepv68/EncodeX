@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilote",
-    "automations": "Automatisations",
+    "workflows": "Automatisations",
     "history": "Historique"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Transpose les flux sans perte dans un nouveau conteneur",
     "descDemux": "Sépare les flux d'un fichier en fichiers de sortie distincts",
     "descCopilot": "Planifier des conversions en décrivant un objectif",
-    "descAutomations": "Créez des pipelines de conversion réutilisables sur un canevas visuel",
+    "descWorkflows": "Créez des pipelines de conversion réutilisables sur un canevas visuel",
     "edit": {
       "edit": "Modifier",
       "done": "Terminé",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Veuillez sélectionner un fichier d'entrée avant de lancer la conversion.",
       "OUTPUT_EXISTS": "Le fichier de sortie existe déjà. Activez l'écrasement pour le remplacer.",
       "INVALID_QUEUE_FILE": "Le fichier de file d'attente n'a pas pu être lu. Il est peut-être corrompu ou dans un format non pris en charge.",
-      "INVALID_AUTOMATION_FILE": "Le fichier d'automatisation n'a pas pu être lu. Il est peut-être corrompu ou dans un format non pris en charge.",
+      "INVALID_WORKFLOW_FILE": "Le fichier d'automatisation n'a pas pu être lu. Il est peut-être corrompu ou dans un format non pris en charge.",
       "FILTERS_REQUIRE_RE_ENCODE": "Les filtres vidéo nécessitent un réencodage. Désactivez la copie sans perte (stream copy) pour appliquer les filtres.",
       "INVALID_VIDEO_FILTERS": "La chaîne de filtres vidéo ou le préréglage est invalide. Vérifiez les expressions de filtre et les noms de préréglage.",
       "STREAM_NOT_FOUND": "Le flux demandé n'existe pas dans le fichier source. Vérifiez la sélection des flux.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Partez des profils de conversion intégrés ou enregistrez les vôtres",
     "featureBatch": "Exécutez des tâches par lots en parallèle avec pause, réorganisation, import/export, actions d'alimentation à la fin et notifications de bureau facultatives",
     "featureHardware": "Utilisez les encodeurs GPU comme NVENC, Quick Sync, AMF, VAAPI et VideoToolbox, détectés automatiquement",
-    "featureAutomation": "Utilisez le Copilot IA pour planifier des tâches et analyser, transcrire, résumer ou traduire des médias, ou automatisez EncodeX via la CLI et le serveur MCP",
+    "featureWorkflow": "Utilisez le Copilot IA pour planifier des tâches et analyser, transcrire, résumer ou traduire des médias, ou automatisez EncodeX via la CLI et le serveur MCP",
     "version": "Version",
     "builtWith": "Conçu avec",
     "authorTitle": "Auteur et commentaires",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "File remux/démux terminée",
     "muxQueueCompletedBody": "{{succeeded}} réussie(s), {{failed}} échouée(s)."
   },
-  "automations": {
+  "workflows": {
     "title": "Automatisations",
     "new": "Nouvelle",
     "save": "Enregistrer",
@@ -1456,7 +1456,11 @@
       "startTime": "Temps de début",
       "endTime": "Temps de fin",
       "copy": "Copier les flux",
-      "mediaKind": "Type de média"
+      "mediaKind": "Type de média",
+      "defaultBackend": "Backend par défaut",
+      "tempDirectoryMode": "Fichiers temporaires",
+      "keepIntermediateFiles": "Conserver les fichiers intermédiaires",
+      "conflictPolicy": "Lorsque la sortie existe déjà"
     },
     "node": {
       "input": "Entrée",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Appuyez sur Entrée ou Espace pour sélectionner un nœud. Vous pouvez ensuite utiliser les touches fléchées pour déplacer le nœud. Appuyez sur Suppr pour le supprimer et Échap pour annuler.",
     "canvasNodeMove": "Nœud sélectionné déplacé {{direction}}. Nouvelle position, x : {{x}}, y : {{y}}",
     "canvasEdgeDescription": "Appuyez sur Entrée ou Espace pour sélectionner une arête. Vous pouvez ensuite appuyer sur Suppr pour la supprimer ou Échap pour annuler.",
-    "canvasHandleLabel": "Connecteur"
+    "canvasHandleLabel": "Connecteur",
+    "deleteNode": "Supprimer le nœud",
+    "settings": "Paramètres",
+    "settingsTitle": "Paramètres des automatisations",
+    "tempDirectoryOption": {
+      "appData": "Dossier de données de l'application",
+      "systemTemp": "Dossier temporaire du système"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Écraser les fichiers existants",
+      "uniqueSuffix": "Ajouter un suffixe unique",
+      "prompt": "Demander avant de remplacer"
+    }
   },
   "quickLinks": {
     "title": "Liens rapides",
@@ -1720,11 +1736,11 @@
         "title": "Exécuter des tâches puis arrêter",
         "description": "Laissez le lot se terminer, puis éteignez l'ordinateur."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Construire l'automatisation",
         "description": "Concevez un pipeline réutilisable à partir de nœuds multimédias sur un canevas."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Exécuter l'automatisation",
         "description": "Exécutez l’automatisation sélectionnée sur un fichier d’entrée."
       },
@@ -1732,7 +1748,7 @@
         "title": "Afficher l'historique des exécutions",
         "description": "Passez en revue les exécutions d’automatisation précédentes et leurs résultats."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Enregistrer le pipeline d'automatisation",
         "description": "Enregistrez le pipeline afin de pouvoir le réexécuter plus tard."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remuxer",
       "demux": "Multiplexeur",
       "batch": "File d’attente des lots",
-      "automation": "Automatisation",
+      "workflow": "Automatisation",
       "mcp": "PCM"
     },
     "sourceLabels": {
       "gui": "Interface",
       "mcp": "PCM",
-      "automation": "Automatisme"
+      "workflow": "Automatisme"
     }
   },
   "telemetryConsent": {

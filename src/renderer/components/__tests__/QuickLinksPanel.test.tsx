@@ -4,10 +4,10 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import QuickLinksPanel from '../QuickLinksPanel';
 import { recordAnalyticsEvent } from '../../../shared/analytics/AnalyticsService';
 
-const testFlags = vi.hoisted(() => ({ automations_page: true }));
+const testFlags = vi.hoisted(() => ({ workflows_page: true }));
 
 vi.mock('../../hooks/useFeatureFlags', () => ({
-  useFeatureFlags: () => ({ automations_page: testFlags.automations_page }),
+  useFeatureFlags: () => ({ workflows_page: testFlags.workflows_page }),
 }));
 
 vi.mock('../../../shared/analytics/AnalyticsService', async (importOriginal) => ({
@@ -31,7 +31,7 @@ function renderPanel() {
 
 describe('QuickLinksPanel', () => {
   beforeEach(() => {
-    testFlags.automations_page = true;
+    testFlags.workflows_page = true;
     vi.mocked(recordAnalyticsEvent).mockClear();
   });
 
@@ -56,14 +56,14 @@ describe('QuickLinksPanel', () => {
     expect(screen.queryByTestId('quick-link-/')).not.toBeInTheDocument();
   });
 
-  it('hides automation quick links when automations_page is disabled', () => {
-    testFlags.automations_page = false;
+  it('hides workflow quick links when workflows_page is disabled', () => {
+    testFlags.workflows_page = false;
     renderPanel();
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(59);
-    expect(screen.queryByTestId('quick-link-build-automation')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('quick-link-run-automation')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('quick-link-build-workflow')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('quick-link-run-workflow')).not.toBeInTheDocument();
     expect(screen.queryByTestId('quick-link-view-run-history')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('quick-link-save-automation-pipeline')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('quick-link-save-workflow-pipeline')).not.toBeInTheDocument();
   });
 
   it('records analytics and navigates when a quick link is clicked', () => {

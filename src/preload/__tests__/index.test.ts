@@ -84,9 +84,9 @@ describe('preload', () => {
     createdAt: 0,
   } as const;
 
-  const AUTOMATION_EVENT_FIXTURE = {
+  const WORKFLOW_EVENT_FIXTURE = {
     runId: 'run-1',
-    automationId: 'auto-1',
+    workflowId: 'auto-1',
     nodeId: 'node-1',
     stageId: 'stage-1',
     status: 'running',
@@ -94,7 +94,7 @@ describe('preload', () => {
     message: 'Working',
   } as const;
 
-  const AUTOMATION_START_REQUEST = {
+  const WORKFLOW_START_REQUEST = {
     definition: { id: 'auto-1', name: 'Pipeline' },
     runtime: { inputPath: '/in.mp4' },
   } as const;
@@ -164,14 +164,14 @@ describe('preload', () => {
     ['getImageFileInfo', IPC.GET_IMAGE_FILE_INFO, ['in.jpg']],
     ['getVideoPreview', IPC.GET_VIDEO_PREVIEW, ['in.mp4']],
     ['getCapabilities', IPC.GET_CAPABILITIES, []],
-    ['automationList', IPC.AUTOMATION_LIST, []],
-    ['automationGet', IPC.AUTOMATION_GET, ['auto-1']],
-    ['automationSave', IPC.AUTOMATION_SAVE, [{}]],
-    ['automationDelete', IPC.AUTOMATION_DELETE, ['auto-1']],
-    ['automationDuplicate', IPC.AUTOMATION_DUPLICATE, [{ id: 'auto-1' }]],
-    ['automationImport', IPC.AUTOMATION_IMPORT, []],
-    ['automationExport', IPC.AUTOMATION_EXPORT, ['auto-1']],
-    ['automationStart', IPC.AUTOMATION_START, [AUTOMATION_START_REQUEST]],
+    ['workflowList', IPC.WORKFLOW_LIST, []],
+    ['workflowGet', IPC.WORKFLOW_GET, ['auto-1']],
+    ['workflowSave', IPC.WORKFLOW_SAVE, [{}]],
+    ['workflowDelete', IPC.WORKFLOW_DELETE, ['auto-1']],
+    ['workflowDuplicate', IPC.WORKFLOW_DUPLICATE, [{ id: 'auto-1' }]],
+    ['workflowImport', IPC.WORKFLOW_IMPORT, []],
+    ['workflowExport', IPC.WORKFLOW_EXPORT, ['auto-1']],
+    ['workflowStart', IPC.WORKFLOW_START, [WORKFLOW_START_REQUEST]],
     ['convertFile', IPC.CONVERT_FILE, ['in.mp4', 'out.mp4', {}, 'FFMPEG', undefined]],
     ['convertFile', IPC.CONVERT_FILE, ['in.mp4', 'out.mp4', {}, 'FFMPEG', HISTORY_CONTEXT_FIXTURE]],
     ['historyList', IPC.HISTORY_LIST, []],
@@ -229,10 +229,10 @@ describe('preload', () => {
     expect(result).toBe('ok');
   });
 
-  it('automationCancel wraps the run id in the cancel request payload', async () => {
+  it('workflowCancel wraps the run id in the cancel request payload', async () => {
     ipcRendererMock.invoke.mockResolvedValue(true);
-    const result = await (api.automationCancel as (runId: string) => Promise<boolean>)('run-1');
-    expect(ipcRendererMock.invoke).toHaveBeenCalledWith(IPC.AUTOMATION_CANCEL, { runId: 'run-1' });
+    const result = await (api.workflowCancel as (runId: string) => Promise<boolean>)('run-1');
+    expect(ipcRendererMock.invoke).toHaveBeenCalledWith(IPC.WORKFLOW_CANCEL, { runId: 'run-1' });
     expect(result).toBe(true);
   });
 
@@ -246,9 +246,9 @@ describe('preload', () => {
         progress: { percent: 10, time: '00:00:01', fps: 30, speed: '1.0x', eta: '00:00:09', bitrate: '2000k' },
       },
     ],
-    ['onAutomationStatus', IPC.AUTOMATION_STATUS, { ...AUTOMATION_EVENT_FIXTURE }],
-    ['onAutomationProgress', IPC.AUTOMATION_PROGRESS, { ...AUTOMATION_EVENT_FIXTURE, progress: 55 }],
-    ['onAutomationEvent', IPC.AUTOMATION_EVENT, { ...AUTOMATION_EVENT_FIXTURE, status: 'succeeded' }],
+    ['onWorkflowStatus', IPC.WORKFLOW_STATUS, { ...WORKFLOW_EVENT_FIXTURE }],
+    ['onWorkflowProgress', IPC.WORKFLOW_PROGRESS, { ...WORKFLOW_EVENT_FIXTURE, progress: 55 }],
+    ['onWorkflowEvent', IPC.WORKFLOW_EVENT, { ...WORKFLOW_EVENT_FIXTURE, status: 'succeeded' }],
     ['onQueueAdded', IPC.QUEUE_ADDED, { ...QUEUE_JOB_FIXTURE }],
     ['onQueueRemoved', IPC.QUEUE_REMOVED, 'id-1'],
     ['onQueueStatusChange', IPC.QUEUE_STATUS_CHANGE, { ...QUEUE_JOB_FIXTURE, status: 'running' }],
@@ -300,10 +300,10 @@ describe('preload', () => {
     // verbatim, which meant the *consumer* dereferenced them - and an `on*` channel has no rejection
     // path, so a bad payload ended the renderer rather than failing one call. The Phase 3.3 harness
     // (`e2e/specs/ipc-events.spec.ts`) found this by pushing `null` down `conversion-progress`.
-    ['onAutomationStatus', IPC.AUTOMATION_STATUS, null],
-    ['onAutomationStatus', IPC.AUTOMATION_STATUS, { ...AUTOMATION_EVENT_FIXTURE, nodeId: 7 }],
-    ['onAutomationProgress', IPC.AUTOMATION_PROGRESS, { ...AUTOMATION_EVENT_FIXTURE, progress: '42' }],
-    ['onAutomationEvent', IPC.AUTOMATION_EVENT, { ...AUTOMATION_EVENT_FIXTURE, status: 'unknown' }],
+    ['onWorkflowStatus', IPC.WORKFLOW_STATUS, null],
+    ['onWorkflowStatus', IPC.WORKFLOW_STATUS, { ...WORKFLOW_EVENT_FIXTURE, nodeId: 7 }],
+    ['onWorkflowProgress', IPC.WORKFLOW_PROGRESS, { ...WORKFLOW_EVENT_FIXTURE, progress: '42' }],
+    ['onWorkflowEvent', IPC.WORKFLOW_EVENT, { ...WORKFLOW_EVENT_FIXTURE, status: 'unknown' }],
     ['onConversionProgress', IPC.CONVERSION_PROGRESS, null],
     ['onConversionProgress', IPC.CONVERSION_PROGRESS, { input: 'in.mp4', output: 'out.mp4' }],
     // `percent` is the field the preload's own log line calls `.toFixed(1)` on.

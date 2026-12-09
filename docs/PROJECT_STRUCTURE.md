@@ -48,14 +48,14 @@ src/
 │   │   ├── image.ts                   # image info / preview / file info
 │   │   ├── capabilities.ts            # get-capabilities / get-bmf-status
 │   │   ├── copilot.ts                 # copilot-plan
-│   │   ├── automations.ts             # automation library CRUD/import/export + start/cancel + event forwarding
+│   │   ├── workflows.ts             # workflow library CRUD/import/export + start/cancel + event forwarding
 │   │   ├── dev.ts                     # dev-capture-screenshot
 │   │   ├── window.ts                  # minimize / maximize / close / always-on-top
 │   │   ├── updater.ts                 # check / download / install / schedule-on-restart
 │   │   ├── system.ts                  # queue-reveal / set-launch-at-login
 │   │   ├── send.ts                    # Event broadcast helpers
 │   │   └── types.ts                   # Type-safe main->renderer sender signature
-│   ├── automations/                   # Versioned automation library + main-process pipeline runner
+│   ├── workflows/                   # Versioned workflow library + main-process pipeline runner
 │   │   ├── events.ts                  # Typed status/progress/event bus
 │   │   ├── index.ts                   # Public runtime exports
 │   │   ├── runner.ts                  # Parse/compile/execute plan, cancel, temp cleanup
@@ -155,17 +155,17 @@ src/
 │   │   ├── UpdateDialog.tsx           # In-app update dialog (check/download/install)
 │   │   ├── VideoFiltersSection.tsx    # Curated video-filter presets editor
 │   │   ├── VideoTimeline.tsx          # Zoomable waveform + thumbnail timeline
-│   │   ├── automations/               # Visual pipeline editor components
-│   │   │   ├── AutomationCanvas.tsx   # React Flow canvas with custom nodes/edges
-│   │   │   ├── AutomationInspector.tsx # Selected node options + backend editor
-│   │   │   ├── AutomationLibraryDrawer.tsx # Saved-definition library drawer
-│   │   │   ├── AutomationNodePalette.tsx   # Drag-and-drop node palette
-│   │   │   ├── AutomationOperationFields.tsx # Per-operation option fields
-│   │   │   ├── AutomationRunPanel.tsx # Stage timeline, node badges, run console
-│   │   │   ├── AutomationStageList.tsx # Stage grouping list
-│   │   │   ├── AutomationToolbar.tsx  # Save/load/run/cancel toolbar
+│   │   ├── workflows/               # Visual pipeline editor components
+│   │   │   ├── WorkflowCanvas.tsx   # React Flow canvas with custom nodes/edges
+│   │   │   ├── WorkflowInspector.tsx # Selected node options + backend editor
+│   │   │   ├── WorkflowLibraryDrawer.tsx # Saved-definition library drawer
+│   │   │   ├── WorkflowNodePalette.tsx   # Drag-and-drop node palette
+│   │   │   ├── WorkflowOperationFields.tsx # Per-operation option fields
+│   │   │   ├── WorkflowRunPanel.tsx # Stage timeline, node badges, run console
+│   │   │   ├── WorkflowStageList.tsx # Stage grouping list
+│   │   │   ├── WorkflowToolbar.tsx  # Save/load/run/cancel toolbar
 │   │   │   ├── nodes/                 # Input, stage, operation, output node renderers
-│   │   │   └── types.ts               # Automation component/view-model types
+│   │   │   └── types.ts               # Workflow component/view-model types
 │   │   ├── copilot/                   # Copilot chat, plan, and saved-chat components
 │   │   │   └── types.ts               # Copilot component prop shapes
 │   │   ├── settings/                  # Theme, MCP, and AI-provider settings sections
@@ -176,8 +176,8 @@ src/
 │   │   ├── useFormErrors.ts           # Field-level validation errors
 │   │   ├── useCapabilities.ts         # Encoder capability fetching + filtering
 │   │   ├── useMediaTask.ts            # Shared media-task lifecycle (info -> run -> progress)
-│   │   ├── useAutomations.ts          # Automation editor actions + run-event subscription
-│   │   ├── useAutomations.types.ts    # Automation hook result contracts
+│   │   ├── useWorkflows.ts          # Workflow editor actions + run-event subscription
+│   │   ├── useWorkflows.types.ts    # Workflow hook result contracts
 │   │   └── types.ts                   # Codec option + progress subset types
 │   ├── i18n/
 │   │   ├── config.ts                  # i18next init with 56 locale resources
@@ -195,7 +195,7 @@ src/
 │   │   ├── Remux.tsx                  # Container change with stream copy
 │   │   ├── Demux.tsx                  # Per-stream extraction
 │   │   ├── BatchQueue.tsx             # Batch job management
-│   │   ├── Automations.tsx            # Visual pipeline editor (/automations)
+│   │   ├── Workflows.tsx            # Visual pipeline editor (/workflows)
 │   │   ├── Copilot.tsx                # Natural-language planning + AI providers
 │   │   ├── Logs.tsx                   # Log viewer (filter / clear / download)
 │   │   ├── Settings.tsx               # Theme, telemetry, MCP, AI, hwaccel settings
@@ -207,7 +207,7 @@ src/
 │   │   ├── errorStore.ts              # Error state + history (cap 50)
 │   │   ├── queueStore.ts              # Batch queue job state (Zustand)
 │   │   ├── muxQueueStore.ts           # Remux/demux queue job state (Zustand)
-│   │   ├── automationStore.ts         # Automation editor + run state (Zustand)
+│   │   ├── workflowStore.ts         # Workflow editor + run state (Zustand)
 │   │   ├── settingsStore.ts           # Settings state + localStorage persistence
 │   │   ├── logStore.ts                # Aggregated log entries (cap 2000)
 │   │   ├── toastStore.ts              # Toast queue
@@ -226,8 +226,8 @@ src/
 │   │   ├── dismissedAlertsStore.ts    # Dismissed alert banners (Zustand)
 │   │   └── types.ts                   # Zustand store state shapes + actions
 │   ├── styles/                        # Extracted MUI style constants per component (78 modules)
-│   │   ├── Automations.styles.ts      # Automation editor grid/layout styles
-│   │   ├── Automations.styles.types.ts # Automation style slot contracts
+│   │   ├── Workflows.styles.ts      # Workflow editor grid/layout styles
+│   │   ├── Workflows.styles.types.ts # Workflow style slot contracts
 │   │   └── UpdateDialog.styles.ts     # Styled components for the update dialog
 │   └── utils/
 │       ├── formatters.ts              # Duration/bitrate/stream formatting helpers
@@ -240,7 +240,7 @@ src/
     ├── constants.ts                   # Numeric/string constants (timeline, waveform, window, ...)
     ├── app-constants.ts               # app/window layout, nav items, storage keys
     ├── copilot.ts                     # Copilot plan request/result contracts
-    ├── automations/                   # Automation model shared by renderer, preload and main
+    ├── workflows/                   # Workflow model shared by renderer, preload and main
     │   ├── types.ts                   # Definition, plan, step, run-event types
     │   ├── schema.ts                  # zod schemas + parse helpers for all IPC/disk payloads
     │   ├── limits.ts                  # Bounded JSON limits + store paths
@@ -316,7 +316,7 @@ e2e/
     ├── copilot.spec.ts                # Copilot planning
     ├── copilot-saved-chats.spec.ts    # Saved Copilot conversations
     ├── batch.spec.ts                  # Batch queue page
-    ├── automations.spec.ts            # Visual automation editor and runtime
+    ├── workflows.spec.ts            # Visual workflow editor and runtime
     ├── audio-extract.spec.ts          # Audio extraction page
     ├── image-compress.spec.ts         # Image compression page
     ├── media-info.spec.ts             # Media information page

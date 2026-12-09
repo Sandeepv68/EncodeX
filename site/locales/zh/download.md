@@ -11,6 +11,18 @@ EncodeX **免费且开源**，支持 Windows、Mac 和 Linux。一款开源 FFmp
 
 ## <OsIcon name="windows" /> Windows
 
+### 从 Microsoft Store 安装
+
+EncodeX 已在 **Microsoft Store** 上架，支持 Windows 10 和 11。通过商店安装的版本由 Microsoft 签名和分发，更新会自动通过商店送达。下方的 SmartScreen 提示仅适用于直接下载。
+
+<div class="download-store-badge-row">
+  <MicrosoftStoreBadge />
+</div>
+
+需要最新版本、便携安装或 **Windows ARM64**？请使用直接下载。
+
+### 直接下载
+
 **Windows 10/11 · 64 位**——适合绝大多数人。
 
 <LatestDownloads platform="windows" />
@@ -82,7 +94,12 @@ EncodeX 会为转换和提取的文件建议一个共享输出文件夹：Window
 
 ## 保持更新
 
-有新版本时，EncodeX 会在应用内提醒你，并可以自动下载并启动更新——不用再回到这个页面。
+更新方式取决于你如何安装 EncodeX：
+
+- **Microsoft Store：** 更新由 Microsoft Store 提供并安装。
+- **直接下载：** 有新版本时，EncodeX 会在应用内提醒你，并可以下载并启动更新。这些更新不会自动安装。
+
+无论哪种方式，都不用再回到这个页面。
 
 ## 历史版本
 
@@ -100,7 +117,7 @@ EncodeX 会为转换和提取的文件建议一个共享输出文件夹：Window
 
 ## 安全
 
-每个版本都附带[可验证的 SHA-256 校验和](/zh/security)——发布版本未经代码签名或公证，如果发现问题，也可以私下报告。详见[安全页面](/zh/security)。
+每个版本都附带[可验证的 SHA-256 校验和](/zh/security)——通过 GitHub 分发的发布版本未经代码签名或公证；Microsoft Store 版本由 Microsoft 签名和分发，如果发现问题，也可以私下报告。详见[安全页面](/zh/security)。
 
 ## 开发者：自行构建
 

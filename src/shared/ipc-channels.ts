@@ -129,13 +129,13 @@
  * @property {string} AI_SETTINGS_SET - Update the AI provider settings (key encrypted in main).
  * @property {string} AI_CONNECT_TEST - Test connectivity to the configured AI provider.
  * @property {string} AI_MODELS_LIST - List the models a provider's API reports (key never crosses IPC).
- * @property {string} AUTOMATION_LIST - List persisted automation definitions.
- * @property {string} AUTOMATION_GET - Read one persisted automation definition.
- * @property {string} AUTOMATION_SAVE - Create or update a persisted automation definition.
- * @property {string} AUTOMATION_DELETE - Delete a persisted automation definition.
- * @property {string} AUTOMATION_DUPLICATE - Duplicate a persisted automation definition.
- * @property {string} AUTOMATION_IMPORT - Import a portable automation JSON export.
- * @property {string} AUTOMATION_EXPORT - Export one automation definition to JSON.
+ * @property {string} WORKFLOW_LIST - List persisted workflow definitions.
+ * @property {string} WORKFLOW_GET - Read one persisted workflow definition.
+ * @property {string} WORKFLOW_SAVE - Create or update a persisted workflow definition.
+ * @property {string} WORKFLOW_DELETE - Delete a persisted workflow definition.
+ * @property {string} WORKFLOW_DUPLICATE - Duplicate a persisted workflow definition.
+ * @property {string} WORKFLOW_IMPORT - Import a portable workflow JSON export.
+ * @property {string} WORKFLOW_EXPORT - Export one workflow definition to JSON.
  * @property {string} DEV_CAPTURE_SCREENSHOT - Dev-only: capture the window and save a PNG.
  */
 export const IPC = {
@@ -270,23 +270,23 @@ export const IPC = {
   AI_CONNECT_TEST: 'ai-connect-test',
   AI_MODELS_LIST: 'ai-models-list',
 
-  AUTOMATION_LIST: 'automation-list',
-  AUTOMATION_GET: 'automation-get',
-  AUTOMATION_SAVE: 'automation-save',
-  AUTOMATION_DELETE: 'automation-delete',
-  AUTOMATION_DUPLICATE: 'automation-duplicate',
-  AUTOMATION_IMPORT: 'automation-import',
-  AUTOMATION_EXPORT: 'automation-export',
-  /** Start executing an automation definition. */
-  AUTOMATION_START: 'automation-start',
-  /** Cancel an active automation run. */
-  AUTOMATION_CANCEL: 'automation-cancel',
-  /** Push automation run status changes to the renderer. */
-  AUTOMATION_STATUS: 'automation-status',
-  /** Push per-node automation progress updates to the renderer. */
-  AUTOMATION_PROGRESS: 'automation-progress',
-  /** Push generic automation lifecycle events to the renderer. */
-  AUTOMATION_EVENT: 'automation-event',
+  WORKFLOW_LIST: 'workflow-list',
+  WORKFLOW_GET: 'workflow-get',
+  WORKFLOW_SAVE: 'workflow-save',
+  WORKFLOW_DELETE: 'workflow-delete',
+  WORKFLOW_DUPLICATE: 'workflow-duplicate',
+  WORKFLOW_IMPORT: 'workflow-import',
+  WORKFLOW_EXPORT: 'workflow-export',
+  /** Start executing an workflow definition. */
+  WORKFLOW_START: 'workflow-start',
+  /** Cancel an active workflow run. */
+  WORKFLOW_CANCEL: 'workflow-cancel',
+  /** Push workflow run status changes to the renderer. */
+  WORKFLOW_STATUS: 'workflow-status',
+  /** Push per-node workflow progress updates to the renderer. */
+  WORKFLOW_PROGRESS: 'workflow-progress',
+  /** Push generic workflow lifecycle events to the renderer. */
+  WORKFLOW_EVENT: 'workflow-event',
 
   DEV_CAPTURE_SCREENSHOT: 'dev-capture-screenshot',
 } as const;

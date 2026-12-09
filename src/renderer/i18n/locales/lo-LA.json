@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "?????????????",
+    "workflows": "?????????????",
     "history": "ປະຫວັດສາດ"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "ຍ້າຍສະຣີມແບບບໍ່ເສຍຄຸນນະພາບໄປຄອນເທນເນີໃໝ່",
     "descDemux": "ແຍກສະຣີມຂອງໄຟລ໌ອອກເປັນໄຟລ໌ຜົນລັບແຍກຕ່າງຫາກ",
     "descCopilot": "ວາງແຜນການແປງໂດຍການອະທິບາຍເປົ້າໝາຍ",
-    "descAutomations": "?????????????????????????????????????????????????????",
+    "descWorkflows": "?????????????????????????????????????????????????????",
     "edit": {
       "edit": "ແກ້ໄຂ",
       "done": "ສຳເລັດ",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "ກະລຸນາເລືອກໄຟລ໌ນຳເຂົ້າກ່ອນເລີ່ມການປ່ຽນຮູບແບບ.",
       "OUTPUT_EXISTS": "ໄຟລ໌ອອກມີຢູ່ແລ້ວ. ເປີດໃຊ້ການຂຽນທັບເພື່ອແທນທີ່.",
       "INVALID_QUEUE_FILE": "ບໍ່ສາມາດອ່ານໄຟລ໌ຄິວໄດ້. ໄຟລ໌ອາດເສຍຫາຍ ຫຼື ຢູ່ໃນຮູບແບບທີ່ບໍ່ຮອງຮັບ.",
-      "INVALID_AUTOMATION_FILE": "ບໍ່ສາມາດອ່ານໄຟລ໌ອັດຕະໂນມັດໄດ້. ໄຟລ໌ອາດເສຍຫາຍ ຫຼື ຢູ່ໃນຮູບແບບທີ່ບໍ່ຮອງຮັບ.",
+      "INVALID_WORKFLOW_FILE": "ບໍ່ສາມາດອ່ານໄຟລ໌ອັດຕະໂນມັດໄດ້. ໄຟລ໌ອາດເສຍຫາຍ ຫຼື ຢູ່ໃນຮູບແບບທີ່ບໍ່ຮອງຮັບ.",
       "FILTERS_REQUIRE_RE_ENCODE": "ຕົວກອງວິດີໂອຕ້ອງການການເຂົ້າລະຫັດໃໝ່. ປິດໃຊ້ lossless copy (stream copy) ເພື່ອໃຊ້ຕົວກອງ.",
       "INVALID_VIDEO_FILTERS": "ຊ່ອງຕໍ່ຕົວກອງວິດີໂອ ຫຼື ຄ່າຕັ້ງຕົ້ນບໍ່ຖືກຕ້ອງ. ກວດສອບນິພົນຕົວກອງ ແລະ ຊື່ຄ່າຕັ້ງຕົ້ນ.",
       "STREAM_NOT_FOUND": "ສະຕຣີມທີ່ຮ້ອງຂໍບໍ່ມີໃນໄຟລ໌ຕົ້ນສະບັບ. ກວດສອບການເລືອກສະຕຣີມ.",
@@ -893,7 +893,7 @@
     "featureProfiles": "ເລີ່ມຈາກໂປຣໄຟລ໌ການແປງທີ່ມີໃນຕົວ ຫຼືບັນທຶກໂປຣໄຟລ໌ຂອງທ່ານເອງ",
     "featureBatch": "ປະຕິບັດວຽກແບບຊຸດພ້ອມກັນດ້ວຍການຢຸດຊົ່ວຄາວ, ຈັດລຽງໃໝ່, ນຳເຂົ້າ/ສົ່ງອອກ, ການກະທຳພະລັງງານເມື່ອສຳເລັດ ແລະການແຈ້ງເຕືອນເດັສທັອບແບບເລືອກໄດ້",
     "featureHardware": "ໃຊ້ຕົວເຂົ້າລະຫັດ GPU ເຊັ່ນ NVENC, Quick Sync, AMF, VAAPI ແລະ VideoToolbox ທີ່ກວດພົບອັດຕະໂນມັດ",
-    "featureAutomation": "ໃຊ້ AI Copilot ເພື່ອວາງແຜນວຽກ ແລະວິເຄາະ, ຖອດຂໍ້ຄວາມ, ສະຫຼຸບ ຫຼືແປມີເດຍ ຫຼືສະຄຣິບ EncodeX ຈາກ CLI ແລະເຊີບເວີ MCP",
+    "featureWorkflow": "ໃຊ້ AI Copilot ເພື່ອວາງແຜນວຽກ ແລະວິເຄາະ, ຖອດຂໍ້ຄວາມ, ສະຫຼຸບ ຫຼືແປມີເດຍ ຫຼືສະຄຣິບ EncodeX ຈາກ CLI ແລະເຊີບເວີ MCP",
     "version": "ເວີຊັນ",
     "builtWith": "ສ້າງດ້ວຍ",
     "authorTitle": "ຜູ້ຂຽນ ແລະຄຳຕິຊົມ",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "ຄິວ Remux/demux ສຳເລັດ",
     "muxQueueCompletedBody": "ສຳເລັດ {{succeeded}}, ລົ້ມເຫຼວ {{failed}}."
   },
-  "automations": {
+  "workflows": {
     "title": "?????????????",
     "new": "???",
     "save": "??????",
@@ -1456,7 +1456,11 @@
       "startTime": "?????????????",
       "endTime": "???????????",
       "copy": "????????????",
-      "mediaKind": "????????"
+      "mediaKind": "????????",
+      "defaultBackend": "ແບັກເອັນເລີ່ມຕົ້ນ",
+      "tempDirectoryMode": "ໄຟລ໌ຊົ່ວຄາວ",
+      "keepIntermediateFiles": "ເກັບໄຟລ໌ກາງໄວ້",
+      "conflictPolicy": "ເມື່ອຜົນລັບມີຢູ່ແລ້ວ"
     },
     "node": {
       "input": "?????????????",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "??? Enter ??? Space ?????????????. ????????????????????????????????????????????. ??? Delete ??????????? ??? Escape ????????????.",
     "canvasNodeMove": "???????????????????? {{direction}} ????. ?????????, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "??? Enter ??? Space ?????????????????????. ??????????????????? Delete ??????????? ??? Escape ????????????.",
-    "canvasHandleLabel": "??????"
+    "canvasHandleLabel": "??????",
+    "deleteNode": "ລຶບໂນດ",
+    "settings": "ການຕັ້ງຄ່າ",
+    "settingsTitle": "ການຕັ້ງຄ່າອັດຕະໂນມັດ",
+    "tempDirectoryOption": {
+      "appData": "ໂຟນເດີຂໍ້ມູນແອັບພລິເຄຊັນ",
+      "systemTemp": "ໂຟນເດີຊົ່ວຄາວຂອງລະບົບ"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "ຂຽນທັບໄຟລ໌ທີ່ມີຢູ່",
+      "uniqueSuffix": "ເພີ່ມຄຳຕໍ່ທ້າຍທີ່ເປັນເອກະລັກ",
+      "prompt": "ຖາມກ່ອນທີ່ຈະປ່ຽນ"
+    }
   },
   "quickLinks": {
     "title": "ລິ້ງດ່ວນ",
@@ -1720,11 +1736,11 @@
         "title": "ດໍາເນີນການວຽກຫຼັງຈາກນັ້ນປິດລົງ",
         "description": "ໃຫ້ batch ສໍາເລັດແລະຫຼັງຈາກນັ້ນປິດຄອມພິວເຕີ."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "ກໍ່ສ້າງອັດຕະໂນມັດ",
         "description": "ອອກແບບທໍ່ທີ່ນຳມາໃຊ້ຄືນໄດ້ຈາກໂຫນດສື່ເທິງຜ້າໃບ."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "ແລ່ນອັດຕະໂນມັດ",
         "description": "ດໍາເນີນການອັດຕະໂນມັດທີ່ເລືອກຕໍ່ກັບໄຟລ໌ປ້ອນຂໍ້ມູນ."
       },
@@ -1732,7 +1748,7 @@
         "title": "ເບິ່ງປະຫວັດການແລ່ນ",
         "description": "ທົບທວນຄືນການແລ່ນອັດຕະໂນມັດທີ່ຜ່ານມາແລະຜົນໄດ້ຮັບຂອງມັນ."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "ບັນທຶກທໍ່ອັດຕະໂນມັດ",
         "description": "ບັນທຶກທໍ່ເພື່ອໃຫ້ທ່ານສາມາດແລ່ນມັນໄດ້ໃນພາຍຫຼັງ."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "ຄິວຊຸດ",
-      "automation": "ອັດຕະໂນມັດ",
+      "workflow": "ອັດຕະໂນມັດ",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "ການໂຕ້ຕອບ",
       "mcp": "MCP",
-      "automation": "ອັດຕະໂນມັດ"
+      "workflow": "ອັດຕະໂນມັດ"
     }
   },
   "telemetryConsent": {

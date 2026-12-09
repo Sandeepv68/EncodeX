@@ -12,5 +12,5 @@ export const FEATURE_FLAG_DEFAULTS: Record<string, boolean | string | number> = 
   analytics_group_about: true,
   analytics_group_app: true,
   mcp_server_default_on: false,
-  automations_page: process.env.NODE_ENV === 'development',
+  workflows_page: process.env.NODE_ENV === 'development',
 };

@@ -11,6 +11,18 @@ Installieren Sie die App, ziehen Sie ein Video oder ein Bild in das Fenster, wä
 
 ## <OsIcon name="windows" /> Windows
 
+### Installation aus dem Microsoft Store
+
+EncodeX ist für **Windows 10 und 11** im Microsoft Store verfügbar. Store-Installationen werden von Microsoft signiert und bereitgestellt; Updates kommen automatisch über den Microsoft Store. Die SmartScreen-Warnung weiter unten gilt nur für direkte Downloads.
+
+<div class="download-store-badge-row">
+  <MicrosoftStoreBadge />
+</div>
+
+Für die neueste Version, eine portable Variante oder **Windows ARM64** nutzen Sie den direkten Download.
+
+### Direkter Download
+
 **Windows 10/11 · 64-Bit** — passt für fast alle.
 
 <LatestDownloads platform="windows" />
@@ -83,7 +95,12 @@ EncodeX schlägt einen gemeinsamen Ausgabeordner für konvertierte und extrahier
 
 ## Immer auf dem neuesten Stand
 
-Wenn eine neue Version erscheint, prüft EncodeX die GitHub Releases und meldet sich in der App. Sie entscheiden, ob Sie sie herunterladen und installieren oder beim nächsten Neustart installieren. Updates werden nicht automatisch installiert — Sie müssen also nicht wieder hierher kommen.
+Wie Sie Updates erhalten, hängt von der Installation ab:
+
+- **Microsoft Store:** Updates werden vom Microsoft Store bereitgestellt und installiert.
+- **Direkter Download:** Wenn eine neue Version erscheint, prüft EncodeX die GitHub Releases und meldet sich in der App. Sie entscheiden, ob Sie sie herunterladen und installieren oder beim nächsten Neustart installieren. Diese Updates werden nicht automatisch installiert.
+
+So oder so müssen Sie nicht wieder hierher kommen.
 
 ## Frühere Versionen
 
@@ -101,7 +118,7 @@ Vertrauen ist uns wichtig. Jede Konvertierung läuft auf Ihrem Computer, und Ihr
 
 ## Sicherheit
 
-Jede Version veröffentlicht [SHA-256-Checksummen](/de/security) zusammen mit den Installationsprogrammen, und wenn Sie ein Problem finden, können Sie es vertraulich melden. Release-Builds sind nicht code-signiert und nicht notarisiert. Details auf der [Sicherheitsseite](/de/security).
+Jede Version veröffentlicht [SHA-256-Checksummen](/de/security) zusammen mit den Installationsprogrammen, und wenn Sie ein Problem finden, können Sie es vertraulich melden. Über GitHub verteilte Release-Builds sind nicht code-signiert und nicht notarisiert; der Microsoft-Store-Build wird von Microsoft signiert und bereitgestellt. Details auf der [Sicherheitsseite](/de/security).
 
 ## Für Entwickler: Selbst bauen
 

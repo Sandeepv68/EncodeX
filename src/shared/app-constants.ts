@@ -135,7 +135,7 @@ export const NAV_ITEMS = [
   { to: '/audio-extract', label: 'Audio' },
   { to: '/image-compress', label: 'Image' },
   { to: '/batch', label: 'Batch Queue' },
-  { to: '/automations', label: 'Automations' },
+  { to: '/workflows', label: 'Workflows' },
   { to: '/media-info', label: 'Media Info' },
   { to: '/history', label: 'History' },
   { to: '/settings', label: 'Settings' },

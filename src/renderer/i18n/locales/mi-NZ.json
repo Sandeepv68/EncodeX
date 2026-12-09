@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Aunoatanga",
+    "workflows": "Aunoatanga",
     "history": "Hītori"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Nekehia ngā awa kore-ngaro ki tētahi ipu hou",
     "descDemux": "Wehewehea ngā awa o tētahi kōnae ki ngā kōnae putanga motuhake",
     "descCopilot": "Whakamahere tahuri mā te whakamārama i tētahi whāinga",
-    "descAutomations": "Hangaia he rerenga whakawhiti ka taea te whakamahi an? i runga i te k?nawehi ataata",
+    "descWorkflows": "Hangaia he rerenga whakawhiti ka taea te whakamahi an? i runga i te k?nawehi ataata",
     "edit": {
       "edit": "Whakatika",
       "done": "Oti",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Whiriwhiria te kōnae whakauru i mua i te tīmata i te hurihanga.",
       "OUTPUT_EXISTS": "Kei te noho kē te kōnae putanga. Whakahohea te tuhi ki runga kia whakakapihia.",
       "INVALID_QUEUE_FILE": "Kāore e taea te pānui i te kōnae rārangi mahi. Kua pakaru pea te kōnae, kei te hōputu kāore i tautokona rānei.",
-      "INVALID_AUTOMATION_FILE": "Kāore e taea te pānui i te kōnae aunoatanga. Kua pakaru pea te kōnae, kei te hōputu kāore i tautokona rānei.",
+      "INVALID_WORKFLOW_FILE": "Kāore e taea te pānui i te kōnae aunoatanga. Kua pakaru pea te kōnae, kei te hōputu kāore i tautokona rānei.",
       "FILTERS_REQUIRE_RE_ENCODE": "Me hurihia anō te ataata mō ngā tātari ataata. Whakakāhorehia te kape kore-ngaro (stream copy) kia whakamahia ai ngā tātari.",
       "INVALID_VIDEO_FILTERS": "Kāore e tika te mekameka tātari ataata, te tatūnga mua rānei. Tirohia ngā whakahuatanga tātari me ngā ingoa tatūnga mua.",
       "STREAM_NOT_FOUND": "Kāore te awa i tonoa i te kōnae puna. Tirohia te whiringa awa.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Timata mai i ngā kōnae whakarerekē kua whakauruhia, tiakina rānei ō anō",
     "featureBatch": "Whakahaerehia ngā mahi puranga i te wā kotahi me te whakamutu, te whakaraupapa anō, te kawemai/kaweake, ngā mahi hiko ina oti me ngā whakamōhiotanga papamahi kōwhiringa",
     "featureHardware": "Whakamahia ngā kaiwhakawaehere GPU pēnei i te NVENC, Quick Sync, AMF, VAAPI me VideoToolbox, ka kitea aunoa",
-    "featureAutomation": "Whakamahia te AI Copilot ki te whakamahere mahi me te tātari, tuhi, whakarāpopoto, whakamāori rānei i te pāpāho, tuhia rānei he hōtuhi mō EncodeX mai i te CLI me te tūmau MCP",
+    "featureWorkflow": "Whakamahia te AI Copilot ki te whakamahere mahi me te tātari, tuhi, whakarāpopoto, whakamāori rānei i te pāpāho, tuhia rānei he hōtuhi mō EncodeX mai i te CLI me te tūmau MCP",
     "version": "Putanga",
     "builtWith": "Hangaia ki te",
     "authorTitle": "Kaituhi me ngā urupare",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Kua oti te tūtira remux/demux",
     "muxQueueCompletedBody": "{{succeeded}} i angitu, {{failed}} i rahua."
   },
-  "automations": {
+  "workflows": {
     "title": "Aunoatanga",
     "new": "H?u",
     "save": "Tiaki",
@@ -1456,7 +1456,11 @@
       "startTime": "W? t?mata",
       "endTime": "W? mutunga",
       "copy": "T?rua rerenga",
-      "mediaKind": "Momo p?p?ho"
+      "mediaKind": "Momo p?p?ho",
+      "defaultBackend": "Pūmuri taunoa",
+      "tempDirectoryMode": "Ngā kōnae rangitahi",
+      "keepIntermediateFiles": "Puritia ngā kōnae takawaenga",
+      "conflictPolicy": "Ina noho ana te putanga"
     },
     "node": {
       "input": "T?uru",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "P?hia Enter, Mokow? r?nei hei t?pako k?puku. K?tahi ka taea te whakamahi i ng? p?tuhi pere hei neke i te k?puku. P?hia Delete hei tango, Escape r?nei hei whakakore.",
     "canvasNodeMove": "Kua nekehia te k?puku kua t?pakohia ki {{direction}}. T?nga h?u, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "P?hia Enter, Mokow? r?nei hei t?pako tapa. K?tahi ka taea te p?hi Delete hei tango, Escape r?nei hei whakakore.",
-    "canvasHandleLabel": "Kakau"
+    "canvasHandleLabel": "Kakau",
+    "deleteNode": "Mukua te kōpuku",
+    "settings": "Ngā tautuhinga",
+    "settingsTitle": "Ngā tautuhinga aunoatanga",
+    "tempDirectoryOption": {
+      "appData": "Kōpaki raraunga taupānga",
+      "systemTemp": "Kōpaki rangitahi o te pūnaha"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Tuhia ki runga i ngā kōnae o nāianei",
+      "uniqueSuffix": "Tāpirihia he kūmuri ahurei",
+      "prompt": "Pātai i mua i te whakakapi"
+    }
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",
@@ -1720,11 +1736,11 @@
         "title": "Whakahaere Mahi Katahi Ka Whakaweto",
         "description": "Tukua kia mutu te puranga ka whakawetohia te rorohiko."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Hanga Aunoatanga",
         "description": "Hoahoa he paipa ka taea te whakamahi ano mai i nga pona pāpāho i runga i te kanawehi."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Whakahaere Aunoatanga",
         "description": "Whakahaerehia te aunoatanga kua tohua ki tetahi konae whakauru."
       },
@@ -1732,7 +1748,7 @@
         "title": "Tirohia Hītori Rere",
         "description": "Te arotake i nga whakahaere aunoatanga o mua me o raatau hua."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Tiaki Raina Paipa Aunoa",
         "description": "Tiakina te paipa kia taea e koe te whakahaere ano i muri mai."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Tūtira puranga",
-      "automation": "Aunoatanga",
+      "workflow": "Aunoatanga",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Atanga",
       "mcp": "MCP",
-      "automation": "Aunoatanga"
+      "workflow": "Aunoatanga"
     }
   },
   "telemetryConsent": {

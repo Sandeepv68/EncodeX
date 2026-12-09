@@ -31,7 +31,7 @@
     "remux": "אריזה מחדש",
     "demux": "פיצול זרמים",
     "copilot": "קופילוט",
-    "automations": "?????????",
+    "workflows": "?????????",
     "history": "היסטוריה"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "מעביר זרמים ללא אובדנים למיכל חדש",
     "descDemux": "מפצל את זרמי קובץ לקובצי פלט נפרדים",
     "descCopilot": "תכנן המרות על ידי תיאור מטרה",
-    "descAutomations": "????? ?????? ???? ?????? ???? ?? ??? ???? ?????",
+    "descWorkflows": "????? ?????? ???? ?????? ???? ?? ??? ???? ?????",
     "edit": {
       "edit": "עריכה",
       "done": "סיום",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "יש לבחור קובץ קלט לפני תחילת ההמרה.",
       "OUTPUT_EXISTS": "קובץ הפלט כבר קיים. יש להפעיל דריסה כדי להחליף אותו.",
       "INVALID_QUEUE_FILE": "לא ניתן היה לקרוא את קובץ התור. ייתכן שהוא פגום או בתבנית שאינה נתמכת.",
-      "INVALID_AUTOMATION_FILE": "לא ניתן היה לקרוא את קובץ האוטומציה. ייתכן שהוא פגום או בתבנית שאינה נתמכת.",
+      "INVALID_WORKFLOW_FILE": "לא ניתן היה לקרוא את קובץ האוטומציה. ייתכן שהוא פגום או בתבנית שאינה נתמכת.",
       "FILTERS_REQUIRE_RE_ENCODE": "מסנני וידאו דורשים קידוד מחדש. יש להשבית עותק ללא אובדן (stream copy) כדי להחיל מסננים.",
       "INVALID_VIDEO_FILTERS": "שרשרת מסנני הווידאו או ההגדרה המוגדרת מראש אינה חוקית. בדקו את ביטויי המסננים ואת שמות ההגדרות המוגדרות מראש.",
       "STREAM_NOT_FOUND": "הזרם המבוקש אינו קיים בקובץ המקור. בדקו את בחירת הזרם.",
@@ -893,7 +893,7 @@
     "featureProfiles": "התחילו מפרופילי המרה מובנים, או שמרו פרופילים משלכם",
     "featureBatch": "הרץ משימות אצווה במקביל עם השהיה, סידור מחדש, ייבוא/ייצוא, פעולות חשמל בסיום והתראות שולחן עבודה אופציונליות",
     "featureHardware": "השתמשו במקודדי GPU כגון NVENC, Quick Sync, AMF, VAAPI ו-VideoToolbox, שמזוהים אוטומטית",
-    "featureAutomation": "השתמש ב-Copilot מבוסס בינה מלאכותית לתכנון משימות ולניתוח, תמלול, סיכום או תרגום מדיה, או הפעל את EncodeX מסקריפטים דרך ה-CLI ושרת ה-MCP",
+    "featureWorkflow": "השתמש ב-Copilot מבוסס בינה מלאכותית לתכנון משימות ולניתוח, תמלול, סיכום או תרגום מדיה, או הפעל את EncodeX מסקריפטים דרך ה-CLI ושרת ה-MCP",
     "version": "גרסה",
     "builtWith": "נבנה עם",
     "authorTitle": "מחבר ומשוב",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "תור רימקס/דימקס הושלם",
     "muxQueueCompletedBody": "{{succeeded}} הצליחו, {{failed}} נכשלו."
   },
-  "automations": {
+  "workflows": {
     "title": "?????????",
     "new": "???",
     "save": "?????",
@@ -1456,7 +1456,11 @@
       "startTime": "??? ?????",
       "endTime": "??? ????",
       "copy": "????? ?????",
-      "mediaKind": "??? ????"
+      "mediaKind": "??? ????",
+      "defaultBackend": "בקאנד ברירת מחדל",
+      "tempDirectoryMode": "קבצים זמניים",
+      "keepIntermediateFiles": "שמור קבצי ביניים",
+      "conflictPolicy": "כאשר הפלט כבר קיים"
     },
     "node": {
       "input": "???",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "???? Enter ?? ???? ??? ????? ????. ???? ??? ???? ?????? ????? ????? ??? ????? ?? ?????. ???? Delete ??? ????? ???? ?-Escape ??????.",
     "canvasNodeMove": "????? ????? ???? {{direction}}. ????? ???, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "???? Enter ?? ???? ??? ????? ???. ???? ??? ???? ????? Delete ??? ????? ???? ?? Escape ??????.",
-    "canvasHandleLabel": "????? ?????"
+    "canvasHandleLabel": "????? ?????",
+    "deleteNode": "מחק צומת",
+    "settings": "הגדרות",
+    "settingsTitle": "הגדרות אוטומציה",
+    "tempDirectoryOption": {
+      "appData": "תיקיית נתוני האפליקציה",
+      "systemTemp": "תיקייה זמנית של המערכת"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "החלף קבצים קיימים",
+      "uniqueSuffix": "הוסף סיומת ייחודית",
+      "prompt": "שאל לפני החלפה"
+    }
   },
   "quickLinks": {
     "title": "קישורים מהירים",
@@ -1720,11 +1736,11 @@
         "title": "הפעל עבודות ואז כבה",
         "description": "תן לאצווה להסתיים ואז כבה את המחשב."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "בניית אוטומציה",
         "description": "עצב צינור לשימוש חוזר מצמתי מדיה על בד."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "הפעל אוטומציה",
         "description": "הפעל את האוטומציה שנבחרה כנגד קובץ קלט."
       },
@@ -1732,7 +1748,7 @@
         "title": "הצג היסטוריית ריצה",
         "description": "סקור ריצות אוטומציה קודמות והתוצאות שלהן."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "שמור צינור אוטומציה",
         "description": "שמור את הצינור כדי שתוכל להפעיל אותו שוב מאוחר יותר."
       },
@@ -1844,13 +1860,13 @@
       "remux": "רימוקס",
       "demux": "דמוקס",
       "batch": "תור אצוות",
-      "automation": "אוטומציה",
+      "workflow": "אוטומציה",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "ממשק",
       "mcp": "MCP",
-      "automation": "אוטומציה"
+      "workflow": "אוטומציה"
     }
   },
   "telemetryConsent": {

@@ -31,7 +31,7 @@
     "remux": "Đóng gói lại",
     "demux": "Tách luồng",
     "copilot": "Copilot",
-    "automations": "Tự động hóa",
+    "workflows": "Tự động hóa",
     "history": "Lịch sử"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Chuyển các luồng sang vùng chứa mới mà không tổn thất",
     "descDemux": "Tách các luồng của một tệp thành những tệp đầu riêng biệt",
     "descCopilot": "Lên kế hoạch chuyển đổi bằng cách mô tả một mục tiêu",
-    "descAutomations": "Xây dựng quy trình chuyển đổi có thể tái sử dụng trên canvas trực quan",
+    "descWorkflows": "Xây dựng quy trình chuyển đổi có thể tái sử dụng trên canvas trực quan",
     "edit": {
       "edit": "Sửa",
       "done": "Hoàn thành",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Vui lòng chọn tệp đầu vào trước khi bắt đầu chuyển đổi.",
       "OUTPUT_EXISTS": "Tệp đầu ra đã tồn tại. Bật ghi đè để thay thế tệp này.",
       "INVALID_QUEUE_FILE": "Không thể đọc tệp hàng đợi. Tệp có thể bị hỏng hoặc ở định dạng không được hỗ trợ.",
-      "INVALID_AUTOMATION_FILE": "Không thể đọc tệp tự động hóa. Tệp có thể bị hỏng hoặc ở định dạng không được hỗ trợ.",
+      "INVALID_WORKFLOW_FILE": "Không thể đọc tệp tự động hóa. Tệp có thể bị hỏng hoặc ở định dạng không được hỗ trợ.",
       "FILTERS_REQUIRE_RE_ENCODE": "Bộ lọc video yêu cầu mã hóa lại. Tắt lossless copy (stream copy) để áp dụng bộ lọc.",
       "INVALID_VIDEO_FILTERS": "Chuỗi bộ lọc video hoặc preset không hợp lệ. Kiểm tra biểu thức bộ lọc và tên preset.",
       "STREAM_NOT_FOUND": "Luồng được yêu cầu không tồn tại trong tệp nguồn. Kiểm tra lựa chọn luồng.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Bắt đầu với hồ sơ chuyển đổi có sẵn hoặc lưu hồ sơ của riêng bạn",
     "featureBatch": "Chạy tác vụ hàng loạt song song với tạm dừng, sắp xếp lại, nhập/xuất, hành động nguồn khi hoàn tất và thông báo trên màn hình tùy chọn",
     "featureHardware": "Sử dụng bộ mã hóa GPU như NVENC, Quick Sync, AMF, VAAPI và VideoToolbox, được tự động phát hiện",
-    "featureAutomation": "Sử dụng AI Copilot để lập kế hoạch tác vụ và phân tích, phiên âm, tóm tắt hoặc dịch phương tiện, hoặc viết tập lệnh EncodeX từ CLI và máy chủ MCP",
+    "featureWorkflow": "Sử dụng AI Copilot để lập kế hoạch tác vụ và phân tích, phiên âm, tóm tắt hoặc dịch phương tiện, hoặc viết tập lệnh EncodeX từ CLI và máy chủ MCP",
     "version": "Phiên bản",
     "builtWith": "Xây dựng bằng",
     "authorTitle": "Tác giả và phản hồi",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Hàng đợi remux/demux hoàn tất",
     "muxQueueCompletedBody": "Thành công {{succeeded}}, thất bại {{failed}}."
   },
-  "automations": {
+  "workflows": {
     "title": "Tự động hóa",
     "new": "Mới",
     "save": "Lưu",
@@ -1456,7 +1456,11 @@
       "startTime": "Thời gian bắt đầu",
       "endTime": "Thời gian kết thúc",
       "copy": "Sao chép luồng",
-      "mediaKind": "Loại phương tiện"
+      "mediaKind": "Loại phương tiện",
+      "defaultBackend": "Backend mặc định",
+      "tempDirectoryMode": "Tệp tạm thời",
+      "keepIntermediateFiles": "Giữ lại tệp trung gian",
+      "conflictPolicy": "Khi đầu ra đã tồn tại"
     },
     "node": {
       "input": "Đầu vào",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Nhấn enter hoặc space để chọn một node. Sau đó bạn có thể dùng các phím mũi tên để di chuyển node. Nhấn delete để xóa nó và escape để hủy.",
     "canvasNodeMove": "Đã di chuyển node đã chọn {{direction}}. Vị trí mới, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Nhấn enter hoặc space để chọn một cạnh. Sau đó bạn có thể nhấn delete để xóa nó hoặc escape để hủy.",
-    "canvasHandleLabel": "Điểm kết nối"
+    "canvasHandleLabel": "Điểm kết nối",
+    "deleteNode": "Xóa nút",
+    "settings": "Cài đặt",
+    "settingsTitle": "Cài đặt tự động hóa",
+    "tempDirectoryOption": {
+      "appData": "Thư mục dữ liệu ứng dụng",
+      "systemTemp": "Thư mục tạm hệ thống"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Ghi đè tệp hiện có",
+      "uniqueSuffix": "Thêm hậu tố duy nhất",
+      "prompt": "Hỏi trước khi thay thế"
+    }
   },
   "quickLinks": {
     "title": "Liên kết nhanh",
@@ -1720,11 +1736,11 @@
         "title": "Chạy công việc rồi tắt máy",
         "description": "Hãy để lô kết thúc và sau đó tắt nguồn máy tính."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Xây dựng tự động hóa",
         "description": "Thiết kế một quy trình có thể tái sử dụng từ các nút phương tiện trên canvas."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Chạy tự động hóa",
         "description": "Chạy tự động hóa đã chọn đối với tệp đầu vào."
       },
@@ -1732,7 +1748,7 @@
         "title": "Xem lịch sử chạy",
         "description": "Xem lại các lần chạy tự động hóa trước đây và kết quả của chúng."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Lưu quy trình tự động hóa",
         "description": "Lưu quy trình để bạn có thể chạy lại sau."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Bản phối lại",
       "demux": "Demux",
       "batch": "Hàng đợi hàng loạt",
-      "automation": "Tự động hóa",
+      "workflow": "Tự động hóa",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Giao diện",
       "mcp": "MCP",
-      "automation": "Tự động hóa"
+      "workflow": "Tự động hóa"
     }
   },
   "telemetryConsent": {

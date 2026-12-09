@@ -42,7 +42,7 @@ describe('About', () => {
     render(<About />);
     expect(screen.getByText('about.featureConvert')).toBeInTheDocument();
     expect(screen.getByText('about.featureBatch')).toBeInTheDocument();
-    expect(screen.getByText('about.featureAutomation')).toBeInTheDocument();
+    expect(screen.getByText('about.featureWorkflow')).toBeInTheDocument();
   });
 
   it('shows the installed version and tech stack', () => {

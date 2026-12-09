@@ -15,7 +15,7 @@
  *  - '/remux'         -> faLayerGroup (lossless remux)
  *  - '/demux'         -> faFileExport (stream demux/splitting)
  *  - '/batch'         -> faListCheck (batch queue)
- *  - '/automations'   -> faDiagramProject (automation pipelines)
+ *  - '/workflows'   -> faDiagramProject (workflow pipelines)
  *  - '/copilot'       -> EncodeX logo (AI copilot)
  *  - '/logs'          -> faFileLines (log console)
  *  - '/settings'      -> faGear (settings)
@@ -85,7 +85,7 @@ export const pageIcons: Record<string, ReactNode> = {
   '/remux': <FontAwesomeIcon icon={faLayerGroup} />,
   '/demux': <FontAwesomeIcon icon={faFileExport} />,
   '/batch': <FontAwesomeIcon icon={faListCheck} />,
-  '/automations': <FontAwesomeIcon icon={faDiagramProject} />,
+  '/workflows': <FontAwesomeIcon icon={faDiagramProject} />,
   '/copilot': <EncodexLogoIcon />,
   '/logs': <FontAwesomeIcon icon={faFileLines} />,
   '/settings': <FontAwesomeIcon icon={faGear} />,
@@ -97,7 +97,7 @@ export const quickLinkIcons: Record<QuickLinkIconKey, ReactNode> = {
   about: <FontAwesomeIcon icon={faCircleQuestion} />,
   ai: <FontAwesomeIcon icon={faWandMagicSparkles} />,
   audio: <FontAwesomeIcon icon={faMusic} />,
-  automation: <FontAwesomeIcon icon={faDiagramProject} />,
+  workflow: <FontAwesomeIcon icon={faDiagramProject} />,
   bolt: <FontAwesomeIcon icon={faBolt} />,
   caption: <FontAwesomeIcon icon={faClosedCaptioning} />,
   chat: <FontAwesomeIcon icon={faComments} />,

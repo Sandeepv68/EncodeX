@@ -8,7 +8,7 @@ const {
   registerConversionHandlersMock,
   registerQueueHandlersMock,
   registerMuxQueueHandlersMock,
-  registerAutomationHandlersMock,
+  registerWorkflowHandlersMock,
   registerPlayerHandlersMock,
   registerWindowHandlersMock,
   registerSystemHandlersMock,
@@ -44,7 +44,7 @@ const {
     registerConversionHandlersMock: vi.fn(),
     registerQueueHandlersMock: vi.fn(),
     registerMuxQueueHandlersMock: vi.fn(),
-    registerAutomationHandlersMock: vi.fn(),
+    registerWorkflowHandlersMock: vi.fn(),
     registerPlayerHandlersMock: vi.fn(),
     registerWindowHandlersMock: vi.fn(),
     registerSystemHandlersMock: vi.fn(),
@@ -67,7 +67,7 @@ vi.mock('../capabilities', () => ({ registerCapabilityHandlers: registerCapabili
 vi.mock('../conversion', () => ({ registerConversionHandlers: registerConversionHandlersMock }));
 vi.mock('../queue', () => ({ registerQueueHandlers: registerQueueHandlersMock }));
 vi.mock('../mux-queue', () => ({ registerMuxQueueHandlers: registerMuxQueueHandlersMock }));
-vi.mock('../automations', () => ({ registerAutomationHandlers: registerAutomationHandlersMock }));
+vi.mock('../workflows', () => ({ registerWorkflowHandlers: registerWorkflowHandlersMock }));
 vi.mock('../player', () => ({ registerPlayerHandlers: registerPlayerHandlersMock }));
 vi.mock('../window', () => ({ registerWindowHandlers: registerWindowHandlersMock }));
 vi.mock('../system', () => ({ registerSystemHandlers: registerSystemHandlersMock }));
@@ -102,7 +102,7 @@ describe('registerIpcHandlers', () => {
     expect(registerConversionHandlersMock).toHaveBeenCalledWith(win, sendSpy, historyRecorderInstance);
     expect(registerQueueHandlersMock).toHaveBeenCalledWith(win, sendSpy, historyRecorderInstance);
     expect(registerMuxQueueHandlersMock).toHaveBeenCalledWith(win, sendSpy, historyRecorderInstance);
-    expect(registerAutomationHandlersMock).toHaveBeenCalledWith(win, sendSpy, historyRecorderInstance);
+    expect(registerWorkflowHandlersMock).toHaveBeenCalledWith(win, sendSpy, historyRecorderInstance);
     expect(registerPlayerHandlersMock).toHaveBeenCalledWith(win, sendSpy);
     expect(registerWindowHandlersMock).toHaveBeenCalledWith(win);
     expect(registerSystemHandlersMock).toHaveBeenCalledWith(win);

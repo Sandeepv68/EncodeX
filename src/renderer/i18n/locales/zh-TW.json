@@ -31,7 +31,7 @@
     "remux": "重新封裝",
     "demux": "解封裝",
     "copilot": "Copilot",
-    "automations": "自動化",
+    "workflows": "自動化",
     "history": "歷史"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "將串流無損轉移到新的容器",
     "descDemux": "將檔案的各個串流拆分成個別的輸出檔案",
     "descCopilot": "透過描述目標來規劃轉換",
-    "descAutomations": "在視覺化畫布上建立可重複使用的轉換管線",
+    "descWorkflows": "在視覺化畫布上建立可重複使用的轉換管線",
     "edit": {
       "edit": "編輯",
       "done": "已完成",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "請在開始轉換前選擇輸入檔案。",
       "OUTPUT_EXISTS": "輸出檔案已存在。請啟用覆寫以取代該檔案。",
       "INVALID_QUEUE_FILE": "無法讀取佇列檔案。檔案可能已損毀或格式不受支援。",
-      "INVALID_AUTOMATION_FILE": "無法讀取自動化檔案。檔案可能已損毀或格式不受支援。",
+      "INVALID_WORKFLOW_FILE": "無法讀取自動化檔案。檔案可能已損毀或格式不受支援。",
       "FILTERS_REQUIRE_RE_ENCODE": "影片濾鏡需要重新編碼。請停用無損複製（stream copy）以套用濾鏡。",
       "INVALID_VIDEO_FILTERS": "影片濾鏡鏈或預設無效。請檢查濾鏡運算式與預設名稱。",
       "STREAM_NOT_FOUND": "來源檔案中不存在要求的串流。請檢查串流選擇。",
@@ -893,7 +893,7 @@
     "featureProfiles": "從內建轉換設定檔開始，或儲存您自己的設定檔",
     "featureBatch": "平行執行批次工作，支援暫停、重新排序、匯入/匯出、完成後的電源操作和選用桌面通知",
     "featureHardware": "自動偵測並使用 NVENC、Quick Sync、AMF、VAAPI、VideoToolbox 等 GPU 編碼器",
-    "featureAutomation": "使用 AI Copilot 規劃工作並分析、轉錄、摘要或翻譯媒體，或透過 CLI 和 MCP 伺服器撰寫 EncodeX 指令碼",
+    "featureWorkflow": "使用 AI Copilot 規劃工作並分析、轉錄、摘要或翻譯媒體，或透過 CLI 和 MCP 伺服器撰寫 EncodeX 指令碼",
     "version": "版本",
     "builtWith": "基於",
     "authorTitle": "作者與意見回饋",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "混流/分离队列完成",
     "muxQueueCompletedBody": "成功 {{succeeded}} 个，失败 {{failed}} 个。"
   },
-  "automations": {
+  "workflows": {
     "title": "自動化",
     "new": "新增",
     "save": "儲存",
@@ -1456,7 +1456,11 @@
       "startTime": "開始時間",
       "endTime": "結束時間",
       "copy": "複製串流",
-      "mediaKind": "媒體類型"
+      "mediaKind": "媒體類型",
+      "defaultBackend": "預設後端",
+      "tempDirectoryMode": "暫存檔案",
+      "keepIntermediateFiles": "保留中間檔案",
+      "conflictPolicy": "當輸出已存在時"
     },
     "node": {
       "input": "輸入",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "按 Enter 或空白鍵選取節點，接著可用方向鍵移動節點。按 Delete 鍵移除，按 Esc 鍵取消。",
     "canvasNodeMove": "已將選取的節點往{{direction}}移動。新位置：x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "按 Enter 或空白鍵選取連線。按 Delete 鍵移除，或按 Esc 鍵取消。",
-    "canvasHandleLabel": "控制點"
+    "canvasHandleLabel": "控制點",
+    "deleteNode": "刪除節點",
+    "settings": "設定",
+    "settingsTitle": "自動化設定",
+    "tempDirectoryOption": {
+      "appData": "應用程式資料夾",
+      "systemTemp": "系統暫存資料夾"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "覆寫現有檔案",
+      "uniqueSuffix": "附加唯一後綴",
+      "prompt": "取代前詢問"
+    }
   },
   "quickLinks": {
     "title": "快速連結",
@@ -1720,11 +1736,11 @@
         "title": "運行作業然後關閉",
         "description": "讓批次完成，然後關閉電腦。"
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "建立自動化",
         "description": "從畫布上的媒體節點設計可重複使用的管道。"
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "運作自動化",
         "description": "針對輸入檔運行選定的自動化。"
       },
@@ -1732,7 +1748,7 @@
         "title": "查看運行歷史記錄",
         "description": "查看過去的自動化運作及其結果。"
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "保存自動化管道",
         "description": "保存管道，以便稍後可以再次運行它。"
       },
@@ -1844,13 +1860,13 @@
       "remux": "混用器",
       "demux": "解復用器",
       "batch": "批次佇列",
-      "automation": "自動化",
+      "workflow": "自動化",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "介面",
       "mcp": "MCP",
-      "automation": "自動化"
+      "workflow": "自動化"
     }
   },
   "telemetryConsent": {

@@ -98,7 +98,7 @@ Start the app and enable **Settings → AI** under MCP server; the endpoint is
 
 ## 4. Hosts to test
 
-| Host                              | How it renders views                            | Automation                                                                              |
+| Host                              | How it renders views                            | Workflow                                                                              |
 | --------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
 | VS Code (Copilot / MCP extension) | Renders `ui://` resources in an MCP panel       | `npm run test:e2e:mcp:real` drives a real VS Code install (`e2e/mcp/vscode-ui.spec.ts`) |
 | Claude Desktop                    | Renders the view in the chat                    | Manual                                                                                  |

@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Nammineersinnaasut",
+    "workflows": "Nammineersinnaasut",
     "history": "null"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Stream-it timersoqutissanut nuakkut, tamannalu anneralugu",
     "descDemux": "Fileup stream-it annilarutinut immikkoortinnaveersaarpaa",
     "descCopilot": "Plaaneri tassaaneq allaqillugu allanngortitaasunik",
-    "descAutomations": "Nutsikkat allanngortitsinermut aqumusseqatigiissutit takuneqarsinnaasut sanaakkit",
+    "descWorkflows": "Nutsikkat allanngortitsinermut aqumusseqatigiissutit takuneqarsinnaasut sanaakkit",
     "edit": {
       "edit": "Allanngoruk",
       "done": "Naammassineqartoq",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Inputfiila valittaqqauk allanngortitsinermut.",
       "OUTPUT_EXISTS": "Outputfiila juvavallaq. Atorsiuk overwrite fiila uliiniarlugu.",
       "INVALID_QUEUE_FILE": "Køfiila atuarneqarsinnaanngilaq. Immaqa ajutoorsimasoq immaqa formaati atorneqarsinnaanngitsoq.",
-      "INVALID_AUTOMATION_FILE": "Automasjuni-fiila atuarneqarsinnaanngilaq. Immaqa ajutoorsimasoq immaqa formaati atorneqarsinnaanngitsoq.",
+      "INVALID_WORKFLOW_FILE": "Automasjuni-fiila atuarneqarsinnaanngilaq. Immaqa ajutoorsimasoq immaqa formaati atorneqarsinnaanngitsoq.",
       "FILTERS_REQUIRE_RE_ENCODE": "Videofiltirit allanngortitsinissamut piumaffigaat. Atorunnaarsikkit lossless copy (stream copy), filtrit atorukut.",
       "INVALID_VIDEO_FILTERS": "Videofiltriit katerusaat immaqa preset ajutoortoq. Filtriit oqaasertaat preset-illu taasat takukkit.",
       "STREAM_NOT_FOUND": "Piumaffigaq streami fiilap iluani naapinngilaq. Streami valineraq takukkit.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Konversion profiles-inik ilusilersorluni, imaluunniit nammineq profiles-ilik save-iuk",
     "featureBatch": "Batch-imi suliassat ataatsimoorlugit ingerlatsikkit unitsitsinermik, aaqqissuinermik, import/export-imik, naammassineqareerpata innaallagissamut periutsinik aammalu nalunaarutinik qarasaliamut piumasaqaatillugu",
     "featureHardware": "GPU encoders-ikkut NVENC, Quick Sync, AMF, VAAPI aamma VideoToolbox, automatic-ikkut ersersinneqartut atorlugit",
-    "featureAutomation": "AI Copilot atorlugu suliassat pilersaarutigikkit mediallu misissukkit, allattorlugit, naalisarlugit imaluunniit nutsikkit, imaluunniit EncodeX CLI-mit MCP serverimillu scriptit atorlugit",
+    "featureWorkflow": "AI Copilot atorlugu suliassat pilersaarutigikkit mediallu misissukkit, allattorlugit, naalisarlugit imaluunniit nutsikkit, imaluunniit EncodeX CLI-mit MCP serverimillu scriptit atorlugit",
     "version": "Nutseriaq",
     "builtWith": "Sananeqarsimavoq",
     "authorTitle": "Allaaserisoq aamma feedback",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Remux/demux tulliuttoq naammassivoq",
     "muxQueueCompletedBody": "{{succeeded}} iluatsitsut, {{failed}} iluatsinngitsut."
   },
-  "automations": {
+  "workflows": {
     "title": "Nammineersinnaasut",
     "new": "Nutaaq",
     "save": "Toqqoruk",
@@ -1456,7 +1456,11 @@
       "startTime": "Aallartiffik piffissaq",
       "endTime": "Naaffiffik piffissaq",
       "copy": "Koorit assiliorlugit",
-      "mediaKind": "Media-it suussusaa"
+      "mediaKind": "Media-it suussusaa",
+      "defaultBackend": "Nammineq tunuliaqut",
+      "tempDirectoryMode": "Nalunngiorissat fiilit",
+      "keepIntermediateFiles": "Akornat fiilit pigit",
+      "conflictPolicy": "Anisussaq najugaqartillugu"
     },
     "node": {
       "input": "Isissutissaq",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Enter imaluunniit Space tooruk node toqqarniarlugu. Kingorna qarsoqut nuussut atorsinnaavat node nuussinniarlugu. Delete tooruk peersinniarlugu Escape-luuni atorunnaarsinniarlugu.",
     "canvasNodeMove": "Node toqqakkat {{direction}}-mut nuunneqarpoq. Sumiiffik nutaaq, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Enter imaluunniit Space tooruk sinaaq toqqarniarlugu. Kingorna Delete tooruk peersinniarlugu Escape-luuni atorunnaarsinniarlugu.",
-    "canvasHandleLabel": "Tigusiffik"
+    "canvasHandleLabel": "Tigusiffik",
+    "deleteNode": "Nodip peeruk",
+    "settings": "Inissiissutit",
+    "settingsTitle": "Nammineersinnaasut inissiissutai",
+    "tempDirectoryOption": {
+      "appData": "Applikationip data-mappi",
+      "systemTemp": "Systemip nalunngiorissami mappi"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Filiussat pioreersut allaguk",
+      "uniqueSuffix": "Suffiksi nammineq ilannguk",
+      "prompt": "Allaanginnermi aperuk"
+    }
   },
   "quickLinks": {
     "title": "Attaveqaat akikkaartut",
@@ -1720,11 +1736,11 @@
         "title": "Run Jobs Taava Sulerlugu",
         "description": "Batch-i naammassiniarlugu kingornalu qarasaasiaq qamillugu."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Automatiserineq sanaartorlugu",
         "description": "Media-node-nit atorneqarsinnaasumik pipeline-mik lærred-imi sananeq."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Automatiserineq ingerlatiguk",
         "description": "Automatiserineq toqqarneqarsimasoq input-fil-imut atatillugu ingerlaguk."
       },
@@ -1732,7 +1748,7 @@
         "title": "Run-ip oqaluttuassartaa takuuk",
         "description": "Automatiserinermi ingerlaarnerit siornatigut aammalu taakku inerneri misissoruk."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Automatisering-imik pilersaarusiorneq",
         "description": "Piffissaq annaakkit kingusinnerusukkut ingerlateqqissinnaajumallugu."
       },
@@ -1844,13 +1860,13 @@
       "remux": "null",
       "demux": "null",
       "batch": "null",
-      "automation": "null",
+      "workflow": "null",
       "mcp": "null"
     },
     "sourceLabels": {
       "gui": "Assiliartalimmik menutalik anillaffigilerpat taavalu Text-itut allaffissaq aallartillugu",
       "mcp": "null",
-      "automation": "null"
+      "workflow": "null"
     }
   },
   "telemetryConsent": {

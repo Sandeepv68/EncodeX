@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copiloto",
-    "automations": "Automações",
+    "workflows": "Automações",
     "history": "História"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Transfere os fluxos sem perdas para um novo contêiner",
     "descDemux": "Divide os fluxos de um arquivo em arquivos de saída separados",
     "descCopilot": "Planeje conversões descrevendo uma meta",
-    "descAutomations": "Crie pipelines de conversão reutilizáveis em um canvas visual",
+    "descWorkflows": "Crie pipelines de conversão reutilizáveis em um canvas visual",
     "edit": {
       "edit": "Editar",
       "done": "Concluir",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Selecione um arquivo de entrada antes de iniciar a conversão.",
       "OUTPUT_EXISTS": "O arquivo de saída já existe. Ative a sobrescrita para substituí-lo.",
       "INVALID_QUEUE_FILE": "Não foi possível ler o arquivo da fila. Ele pode estar corrompido ou em um formato não compatível.",
-      "INVALID_AUTOMATION_FILE": "Não foi possível ler o arquivo de automação. Ele pode estar corrompido ou em um formato não compatível.",
+      "INVALID_WORKFLOW_FILE": "Não foi possível ler o arquivo de automação. Ele pode estar corrompido ou em um formato não compatível.",
       "FILTERS_REQUIRE_RE_ENCODE": "Os filtros de vídeo exigem recodificação. Desative a cópia sem perdas (stream copy) para aplicar os filtros.",
       "INVALID_VIDEO_FILTERS": "A cadeia de filtros de vídeo ou o preset é inválido. Verifique as expressões dos filtros e os nomes dos presets.",
       "STREAM_NOT_FOUND": "O fluxo solicitado não existe no arquivo de origem. Verifique a seleção do fluxo.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Comece com perfis de conversão integrados ou salve os seus",
     "featureBatch": "Execute trabalhos em lote em paralelo com pausa, reordenação, importação/exportação, ações de energia ao concluir e notificações de área de trabalho opcionais",
     "featureHardware": "Use codificadores por GPU como NVENC, Quick Sync, AMF, VAAPI e VideoToolbox, detectados automaticamente",
-    "featureAutomation": "Use o Copilot de IA para planejar trabalhos e analisar, transcrever, resumir ou traduzir mídias, ou automatize o EncodeX pela CLI e pelo servidor MCP",
+    "featureWorkflow": "Use o Copilot de IA para planejar trabalhos e analisar, transcrever, resumir ou traduzir mídias, ou automatize o EncodeX pela CLI e pelo servidor MCP",
     "version": "Versão",
     "builtWith": "Construído com",
     "authorTitle": "Autor e feedback",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Fila de remux/demux concluída",
     "muxQueueCompletedBody": "{{succeeded}} com êxito, {{failed}} com falha."
   },
-  "automations": {
+  "workflows": {
     "title": "Automações",
     "new": "Nova",
     "save": "Salvar",
@@ -1456,7 +1456,11 @@
       "startTime": "Tempo de início",
       "endTime": "Tempo de fim",
       "copy": "Copiar fluxos",
-      "mediaKind": "Tipo de mídia"
+      "mediaKind": "Tipo de mídia",
+      "defaultBackend": "Backend padrão",
+      "tempDirectoryMode": "Arquivos temporários",
+      "keepIntermediateFiles": "Manter arquivos intermediários",
+      "conflictPolicy": "Quando a saída já existe"
     },
     "node": {
       "input": "Entrada",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Pressione Enter ou Espaço para selecionar um nó. Depois, use as teclas de seta para mover o nó. Pressione Delete para removê-lo e Esc para cancelar.",
     "canvasNodeMove": "Nó selecionado movido {{direction}}. Nova posição, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Pressione Enter ou Espaço para selecionar uma conexão. Depois, pressione Delete para removê-la ou Esc para cancelar.",
-    "canvasHandleLabel": "Conector"
+    "canvasHandleLabel": "Conector",
+    "deleteNode": "Excluir nó",
+    "settings": "Configurações",
+    "settingsTitle": "Configurações das automações",
+    "tempDirectoryOption": {
+      "appData": "Pasta de dados do aplicativo",
+      "systemTemp": "Pasta temporária do sistema"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Sobrescrever arquivos existentes",
+      "uniqueSuffix": "Adicionar um sufixo exclusivo",
+      "prompt": "Perguntar antes de substituir"
+    }
   },
   "quickLinks": {
     "title": "Links rápidos",
@@ -1720,11 +1736,11 @@
         "title": "Execute trabalhos e depois desligue",
         "description": "Deixe o lote terminar e desligue o computador."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Automação de construção",
         "description": "Projete um pipeline reutilizável a partir de nós de mídia em uma tela."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Executar automação",
         "description": "Execute a automação selecionada em um arquivo de entrada."
       },
@@ -1732,7 +1748,7 @@
         "title": "Ver histórico de execução",
         "description": "Revise execuções de automação anteriores e seus resultados."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Salvar pipeline de automação",
         "description": "Salve o pipeline para poder executá-lo novamente mais tarde."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Fila de lote",
-      "automation": "Automação",
+      "workflow": "Automação",
       "mcp": "PCM"
     },
     "sourceLabels": {
       "gui": "Interface",
       "mcp": "PCM",
-      "automation": "Automação"
+      "workflow": "Automação"
     }
   },
   "telemetryConsent": {

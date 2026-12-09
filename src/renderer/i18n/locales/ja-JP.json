@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "コパイロット",
-    "automations": "オートメーション",
+    "workflows": "オートメーション",
     "history": "履歴"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "ストリームを無損失で新しいコンテナーに移します",
     "descDemux": "ファイルのストリームを個別の出力ファイルに分割します",
     "descCopilot": "目標を説明して変換を計画する",
-    "descAutomations": "ビジュアルキャンバスで再利用可能な変換パイプラインを構築",
+    "descWorkflows": "ビジュアルキャンバスで再利用可能な変換パイプラインを構築",
     "edit": {
       "edit": "編集",
       "done": "完了",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "変換を開始する前に入力ファイルを選択してください。",
       "OUTPUT_EXISTS": "出力ファイルはすでに存在します。上書きを有効にして置き換えてください。",
       "INVALID_QUEUE_FILE": "キューファイルを読み取れません。ファイルが破損しているか、サポートされていない形式の可能性があります。",
-      "INVALID_AUTOMATION_FILE": "自動化ファイルを読み取れません。ファイルが破損しているか、サポートされていない形式の可能性があります。",
+      "INVALID_WORKFLOW_FILE": "自動化ファイルを読み取れません。ファイルが破損しているか、サポートされていない形式の可能性があります。",
       "FILTERS_REQUIRE_RE_ENCODE": "動画フィルターには再エンコードが必要です。フィルターを適用するには、lossless copy (stream copy) を無効にしてください。",
       "INVALID_VIDEO_FILTERS": "動画フィルターチェーンまたはプリセットが無効です。フィルター式とプリセット名を確認してください。",
       "STREAM_NOT_FOUND": "要求されたストリームがソースファイルに存在しません。ストリームの選択を確認してください。",
@@ -893,7 +893,7 @@
     "featureProfiles": "内蔵の変換プロファイルから始めるか、独自のプロファイルを保存",
     "featureBatch": "一時停止、並べ替え、インポート/エクスポート、完了時の電源操作、オプションのデスクトップ通知に対応したバッチジョブを並列実行",
     "featureHardware": "NVENC、Quick Sync、AMF、VAAPI、VideoToolbox などの GPU エンコーダーを自動検出して利用",
-    "featureAutomation": "AI Copilot でジョブの計画やメディアの分析・文字起こし・要約・翻訳を行うか、CLI と MCP サーバーから EncodeX をスクリプト化",
+    "featureWorkflow": "AI Copilot でジョブの計画やメディアの分析・文字起こし・要約・翻訳を行うか、CLI と MCP サーバーから EncodeX をスクリプト化",
     "version": "バージョン",
     "builtWith": "使用技術",
     "authorTitle": "作者とフィードバック",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "リマックス/デマックスキューが完了しました",
     "muxQueueCompletedBody": "成功 {{succeeded}} 件、失敗 {{failed}} 件。"
   },
-  "automations": {
+  "workflows": {
     "title": "オートメーション",
     "new": "新規",
     "save": "保存",
@@ -1456,7 +1456,11 @@
       "startTime": "開始時間",
       "endTime": "終了時間",
       "copy": "ストリームをコピー",
-      "mediaKind": "メディアの種類"
+      "mediaKind": "メディアの種類",
+      "defaultBackend": "デフォルトのバックエンド",
+      "tempDirectoryMode": "一時ファイル",
+      "keepIntermediateFiles": "中間ファイルを保持",
+      "conflictPolicy": "出力が既に存在する場合"
     },
     "node": {
       "input": "入力",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Enter または Space でノードを選択します。矢印キーでノードを移動できます。Delete で削除し、Escape でキャンセルします。",
     "canvasNodeMove": "選択したノードを {{direction}} に移動しました。新しい位置: x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Enter または Space で接続線を選択します。Delete で削除するか、Escape でキャンセルできます。",
-    "canvasHandleLabel": "ハンドル"
+    "canvasHandleLabel": "ハンドル",
+    "deleteNode": "ノードを削除",
+    "settings": "設定",
+    "settingsTitle": "オートメーション設定",
+    "tempDirectoryOption": {
+      "appData": "アプリケーションデータフォルダー",
+      "systemTemp": "システム一時フォルダー"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "既存ファイルを上書き",
+      "uniqueSuffix": "一意のサフィックスを追加",
+      "prompt": "置き換える前に確認"
+    }
   },
   "quickLinks": {
     "title": "クイックリンク",
@@ -1720,11 +1736,11 @@
         "title": "ジョブを実行してからシャットダウンする",
         "description": "バッチを終了させてから、コンピューターの電源を切ります。"
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "ビルドオートメーション",
         "description": "キャンバス上のメディア ノードから再利用可能なパイプラインを設計します。"
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "自動化の実行",
         "description": "選択したオートメーションを入力ファイルに対して実行します。"
       },
@@ -1732,7 +1748,7 @@
         "title": "実行履歴の表示",
         "description": "過去の自動化の実行とその結果を確認します。"
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "自動化パイプラインの保存",
         "description": "後で再度実行できるようにパイプラインを保存します。"
       },
@@ -1844,13 +1860,13 @@
       "remux": "リミックス",
       "demux": "デマルチプレクサ",
       "batch": "バッチキュー",
-      "automation": "自動化",
+      "workflow": "自動化",
       "mcp": "CD46抗原"
     },
     "sourceLabels": {
       "gui": "インターフェイス",
       "mcp": "CD46抗原",
-      "automation": "自動化"
+      "workflow": "自動化"
     }
   },
   "telemetryConsent": {

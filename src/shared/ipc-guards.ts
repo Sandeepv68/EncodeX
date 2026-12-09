@@ -40,7 +40,7 @@
 
 import type { ConversionProgress, LogEntry, PlayerAudioChunk, PlayerFrame, QueueJob, UpdateInfo, UpdateProgress } from './types';
 import type { AuditEntry } from './audit';
-import type { AutomationProgressEvent } from './automations/types';
+import type { WorkflowProgressEvent } from './workflows/types';
 
 /** Narrow an unknown value to a plain (non-null, non-array) object. */
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -189,12 +189,12 @@ export function isQueueMovedEvent(value: unknown): value is { id: string; toPosi
 }
 
 /**
- * Guards an `automation-progress` payload. `runId`, `automationId`, `nodeId`
+ * Guards an `workflow-progress` payload. `runId`, `workflowId`, `nodeId`
  * and `status` are all used as map keys or branch discriminators by the
  * renderer, so a wrong type would corrupt run state rather than just render
  * a bad caption.
  */
-export function isAutomationProgressEvent(value: unknown): value is AutomationProgressEvent {
+export function isWorkflowProgressEvent(value: unknown): value is WorkflowProgressEvent {
   if (!isRecord(value)) return false;
   if ('stageId' in value && value.stageId !== undefined && !isString(value.stageId)) return false;
   if ('progress' in value && value.progress !== undefined && !isFiniteNumber(value.progress)) return false;
@@ -203,7 +203,7 @@ export function isAutomationProgressEvent(value: unknown): value is AutomationPr
   if ('outputPath' in value && value.outputPath !== undefined && !isString(value.outputPath)) return false;
   return (
     isString(value.runId) &&
-    isString(value.automationId) &&
+    isString(value.workflowId) &&
     isString(value.nodeId) &&
     (value.status === 'queued' ||
       value.status === 'running' ||

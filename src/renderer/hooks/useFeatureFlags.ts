@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 
-const E2E_FLAGS: Record<string, boolean | string | number> = window.__ENCODEX_E2E__ === true ? { automations_page: true } : {};
+const E2E_FLAGS: Record<string, boolean | string | number> = window.__ENCODEX_E2E__ === true ? { workflows_page: true } : {};
 
 const DEFAULT_FLAGS: Record<string, boolean | string | number> = {
-  automations_page: import.meta.env.DEV || window.__ENCODEX_E2E__ === true,
+  workflows_page: import.meta.env.DEV || window.__ENCODEX_E2E__ === true,
 };
 
 const PRODUCTION_FLAGS: Record<string, boolean | string | number> =
-  import.meta.env.PROD && window.__ENCODEX_E2E__ !== true ? { automations_page: false } : {};
+  import.meta.env.PROD && window.__ENCODEX_E2E__ !== true ? { workflows_page: false } : {};
 
 let cachedFlags: Record<string, boolean | string | number> | null = null;
 let inflight: Promise<Record<string, boolean | string | number>> | null = null;

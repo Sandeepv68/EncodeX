@@ -85,15 +85,15 @@ All channel names are centralized in `src/shared/ipc-channels.ts` (128 channels)
 | `ai-settings-set`     | `AiSettingsUpdate`                       | `AiSettingsView` (sanitized)  |
 | `ai-connect-test`     | `candidate?`                             | `AiConnectTestResult`         |
 | `ai-models-list`      | `candidate?`                             | `AiModelsListResult`          |
-| `automation-list`     | —                                        | `AutomationDefinition[]`      |
-| `automation-get`      | `id`                                     | `AutomationDefinition \| null` |
-| `automation-save`     | `definition`                             | `AutomationDefinition`        |
-| `automation-delete`   | `id`                                     | `boolean`                     |
-| `automation-duplicate` | `{ id, name? }`                         | `AutomationDefinition \| null` |
-| `automation-import`   | —                                        | `AutomationDefinition \| null` (native dialog) |
-| `automation-export`   | `id`                                     | `string \| null` (path, native dialog) |
-| `automation-start`    | `AutomationStartRequest`                 | `string` (run id)                      |
-| `automation-cancel`   | `{ runId }`                              | `boolean`                              |
+| `workflow-list`     | —                                        | `WorkflowDefinition[]`      |
+| `workflow-get`      | `id`                                     | `WorkflowDefinition \| null` |
+| `workflow-save`     | `definition`                             | `WorkflowDefinition`        |
+| `workflow-delete`   | `id`                                     | `boolean`                     |
+| `workflow-duplicate` | `{ id, name? }`                         | `WorkflowDefinition \| null` |
+| `workflow-import`   | —                                        | `WorkflowDefinition \| null` (native dialog) |
+| `workflow-export`   | `id`                                     | `string \| null` (path, native dialog) |
+| `workflow-start`    | `WorkflowStartRequest`                 | `string` (run id)                      |
+| `workflow-cancel`   | `{ runId }`                              | `boolean`                              |
 | `dev-capture-screenshot` | —                                     | `string` (dev-mode only PNG path) |
 | `logs-history`         | —                                        | `LogEntry[]` (buffered history) |
 
@@ -140,9 +140,9 @@ All channel names are centralized in `src/shared/ipc-channels.ts` (128 channels)
 | `update-downloaded`        | `string` (installer path)     |
 | `update-error`             | `string` (error message)      |
 | `audit-entry`              | `AuditEntry`                  |
-| `automation-status`        | `AutomationProgressEvent`     |
-| `automation-progress`      | `AutomationProgressEvent`     |
-| `automation-event`         | `AutomationProgressEvent`     |
+| `workflow-status`        | `WorkflowProgressEvent`     |
+| `workflow-progress`      | `WorkflowProgressEvent`     |
+| `workflow-event`         | `WorkflowProgressEvent`     |
 | `logs-window-state`        | `number \| null` (detached window id, `null` when closed) |
 | `logs-cleared`             | —                             |
 | `notifications-clicked`    | `{ target }`                  |
@@ -193,8 +193,8 @@ The preload script exposes all IPC via `window.electronAPI` (typed in `src/rende
 - `mcpGetSettings()` / `mcpSetSettings(settings)` — read/update embedded MCP server settings
 - `mcpUiCallTool({ name, args })` / `mcpUiListViews()` — in-app MCP App view bridge
 - `aiGetSettings()` / `aiSetSettings(update)` / `aiConnectTest(candidate?)` / `aiListModels(candidate?)` — read/update and probe the Copilot AI provider
-- `automationList()` / `automationGet(id)` / `automationSave(definition)` / `automationDelete(id)` / `automationDuplicate({ id, name? })` / `automationImport()` / `automationExport(id)` — manage the persisted automation library
-- `automationStart(request)` / `automationCancel(runId)` — start a compiled pipeline or cancel an active run
+- `workflowList()` / `workflowGet(id)` / `workflowSave(definition)` / `workflowDelete(id)` / `workflowDuplicate({ id, name? })` / `workflowImport()` / `workflowExport(id)` — manage the persisted workflow library
+- `workflowStart(request)` / `workflowCancel(runId)` — start a compiled pipeline or cancel an active run
 - `captureDevScreenshot()` — save a PNG of the window (dev mode only; rejects otherwise)
 - `checkForUpdates()` / `downloadUpdate()` / `installUpdate(path)` / `cancelDownload()` / `openReleaseNotes(url)`
 - `scheduleInstallOnRestart(path, version)` / `cancelRestartInstall()` / `getPendingInstall()` — manage a deferred update install
@@ -214,7 +214,7 @@ The preload script exposes all IPC via `window.electronAPI` (typed in `src/rende
 - `onLogMessage(cb)`
 - `onUpdateAvailable(cb)` / `onUpdateNotAvailable(cb)` / `onUpdateProgress(cb)` / `onUpdateDownloaded(cb)` / `onUpdateError(cb)`
 - `onAuditEntry(cb)` — mutating-operation audit stream
-- `onAutomationStatus(cb)` / `onAutomationProgress(cb)` / `onAutomationEvent(cb)` — run/node status and progress
+- `onWorkflowStatus(cb)` / `onWorkflowProgress(cb)` / `onWorkflowEvent(cb)` — run/node status and progress
 - `onLogsWindowState(cb)` — detached Logs window id or `null`
 - `onLogsCleared(cb)` — shared log history was cleared
 - `onNotificationClicked(cb)` — notification click with its `target`

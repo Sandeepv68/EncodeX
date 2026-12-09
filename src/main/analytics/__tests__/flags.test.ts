@@ -15,18 +15,18 @@ describe('feature flags', () => {
     }
   });
 
-  it('enables automations_page by default in development', async () => {
+  it('enables workflows_page by default in development', async () => {
     process.env.NODE_ENV = 'development';
     vi.resetModules();
     const { FEATURE_FLAG_DEFAULTS } = await import('../flags');
-    expect(FEATURE_FLAG_DEFAULTS.automations_page).toBe(true);
+    expect(FEATURE_FLAG_DEFAULTS.workflows_page).toBe(true);
   });
 
-  it('disables automations_page by default in production', async () => {
+  it('disables workflows_page by default in production', async () => {
     process.env.NODE_ENV = 'production';
     vi.resetModules();
     const { FEATURE_FLAG_DEFAULTS } = await import('../flags');
-    expect(FEATURE_FLAG_DEFAULTS.automations_page).toBe(false);
+    expect(FEATURE_FLAG_DEFAULTS.workflows_page).toBe(false);
   });
 
   it('flag names are unique', async () => {

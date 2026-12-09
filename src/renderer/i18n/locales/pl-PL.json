@@ -31,7 +31,7 @@
     "remux": "Remux",
     "demux": "Demux",
     "copilot": "Copilot",
-    "automations": "Automatyzacje",
+    "workflows": "Automatyzacje",
     "history": "Historia"
   },
   "dashboard": {
@@ -47,7 +47,7 @@
     "descRemux": "Przenosi strumienie bezstratnie do nowego kontenera",
     "descDemux": "Dzieli strumienie pliku na osobne pliki wyjściowe",
     "descCopilot": "Planuj konwersje, opisując cel",
-    "descAutomations": "Twórz wielokrotnego użytku potoki konwersji na wizualnym obszarze roboczym",
+    "descWorkflows": "Twórz wielokrotnego użytku potoki konwersji na wizualnym obszarze roboczym",
     "edit": {
       "edit": "Edytuj",
       "done": "Gotowe",
@@ -576,7 +576,7 @@
       "INPUT_NOT_SPECIFIED": "Przed rozpoczęciem konwersji wybierz plik wejściowy.",
       "OUTPUT_EXISTS": "Plik wyjściowy już istnieje. Włącz nadpisywanie, aby go zastąpić.",
       "INVALID_QUEUE_FILE": "Nie udało się odczytać pliku kolejki. Może być uszkodzony lub w nieobsługiwanym formacie.",
-      "INVALID_AUTOMATION_FILE": "Nie udało się odczytać pliku automatyzacji. Może być uszkodzony lub w nieobsługiwanym formacie.",
+      "INVALID_WORKFLOW_FILE": "Nie udało się odczytać pliku automatyzacji. Może być uszkodzony lub w nieobsługiwanym formacie.",
       "FILTERS_REQUIRE_RE_ENCODE": "Filtry wideo wymagają ponownego kodowania. Wyłącz kopiowanie bezstratne (stream copy), aby zastosować filtry.",
       "INVALID_VIDEO_FILTERS": "Łańcuch filtrów wideo lub preset jest nieprawidłowy. Sprawdź wyrażenia filtrów i nazwy presetów.",
       "STREAM_NOT_FOUND": "Żądany strumień nie istnieje w pliku źródłowym. Sprawdź wybór strumienia.",
@@ -893,7 +893,7 @@
     "featureProfiles": "Zacznij od wbudowanych profili konwersji lub zapisz własne",
     "featureBatch": "Uruchamiaj zadania wsadowe równolegle z pauzą, zmianą kolejności, importem/eksportem, akcjami zasilania po zakończeniu i opcjonalnymi powiadomieniami na pulpicie",
     "featureHardware": "Korzystaj z koderów GPU, takich jak NVENC, Quick Sync, AMF, VAAPI i VideoToolbox, wykrywanych automatycznie",
-    "featureAutomation": "Użyj Copilota AI do planowania zadań oraz analizowania, transkrybowania, streszczania lub tłumaczenia mediów, albo steruj EncodeX skryptami przez CLI i serwer MCP",
+    "featureWorkflow": "Użyj Copilota AI do planowania zadań oraz analizowania, transkrybowania, streszczania lub tłumaczenia mediów, albo steruj EncodeX skryptami przez CLI i serwer MCP",
     "version": "Wersja",
     "builtWith": "Zbudowane z",
     "authorTitle": "Autor i opinie",
@@ -1411,7 +1411,7 @@
     "muxQueueCompletedTitle": "Kolejka remux/demux zakończona",
     "muxQueueCompletedBody": "Udane: {{succeeded}}, nieudane: {{failed}}."
   },
-  "automations": {
+  "workflows": {
     "title": "Automatyzacje",
     "new": "Nowa",
     "save": "Zapisz",
@@ -1456,7 +1456,11 @@
       "startTime": "Czas początku",
       "endTime": "Czas końca",
       "copy": "Kopiuj strumienie",
-      "mediaKind": "Rodzaj mediów"
+      "mediaKind": "Rodzaj mediów",
+      "defaultBackend": "Domyślny backend",
+      "tempDirectoryMode": "Pliki tymczasowe",
+      "keepIntermediateFiles": "Zachowaj pliki pośrednie",
+      "conflictPolicy": "Gdy dane wyjściowe już istnieją"
     },
     "node": {
       "input": "Wejście",
@@ -1542,7 +1546,19 @@
     "canvasNodeKeyboardDescription": "Naciśnij Enter lub spację, aby zaznaczyć węzeł. Następnie możesz użyć klawiszy strzałek, aby go przesunąć. Naciśnij Delete, aby go usunąć, lub Escape, aby anulować.",
     "canvasNodeMove": "Przesunięto zaznaczony węzeł {{direction}}. Nowa pozycja, x: {{x}}, y: {{y}}",
     "canvasEdgeDescription": "Naciśnij Enter lub spację, aby zaznaczyć połączenie. Następnie możesz nacisnąć Delete, aby je usunąć, lub Escape, aby anulować.",
-    "canvasHandleLabel": "Uchwyt"
+    "canvasHandleLabel": "Uchwyt",
+    "deleteNode": "Usuń węzeł",
+    "settings": "Ustawienia",
+    "settingsTitle": "Ustawienia automatyzacji",
+    "tempDirectoryOption": {
+      "appData": "Folder danych aplikacji",
+      "systemTemp": "Tymczasowy folder systemowy"
+    },
+    "conflictPolicyOption": {
+      "overwrite": "Nadpisuj istniejące pliki",
+      "uniqueSuffix": "Dodaj unikalny przyrostek",
+      "prompt": "Pytaj przed zastąpieniem"
+    }
   },
   "quickLinks": {
     "title": "Szybkie linki",
@@ -1720,11 +1736,11 @@
         "title": "Uruchom zadania, a następnie zamknij",
         "description": "Poczekaj, aż partia zakończy się, a następnie wyłącz komputer."
       },
-      "buildAutomation": {
+      "buildWorkflow": {
         "title": "Buduj automatyzację",
         "description": "Zaprojektuj potok wielokrotnego użytku z węzłów multimedialnych na płótnie."
       },
-      "runAutomation": {
+      "runWorkflow": {
         "title": "Uruchom automatyzację",
         "description": "Uruchom wybraną automatyzację względem pliku wejściowego."
       },
@@ -1732,7 +1748,7 @@
         "title": "Wyświetl historię uruchomień",
         "description": "Przejrzyj wcześniejsze przebiegi automatyzacji i ich wyniki."
       },
-      "saveAutomationPipeline": {
+      "saveWorkflowPipeline": {
         "title": "Zapisz potok automatyzacji",
         "description": "Zapisz potok, aby móc go później uruchomić ponownie."
       },
@@ -1844,13 +1860,13 @@
       "remux": "Remux",
       "demux": "Demux",
       "batch": "Kolejka zbiorcza",
-      "automation": "Automatyzacja",
+      "workflow": "Automatyzacja",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Interfejs",
       "mcp": "MCP",
-      "automation": "Automatyzacja"
+      "workflow": "Automatyzacja"
     }
   },
   "telemetryConsent": {

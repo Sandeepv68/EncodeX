@@ -53,7 +53,7 @@ describe('registerAnalyticsIpcBridge', () => {
     handleSpy.mockImplementation((channel: string, handler: (...args: unknown[]) => unknown) => handlers.set(channel, handler));
     setEnabledMock.mockResolvedValue(undefined);
     getBackendNameMock.mockReturnValue('posthog');
-    getAllFeatureFlagsMock.mockReturnValue({ automations_page: false });
+    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: false });
     registerAnalyticsIpcBridge({ userDataDir: dir, consentEnabled: true });
   });
 
@@ -96,7 +96,7 @@ describe('registerAnalyticsIpcBridge', () => {
       enabled: true,
       backend: 'posthog',
       consentAnswered: false,
-      featureFlags: { automations_page: false },
+      featureFlags: { workflows_page: false },
     });
   });
 
@@ -106,21 +106,21 @@ describe('registerAnalyticsIpcBridge', () => {
     expect(state.featureFlags).toBeUndefined();
   });
 
-  it('forces automations off in packaged production builds even when the remote flag is on', () => {
-    getAllFeatureFlagsMock.mockReturnValue({ automations_page: true });
+  it('forces workflows off in packaged production builds even when the remote flag is on', () => {
+    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: true });
     const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
-    expect(state.featureFlags).toMatchObject({ automations_page: false });
+    expect(state.featureFlags).toMatchObject({ workflows_page: false });
   });
 
-  it('forces automations off in production NODE_ENV even when unpackaged', () => {
+  it('forces workflows off in production NODE_ENV even when unpackaged', () => {
     const originalNodeEnv = process.env.NODE_ENV;
-    getAllFeatureFlagsMock.mockReturnValue({ automations_page: true });
+    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: true });
     appMock.isPackaged = false;
     process.env.NODE_ENV = 'production';
 
     try {
       const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
-      expect(state.featureFlags).toMatchObject({ automations_page: false });
+      expect(state.featureFlags).toMatchObject({ workflows_page: false });
     } finally {
       appMock.isPackaged = true;
       if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
@@ -128,12 +128,12 @@ describe('registerAnalyticsIpcBridge', () => {
     }
   });
 
-  it('preserves the remote automations flag in unpackaged development builds', () => {
-    getAllFeatureFlagsMock.mockReturnValue({ automations_page: true });
+  it('preserves the remote workflows flag in unpackaged development builds', () => {
+    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: true });
     appMock.isPackaged = false;
     try {
       const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
-      expect(state.featureFlags).toMatchObject({ automations_page: true });
+      expect(state.featureFlags).toMatchObject({ workflows_page: true });
     } finally {
       appMock.isPackaged = true;
     }
@@ -149,13 +149,13 @@ describe('registerAnalyticsIpcBridge', () => {
       enabled: false,
       backend: 'posthog',
       consentAnswered: true,
-      featureFlags: { automations_page: false },
+      featureFlags: { workflows_page: false },
     });
     expect(handlers.get(IPC.ANALYTICS_GET_STATE)!()).toEqual({
       enabled: false,
       backend: 'posthog',
       consentAnswered: true,
-      featureFlags: { automations_page: false },
+      featureFlags: { workflows_page: false },
     });
   });
 

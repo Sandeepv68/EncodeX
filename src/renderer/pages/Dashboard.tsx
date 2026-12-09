@@ -90,7 +90,7 @@ function DashboardDropPlaceholder() {
 export default function Dashboard() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const automationsEnabled = useFeatureFlag('automations_page', import.meta.env.DEV);
+  const workflowsEnabled = useFeatureFlag('workflows_page', import.meta.env.DEV);
   const appIcon = resolveDashboardAppIcon(new Date());
 
   const order = useDashboardLayoutStore((s) => s.order);
@@ -128,7 +128,7 @@ export default function Dashboard() {
     [order, assignments],
   );
 
-  const visibleCards = useMemo(() => cards.filter((card) => automationsEnabled || card.to !== '/automations'), [cards, automationsEnabled]);
+  const visibleCards = useMemo(() => cards.filter((card) => workflowsEnabled || card.to !== '/workflows'), [cards, workflowsEnabled]);
 
   const sections = useMemo(() => {
     const groupIds: Array<DashboardGroupId | null> = [FAVOURITES_GROUP_ID, ...customGroups.map((group) => group.id), null];

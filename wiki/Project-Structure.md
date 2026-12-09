@@ -283,7 +283,7 @@ e2e/                                  # Vitest end-to-end tests (Playwright driv
     ├── shell.spec.ts
     ├── convert.spec.ts
     ├── batch.spec.ts
-    ├── automations.spec.ts
+    ├── workflows.spec.ts
     ├── audio-extract.spec.ts
     ├── image-compress.spec.ts
     ├── media-info.spec.ts
