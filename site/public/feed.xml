@@ -5,16 +5,25 @@
     <link>https://encodex.in/blog/</link>
     <description>Release announcements, guides, and updates about EncodeX — the free, open-source video converter.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 09:39:45 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:21:53 GMT</lastBuildDate>
     <atom:link href="https://encodex.in/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>EncodeX V1.0.0-beta.12</title>
       <link>https://encodex.in/blog/releases/1.0.0-beta.12/</link>
       <guid isPermaLink="true">https://encodex.in/blog/releases/1.0.0-beta.12/</guid>
+      <description>Microsoft Store packaging/readiness, Store-managed updates, telemetry consent hardening, and the beta.11 output-folder feature.</description>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <category>release</category>
+      <category>1.0.0-beta.12</category>
+    </item>
+    <item>
+      <title>EncodeX V1.0.0-beta.11</title>
+      <link>https://encodex.in/blog/releases/1.0.0-beta.11/</link>
+      <guid isPermaLink="true">https://encodex.in/blog/releases/1.0.0-beta.11/</guid>
       <description>A new global output folder for every operation, with sensible defaults for Windows, macOS, and Linux.</description>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <category>release</category>
-      <category>1.0.0-beta.12</category>
+      <category>1.0.0-beta.11</category>
     </item>
     <item>
       <title>EncodeX V1.0.0-beta.10</title>

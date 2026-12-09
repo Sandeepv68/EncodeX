@@ -251,9 +251,7 @@ describe('workflow component branches', () => {
     const state = useWorkflowStore.getState();
     const created = state.activeDefinition?.graph.nodes.at(-1);
     expect(created?.stageId).toBe('stage-1');
-    expect(state.activeDefinition?.graph.edges.some((edge) => edge.source === 'stage-1' && edge.target === created?.id)).toBe(
-      true,
-    );
+    expect(state.activeDefinition?.graph.edges.some((edge) => edge.source === 'stage-1' && edge.target === created?.id)).toBe(true);
   });
 
   it('edits operation fields and backend selection', async () => {

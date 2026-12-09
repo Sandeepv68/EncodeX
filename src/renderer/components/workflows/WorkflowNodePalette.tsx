@@ -36,9 +36,7 @@ export default function WorkflowNodePalette() {
       ? definition.graph.nodes.find((workflowNode) => workflowNode.id === state.selectedNodeId)
       : undefined;
     const stageId = selected ? (selected.kind === WORKFLOW_KIND.STAGE ? selected.id : selected.stageId) : undefined;
-    const position = selected
-      ? { x: selected.position.x + 1, y: selected.position.y }
-      : { x: 1, y: definition.graph.nodes.length * 2 };
+    const position = selected ? { x: selected.position.x + 1, y: selected.position.y } : { x: 1, y: definition.graph.nodes.length * 2 };
     const id = addNode(kind as (typeof WORKFLOW_NODE_KINDS)[number], position, stageId);
     if (!selected || !id) return;
 
