@@ -26,14 +26,14 @@
 | **CP1** | Harden existing instrumentation | 6 / 7 · 86% | `[!]` | Traffic/group/test-account/log checks verified live; release annotation blocked on personal key |
 | **CP2** | Saved analytics and dashboards | 9 / 9 · 100% | `[x]` | 6 dashboards + JSON exports + starter relabel + 3 enabled metric alerts |
 | **CP3** | Groups and cohorts | 6 / 7 · 86% | `[~]` | 4 cohorts saved and exported |
-| **CP4** | Feature flags and experiments | 3 / 7 · 43% | `[~]` | 3 declared flags + dedicated experiment flag; experiment draft with 1 primary/3 secondary metrics; runtime, kill switch, bucketing, and launch tests remain |
+| **CP4** | Feature flags and experiments | 5 / 6 · 83% | `[~]` | 2 declared flags (group gate + Workflows rollout) resolved in one scoped request; kill switch and offline fallback tested; production rollout dial remains |
 | **CP5** | Surveys | 3 / 4 · 75% | `[~]` | Survey launched for first `conversion_completed` on Desktop; consent gate/CSP done; live delivery remains |
 | **CP6** | AI observability, logs, alerts | 4 / 6 · 67% | `[~]` | AI dashboard + metadata-only trace/span hierarchy + opt-in docs + enabled log alert; feedback, saved log views, and notification destination remain |
 | **CP7** | Non-goals and site analytics | 6 / 6 · 100% | `[x]` | ADR merged; site analytics and scoped site heatmaps use project `709196` |
 | **CP8** | Governance and data quality | 5 / 6 · 83% | `[~]` | Schema-check + CI guard + deletion/quota docs; payload-key/live-flag schema remains |
 | **CP9** | Deferred / optional | 0 / 4 · 0% | `[ ]` | Revisit only on a recorded trigger |
 
-**Active now:** CP1 release annotation, CP3 UI group-profile check, CP4 flag runtime/kill-switch and experiment bucketing/launch, CP5 live survey delivery, CP6 saved log views and AI feedback UI, CP8 schema payload keys, and web analytics/heatmap deploy and live verification. Alert configuration is complete; all three metric alerts and the high-severity log alert are enabled, with the log alert intentionally silent by owner choice.
+**Active now:** CP1 release annotation, CP3 UI group-profile check, CP4 Workflows production rollout dial, CP5 live survey delivery, CP6 saved log views and AI feedback UI, CP8 schema payload keys, and web analytics/heatmap deploy and live verification. Alert configuration is complete; all three metric alerts and the high-severity log alert are enabled, with the log alert intentionally silent by owner choice.
 Each implemented item must flip its checkbox, refresh this table, and append a
 progress-log row in the same change.
 
@@ -94,8 +94,8 @@ Companion docs: `docs/ANALYTICS.md`, `docs/ARCHITECTURE.md`,
 | Saved insights | 34 (5 wizard + 8 starter + 15 CP2 + 5 AI observability + 1 alert-source volume insight `14531023`) |
 | Dashboards | 9 (2 starter/wizard + 7 owned: activation, retention, feature adoption, reliability, batch health, hardware mix, AI observability) |
 | Cohorts | 5 (test-account exclusion + 4 behavioral) |
-| Feature flags | 3 declared live (100% / 100% / 0%) plus 1 experiment-only 0% rollout flag (`mcp_server_default_on_experiment`) and 1 active survey-targeting flag (`1120431`) |
-| Experiments / surveys / annotations | 1 draft experiment (`629482`, 1 primary + 3 secondary metrics); 1 launched survey (`01a20809-2a1a-0000-3d9b-4076a5323850`, started `2026-11-23T12:01:54.605873Z`); 0 annotations |
+| Feature flags | 2 declared live (`analytics_group_gate` remote config at 100%, `workflows_page` with a development release condition at 100% and a production rollout dial at 0%) plus 1 active survey-targeting flag (`1120431`) |
+| Experiments / surveys / annotations | 0 draft experiments; 1 launched survey (`01a20809-2a1a-0000-3d9b-4076a5323850`, started `2026-11-23T12:01:54.605873Z`); 0 annotations |
 | Governance artifacts | 1 notebook, 3 enabled daily insight alerts, 1 enabled high-severity log alert, 1 quarterly reminder, 7 dashboard exports, cohort export, traffic audit |
 | Billing posture | Free tier: 1M events, 1M flag requests, 100K AI events, 1,500 survey responses, 100K exceptions, 10 GB logs, 5K replays, 1M warehouse rows ([pricing](https://posthog.com/pricing)) |
 
@@ -204,10 +204,13 @@ stand; the error-tracking exclusion was explicitly reversed by ADR-0002.
    are relabeled `[Starter]` and tagged `non-production-sample`; their queries now
    use real `app_launched`/`tool_opened` events, while synthetic `$pageview`/`$screen`
    route events populate the generic Product Analytics overview cards.
-4. **The survey is live; the experiment remains a draft.** Survey
+4. **The survey is live; the flag set was consolidated.** Survey
    `01a20809-2a1a-0000-3d9b-4076a5323850` started `2026-11-23T12:01:54.605873Z` with
-   first-conversion Desktop targeting; experiment `629482` has saved metrics but no
-   bucketing confirmation, and setup context is not enabled on this connection.
+   first-conversion Desktop targeting. The experiment draft and its dedicated
+   flag were removed: no app code read them, so the experiment could never
+   collect an exposure. The `analytics_group_gate` remote-config flag now
+   covers every analytics group in one flag, and `workflows_page` gates the
+   Workflows page rollout.
 5. **AI observability is incomplete but no longer shallow.** Generations, metadata-only
    spans, and a dashboard exist; `$ai_feedback` needs a new categorical rating UI and
    evaluations remain optional.
@@ -301,25 +304,27 @@ HogQL wrappers, then export dashboards to `analytics/posthog/analytics-dashboard
 
 ### Phase 4 — Feature flags and experiments (CP4) `[~]`
 
-- [x] Create the three declared flags in PostHog with matching keys, owners, defaults,
-      and removal date `2027-01-01`: `analytics_group_convert` (default on),
-      `analytics_group_queue` (default on), `mcp_server_default_on` (default off).
-- [ ] Verify runtime precedence offline: env override > disk cache > compiled default;
-      confirm `$feature_flag_called` appears after startup when consent is on.
-- [ ] Test remote kill switch: flip `analytics_group_convert` off in PostHog and
-      confirm no `convert` events are emitted without a release.
-- [x] Pre-register one experiment in `analytics/posthog/analytics-experiments/<name>.md`:
-      hypothesis, primary metric, guardrails, MDE, duration. Draft experiment
-      `629482` uses dedicated flag `mcp_server_default_on_experiment`; the boolean
-      rollout-control flag `mcp_server_default_on` remains unchanged.
-- [x] Create the PostHog experiment draft with 1 primary and 3 secondary metrics
-      using confirmed events; bucketing and launch remain blocked by setup context
-      and owner confirmation.
-- [ ] Wire variant assignment through the flag system; guardrail: stop if
-      `conversion_failed` rate rises >1 percentage point.
-- [ ] Staged rollout 10% → 50% → 100%, then remove the flag and code branch.
+- [x] Create the declared flags in PostHog with matching keys, owners, defaults,
+      and removal date: `analytics_group_gate` (remote config, default on) and
+      `workflows_page` (default on in development builds, off in production).
+      The group gate payload lists the analytics groups to suppress, so one
+      flag covers every group instead of one flag per group.
+- [x] Resolve the flag set from a single shared module
+      (`src/shared/analytics/featureFlags.ts`) so the app, the registry, and the
+      PostHog project cannot drift apart.
+- [x] Evaluate every flag in one scoped `/flags` request at startup
+      (`evaluateFlags` with `flagKeys`), replacing the previous
+      `getAllFlags` + one `getFeatureFlag` per flag.
+- [x] Evaluate flags after the person properties are known, so
+      property-targeted release conditions (such as the `environment` condition
+      on `workflows_page`) resolve against a real person.
+- [x] Verify runtime precedence offline: env override > disk cache > compiled default.
+- [x] Test remote kill switch: add a group to the `analytics_group_gate`
+      payload and confirm its events are not emitted without a release.
+- [ ] Staged rollout of `workflows_page` to production users by raising the
+      production release condition's rollout percentage.
 - **Exit gate:** flags exist and are evaluated; kill switch and offline fallback
-  tested; one experiment pre-registered and launched.
+      tested.
 
 ### Phase 5 — Surveys (CP5) `[~]`
 
@@ -455,6 +460,7 @@ Newest first.
 
 | Date | Checkpoint | Item | Commit | Notes |
 | ---- | ---------- | ---- | ------ | ----- |
+| 2026-12-10 | CP4 | Consolidated the flag set and fixed the Workflows rollout | - | Created `workflows_page` (id 1213985) and deleted the stale `automations_page`; replaced the per-group `analytics_group_*` flags with one remote-config kill switch `analytics_group_gate` (id 1214082) whose payload lists suppressed groups; deleted the unread MCP flags `mcp_server_default_on` (1120337) and `mcp_server_default_on_experiment` (1120584) plus draft experiment `629482`; flag keys now come from one shared module; flags are evaluated in a single scoped `/flags` request after the person properties are known; build type is derived once in `src/main/analytics/buildInfo.ts` |
 | 2026-11-23 | CP7 | Post-change validation and live-state check | - | Full unit suite (5,628 tests / 386 files), full typecheck, lint, format, doc:drift, analytics:schema-check, docs:build, and diff check pass; live project `709196` confirms `heatmaps_opt_in: true` and saved heatmaps `6otWQYCW`, `gwYwhE7F`, and `bU3wMrlM` completed at 375/768/1440 px, while `read-data-schema` still shows `$exception` and `$pageview` with no traffic in the last 30 days — live arrival still needs a consented app run and a deployed site build |
 | 2026-11-23 | CP7 | Added additive PostHog exception capture | - | Sentry remains primary; main/renderer/site exceptions now reach PostHog under the single consent switch with sanitized context, bounded pre-init buffering, Node SDK dedupe, and no-throw adapters; ADR-0002 supersedes the Sentry-only ADR; live `$exception` verification remains |
 | 2026-11-23 | CP7 | Enabled scoped site heatmaps and saved heatmaps | - | Project `709196` already had `heatmaps_opt_in: true`; the VitePress snippet now enables `capture_heatmaps` and `capture_pageleave` with autocapture limited to `/`, `/download`, and `/video-converter`; saved heatmaps `6otWQYCW`, `gwYwhE7F`, and `bU3wMrlM` completed at 375/768/1440 px; desktop replay/heatmaps/autocapture remain off; live capture still needs deploy env vars and the UI-only Heatmap capture URL selection; lint, full typecheck, format, doc:drift, analytics:schema-check, docs:build, and diff check pass |

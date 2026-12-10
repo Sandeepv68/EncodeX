@@ -320,7 +320,8 @@
     "cancelTitle": "Nipilersorneq nuiaatineq piumasuunngikkit",
     "cancelMessage": "Nipilersorneq nuiaatineq piumasuunngikkumaarpiuk?",
     "yes": "Aap",
-    "no": "Naamik"
+    "no": "Naamik",
+    "settingsTitle": "Nipilersornermi nuiaatinermi inissiissutit"
   },
   "videoCut": {
     "title": "Video nakassat",
@@ -1057,7 +1058,8 @@
     "no": "Naamik",
     "filtersTitle": "Video-filtrit",
     "filtersHint": "FFmpeg-video-filterit atatseq video-streamit enkoderineqarpat. Filterit lossless-kopimut atatoginassanngillat, taamaammat filter ataatsit ilanngussigaat remuxiliusaq enkoderinegarluni.",
-    "filtersReencodeWarning": "Video-filterit stream-kopimut ingerlanneqarsinnaanngillat, taamaammat {{count}} filterit toqqarneqarsimasut remuxip enkoderinermigut allanngortippaat."
+    "filtersReencodeWarning": "Video-filterit stream-kopimut ingerlanneqarsinnaanngillat, taamaammat {{count}} filterit toqqarneqarsimasut remuxip enkoderinermigut allanngortippaat.",
+    "settingsTitle": "Remux-inissiissutit"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Allilertussat filit uumisimut folder-imik allalerinneq",
     "folderName": "Uumisimut folder-ip aata",
     "folderNameHint": "Allilertussat filit kattuuffiat uumisimut folder-imik, taamaattumik output-folder-ip inner-ani saqitaavoq. Fil-ip ataa aata aamma nallun toqakkuusut; folder-ip aata-mi allamajut naallun toqamput.",
-    "folderPreview": "Filit unaani saqitaavoq: {{path}}"
+    "folderPreview": "Filit unaani saqitaavoq: {{path}}",
+    "settingsTitle": "Demux-inissiissutit"
   },
   "copilot": {
     "saveChat": "Oqaloqatigiit allaffigi",

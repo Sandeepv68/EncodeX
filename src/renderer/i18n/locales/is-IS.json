@@ -320,7 +320,8 @@
     "cancelTitle": "Hætta við hljóðútdrátt",
     "cancelMessage": "Ertu viss um að þú viljir hætta við hljóðútdráttinn?",
     "yes": "Já",
-    "no": "Nei"
+    "no": "Nei",
+    "settingsTitle": "Hljóðútdráttarstillingar"
   },
   "videoCut": {
     "title": "Klippa myndband",
@@ -1057,7 +1058,8 @@
     "no": "Nei",
     "filtersTitle": "Myndarsíur",
     "filtersHint": "Beitir FFmpeg myndarsíum þegar valdir myndarstraumar eru umkóðaðir. Síur er hægt að ekki beita á taplausri afritun svo að bæta við einni breytir remux í umkóðun.",
-    "filtersReencodeWarning": "Myndarsíur geta ekki keyrt á straumafritun svo {{count}} valdar sír breyta þessari remux í umkóðun."
+    "filtersReencodeWarning": "Myndarsíur geta ekki keyrt á straumafritun svo {{count}} valdar sír breyta þessari remux í umkóðun.",
+    "settingsTitle": "Remux-stillingar"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Leggja útdregnu skrárnar í nýjan möppu",
     "folderName": "Nýr möppunafn",
     "folderNameHint": "Útdregnu skrárnar eru safnaðar í þessa möppu, sem eruð innan útaplássskráinnar. Sjálfgefið er nafni upprunnafilsins; tákn sem eru ekki leyf í möppunöfnum eru skipt út sjálfkrafa.",
-    "folderPreview": "Skrárnar verða skrifaðar í: {{path}}"
+    "folderPreview": "Skrárnar verða skrifaðar í: {{path}}",
+    "settingsTitle": "Demux-stillingar"
   },
   "copilot": {
     "saveChat": "Vista spjall",

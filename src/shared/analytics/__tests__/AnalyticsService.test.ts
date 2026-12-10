@@ -361,8 +361,8 @@ describe('AnalyticsService', () => {
   it('returns defaults for flags when consent is off', async () => {
     resetAnalyticsForTests();
     await initAnalytics({ enabled: false, provider: 'fake' }, () => provider);
-    expect(isFeatureFlagEnabled('mcp_server_default_on')).toBe(false);
-    expect(getAllFeatureFlags()).toMatchObject({ mcp_server_default_on: false });
+    expect(isFeatureFlagEnabled('analytics_group_gate')).toBe(true);
+    expect(getAllFeatureFlags()).toMatchObject({ analytics_group_gate: true });
   });
 
   it('never throws when the provider fails', async () => {

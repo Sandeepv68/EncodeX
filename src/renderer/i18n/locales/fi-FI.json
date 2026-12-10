@@ -320,7 +320,8 @@
     "cancelTitle": "Peruuta äänen purku",
     "cancelMessage": "Haluatko varmasti peruuttaa äänen purun?",
     "yes": "Kyllä",
-    "no": "Ei"
+    "no": "Ei",
+    "settingsTitle": "Äänenpoiston asetukset"
   },
   "videoCut": {
     "title": "Leikkaa video",
@@ -1057,7 +1058,8 @@
     "no": "Ei",
     "filtersTitle": "Videosuodattimet",
     "filtersHint": "Soveltaa FFmpeg-videosuodattimia valittujen videovirtojen uudelleenkoodauksen aikana. Suodattimia ei voi soveltaa häviöttömään kopioon, joten yhden lisääminen muuttaa remuxin uudelleenkoodaukseksi.",
-    "filtersReencodeWarning": "Videosuodattimia ei voi ajaa virran kopiolla, joten {{count}} valittua suodatinta muuttavat tämän remuxin uudelleenkoodaukseksi."
+    "filtersReencodeWarning": "Videosuodattimia ei voi ajaa virran kopiolla, joten {{count}} valittua suodatinta muuttavat tämän remuxin uudelleenkoodaukseksi.",
+    "settingsTitle": "Remux-asetukset"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Siirrä poimitut tiedostot uuteen kansioon",
     "folderName": "Uuden kansion nimi",
     "folderNameHint": "Poimitut tiedostot kootaan tähän kansioon, joka luodaan tulostuskansion sisään. Oletuksena nimi on lähdetiedoston nimi; kansioiden nimissä kielletyt merkit korvataan automaattisesti.",
-    "folderPreview": "Tiedostot kirjoitetaan: {{path}}"
+    "folderPreview": "Tiedostot kirjoitetaan: {{path}}",
+    "settingsTitle": "Demux-asetukset"
   },
   "copilot": {
     "saveChat": "Tallenna keskustelu",

@@ -320,7 +320,8 @@
     "cancelTitle": "取消音訊擷取",
     "cancelMessage": "確定要取消音訊擷取嗎？",
     "yes": "是",
-    "no": "否"
+    "no": "否",
+    "settingsTitle": "音訊擷取設定"
   },
   "videoCut": {
     "title": "剪輯影片",
@@ -1057,7 +1058,8 @@
     "no": "否",
     "filtersTitle": "影片篩選器",
     "filtersHint": "在重新編碼所選影片串流時套用 FFmpeg 影片篩選器。篩選器無法套用於無損的串流複製，因此新增篩選器會使重新封裝變成重新編碼。",
-    "filtersReencodeWarning": "影片篩選器無法在串流複製上執行，因此所選的 {{count}} 個篩選器會使這次重新封裝變成重新編碼。"
+    "filtersReencodeWarning": "影片篩選器無法在串流複製上執行，因此所選的 {{count}} 個篩選器會使這次重新封裝變成重新編碼。",
+    "settingsTitle": "重新封裝設定"
   },
   "demux": {
     "title": "解封裝",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "將擷取的檔案放入新資料夾",
     "folderName": "新資料夾名稱",
     "folderNameHint": "擷取的檔案會集中放在此資料夾中，該資料夾會在輸出資料夾內建立。預設使用來源檔案名稱；資料夾名稱中不允許的字元會自動替換。",
-    "folderPreview": "檔案將寫入：{{path}}"
+    "folderPreview": "檔案將寫入：{{path}}",
+    "settingsTitle": "解封裝設定"
   },
   "copilot": {
     "saveChat": "儲存對話",

@@ -320,7 +320,8 @@
     "cancelTitle": "Audio-Extraktion abbrechen",
     "cancelMessage": "Möchten Sie die Audio-Extraktion wirklich abbrechen?",
     "yes": "Ja",
-    "no": "Nein"
+    "no": "Nein",
+    "settingsTitle": "Audio-Extraktions-Einstellungen"
   },
   "videoCut": {
     "title": "Video schneiden",
@@ -1057,7 +1058,8 @@
     "no": "Nein",
     "filtersTitle": "Videofilter",
     "filtersHint": "Wendet FFmpeg-Videofilter an, während die ausgewählten Videostreams neu kodiert werden. Filter lassen sich nicht auf eine verlustfreie Kopie anwenden, daher macht das Hinzufügen eines Filters aus dem Remux eine Neukodierung.",
-    "filtersReencodeWarning": "Videofilter können nicht auf einer Stream-Kopie laufen, daher machen die {{count}} ausgewählten Filter aus diesem Remux eine Neukodierung."
+    "filtersReencodeWarning": "Videofilter können nicht auf einer Stream-Kopie laufen, daher machen die {{count}} ausgewählten Filter aus diesem Remux eine Neukodierung.",
+    "settingsTitle": "Remux-Einstellungen"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Die extrahierten Dateien in einen neuen Ordner legen",
     "folderName": "Name des neuen Ordners",
     "folderNameHint": "Die extrahierten Dateien werden in diesem Ordner gesammelt, der im Ausgabeordner erstellt wird. Standardmäßig ist der Name der Quelldatei; Zeichen, die in Ordnernamen nicht erlaubt sind, werden automatisch ersetzt.",
-    "folderPreview": "Dateien werden geschrieben nach: {{path}}"
+    "folderPreview": "Dateien werden geschrieben nach: {{path}}",
+    "settingsTitle": "Demux-Einstellungen"
   },
   "copilot": {
     "saveChat": "Chat speichern",

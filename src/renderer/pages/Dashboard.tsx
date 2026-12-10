@@ -70,6 +70,7 @@ import {
 import { LOG_DASHBOARD_RENDERED } from '../../shared/log-constants';
 import { recordAnalyticsEvent } from '../../shared/analytics/AnalyticsService';
 import { createAnalyticsEvent } from '../../shared/analytics/events';
+import { WORKFLOWS_PAGE_FLAG } from '../../shared/analytics/featureFlags';
 import GettingStartedCard from '../components/GettingStartedCard';
 import DashboardActionsRow from '../components/DashboardActionsRow';
 import DashboardGroupBar, { DashboardGroupIcon } from '../components/DashboardGroupBar';
@@ -90,7 +91,7 @@ function DashboardDropPlaceholder() {
 export default function Dashboard() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const workflowsEnabled = useFeatureFlag('workflows_page', import.meta.env.DEV);
+  const workflowsEnabled = useFeatureFlag(WORKFLOWS_PAGE_FLAG, import.meta.env.DEV);
   const appIcon = resolveDashboardAppIcon(new Date());
 
   const order = useDashboardLayoutStore((s) => s.order);

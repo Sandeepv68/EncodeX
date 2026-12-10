@@ -320,7 +320,8 @@
     "cancelTitle": "Cancel Audio Extraction",
     "cancelMessage": "Are you sure you want to cancel the audio extraction?",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "settingsTitle": "Audio Extraction Settings"
   },
   "videoCut": {
     "title": "Cut Video",
@@ -1057,7 +1058,8 @@
     "no": "No",
     "filtersTitle": "Video Filters",
     "filtersHint": "Applies FFmpeg video filters while the selected video streams are re-encoded. Filters cannot be applied to a lossless copy, so adding one turns the remux into a re-encode.",
-    "filtersReencodeWarning": "Video filters cannot run on a stream copy, so the {{count}} selected filter(s) turn this remux into a re-encode."
+    "filtersReencodeWarning": "Video filters cannot run on a stream copy, so the {{count}} selected filter(s) turn this remux into a re-encode.",
+    "settingsTitle": "Remux Settings"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Put the extracted files in a new folder",
     "folderName": "New folder name",
     "folderNameHint": "The extracted files are collected in this folder, which is created inside the output folder. It defaults to the source file's name; characters that are not allowed in folder names are replaced automatically.",
-    "folderPreview": "Files will be written to: {{path}}"
+    "folderPreview": "Files will be written to: {{path}}",
+    "settingsTitle": "Demux Settings"
   },
   "copilot": {
     "saveChat": "Save chat",

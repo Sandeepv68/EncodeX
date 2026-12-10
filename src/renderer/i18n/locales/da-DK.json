@@ -320,7 +320,8 @@
     "cancelTitle": "Annuller lydudtrækning",
     "cancelMessage": "Er du sikker på, at du vil annullere lydudtrækningen?",
     "yes": "Ja",
-    "no": "Nej"
+    "no": "Nej",
+    "settingsTitle": "Lydudtræksindstillinger"
   },
   "videoCut": {
     "title": "Klip video",
@@ -1057,7 +1058,8 @@
     "no": "Nej",
     "filtersTitle": "Videofiltre",
     "filtersHint": "Anvender FFmpeg-videofiltre under genkodning af de valgte videostreams. Filtre kan ikke anvendes på en tabsfri kopi, så tilføjes ét, bliver remux til en genkodning.",
-    "filtersReencodeWarning": "Videofiltre kan ikke køre på en streampkopi, så de {{count}} valgte filter(e) gør denne remux til en genkodning."
+    "filtersReencodeWarning": "Videofiltre kan ikke køre på en streampkopi, så de {{count}} valgte filter(e) gør denne remux til en genkodning.",
+    "settingsTitle": "Remux-indstillinger"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Læg de udtrukne filer i en ny mappe",
     "folderName": "Nyt mappenavn",
     "folderNameHint": "De udtrukne filer samles i denne mappe, som oprettes inde i outputmappen. Som standard er det navnet på kildefilen; tegn, der ikke er tilladt i mappenavne, erstattes automatisk.",
-    "folderPreview": "Filer skrives til: {{path}}"
+    "folderPreview": "Filer skrives til: {{path}}",
+    "settingsTitle": "Demux-indstillinger"
   },
   "copilot": {
     "saveChat": "Gem chat",

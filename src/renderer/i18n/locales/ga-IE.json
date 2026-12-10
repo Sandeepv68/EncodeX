@@ -320,7 +320,8 @@
     "cancelTitle": "Cealaigh Bain Fuaime",
     "cancelMessage": "An bhfuil tú cinnte gur mian leat an bain fuaime a chealú?",
     "yes": "Tá",
-    "no": "Ní hea"
+    "no": "Ní hea",
+    "settingsTitle": "Socruithe Baint Fuaime"
   },
   "videoCut": {
     "title": "Gearr Físeán",
@@ -1057,7 +1058,8 @@
     "no": "Níl",
     "filtersTitle": "Scagairí físeáin",
     "filtersHint": "Cuireann scagairí físeáin FFmpeg i bhfeidhm le linn athionchódaithe na sruthanna físeáin roghnaithe. Ní féidir scagairí a chur i bhfeidhm ar chóipeáil gan chailliúint, mar sin athróidh fiú scagaire amháin an t-athchumhdach seo ina athionchódú.",
-    "filtersReencodeWarning": "Ní féidir scagairí físeáin a rith ar chóip srutha, mar sin déanann na {{count}} scagairí roghnaithe an t-athchumhdach seo ina athionchódú."
+    "filtersReencodeWarning": "Ní féidir scagairí físeáin a rith ar chóip srutha, mar sin déanann na {{count}} scagairí roghnaithe an t-athchumhdach seo ina athionchódú.",
+    "settingsTitle": "Socruithe Athchumhdaigh"
   },
   "demux": {
     "title": "Démhcseáil",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Cuir na comhaid a bhaintear i bhfillteán nua",
     "folderName": "Ainm an fhillidir nua",
     "folderNameHint": "Bailítear na comhaid a bhaintear sa fhólder seo, a cruthaítear laistigh den fhillidir aschur. Is é ainm an fhois fhoinse an réamhshocrú; athshocraítear carachtarí nach bhfuil ceadithe i bhfocail fillidir go huathoibríteach.",
-    "folderPreview": "Scríobfar na comhaid chuig: {{path}}"
+    "folderPreview": "Scríobfar na comhaid chuig: {{path}}",
+    "settingsTitle": "Socruithe Démhcseála"
   },
   "copilot": {
     "saveChat": "Sábháil comhrá",

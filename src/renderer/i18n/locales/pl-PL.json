@@ -320,7 +320,8 @@
     "cancelTitle": "Anuluj wyodrębnianie audio",
     "cancelMessage": "Czy na pewno chcesz anulować wyodrębnianie audio?",
     "yes": "Tak",
-    "no": "Nie"
+    "no": "Nie",
+    "settingsTitle": "Ustawienia wyodrębniania audio"
   },
   "videoCut": {
     "title": "Przytnij wideo",
@@ -1057,7 +1058,8 @@
     "no": "Nie",
     "filtersTitle": "Filtry wideo",
     "filtersHint": "Stosuje filtry wideo FFmpeg podczas ponownego kodowania wybranych strumieni wideo. Filtrów nie można zastosować do bezstratnej kopii, więc dodanie jednego zamienia remux w ponowne kodowanie.",
-    "filtersReencodeWarning": "Filtrów wideo nie można uruchomić na kopii strumienia, więc wybrane filtry ({{count}}) zamieniają ten remux w ponowne kodowanie."
+    "filtersReencodeWarning": "Filtrów wideo nie można uruchomić na kopii strumienia, więc wybrane filtry ({{count}}) zamieniają ten remux w ponowne kodowanie.",
+    "settingsTitle": "Ustawienia remuxu"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Umieść wyodrębnione pliki w nowym folderze",
     "folderName": "Nazwa nowego folderu",
     "folderNameHint": "Wyodrębnione pliki są zbierane w tym folderze, który jest tworzony wewnątrz folderu wyjściowego. Domyślnie jest to nazwa pliku źródłowego; znaki niedozwolone w nazwach folderów są automatycznie zastępowane.",
-    "folderPreview": "Pliki zostaną zapisane w: {{path}}"
+    "folderPreview": "Pliki zostaną zapisane w: {{path}}",
+    "settingsTitle": "Ustawienia demuxu"
   },
   "copilot": {
     "saveChat": "Zapisz czat",

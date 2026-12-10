@@ -45,6 +45,7 @@ import LanguageMenu from './LanguageMenu';
 import NavJobPopover from './NavJobPopover';
 import { recordAnalyticsEvent, setAnalyticsContext } from '../../shared/analytics/AnalyticsService';
 import { createAnalyticsEvent } from '../../shared/analytics/events';
+import { WORKFLOWS_PAGE_FLAG } from '../../shared/analytics/featureFlags';
 import { basenameOrEmpty as basenameOf } from '../utils/path-utils';
 import { callBridgeVoid } from '../utils/bridge-call';
 import { useFeatureFlag } from '../hooks/useFeatureFlags';
@@ -141,7 +142,7 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
   const { navigate } = useNavigationGuard();
   const location = useLocation();
   const { t } = useTranslation();
-  const workflowsEnabled = useFeatureFlag('workflows_page', import.meta.env.DEV);
+  const workflowsEnabled = useFeatureFlag(WORKFLOWS_PAGE_FLAG, import.meta.env.DEV);
   const isConverting = useConversionStore((s) => s.isConverting);
   const convertInput = useConversionStore((s) => s.inputFile);
   const convertProgress = useConversionStore((s) => s.progress);

@@ -4,6 +4,7 @@ import AudioExtract from '../AudioExtract';
 import { useErrorStore } from '../../stores/errorStore';
 import { useToastStore } from '../../stores/toastStore';
 import { useAudioExtractStore } from '../../stores/audioExtractStore';
+import { useConvertLayoutStore } from '../../stores/convertLayoutStore';
 
 const selectFileMock = vi.mocked(window.electronAPI.selectFile);
 const selectOutputMock = vi.mocked(window.electronAPI.selectOutput);
@@ -67,6 +68,32 @@ describe('AudioExtract', () => {
     expect(screen.getByText('audioExtract.bitrate')).toBeInTheDocument();
     expect(screen.getByText('audioExtract.extract')).toBeInTheDocument();
     expect(screen.getByText('audioExtract.dropLabel')).toBeInTheDocument();
+  });
+
+  it('resets the workspace layout from the page header', async () => {
+    useConvertLayoutStore.getState().setPanelWidths({ form: 45, preview: 55 });
+    useConvertLayoutStore.getState().reorderPanels('preview', 'form');
+    await act(async () => {
+      renderPage();
+    });
+    fireEvent.click(screen.getByTestId('audio-extract-reset-layout'));
+    expect(useConvertLayoutStore.getState().widths).toEqual({ form: 64, preview: 36 });
+    expect(useConvertLayoutStore.getState().order).toEqual(['form', 'preview']);
+  });
+
+  it('toggles the side-by-side preview panel after a video is selected', async () => {
+    await act(async () => {
+      renderPage();
+    });
+    expect(screen.queryByText('convert.preview')).not.toBeInTheDocument();
+    await selectVideo();
+    expect(screen.getByText('convert.preview')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('convert.closePreview'));
+    expect(screen.queryByText('convert.preview')).not.toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(screen.getByText('convert.showPreview'));
+    });
+    expect(screen.getByText('convert.preview')).toBeInTheDocument();
   });
 
   it('names the codec and bitrate controls for screen readers', () => {

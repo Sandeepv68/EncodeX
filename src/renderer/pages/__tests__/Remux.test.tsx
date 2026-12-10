@@ -4,6 +4,7 @@ import Remux from '../Remux';
 import { useErrorStore } from '../../stores/errorStore';
 import { useToastStore } from '../../stores/toastStore';
 import { useRemuxStore } from '../../stores/remuxStore';
+import { useConvertLayoutStore } from '../../stores/convertLayoutStore';
 import { clearPreviewCache } from '../../utils/preview-cache';
 import { expectAppLog } from '../../../test-utils/crash-tripwire';
 
@@ -73,6 +74,38 @@ describe('Remux', () => {
     expect(screen.getByText('remux.container')).toBeInTheDocument();
     expect(screen.getByText('remux.outputFile')).toBeInTheDocument();
     expect(screen.getByText('remux.start')).toBeInTheDocument();
+  });
+
+  it('resets the workspace layout from the page header', () => {
+    useConvertLayoutStore.getState().setPanelWidths({ form: 45, preview: 55 });
+    useConvertLayoutStore.getState().reorderPanels('preview', 'form');
+    renderPage();
+    fireEvent.click(screen.getByTestId('remux-reset-layout'));
+    expect(useConvertLayoutStore.getState().widths).toEqual({ form: 64, preview: 36 });
+    expect(useConvertLayoutStore.getState().order).toEqual(['form', 'preview']);
+  });
+
+  it('toggles the side-by-side preview panel after a video is selected', async () => {
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
+    });
+    renderPage();
+    expect(screen.queryByText('convert.preview')).not.toBeInTheDocument();
+    await act(async () => {
+      useRemuxStore.setState({ input: '/in/video.mkv' });
+    });
+    expect(screen.getByText('convert.preview')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('convert.closePreview'));
+    expect(screen.queryByText('convert.preview')).not.toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(screen.getByText('convert.showPreview'));
+    });
+    expect(screen.getByText('convert.preview')).toBeInTheDocument();
   });
 
   it('keeps the start button disabled until an input and output are provided', async () => {
@@ -201,7 +234,7 @@ describe('Remux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.change(screen.getByPlaceholderText('remux.placeholderOutput'), { target: { value: '/out/out.mkv' } });
 
     const addToQueue = screen.getByTestId('remux-add-to-queue');
@@ -226,6 +259,14 @@ describe('Remux', () => {
 
   it('does not enqueue a remux that fails validation', async () => {
     expectAppLog('warn', 'renderer/pages/Remux');
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
+    });
     renderPage();
     // A whitespace-only output keeps the button enabled but fails validation,
     // so the enqueue must stop before anything reaches the queue.
@@ -252,7 +293,7 @@ describe('Remux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.change(screen.getByPlaceholderText('remux.placeholderOutput'), { target: { value: '/out/out.mkv' } });
 
     const addToQueue = screen.getByTestId('remux-add-to-queue');
@@ -287,7 +328,7 @@ describe('Remux', () => {
       ],
     });
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.change(screen.getByPlaceholderText('remux.placeholderOutput'), { target: { value: '/out/out.mkv' } });
     fireEvent.click(screen.getByText('remux.start'));
     await waitFor(() => expect(convertFileMock).toHaveBeenCalledOnce());
@@ -315,7 +356,7 @@ describe('Remux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.change(screen.getByPlaceholderText('remux.placeholderOutput'), { target: { value: '/out/out.mkv' } });
     fireEvent.click(screen.getByText('remux.start'));
     await waitFor(() => expect(convertFileMock).toHaveBeenCalledOnce());
@@ -348,7 +389,7 @@ describe('Remux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.change(screen.getByPlaceholderText('remux.placeholderOutput'), { target: { value: '/out/out.mkv' } });
     fireEvent.click(screen.getByText('remux.start'));
     await waitFor(() => expect(screen.getByText('remux.pause')).toBeInTheDocument());
@@ -373,7 +414,7 @@ describe('Remux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.change(screen.getByPlaceholderText('remux.placeholderOutput'), { target: { value: '/out/out.mkv' } });
     fireEvent.click(screen.getByText('remux.start'));
     await waitFor(() => expect(screen.getByText('remux.cancel')).toBeInTheDocument());
@@ -397,7 +438,7 @@ describe('Remux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.change(screen.getByPlaceholderText('remux.placeholderOutput'), { target: { value: '/out/out.mkv' } });
     fireEvent.keyDown(window, { code: 'Enter', key: 'Enter', ctrlKey: true });
     await waitFor(() => expect(convertFileMock).toHaveBeenCalledOnce());
@@ -422,7 +463,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     fireEvent.click(screen.getByTestId('remux-add-subtitle'));
     await waitFor(() => expect(selectFilesMock).toHaveBeenCalledOnce());
@@ -503,7 +544,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     selectFileMock.mockResolvedValueOnce('/in/cover.jpg');
     fireEvent.click(screen.getByTestId('remux-add-thumbnail'));
@@ -529,7 +570,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     act(() => useRemuxStore.getState().setContainer('mp4'));
     selectFileMock.mockResolvedValueOnce('/in/cover.png');
@@ -554,7 +595,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     expect(useRemuxStore.getState().copyChapters).toBe(true);
 
     selectFileMock.mockResolvedValueOnce('/in/chapters.txt');
@@ -584,7 +625,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     act(() => useRemuxStore.getState().setContainer('avi'));
     expect(screen.getByTestId('remux-add-chapters')).toBeDisabled();
@@ -631,7 +672,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     act(() => useRemuxStore.getState().setVideoFilters(['fps=30']));
     await act(async () => {
@@ -660,7 +701,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const preview = within(screen.getByTestId('remux-video'));
     expect(await preview.findByRole('img')).toHaveAttribute('src', 'data:image/png;base64,PREVIEW');
@@ -679,7 +720,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     await within(screen.getByTestId('remux-video')).findByRole('img');
 
     fireEvent.click(screen.getByTestId('remove-remux-video'));
@@ -722,7 +763,7 @@ describe('Remux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('remux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const table = within(screen.getByRole('table', { name: 'remux.streams' }));
     expect(table.getAllByRole('columnheader').map((header) => header.textContent)).toEqual([

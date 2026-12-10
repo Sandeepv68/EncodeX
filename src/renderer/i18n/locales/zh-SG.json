@@ -320,7 +320,8 @@
     "cancelTitle": "取消音频提取",
     "cancelMessage": "确定要取消音频提取吗？",
     "yes": "是",
-    "no": "否"
+    "no": "否",
+    "settingsTitle": "音频提取设置"
   },
   "videoCut": {
     "title": "剪切视频",
@@ -1057,7 +1058,8 @@
     "no": "否",
     "filtersTitle": "视频滤镜",
     "filtersHint": "在重新编码选中的视频流时应用 FFmpeg 视频滤镜。滤镜无法应用于无损的流复制，因此添加滤镜会将封装变为重新编码。",
-    "filtersReencodeWarning": "视频滤镜无法在流复制上运行，因此所选的 {{count}} 个滤镜会使本次封装变为重新编码。"
+    "filtersReencodeWarning": "视频滤镜无法在流复制上运行，因此所选的 {{count}} 个滤镜会使本次封装变为重新编码。",
+    "settingsTitle": "封装设置"
   },
   "demux": {
     "title": "解复用",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "将提取的文件放入新建文件夹",
     "folderName": "新建文件夹名称",
     "folderNameHint": "提取的文件会集中放在此文件夹中，该文件夹会在输出文件夹内创建。默认使用源文件名；文件夹名称中不允许的字符会自动替换。",
-    "folderPreview": "文件将写入：{{path}}"
+    "folderPreview": "文件将写入：{{path}}",
+    "settingsTitle": "解复用设置"
   },
   "copilot": {
     "saveChat": "保存对话",

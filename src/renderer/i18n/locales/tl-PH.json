@@ -320,7 +320,8 @@
     "cancelTitle": "Kanselahin ang Audio Extraction",
     "cancelMessage": "Sigurado ka bang gusto mong kanselahin ang audio extraction?",
     "yes": "Oo",
-    "no": "Hindi"
+    "no": "Hindi",
+    "settingsTitle": "Mga Setting ng Pag-extract ng Audio"
   },
   "videoCut": {
     "title": "I-cut ang Video",
@@ -1057,7 +1058,8 @@
     "no": "Hindi",
     "filtersTitle": "Mga filter ng video",
     "filtersHint": "Nag-aplay ng mga filter ng video ng FFmpeg habang nagre-re-encode ng piniling mga video stream. Hindi mailalapat ang mga filter sa lossless copy, kaya ang pagdaragdag ng isang filter ay magpapalit sa remux na ito bilang re-encoding.",
-    "filtersReencodeWarning": "Hindi maaaring tumakbo ang mga filter ng video sa kopya ng stream, kaya ang {{count}} piniling filter ay gagawing re-encoding ang remux na ito."
+    "filtersReencodeWarning": "Hindi maaaring tumakbo ang mga filter ng video sa kopya ng stream, kaya ang {{count}} piniling filter ay gagawing re-encoding ang remux na ito.",
+    "settingsTitle": "Mga Setting ng Remux"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Ilagay ang mga kinuhang file sa bagong folder",
     "folderName": "Pangalan ng bagong folder",
     "folderNameHint": "Kinokolekta ang mga kinuhang file sa folder na ito, na nililikha sa loob ng folder ng output. Default ay ang pangalan ng source file; awtomatikong pinapalitan ang mga karakter na hindi pinapayagan sa pangalan ng folder.",
-    "folderPreview": "Isusulat ang mga file sa: {{path}}"
+    "folderPreview": "Isusulat ang mga file sa: {{path}}",
+    "settingsTitle": "Mga Setting ng Demux"
   },
   "copilot": {
     "saveChat": "I-save ang chat",

@@ -320,7 +320,8 @@
     "cancelTitle": "Annuler l'extraction audio",
     "cancelMessage": "Voulez-vous vraiment annuler l'extraction audio ?",
     "yes": "Oui",
-    "no": "Non"
+    "no": "Non",
+    "settingsTitle": "Paramètres d'extraction audio"
   },
   "videoCut": {
     "title": "Couper la Vidéo",
@@ -1057,7 +1058,8 @@
     "no": "Non",
     "filtersTitle": "Filtres vidéo",
     "filtersHint": "Applique des filtres vidéo FFmpeg pendant le réencodage des flux vidéo sélectionnés. Les filtres ne peuvent pas s'appliquer à une copie sans perte ; en ajouter un transforme donc le remux en réencodage.",
-    "filtersReencodeWarning": "Les filtres vidéo ne peuvent pas s'exécuter sur une copie de flux : les {{count}} filtre(s) sélectionné(s) transforment ce remux en réencodage."
+    "filtersReencodeWarning": "Les filtres vidéo ne peuvent pas s'exécuter sur une copie de flux : les {{count}} filtre(s) sélectionné(s) transforment ce remux en réencodage.",
+    "settingsTitle": "Paramètres de remux"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Placer les fichiers extraits dans un nouveau dossier",
     "folderName": "Nom du nouveau dossier",
     "folderNameHint": "Les fichiers extraits sont regroupés dans ce dossier, créé dans le dossier de sortie. Par défaut, le nom du fichier source est utilisé ; les caractères interdits dans les noms de dossier sont remplacés automatiquement.",
-    "folderPreview": "Les fichiers seront écrits dans : {{path}}"
+    "folderPreview": "Les fichiers seront écrits dans : {{path}}",
+    "settingsTitle": "Paramètres de demux"
   },
   "copilot": {
     "saveChat": "Enregistrer la conversation",

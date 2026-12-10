@@ -370,4 +370,29 @@ describe('App', () => {
     expect(await screen.findByText('dashboard.welcome 👋', {}, { timeout: 10000 })).toBeInTheDocument();
     expect(screen.queryByText('workflows.title')).not.toBeInTheDocument();
   });
+
+  it('keeps the workflows route open until the feature flag resolves', async () => {
+    let resolveState: (value: {
+      enabled: boolean;
+      backend: string;
+      featureFlags?: Record<string, string | number | boolean>;
+    }) => void = () => {};
+    vi.mocked(window.electronAPI.analyticsGetState).mockReturnValue(
+      new Promise((resolve) => {
+        resolveState = resolve;
+      }),
+    );
+    resetFeatureFlagsForTests();
+
+    renderApp(['/workflows']);
+
+    // The flag is still unknown: the route must not redirect on a guess.
+    await waitFor(() => {
+      expect(screen.queryByText('dashboard.welcome 👋')).not.toBeInTheDocument();
+    });
+
+    resolveState({ enabled: true, backend: 'noop', featureFlags: { workflows_page: true } });
+
+    expect(await screen.findByText('workflows.title', {}, { timeout: 10000 })).toBeInTheDocument();
+  });
 });
