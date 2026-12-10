@@ -58,10 +58,14 @@ function resolveSurveysEnabled(): boolean {
 function resolveRendererFeatureFlags(): Record<string, boolean | string | number> | undefined {
   const flags = getAllFeatureFlags();
   if (!flags) return flags;
+  // The Workflows page is a dev-first rollout: it is on in development builds
+  // and off in packaged ones. The rollout flag therefore cannot hide the page
+  // from developers (the main process reports its default as off outside a
+  // packaged build) nor expose it to users before the rollout is ready.
   if (app.isPackaged || process.env.NODE_ENV === 'production') {
     return { ...flags, workflows_page: false };
   }
-  return flags;
+  return { ...flags, workflows_page: true };
 }
 
 /**

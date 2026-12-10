@@ -7,8 +7,18 @@
  * and cached values on disk.
  */
 
+import { app } from 'electron';
 import type { FeatureFlagDefinition } from '../../shared/analytics/types';
 import { FEATURE_FLAG_DEFAULTS as SHARED_FEATURE_FLAG_DEFAULTS } from '../../shared/analytics/featureFlagDefaults';
+
+/**
+ * True when this process runs an unpackaged development build. The main
+ * process cannot rely on `NODE_ENV` alone (a local `electron .` run leaves it
+ * unset), so the packaged flag decides: an unpackaged run is a development
+ * run, a packaged one is production.
+ * @const {boolean}
+ */
+const isDevelopmentBuild = !app.isPackaged && process.env.NODE_ENV !== 'production';
 
 export const FEATURE_FLAGS: FeatureFlagDefinition[] = [
   {
@@ -35,10 +45,13 @@ export const FEATURE_FLAGS: FeatureFlagDefinition[] = [
   {
     name: 'workflows_page',
     owner: 'workflows',
-    defaultValue: SHARED_FEATURE_FLAG_DEFAULTS.workflows_page as boolean,
+    defaultValue: isDevelopmentBuild,
     removeBy: '2027-06-01',
     purpose: 'Gate the Workflows page rollout; enabled in development, disabled by default in production.',
   },
 ];
 
-export const FEATURE_FLAG_DEFAULTS: Record<string, boolean | string | number> = { ...SHARED_FEATURE_FLAG_DEFAULTS };
+export const FEATURE_FLAG_DEFAULTS: Record<string, boolean | string | number> = {
+  ...SHARED_FEATURE_FLAG_DEFAULTS,
+  workflows_page: isDevelopmentBuild,
+};

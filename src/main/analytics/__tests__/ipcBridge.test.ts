@@ -139,6 +139,17 @@ describe('registerAnalyticsIpcBridge', () => {
     }
   });
 
+  it('forces workflows on in unpackaged development builds even when the flag reports off', () => {
+    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: false });
+    appMock.isPackaged = false;
+    try {
+      const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
+      expect(state.featureFlags).toMatchObject({ workflows_page: true });
+    } finally {
+      appMock.isPackaged = true;
+    }
+  });
+
   it('persists opt-out, toggles the facade, and reports the new state', async () => {
     const setter = handlers.get(IPC.ANALYTICS_SET_ENABLED)!;
     const state = (await setter({}, false)) as AnalyticsState;

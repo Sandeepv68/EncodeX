@@ -53,6 +53,7 @@ const logSdkShutdown = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 
 vi.mock('electron', () => ({
   app: {
+    isPackaged: false,
     getPath: () => {
       if (knobs.getPathThrows) throw new Error('path boom');
       return knobs.userDataDir;
