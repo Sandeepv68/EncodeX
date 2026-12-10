@@ -16,10 +16,7 @@ hero:
       text: Descargar EncodeX
       link: /es/download
     - theme: alt
-      text: Ver en GitHub →
-      link: https://github.com/Sandeepv68/EncodeX
-    - theme: alt
-      text: Microsoft Store
+      text: Consíguelo en Microsoft Store
       link: https://apps.microsoft.com/detail/9NWL11S50L1F
       target: _blank
       rel: noopener noreferrer

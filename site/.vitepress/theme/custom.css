@@ -307,7 +307,7 @@ html {
 /* Hero CTAs: oversized, unmissable */
 .VPHero .actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
   margin: -6px;
@@ -367,6 +367,7 @@ html {
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: #1f1f1f;
   color: #fff;
+  line-height: 1.2;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
@@ -380,18 +381,23 @@ html {
 
 .VPHero .actions .VPButton[href*="apps.microsoft.com"]:hover {
   border-color: rgba(255, 255, 255, 0.38);
-  background: #2b2b2b;
+  background: #2c2c2c;
   color: #fff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 
 .dark .VPHero .actions .VPButton[href*="apps.microsoft.com"] {
-  border-color: rgba(255, 255, 255, 0.26);
-  background: #111;
+  border-color: rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: #111;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .dark .VPHero .actions .VPButton[href*="apps.microsoft.com"]:hover {
-  background: #1c1c1c;
+  border-color: rgba(0, 0, 0, 0.14);
+  background: #ededed;
+  color: #111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
 }
 
 @media (min-width: 640px) and (max-width: 1000px) {

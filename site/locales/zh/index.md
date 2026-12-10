@@ -16,10 +16,7 @@ hero:
       text: 下载 EncodeX
       link: /zh/download
     - theme: alt
-      text: 在 GitHub 上查看 →
-      link: https://github.com/Sandeepv68/EncodeX
-    - theme: alt
-      text: Microsoft Store
+      text: 立即获取 Microsoft Store
       link: https://apps.microsoft.com/detail/9NWL11S50L1F
       target: _blank
       rel: noopener noreferrer
