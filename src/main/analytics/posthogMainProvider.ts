@@ -24,9 +24,10 @@ import {
   LOG_ANALYTICS_INIT_FAILED,
   LOG_ANALYTICS_TRACK_FAILED,
 } from '../../shared/log-constants';
-import { ANALYTICS_EVENT_GROUP, type AnalyticsEvent } from '../../shared/analytics/events';
+import { ANALYTICS_EVENT_GROUP, ANALYTICS_GROUPS, type AnalyticsEvent } from '../../shared/analytics/events';
 import { sanitizeAnalyticsProps, sanitizeExceptionContext } from '../../shared/analytics/sanitize';
 import { filterPersonProperties } from '../../shared/analytics/personProperties';
+import { ANALYTICS_GROUP_GATE_FLAG, FEATURE_FLAG_KEYS, parseDisabledAnalyticsGroups } from '../../shared/analytics/featureFlags';
 import type { AiGeneration, AiSpan, AnalyticsConfig, AnalyticsExceptionContext, AnalyticsProvider } from '../../shared/analytics/types';
 import type { LogEntry } from '../../shared/types';
 import { logHub } from '../logs/log-hub';
@@ -38,6 +39,9 @@ const log = new Logger('main/analytics/posthogMainProvider');
 
 /** Events that do not need a person profile update (CP1.5). */
 const NO_PERSON_PROFILE_EVENTS = new Set<string>(['ui_error_shown']);
+
+/** Key under which the resolved group-gate list is cached on disk. @const {string} */
+const DISABLED_GROUPS_CACHE_KEY = '__disabled_analytics_groups';
 
 const APP_LOG_BODY_MAX_LENGTH = 4000;
 
@@ -68,6 +72,7 @@ export class PostHogMainProvider implements AnalyticsProvider {
   private firstSeenVersion: string | null = null;
   private seenGroups = new Set<string>();
   private flags: Record<string, boolean | string | number> = { ...FEATURE_FLAG_DEFAULTS };
+  private disabledGroups: Set<string> = new Set();
   private flagsLoaded = false;
   private logsEnabled = true;
   private logObserverId: number | null = null;
@@ -122,11 +127,6 @@ export class PostHogMainProvider implements AnalyticsProvider {
       };
       log.info('PostHog analytics active.', { host: phHost });
 
-      // Load cached flags immediately so offline starts have values.
-      this.loadCachedFlags();
-      // Refresh flags from the server with a 2-second timeout (CP4).
-      void this.refreshFlags();
-
       // Phase 1: super properties, person identity, and session.
       const superProps: Record<string, unknown> = {
         platform: process.platform,
@@ -148,6 +148,14 @@ export class PostHogMainProvider implements AnalyticsProvider {
       }
 
       this.identifyPerson(config);
+
+      // Load cached flags immediately so offline starts have values.
+      this.loadCachedFlags();
+      // Refresh flags from the server with a 2-second timeout (CP4). This runs
+      // after the person properties are known: flag release conditions are
+      // evaluated against them, so evaluating earlier would resolve every
+      // property-targeted flag against an empty person.
+      void this.refreshFlags();
 
       // Release tracking (Phase 1.4): one event per version bump. Guarded by a
       // marker file so it fires once per installed version, not every launch.
@@ -242,8 +250,7 @@ export class PostHogMainProvider implements AnalyticsProvider {
       log.debug('analytics group gated off:', event.name);
       return;
     }
-    const flagName = `analytics_group_${group}`;
-    if (this.isFeatureFlagEnabled(flagName) === false) {
+    if (this.disabledGroups.has(group)) {
       log.debug('analytics group flagged off:', event.name);
       return;
     }
@@ -381,17 +388,40 @@ export class PostHogMainProvider implements AnalyticsProvider {
   }
 
   /**
+   * Analytics groups whose events the remote gate currently suppresses.
+   *
+   * The gate is a single remote-config flag whose payload lists the group
+   * names to drop, so a group can be muted remotely without a release and
+   * without one flag per group.
+   *
+   * @returns {string[]} Group names to suppress; empty when the gate is off.
+   */
+  getDisabledAnalyticsGroups(): string[] {
+    return [...this.disabledGroups];
+  }
+
+  /**
    * Loads cached flag values from disk so offline starts have values.
+   *
+   * Only known keys are read, so a cache written by an older build (which may
+   * hold flags the app no longer evaluates) is ignored rather than applied.
    */
   private loadCachedFlags(): void {
     try {
       const cachePath = path.join(app.getPath('userData'), 'analytics-flags.json');
       const raw = fs.readFileSync(cachePath, 'utf8');
       const parsed = JSON.parse(raw) as Record<string, unknown>;
-      for (const [key, value] of Object.entries(parsed)) {
+      for (const key of FEATURE_FLAG_KEYS) {
+        const value = parsed[key];
         if (typeof value === 'boolean' || typeof value === 'string' || typeof value === 'number') {
           this.flags[key] = value;
         }
+      }
+      const disabled = parsed[DISABLED_GROUPS_CACHE_KEY];
+      if (Array.isArray(disabled)) {
+        this.disabledGroups = new Set(
+          disabled.filter((group): group is string => typeof group === 'string' && ANALYTICS_GROUPS.includes(group)),
+        );
       }
     } catch {
       // No cache yet: defaults remain.
@@ -401,45 +431,44 @@ export class PostHogMainProvider implements AnalyticsProvider {
   /**
    * Refreshes flags from the server with a 2-second timeout. Failures keep
    * the cached/compiled defaults.
+   *
+   * One scoped evaluation covers every flag: the previous implementation
+   * called `getAllFlags` and then one `getFeatureFlag` per known flag, which
+   * meant one request per flag on every launch. The snapshot returned by
+   * `evaluateFlags` resolves all requested keys in a single `/flags` call and
+   * carries the remote-config payload, so the group gate needs no extra
+   * request either.
    */
   private async refreshFlags(): Promise<void> {
-    if (!this.client || typeof this.client.getAllFlags !== 'function') return;
+    if (!this.client || typeof this.client.evaluateFlags !== 'function') return;
     try {
       const client = this.client;
+      const personProperties = { ...this.superProperties };
       const result = await Promise.race([
         (async () => {
-          const personProperties = { ...this.superProperties };
-          const allFlags = await client.getAllFlags(this.distinctId, { personProperties });
-          const exposures: Record<string, boolean | string | number> = {};
-          if (typeof client.getFeatureFlag === 'function') {
-            await Promise.all(
-              Object.keys(FEATURE_FLAG_DEFAULTS).map(async (key) => {
-                const value = await client.getFeatureFlag(key, this.distinctId, {
-                  sendFeatureFlagEvents: true,
-                  personProperties,
-                });
-                if (typeof value === 'boolean' || typeof value === 'string' || typeof value === 'number') {
-                  exposures[key] = value;
-                }
-              }),
-            );
+          const snapshot = await client.evaluateFlags(this.distinctId, {
+            personProperties,
+            flagKeys: [...FEATURE_FLAG_KEYS],
+          });
+          const values: Record<string, boolean | string | number> = {};
+          for (const key of FEATURE_FLAG_KEYS) {
+            const value = snapshot.getFlag(key);
+            if (typeof value === 'boolean' || typeof value === 'string' || typeof value === 'number') {
+              values[key] = value;
+            }
           }
-          return { ...allFlags, ...exposures };
+          return { values, payload: snapshot.getFlagPayload(ANALYTICS_GROUP_GATE_FLAG) };
         })(),
         new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), 2000)),
       ]);
-      if (result && typeof result === 'object') {
-        for (const [key, value] of Object.entries(result)) {
-          if (typeof value === 'boolean' || typeof value === 'string' || typeof value === 'number') {
-            this.flags[key] = value;
-          }
-        }
-        try {
-          const cachePath = path.join(app.getPath('userData'), 'analytics-flags.json');
-          fs.writeFileSync(cachePath, JSON.stringify(this.flags), 'utf8');
-        } catch {
-          // Non-fatal.
-        }
+      if (!result) return;
+      this.flags = { ...this.flags, ...result.values };
+      this.disabledGroups = parseDisabledAnalyticsGroups(result.payload);
+      try {
+        const cachePath = path.join(app.getPath('userData'), 'analytics-flags.json');
+        fs.writeFileSync(cachePath, JSON.stringify({ ...this.flags, [DISABLED_GROUPS_CACHE_KEY]: [...this.disabledGroups] }), 'utf8');
+      } catch {
+        // Non-fatal.
       }
     } catch (err) {
       log.debug(LOG_ANALYTICS_TRACK_FAILED, err);

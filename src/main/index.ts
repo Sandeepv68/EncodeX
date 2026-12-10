@@ -84,6 +84,7 @@ import { detectHardwareAcceleration } from './analytics/hardware';
 import { installContentSecurityPolicy } from './security/csp';
 import { readAnalyticsConsent } from './analytics/consent';
 import { registerAnalyticsIpcBridge } from './analytics/ipcBridge';
+import { resolveAnalyticsChannel, resolveAnalyticsEnvironment } from './analytics/buildInfo';
 import { resolveMainAnalyticsProvider } from './analytics/providerFactory';
 
 const log = new Logger('main/index');
@@ -155,11 +156,11 @@ async function bootstrapAnalytics(): Promise<void> {
       posthogLogsEnabled: resolvePostHogLogsEnabled(),
       projectToken: process.env.POSTHOG_PROJECT_TOKEN ?? POSTHOG_BUILD_CONFIG.projectToken,
       installId: resolveAnalyticsInstallId(app.getPath('userData')),
-      environment: process.env.POSTHOG_ENVIRONMENT || (process.env.NODE_ENV === 'development' ? 'development' : 'production'),
+      environment: resolveAnalyticsEnvironment(),
       release: `encodex@${app.getVersion()}`,
       debug: process.env.POSTHOG_DEBUG === '1',
       mode: process.argv.includes('--cli') ? 'cli' : process.argv.includes('--mcp') ? 'mcp' : 'gui',
-      channel: process.env.NODE_ENV === 'development' || !app.isPackaged ? 'dev' : 'prod',
+      channel: resolveAnalyticsChannel(),
       appVersion: app.getVersion(),
       locale: app.getLocale(),
       hwAccelAvailable: detectHardwareAcceleration(),

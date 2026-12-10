@@ -65,7 +65,8 @@ import { SHORTCUTS } from './constants/shortcuts';
 import { THEMES } from '../shared/theme/colors';
 import { recordAnalyticsEvent } from '../shared/analytics/AnalyticsService';
 import { createAnalyticsEvent } from '../shared/analytics/events';
-import { useFeatureFlag } from './hooks/useFeatureFlags';
+import { WORKFLOWS_PAGE_FLAG } from '../shared/analytics/featureFlags';
+import { useFeatureFlag, useFeatureFlagsResolved } from './hooks/useFeatureFlags';
 import { isDetachedMode, subscribeSharedLogFeed } from './logs/detached';
 import { useAuditStore } from './stores/auditStore';
 import { useSettingsStore } from './stores/settingsStore';
@@ -237,7 +238,8 @@ function AppLayout() {
   const location = useLocation();
   const ownsInternalScroll = ['/history', '/copilot', '/logs'].includes(location.pathname);
   const mainContentRef = useRef<HTMLElement>(null);
-  const workflowsEnabled = useFeatureFlag('workflows_page', import.meta.env.DEV);
+  const workflowsEnabled = useFeatureFlag(WORKFLOWS_PAGE_FLAG, import.meta.env.DEV);
+  const workflowsFlagResolved = useFeatureFlagsResolved();
   // The guarded navigation is held in a ref so the effects that use it do not
   // have to re-subscribe whenever the route changes.
   const navigateRef = useRef(navigate);
@@ -374,9 +376,20 @@ function AppLayout() {
       { path: '/remux', element: <RouteLoader load={loadRemux} skeleton={<RemuxSkeleton />} /> },
       { path: '/demux', element: <RouteLoader load={loadDemux} skeleton={<DemuxSkeleton />} /> },
       { path: '/batch', element: <RouteLoader load={loadBatchQueue} skeleton={<BatchQueueSkeleton />} /> },
+      // While the rollout flag is unresolved the route renders a placeholder
+      // rather than redirecting: guessing "off" would bounce a user who is
+      // entitled to the page before the main process answers.
       {
         path: '/workflows',
-        element: workflowsEnabled ? <RouteLoader load={loadWorkflows} skeleton={<WorkflowsSkeleton />} /> : <Navigate to="/" replace />,
+        element: !workflowsFlagResolved ? (
+          <PageFallback>
+            <CircularProgress aria-label={t('app.loading')} />
+          </PageFallback>
+        ) : workflowsEnabled ? (
+          <RouteLoader load={loadWorkflows} skeleton={<WorkflowsSkeleton />} />
+        ) : (
+          <Navigate to="/" replace />
+        ),
       },
       { path: '/copilot', element: <RouteLoader load={loadCopilot} skeleton={<CopilotSkeleton />} /> },
       { path: '/logs', element: <RouteLoader load={loadLogs} skeleton={<LogsSkeleton />} /> },
@@ -384,7 +397,7 @@ function AppLayout() {
       { path: '/settings', element: <RouteLoader load={loadSettings} skeleton={<SettingsSkeleton />} /> },
       { path: '/about', element: <RouteLoader load={loadAbout} skeleton={<AboutSkeleton />} /> },
     ],
-    [workflowsEnabled, t],
+    [workflowsEnabled, workflowsFlagResolved, t],
   );
 
   const drawerContent = (

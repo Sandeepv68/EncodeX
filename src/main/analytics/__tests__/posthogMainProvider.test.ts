@@ -19,7 +19,7 @@ const knobs = vi.hoisted(() => ({
   ctorThrows: false,
   omitIdentify: false,
   omitGroupIdentify: false,
-  omitGetAllFlags: false,
+  omitEvaluateFlags: false,
   logSdkThrows: false,
   getPathThrows: false,
   userDataDir: '',
@@ -31,18 +31,27 @@ const flush = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 const shutdown = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 const identify = vi.hoisted(() => vi.fn());
 const groupIdentify = vi.hoisted(() => vi.fn());
-const getAllFlags = vi.hoisted(() => vi.fn().mockResolvedValue({}));
-const getFeatureFlag = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+const evaluateFlags = vi.hoisted(() => vi.fn());
 const register = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+
+/**
+ * Builds a stand-in for the SDK's flag snapshot: the two accessors the
+ * adapter uses, backed by a plain value map.
+ */
+const makeSnapshot = (values: Record<string, boolean | string | number>, payload?: unknown) => ({
+  keys: Object.keys(values),
+  getFlag: (key: string) => values[key],
+  getFlagPayload: (key: string) => (key === 'analytics_group_gate' ? payload : undefined),
+});
+
 const posthogCtor = vi.hoisted(() =>
   vi.fn(function () {
     if (knobs.ctorThrows) throw new Error('ctor boom');
     const client: Record<string, unknown> = { capture, captureException, flush, shutdown, register };
     if (!knobs.omitIdentify) client.identify = identify;
     if (!knobs.omitGroupIdentify) client.groupIdentify = groupIdentify;
-    if (!knobs.omitGetAllFlags) {
-      client.getAllFlags = getAllFlags;
-      client.getFeatureFlag = getFeatureFlag;
+    if (!knobs.omitEvaluateFlags) {
+      client.evaluateFlags = evaluateFlags;
     }
     return client;
   }),
@@ -97,7 +106,7 @@ describe('PostHogMainProvider', () => {
     knobs.ctorThrows = false;
     knobs.omitIdentify = false;
     knobs.omitGroupIdentify = false;
-    knobs.omitGetAllFlags = false;
+    knobs.omitEvaluateFlags = false;
     knobs.logSdkThrows = false;
     knobs.getPathThrows = false;
     knobs.userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'encodex-posthog-'));
@@ -109,8 +118,7 @@ describe('PostHogMainProvider', () => {
     identify.mockImplementation(() => undefined);
     groupIdentify.mockImplementation(() => undefined);
     register.mockResolvedValue(undefined);
-    getAllFlags.mockResolvedValue({});
-    getFeatureFlag.mockResolvedValue(undefined);
+    evaluateFlags.mockResolvedValue(makeSnapshot({}));
     delete process.env.ANALYTICS_GROUPS;
     delete process.env.POSTHOG_AI_CAPTURE_CONTENT;
   });
@@ -298,8 +306,8 @@ describe('PostHogMainProvider', () => {
     expect(capture).toHaveBeenCalledWith(expect.objectContaining({ event: 'theme_changed' }));
   });
 
-  it('gates off a group when the remote flag is false', async () => {
-    getAllFlags.mockResolvedValue({ analytics_group_nav: false });
+  it('gates off a group when the remote gate lists it', async () => {
+    evaluateFlags.mockResolvedValue(makeSnapshot({ workflows_page: true, analytics_group_gate: true }, { disabled_groups: ['nav'] }));
     const provider = new PostHogMainProvider();
     await provider.init(baseConfig());
     await (provider as unknown as { refreshFlags: () => Promise<void> }).refreshFlags();
@@ -361,20 +369,18 @@ describe('PostHogMainProvider', () => {
   });
 
   it('resolves flags from the remote source', async () => {
-    getAllFlags.mockResolvedValue({ alpha: true, beta: 3 });
+    evaluateFlags.mockResolvedValue(makeSnapshot({ workflows_page: true, analytics_group_gate: true }));
     const provider = new PostHogMainProvider();
     await provider.init(baseConfig());
     await (provider as unknown as { refreshFlags: () => Promise<void> }).refreshFlags();
-    expect(provider.isFeatureFlagEnabled('alpha')).toBe(true);
-    expect(provider.getAllFeatureFlags()).toMatchObject({ alpha: true, beta: 3 });
+    expect(provider.isFeatureFlagEnabled('workflows_page')).toBe(true);
+    expect(provider.getAllFeatureFlags()).toMatchObject({ workflows_page: true, analytics_group_gate: true });
   });
 
-  it('sends exposure events for declared flags', async () => {
-    getFeatureFlag.mockResolvedValue(false);
+  it('evaluates every known flag in a single scoped request', async () => {
     const provider = new PostHogMainProvider();
     await provider.init(baseConfig({ appVersion: '1.0.0', channel: 'dev', mode: 'gui', locale: 'en', environment: 'development' }));
-    getAllFlags.mockClear();
-    getFeatureFlag.mockClear();
+    evaluateFlags.mockClear();
     await (provider as unknown as { refreshFlags: () => Promise<void> }).refreshFlags();
     const personProperties = expect.objectContaining({
       app_version: '1.0.0',
@@ -388,43 +394,61 @@ describe('PostHogMainProvider', () => {
       node_version: process.versions.node,
       $session_id: expect.any(String),
     });
-    expect(getAllFlags).toHaveBeenCalledWith(expect.any(String), { personProperties });
-    expect(getFeatureFlag).toHaveBeenCalledWith('analytics_group_convert', expect.any(String), {
-      sendFeatureFlagEvents: true,
+    expect(evaluateFlags).toHaveBeenCalledTimes(1);
+    expect(evaluateFlags).toHaveBeenCalledWith(expect.any(String), {
       personProperties,
+      flagKeys: ['workflows_page', 'analytics_group_gate'],
     });
-    expect(getFeatureFlag).toHaveBeenCalledWith('analytics_group_queue', expect.any(String), {
-      sendFeatureFlagEvents: true,
-      personProperties,
-    });
-    expect(getFeatureFlag).toHaveBeenCalledWith('mcp_server_default_on', expect.any(String), {
-      sendFeatureFlagEvents: true,
-      personProperties,
-    });
-    expect(provider.isFeatureFlagEnabled('mcp_server_default_on')).toBe(false);
+  });
+
+  it('suppresses the groups listed in the remote gate payload', async () => {
+    evaluateFlags.mockResolvedValue(
+      makeSnapshot({ workflows_page: true, analytics_group_gate: true }, { disabled_groups: ['convert', 'not_a_group'] }),
+    );
+    const provider = new PostHogMainProvider();
+    await provider.init(baseConfig());
+    await (provider as unknown as { refreshFlags: () => Promise<void> }).refreshFlags();
+    expect(provider.getDisabledAnalyticsGroups()).toEqual(['convert']);
+    capture.mockClear();
+    provider.track(createAnalyticsEvent('conversion_started', { jobKind: 'single', transcoder: 'ffmpeg', hwAccel: false }));
+    expect(capture).not.toHaveBeenCalled();
+  });
+
+  it('emits events for groups that are not suppressed', async () => {
+    evaluateFlags.mockResolvedValue(makeSnapshot({ workflows_page: true, analytics_group_gate: true }, { disabled_groups: ['convert'] }));
+    const provider = new PostHogMainProvider();
+    await provider.init(baseConfig());
+    await (provider as unknown as { refreshFlags: () => Promise<void> }).refreshFlags();
+    capture.mockClear();
+    provider.track(createAnalyticsEvent('tool_opened', { route: '/convert' }));
+    expect(capture).toHaveBeenCalled();
   });
 
   it('uses the cached flags when the remote lookup fails', async () => {
-    fs.writeFileSync(path.join(knobs.userDataDir, 'analytics-flags.json'), JSON.stringify({ alpha: false }));
-    getAllFlags.mockRejectedValue(new Error('flags boom'));
+    fs.writeFileSync(
+      path.join(knobs.userDataDir, 'analytics-flags.json'),
+      JSON.stringify({ workflows_page: false, __disabled_analytics_groups: ['convert'] }),
+    );
+    evaluateFlags.mockRejectedValue(new Error('flags boom'));
     const provider = new PostHogMainProvider();
     await provider.init(baseConfig());
-    expect(provider.isFeatureFlagEnabled('alpha')).toBe(false);
+    expect(provider.isFeatureFlagEnabled('workflows_page')).toBe(false);
+    expect(provider.getDisabledAnalyticsGroups()).toEqual(['convert']);
   });
 
   it('skips the flag lookup when the client does not support it', async () => {
-    knobs.omitGetAllFlags = true;
+    knobs.omitEvaluateFlags = true;
     const provider = new PostHogMainProvider();
     await provider.init(baseConfig());
-    expect(getAllFlags).not.toHaveBeenCalled();
-    expect(getFeatureFlag).not.toHaveBeenCalled();
-    expect(provider.isFeatureFlagEnabled('analytics_group_convert')).toBe(true);
+    expect(evaluateFlags).not.toHaveBeenCalled();
+    expect(provider.isFeatureFlagEnabled('analytics_group_gate')).toBe(true);
+    expect(provider.getDisabledAnalyticsGroups()).toEqual([]);
   });
 
   it('returns defaults for flags while inactive', () => {
     const provider = new PostHogMainProvider();
-    expect(provider.isFeatureFlagEnabled('mcp_server_default_on')).toBe(false);
-    expect(provider.getAllFeatureFlags()).toMatchObject({ mcp_server_default_on: false });
+    expect(provider.isFeatureFlagEnabled('analytics_group_gate')).toBe(true);
+    expect(provider.getAllFeatureFlags()).toMatchObject({ analytics_group_gate: true });
   });
 
   it('emits app_release once per version', async () => {
@@ -585,7 +609,7 @@ describe('PostHogMainProvider', () => {
 
   it('falls back to the cached flags when the remote lookup times out', async () => {
     vi.useFakeTimers();
-    getAllFlags.mockImplementation(() => new Promise(() => {}));
+    evaluateFlags.mockImplementation(() => new Promise(() => {}));
     const provider = new PostHogMainProvider();
     await provider.init(baseConfig());
     const refresh = (provider as unknown as { refreshFlags: () => Promise<void> }).refreshFlags();

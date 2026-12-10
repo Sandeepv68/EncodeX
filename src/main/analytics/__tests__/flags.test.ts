@@ -49,9 +49,20 @@ describe('feature flags', () => {
     expect(FEATURE_FLAG_DEFAULTS.workflows_page).toBe(false);
   });
 
+  it('keeps the analytics group gate enabled by default', async () => {
+    const { FEATURE_FLAG_DEFAULTS } = await import('../flags');
+    expect(FEATURE_FLAG_DEFAULTS.analytics_group_gate).toBe(true);
+  });
+
   it('flag names are unique', async () => {
     const { FEATURE_FLAGS } = await import('../flags');
     const names = FEATURE_FLAGS.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('registers exactly the flags the app evaluates', async () => {
+    const { FEATURE_FLAGS } = await import('../flags');
+    const { FEATURE_FLAG_KEYS } = await import('../../../shared/analytics/featureFlags');
+    expect(FEATURE_FLAGS.map((f) => f.name).sort()).toEqual([...FEATURE_FLAG_KEYS].sort());
   });
 });

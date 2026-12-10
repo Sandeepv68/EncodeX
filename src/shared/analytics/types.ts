@@ -166,6 +166,13 @@ export interface AnalyticsProvider {
   getAllFeatureFlags?(): Record<string, boolean | string | number> | undefined;
 
   /**
+   * Analytics groups whose events the remote gate suppresses. Empty when the
+   * gate is unavailable, which means every group is emitted.
+   * @returns {string[]} Group names to suppress.
+   */
+  getDisabledAnalyticsGroups?(): string[];
+
+  /**
    * Enables/disables recording at runtime (user consent toggle). Disabling
    * must stop ALL future tracks, including any buffered internal events.
    * @param {boolean} enabled - Whether recording should occur.

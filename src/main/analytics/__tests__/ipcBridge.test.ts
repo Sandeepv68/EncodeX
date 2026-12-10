@@ -106,30 +106,20 @@ describe('registerAnalyticsIpcBridge', () => {
     expect(state.featureFlags).toBeUndefined();
   });
 
-  it('forces workflows off in packaged production builds even when the remote flag is on', () => {
+  it('uses the remote workflows flag when it resolved', () => {
     getAllFeatureFlagsMock.mockReturnValue({ workflows_page: true });
+    const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
+    expect(state.featureFlags).toMatchObject({ workflows_page: true });
+  });
+
+  it('keeps the remote workflows flag off when it resolved off', () => {
+    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: false });
     const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
     expect(state.featureFlags).toMatchObject({ workflows_page: false });
   });
 
-  it('forces workflows off in production NODE_ENV even when unpackaged', () => {
-    const originalNodeEnv = process.env.NODE_ENV;
-    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: true });
-    appMock.isPackaged = false;
-    process.env.NODE_ENV = 'production';
-
-    try {
-      const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
-      expect(state.featureFlags).toMatchObject({ workflows_page: false });
-    } finally {
-      appMock.isPackaged = true;
-      if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
-      else process.env.NODE_ENV = originalNodeEnv;
-    }
-  });
-
-  it('preserves the remote workflows flag in unpackaged development builds', () => {
-    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: true });
+  it('falls back to the build default when the remote flag did not resolve', () => {
+    getAllFeatureFlagsMock.mockReturnValue({ analytics_group_gate: true });
     appMock.isPackaged = false;
     try {
       const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
@@ -139,15 +129,10 @@ describe('registerAnalyticsIpcBridge', () => {
     }
   });
 
-  it('forces workflows on in unpackaged development builds even when the flag reports off', () => {
-    getAllFeatureFlagsMock.mockReturnValue({ workflows_page: false });
-    appMock.isPackaged = false;
-    try {
-      const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
-      expect(state.featureFlags).toMatchObject({ workflows_page: true });
-    } finally {
-      appMock.isPackaged = true;
-    }
+  it('falls back to the build default in a packaged build when the remote flag did not resolve', () => {
+    getAllFeatureFlagsMock.mockReturnValue({ analytics_group_gate: true });
+    const state = handlers.get(IPC.ANALYTICS_GET_STATE)!() as AnalyticsState;
+    expect(state.featureFlags).toMatchObject({ workflows_page: false });
   });
 
   it('persists opt-out, toggles the facade, and reports the new state', async () => {
