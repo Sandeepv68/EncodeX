@@ -320,7 +320,8 @@
     "cancelTitle": "Hủy trích xuất âm thanh",
     "cancelMessage": "Bạn có chắc chắn muốn hủy trích xuất âm thanh không?",
     "yes": "Có",
-    "no": "Không"
+    "no": "Không",
+    "settingsTitle": "Cài đặt trích xuất âm thanh"
   },
   "videoCut": {
     "title": "Cắt video",
@@ -1057,7 +1058,8 @@
     "no": "Không",
     "filtersTitle": "Bộ lọc video",
     "filtersHint": "Áp dụng bộ lọc video FFmpeg trong khi mã hoá lại các luồng video đã chọn. Bộ lọc không thể áp dụng cho bản sao không tổn thất, nên thêm một bộ lọc sẽ biến việc đóng gói lại thành mã hoá lại.",
-    "filtersReencodeWarning": "Bộ lọc video không thể chạy trên bản sao luồng, nên {{count}} bộ lọc đã chọn sẽ biến việc đóng gói lại này thành mã hoá lại."
+    "filtersReencodeWarning": "Bộ lọc video không thể chạy trên bản sao luồng, nên {{count}} bộ lọc đã chọn sẽ biến việc đóng gói lại này thành mã hoá lại.",
+    "settingsTitle": "Cài đặt đóng gói lại"
   },
   "demux": {
     "title": "Tách luồng",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Đặt các tệp đã trích xuất vào một thư mục mới",
     "folderName": "Tên thư mục mới",
     "folderNameHint": "Các tệp đã trích xuất được gom vào thư mục này, được tạo bên trong thư mục đầu ra. Mặc định là tên của tệp nguồn; các ký tự không được phép trong tên thư mục sẽ được thay thế tự động.",
-    "folderPreview": "Các tệp sẽ được ghi vào: {{path}}"
+    "folderPreview": "Các tệp sẽ được ghi vào: {{path}}",
+    "settingsTitle": "Cài đặt tách luồng"
   },
   "copilot": {
     "saveChat": "Lưu cuộc trò chuyện",

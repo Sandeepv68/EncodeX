@@ -320,7 +320,8 @@
     "cancelTitle": "Audio-extractie annuleren",
     "cancelMessage": "Weet je zeker dat je de audio-extractie wilt annuleren?",
     "yes": "Ja",
-    "no": "Nee"
+    "no": "Nee",
+    "settingsTitle": "Audio-extractie-instellingen"
   },
   "videoCut": {
     "title": "Video knippen",
@@ -1057,7 +1058,8 @@
     "no": "Nee",
     "filtersTitle": "Videofilters",
     "filtersHint": "Past FFmpeg-videofilters toe terwijl geselecteerde videostreams opnieuw worden gecodeerd. Filters kunnen niet op een verliesvrije kopie worden toegepast, dus één filter maakt van deze remux een hercodering.",
-    "filtersReencodeWarning": "Videofilters kunnen niet op een streamkopie draaien, dus de {{count}} geselecteerde filter(s) maken van deze remux een hercodering."
+    "filtersReencodeWarning": "Videofilters kunnen niet op een streamkopie draaien, dus de {{count}} geselecteerde filter(s) maken van deze remux een hercodering.",
+    "settingsTitle": "Remux-instellingen"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "De geëxtraheerde bestanden in een nieuwe map plaatsen",
     "folderName": "Naam van de nieuwe map",
     "folderNameHint": "De geëxtraheerde bestanden worden verzameld in deze map, die wordt aangemaakt in de uitvoermap. Standaard is dit de naam van het bronbestand; tekens die niet zijn toegestaan in mapnamen worden automatisch vervangen.",
-    "folderPreview": "Bestanden worden geschreven naar: {{path}}"
+    "folderPreview": "Bestanden worden geschreven naar: {{path}}",
+    "settingsTitle": "Demux-instellingen"
   },
   "copilot": {
     "saveChat": "Chat opslaan",

@@ -320,7 +320,8 @@
     "cancelTitle": "Annulla estrazione audio",
     "cancelMessage": "Vuoi davvero annullare lestrazione audio?",
     "yes": "Sì",
-    "no": "No"
+    "no": "No",
+    "settingsTitle": "Impostazioni di estrazione audio"
   },
   "videoCut": {
     "title": "Taglia video",
@@ -1057,7 +1058,8 @@
     "no": "No",
     "filtersTitle": "Filtri video",
     "filtersHint": "Applica i filtri video FFmpeg mentre i flussi video selezionati vengono ricodificati. I filtri non possono essere applicati a una copia senza perdita, quindi aggiungerne uno trasforma il remux in una ricodifica.",
-    "filtersReencodeWarning": "I filtri video non possono essere eseguiti su una copia di flusso, quindi i {{count}} filtro/i selezionati trasformano questo remux in una ricodifica."
+    "filtersReencodeWarning": "I filtri video non possono essere eseguiti su una copia di flusso, quindi i {{count}} filtro/i selezionati trasformano questo remux in una ricodifica.",
+    "settingsTitle": "Impostazioni remux"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Metti i file estratti in una nuova cartella",
     "folderName": "Nome della nuova cartella",
     "folderNameHint": "I file estratti vengono raccolti in questa cartella, che viene creata dentro la cartella di output. Per impostazione predefinita viene usato il nome del file di origine; i caratteri non consentiti nei nomi di cartella vengono sostituiti automaticamente.",
-    "folderPreview": "I file verranno scritti in: {{path}}"
+    "folderPreview": "I file verranno scritti in: {{path}}",
+    "settingsTitle": "Impostazioni demux"
   },
   "copilot": {
     "saveChat": "Salva chat",

@@ -320,7 +320,8 @@
     "cancelTitle": "Batalkan ekstraksi audio",
     "cancelMessage": "Apakah Anda yakin ingin membatalkan ekstraksi audio?",
     "yes": "Ya",
-    "no": "Tidak"
+    "no": "Tidak",
+    "settingsTitle": "Pengaturan Ekstraksi Audio"
   },
   "videoCut": {
     "title": "Potong Video",
@@ -1057,7 +1058,8 @@
     "no": "Tidak",
     "filtersTitle": "Filter video",
     "filtersHint": "Menerapkan filter video FFmpeg selama penyandian ulang aliran video yang dipilih. Filter tidak dapat diterapkan pada salinan lossless, sehingga menambahkan satu filter mengubah remuks menjadi penyandian ulang.",
-    "filtersReencodeWarning": "Filter video tidak dapat berjalan pada salinan aliran, sehingga filter yang dipilih ({{count}}) mengubah remuks ini menjadi penyandian ulang."
+    "filtersReencodeWarning": "Filter video tidak dapat berjalan pada salinan aliran, sehingga filter yang dipilih ({{count}}) mengubah remuks ini menjadi penyandian ulang.",
+    "settingsTitle": "Pengaturan Remuks"
   },
   "demux": {
     "title": "Demuks",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Letakkan file hasil ekstraksi dalam folder baru",
     "folderName": "Nama folder baru",
     "folderNameHint": "File hasil ekstraksi dikumpulkan dalam folder ini, yang dibuat di dalam folder keluaran. Secara bawaan nama ini mengikuti nama file sumber; karakter yang tidak diperbolehkan pada nama folder diganti secara otomatis.",
-    "folderPreview": "File akan ditulis ke: {{path}}"
+    "folderPreview": "File akan ditulis ke: {{path}}",
+    "settingsTitle": "Pengaturan Demuks"
   },
   "copilot": {
     "saveChat": "Simpan chat",

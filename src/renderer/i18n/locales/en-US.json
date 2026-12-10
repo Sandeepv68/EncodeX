@@ -619,6 +619,7 @@
   },
   "audioExtract": {
     "title": "Extract Audio",
+    "settingsTitle": "Audio Extraction Settings",
     "videoFile": "Video File",
     "dropLabel": "Drop video file here",
     "outputFile": "Output File",
@@ -642,6 +643,7 @@
   },
   "remux": {
     "title": "Remux",
+    "settingsTitle": "Remux Settings",
     "videoFile": "Video File",
     "dropLabel": "Drop a video file here or click to browse",
     "videoFileHint": "The source media file whose streams will be repackaged into the target container. Streams are copied without re-encoding.",
@@ -705,6 +707,7 @@
   },
   "demux": {
     "title": "Demux",
+    "settingsTitle": "Demux Settings",
     "videoFile": "Video File",
     "videoFileHint": "The source media file whose streams will be extracted. Each selected stream is written to its own output file.",
     "dropLabel": "Drop a video file here or click to browse",

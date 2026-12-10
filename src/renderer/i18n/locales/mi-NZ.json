@@ -320,7 +320,8 @@
     "cancelTitle": "Whakakore i te Tohanga Oro",
     "cancelMessage": "Kei te tino hiahia koe ki te whakakore i te tohanga oro?",
     "yes": "Āe",
-    "no": "Kāo"
+    "no": "Kāo",
+    "settingsTitle": "Ngā tautuhinga tohaina oro"
   },
   "videoCut": {
     "title": "Tapahia te Ataata",
@@ -1057,7 +1058,8 @@
     "no": "Kāo",
     "filtersTitle": "Ngā tātari ataata",
     "filtersHint": "Whakamahi i ngā tātari ataata FFmpeg i te whakawaehere anō o te awa ataata i kōwhiria. Kāore e taea te whakamahi tātari ki te tārua kore-ngaro, nō reira mā te tāpiri kotahi ka huri tēnei Remux ki te whakawaehere anō.",
-    "filtersReencodeWarning": "Kāore e taea e ngā tātari ataata te mahi ki te tārua awa, nō reira ka huri ngā tātari i kōwhiria ({{count}}) i tēnei Remux ki te whakawaehere anō."
+    "filtersReencodeWarning": "Kāore e taea e ngā tātari ataata te mahi ki te tārua awa, nō reira ka huri ngā tātari i kōwhiria ({{count}}) i tēnei Remux ki te whakawaehere anō.",
+    "settingsTitle": "Ngā tautuhinga Remux"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Whakatakotoria te ngā kōnae i tangohia ki tētahi kōpaki hou",
     "folderName": "Ingoa kōpaki hou",
     "folderNameHint": "Kohia te ngā kōnae i tangohia ki tēnei kōpaki, i hangia i roto i te kōpaki putanga. Ko te taunoa ko te ingoa o te kōnae taketake; ka whakaputaa aukautahi ngā tohu e hara mai i ngā ingoa kōpaki.",
-    "folderPreview": "Ka tuhi ngā kōnae ki: {{path}}"
+    "folderPreview": "Ka tuhi ngā kōnae ki: {{path}}",
+    "settingsTitle": "Ngā tautuhinga Demux"
   },
   "copilot": {
     "saveChat": "Tiaki kōrero",

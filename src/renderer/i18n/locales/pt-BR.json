@@ -320,7 +320,8 @@
     "cancelTitle": "Cancelar extração de áudio",
     "cancelMessage": "Tem certeza de que deseja cancelar a extração de áudio?",
     "yes": "Sim",
-    "no": "Não"
+    "no": "Não",
+    "settingsTitle": "Configurações de extração de áudio"
   },
   "videoCut": {
     "title": "Cortar Vídeo",
@@ -1057,7 +1058,8 @@
     "no": "Não",
     "filtersTitle": "Filtros de vídeo",
     "filtersHint": "Aplica filtros de vídeo do FFmpeg enquanto os fluxos de vídeo selecionados são recodificados. Filtros não podem ser aplicados a uma cópia sem perdas, então adicionar um transforma o remux em uma recodificação.",
-    "filtersReencodeWarning": "Filtros de vídeo não podem rodar sobre uma cópia de fluxo, então os {{count}} filtro(s) selecionado(s) transformam este remux em uma recodificação."
+    "filtersReencodeWarning": "Filtros de vídeo não podem rodar sobre uma cópia de fluxo, então os {{count}} filtro(s) selecionado(s) transformam este remux em uma recodificação.",
+    "settingsTitle": "Configurações de remux"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Colocar os arquivos extraídos em uma nova pasta",
     "folderName": "Nome da nova pasta",
     "folderNameHint": "Os arquivos extraídos são agrupados nesta pasta, que é criada dentro da pasta de saída. Por padrão, o nome é o do arquivo de origem; caracteres não permitidos em nomes de pasta são substituídos automaticamente.",
-    "folderPreview": "Os arquivos serão gravados em: {{path}}"
+    "folderPreview": "Os arquivos serão gravados em: {{path}}",
+    "settingsTitle": "Configurações de demux"
   },
   "copilot": {
     "saveChat": "Salvar conversa",

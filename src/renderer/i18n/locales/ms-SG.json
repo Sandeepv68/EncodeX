@@ -320,7 +320,8 @@
     "cancelTitle": "Batal Pengekstrakan Audio",
     "cancelMessage": "Adakah anda pasti mahu membatalkan pengekstrakan audio?",
     "yes": "Ya",
-    "no": "Tidak"
+    "no": "Tidak",
+    "settingsTitle": "Tetapan Pengekstrakan Audio"
   },
   "videoCut": {
     "title": "Potong Video",
@@ -1057,7 +1058,8 @@
     "no": "Tidak",
     "filtersTitle": "Penapis video",
     "filtersHint": "Gunakan penapis video FFmpeg semasa mengekod semula strim video terpilih. Penapis tidak boleh beroperasi pada salinan tanpa-rugi, jadi menambah satu akan menjadikan Remux ini pengekodan semula.",
-    "filtersReencodeWarning": "Penapis video tidak boleh beroperasi pada salinan strim, jadi penapis terpilih ({{count}}) akan menjadikan Remux ini pengekodan semula."
+    "filtersReencodeWarning": "Penapis video tidak boleh beroperasi pada salinan strim, jadi penapis terpilih ({{count}}) akan menjadikan Remux ini pengekodan semula.",
+    "settingsTitle": "Tetapan Remuks"
   },
   "demux": {
     "title": "Demux",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "Letakkan fail yang diekstrak ke dalam folder baharu",
     "folderName": "Nama folder baharu",
     "folderNameHint": "Fail yang diekstrak dikumpulkan dalam folder ini, yang dicipta di dalam folder output. Lalai ialah nama fail sumber; aksara yang tidak dibenarkan dalam nama folder digantikan secara automatik.",
-    "folderPreview": "Fail akan ditulis ke: {{path}}"
+    "folderPreview": "Fail akan ditulis ke: {{path}}",
+    "settingsTitle": "Tetapan Demuks"
   },
   "copilot": {
     "saveChat": "Simpan sembang",

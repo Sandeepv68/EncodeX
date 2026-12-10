@@ -320,7 +320,8 @@
     "cancelTitle": "오디오 추출 취소",
     "cancelMessage": "오디오 추출을 취소하시겠습니까?",
     "yes": "예",
-    "no": "아니요"
+    "no": "아니요",
+    "settingsTitle": "오디오 추출 설정"
   },
   "videoCut": {
     "title": "비디오 자르기",
@@ -1057,7 +1058,8 @@
     "no": "아니요",
     "filtersTitle": "비디오 필터",
     "filtersHint": "선택한 비디오 스트림을 재인코딩하는 동안 FFmpeg 비디오 필터를 적용합니다. 필터는 무손실 복사에 적용할 수 없으므로, 하나라도 추가하면 리멀텍스가 재인코딩으로 바뀝니다.",
-    "filtersReencodeWarning": "비디오 필터는 스트림 복사 위에서 실행할 수 없으므로, 선택한 {{count}}개의 필터가 이 리멀텍스를 재인코딩으로 바꿉니다."
+    "filtersReencodeWarning": "비디오 필터는 스트림 복사 위에서 실행할 수 없으므로, 선택한 {{count}}개의 필터가 이 리멀텍스를 재인코딩으로 바꿉니다.",
+    "settingsTitle": "리멀텍스 설정"
   },
   "demux": {
     "title": "디멀텍스",
@@ -1108,7 +1110,8 @@
     "outputFolderToggle": "추출된 파일을 새 폴더에 넣기",
     "folderName": "새 폴더 이름",
     "folderNameHint": "추출된 파일은 출력 폴더 안에서 생성되는 이 폴더에 모입니다. 기본값은 원본 파일 이름이며, 폴더 이름에 사용할 수 없는 문자는 자동으로 대체됩니다.",
-    "folderPreview": "파일이 저장될 위치: {{path}}"
+    "folderPreview": "파일이 저장될 위치: {{path}}",
+    "settingsTitle": "디멀텍스 설정"
   },
   "copilot": {
     "saveChat": "채팅 저장",
