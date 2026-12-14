@@ -190,7 +190,7 @@
     "electron": "^43.4.0",
     "electron-builder": "^26.15.3",
     "esbuild": "^0.28.2",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-regexp": "^3.3.1",
     "fast-check": "^4.10.2",
