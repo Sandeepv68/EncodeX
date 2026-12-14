@@ -1,13 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { ThemeProvider } from '@mui/material/styles';
 import type { ComponentProps } from 'react';
 import { WORKFLOW_BACKENDS, createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../../shared/workflows/defaults';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../../shared/workflows/types';
 import type { WorkflowBackend, WorkflowDefinition } from '../../../../shared/workflows/types';
+import { createAppTheme } from '../../../../shared/theme/theme';
 import { useWorkflowStore } from '../../../stores/workflowStore';
 import WorkflowCanvas from '../WorkflowCanvas';
+import WorkflowDetailPanel from '../WorkflowDetailPanel';
 import WorkflowInspector from '../WorkflowInspector';
 import WorkflowLibraryDrawer from '../WorkflowLibraryDrawer';
+import WorkflowNodeLibrary from '../WorkflowNodeLibrary';
 import WorkflowNodePalette from '../WorkflowNodePalette';
 import WorkflowOperationFields from '../WorkflowOperationFields';
 import WorkflowRunPanel from '../WorkflowRunPanel';
@@ -135,6 +139,17 @@ describe('workflow component branches', () => {
     resetStore();
   });
 
+  it('forces the canvas color mode to follow the app theme', () => {
+    // React Flow paints its chrome with `light-dark()`, which resolves against
+    // the OS preference unless the flow container is told which mode to use.
+    render(
+      <ThemeProvider theme={createAppTheme('dark', 'ltr')}>
+        <WorkflowCanvas />
+      </ThemeProvider>,
+    );
+    expect((flow.props as { forceColorMode?: string }).forceColorMode).toBe('dark');
+  });
+
   it('commits canvas node, edge, connect, drop, click, and accessibility callbacks', () => {
     render(<WorkflowCanvas />);
     const props = flow.props as CanvasProps;
@@ -192,6 +207,23 @@ describe('workflow component branches', () => {
     expect(preventDefault).toHaveBeenCalledTimes(3);
     expect(dropEffect.value).toBe('move');
     expect(useWorkflowStore.getState().activeDefinition?.graph.nodes.at(-1)?.position).toEqual({ x: 14, y: 26 });
+
+    act(() => {
+      props.onDrop?.({
+        preventDefault,
+        clientX: 4,
+        clientY: 6,
+        dataTransfer: {
+          getData: (mime: string) => (mime === 'application/x-encodex-workflow-stage' ? 'stage-1' : ''),
+        },
+      });
+    });
+
+    expect(useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === 'stage-1')?.position).toEqual({
+      x: 14,
+      y: 26,
+    });
+    expect(useWorkflowStore.getState().selectedNodeId).toBe('stage-1');
     expect(
       (props.ariaLabelConfig?.['node.a11yDescription.ariaLiveMessage'] as (value: unknown) => unknown)({
         direction: 'up',
@@ -244,6 +276,13 @@ describe('workflow component branches', () => {
     expect(edges.some((edge) => edge.source === 'input-1' && edge.target === created?.id)).toBe(true);
     expect(edges.some((edge) => edge.source === created?.id && edge.target === 'op-1')).toBe(true);
     expect(edges.some((edge) => edge.source === 'input-1' && edge.target === 'op-1')).toBe(false);
+  });
+
+  it('does not expose the stage kind in the palette', () => {
+    render(<WorkflowNodePalette />);
+
+    expect(screen.queryByTestId('workflow-palette-stage')).toBeNull();
+    expect(screen.getByTestId('workflow-palette-input')).toBeTruthy();
   });
 
   it('assigns the selected stage to a palette node', () => {
@@ -388,6 +427,42 @@ describe('workflow component branches', () => {
     expect(screen.getByTestId('workflow-stage-ghost-stage')).toBeTruthy();
   });
 
+  it('switches the merged detail dock between inspector and console', () => {
+    render(<WorkflowDetailPanel onCancel={vi.fn()} onRerun={vi.fn()} onProbeInput={vi.fn()} onSelectRuntimeInput={vi.fn()} />);
+
+    expect(screen.getByTestId('workflow-tabpanel-console')).not.toHaveAttribute('hidden');
+    expect(screen.getByTestId('workflow-tabpanel-inspector')).toHaveAttribute('hidden');
+
+    fireEvent.click(screen.getByTestId('workflow-tab-inspector'));
+    expect(screen.getByTestId('workflow-tabpanel-inspector')).not.toHaveAttribute('hidden');
+    expect(screen.getByTestId('workflow-tabpanel-console')).toHaveAttribute('hidden');
+
+    fireEvent.click(screen.getByTestId('workflow-tab-console'));
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'op-1' }));
+    expect(screen.getByTestId('workflow-tabpanel-inspector')).not.toHaveAttribute('hidden');
+
+    act(() =>
+      useWorkflowStore.setState({
+        runs: {
+          'run-active': {
+            runId: 'run-active',
+            workflowId: 'auto-1',
+            workflowName: 'Pipeline',
+            status: WORKFLOW_RUN_STATUS.RUNNING,
+            progress: 0,
+            startedAt: 1,
+            updatedAt: 2,
+            nodeStatuses: {},
+            stageStatuses: {},
+            events: [],
+          },
+        },
+        selectedRunId: 'run-active',
+      }),
+    );
+    expect(screen.getByTestId('workflow-tabpanel-console')).not.toHaveAttribute('hidden');
+  });
+
   it('adds, renames, and focuses stages', () => {
     render(<WorkflowStageList />);
     fireEvent.click(screen.getByTestId('workflow-add-stage'));
@@ -401,16 +476,30 @@ describe('workflow component branches', () => {
     expect(state.selectedNodeId).toBe('stage-1');
   });
 
-  it('renames an workflow from the toolbar and opens settings', () => {
-    const onRename = vi.fn();
+  it('starts a stage drag from its handle', () => {
+    render(<WorkflowStageList />);
+    const setData = vi.fn();
+    fireEvent.dragStart(screen.getByTestId('workflow-stage-drag-stage-1'), {
+      dataTransfer: { setData, effectAllowed: 'none' },
+    });
+    expect(setData).toHaveBeenCalledWith('application/x-encodex-workflow-stage', 'stage-1');
+  });
+
+  it('groups the node palette and stages in one card with a divider', () => {
+    render(<WorkflowNodeLibrary />);
+    const region = screen.getByLabelText('workflows.libraryPanelLabel');
+    expect(within(region).getByText('workflows.paletteTitle')).toBeTruthy();
+    expect(within(region).getByText('workflows.stagesTitle')).toBeTruthy();
+    expect(within(region).getByRole('separator')).toBeTruthy();
+  });
+
+  it('opens settings from the toolbar', () => {
     const onSettings = vi.fn();
     render(
       <WorkflowToolbar
-        name="Pipeline"
         issueCount={0}
         isDirty={false}
         hasDefinition
-        onRename={onRename}
         onNew={vi.fn()}
         onOpenLibrary={vi.fn()}
         onSave={vi.fn()}
@@ -426,8 +515,6 @@ describe('workflow component branches', () => {
         onCancel={vi.fn()}
       />,
     );
-    fireEvent.change(screen.getByTestId('workflow-name-input'), { target: { value: 'Renamed' } });
-    expect(onRename).toHaveBeenCalledWith('Renamed');
     fireEvent.click(screen.getByTestId('workflow-settings'));
     expect(onSettings).toHaveBeenCalled();
   });

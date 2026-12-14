@@ -131,9 +131,10 @@ describe('Workflows page', () => {
   it('renders the editor shell and creates an empty definition', async () => {
     renderPage('Workflows');
     expect(screen.getByRole('heading', { name: 'workflows.title' })).toBeInTheDocument();
-    expect(screen.getByLabelText('workflows.paletteLabel')).toBeInTheDocument();
-    expect(screen.getByLabelText('workflows.inspectorLabel')).toBeInTheDocument();
-    expect(screen.getByLabelText('workflows.runPanelLabel')).toBeInTheDocument();
+    expect(screen.getByLabelText('workflows.libraryPanelLabel')).toBeInTheDocument();
+    expect(screen.getByRole('tablist', { name: 'workflows.detailTabsLabel' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'workflows.inspectorTitle' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'workflows.runPanelTitle' })).toBeInTheDocument();
     await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
   });
 
@@ -175,9 +176,25 @@ describe('Workflows page', () => {
     useWorkflowStore.setState({ activeDefinition: definition('a', 'Alpha'), isDirty: true });
     renderPage('Workflows');
     fireEvent.click(screen.getByRole('button', { name: 'workflows.save' }));
+    const dialog = await screen.findByTestId('workflow-save-dialog');
+    fireEvent.click(within(dialog).getByTestId('workflow-save-confirm'));
     await waitFor(() => expect(persist).toHaveBeenCalledWith(expect.objectContaining({ name: 'Alpha' })));
     expect(useWorkflowStore.getState().isDirty).toBe(false);
     expect(hasToast('workflows.saveSuccess')).toBe(true);
+  });
+
+  it('renames the workflow through the save dialog', async () => {
+    const persist = vi.fn().mockImplementation((candidate: WorkflowDefinition) => Promise.resolve(candidate));
+    bridge().workflowSave = persist;
+    useWorkflowStore.setState({ activeDefinition: definition('a', 'Alpha'), isDirty: true });
+    renderPage('Workflows');
+    fireEvent.click(screen.getByRole('button', { name: 'workflows.save' }));
+    const dialog = await screen.findByTestId('workflow-save-dialog');
+    fireEvent.change(within(dialog).getByLabelText('workflows.fields.name'), { target: { value: 'Renamed' } });
+    fireEvent.click(within(dialog).getByTestId('workflow-save-confirm'));
+    await waitFor(() => expect(persist).toHaveBeenCalledWith(expect.objectContaining({ name: 'Renamed' })));
+    expect(useWorkflowStore.getState().activeDefinition?.name).toBe('Renamed');
+    expect(useWorkflowStore.getState().isDirty).toBe(false);
   });
 
   it('updates workflow settings from the settings dialog', async () => {

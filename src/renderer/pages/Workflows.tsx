@@ -33,11 +33,9 @@ import type { WorkflowBackend, WorkflowSettings } from '../../shared/workflows/t
 import { DEFAULT_WORKFLOW_SETTINGS, WORKFLOW_BACKENDS } from '../../shared/workflows/defaults';
 import PageContainer from '../components/PageContainer';
 import WorkflowCanvas from '../components/workflows/WorkflowCanvas';
-import WorkflowInspector from '../components/workflows/WorkflowInspector';
+import WorkflowDetailPanel from '../components/workflows/WorkflowDetailPanel';
 import WorkflowLibraryDrawer from '../components/workflows/WorkflowLibraryDrawer';
-import WorkflowNodePalette from '../components/workflows/WorkflowNodePalette';
-import WorkflowRunPanel from '../components/workflows/WorkflowRunPanel';
-import WorkflowStageList from '../components/workflows/WorkflowStageList';
+import WorkflowNodeLibrary from '../components/workflows/WorkflowNodeLibrary';
 import WorkflowToolbar from '../components/workflows/WorkflowToolbar';
 import { useWorkflows } from '../hooks/useWorkflows';
 import { latestWorkflowRun, useWorkflowStore } from '../stores/workflowStore';
@@ -47,8 +45,10 @@ import { EditorGrid, EditorLayout } from '../styles/Workflows.styles';
 export default function Workflows() {
   const { t } = useTranslation();
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [saveOpen, setSaveOpen] = useState(false);
   const [saveAsOpen, setSaveAsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [saveName, setSaveName] = useState('');
   const [saveAsName, setSaveAsName] = useState('');
   const {
     activeDefinition,
@@ -87,6 +87,19 @@ export default function Workflows() {
 
   const settings = activeDefinition?.settings ?? DEFAULT_WORKFLOW_SETTINGS;
 
+  const openSave = () => {
+    setSaveName(activeDefinition?.name ?? '');
+    setSaveOpen(true);
+  };
+
+  const confirmSave = async () => {
+    const trimmed = saveName.trim();
+    if (!trimmed) return;
+    renameWorkflow(trimmed);
+    const saved = await saveWorkflow();
+    if (saved) setSaveOpen(false);
+  };
+
   const openSaveAs = () => {
     setSaveAsName(activeDefinition?.name ?? '');
     setSaveAsOpen(true);
@@ -101,17 +114,15 @@ export default function Workflows() {
     <PageContainer title={t('workflows.title')} icon={<FontAwesomeIcon icon={faDiagramProject} />} paper={false} fill>
       <EditorLayout>
         <WorkflowToolbar
-          name={activeDefinition?.name ?? ''}
           issueCount={validationIssues.length}
           isDirty={isDirty}
           hasDefinition={!!activeDefinition}
-          onRename={renameWorkflow}
           onNew={() => {
             newWorkflow();
             setLibraryOpen(false);
           }}
           onOpenLibrary={() => setLibraryOpen(true)}
-          onSave={() => void saveWorkflow()}
+          onSave={openSave}
           onSaveAs={openSaveAs}
           onDuplicate={() => activeDefinition && void duplicateWorkflow(activeDefinition.id)}
           onDelete={() => activeDefinition && void deleteWorkflow(activeDefinition.id)}
@@ -124,14 +135,12 @@ export default function Workflows() {
           onCancel={() => latestRun && void cancel(latestRun.runId)}
         />
         <EditorGrid>
-          <WorkflowNodePalette />
+          <WorkflowNodeLibrary />
           <ReactFlowProvider>
             <WorkflowCanvas />
           </ReactFlowProvider>
-          <WorkflowStageList />
         </EditorGrid>
-        <WorkflowInspector />
-        <WorkflowRunPanel
+        <WorkflowDetailPanel
           onCancel={(runId) => void cancel(runId)}
           onRerun={() => void rerun()}
           onProbeInput={(path) => void probeInput(path)}
@@ -139,6 +148,34 @@ export default function Workflows() {
         />
       </EditorLayout>
       <WorkflowLibraryDrawer open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+      <Dialog
+        data-testid="workflow-save-dialog"
+        open={saveOpen}
+        onClose={() => setSaveOpen(false)}
+        aria-labelledby="workflow-save-title"
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle id="workflow-save-title">{t('workflows.saveTitle')}</DialogTitle>
+        <DialogContent>
+          <TextField
+            data-testid="workflow-save-name"
+            fullWidth
+            size="small"
+            label={t('workflows.fields.name')}
+            value={saveName}
+            onChange={(event) => setSaveName(event.target.value)}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button data-testid="workflow-save-cancel" onClick={() => setSaveOpen(false)}>
+            {t('workflows.cancel')}
+          </Button>
+          <Button data-testid="workflow-save-confirm" variant="contained" onClick={() => void confirmSave()} disabled={!saveName.trim()}>
+            {t('workflows.save')}
+          </Button>
+        </DialogActions>
+      </Dialog>
       <Dialog
         data-testid="workflow-save-as-dialog"
         open={saveAsOpen}

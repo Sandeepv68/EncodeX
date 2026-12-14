@@ -1,5 +1,6 @@
 /** Validation console and interactive local run console for Workflows. */
 
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, FormControl, InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
@@ -32,7 +33,13 @@ function eventTime(entry: WorkflowRunLogEntry): string {
 }
 
 /** Displays validation issues, run history, and the selected run's progress. */
-export default function WorkflowRunPanel({ onCancel, onRerun, onProbeInput, onSelectRuntimeInput }: WorkflowRunPanelProps) {
+export default function WorkflowRunPanel({
+  embedded = false,
+  onCancel,
+  onRerun,
+  onProbeInput,
+  onSelectRuntimeInput,
+}: WorkflowRunPanelProps) {
   const { t } = useTranslation();
   const validationIssues = useWorkflowStore((state) => state.validationIssues);
   const runs = useWorkflowStore((state) => state.runs);
@@ -65,9 +72,18 @@ export default function WorkflowRunPanel({ onCancel, onRerun, onProbeInput, onSe
 
   const handleSelectRun = (event: SelectChangeEvent) => selectRun(event.target.value);
 
-  return (
-    <EditorPanel role="region" aria-label={t('workflows.runPanelLabel')}>
-      <PanelTitle variant="h2">{t('workflows.runPanelTitle')}</PanelTitle>
+  const renderPanel = (content: ReactNode) =>
+    embedded ? (
+      <>{content}</>
+    ) : (
+      <EditorPanel role="region" aria-label={t('workflows.runPanelLabel')}>
+        <PanelTitle variant="h2">{t('workflows.runPanelTitle')}</PanelTitle>
+        {content}
+      </EditorPanel>
+    );
+
+  return renderPanel(
+    <>
       <ConsoleSection>
         <RunControlRow>
           <FormControl size="small">
@@ -232,6 +248,6 @@ export default function WorkflowRunPanel({ onCancel, onRerun, onProbeInput, onSe
         {validationIssues.length === 0 && !currentRun && <PanelHint>{t('workflows.noIssues')}</PanelHint>}
         {currentRun?.status === WORKFLOW_RUN_STATUS.QUEUED && <PanelHint>{t('workflows.runQueuedHint')}</PanelHint>}
       </ConsoleSection>
-    </EditorPanel>
+    </>,
   );
 }
