@@ -87,20 +87,25 @@ describe.runIf(IS_E2E)('Workflows', () => {
     await expect.poll(() => session.page.locator('[data-testid^="workflow-canvas-node-"]').count()).toBe(1);
     await session.page.getByTestId('workflow-palette-output').click();
     await expect.poll(() => session.page.locator('[data-testid^="workflow-canvas-node-"]').count()).toBe(2);
-    await session.page.getByTestId('workflow-name-input').fill('E2E Built');
     await session.page.getByTestId('workflow-save').click();
+    await session.page.getByTestId('workflow-save-name').fill('E2E Built');
+    await session.page.getByTestId('workflow-save-confirm').click();
 
     await expect.poll(async () => (await mockApi.get(session.page)).workflows.map((definition) => definition.name)).toEqual(['E2E Built']);
     const saved = (await mockApi.get(session.page)).workflows[0];
     await openDefinition(session.page, saved.id);
-    await expect.poll(() => session.page.getByTestId('workflow-name-input').inputValue()).toBe('E2E Built');
+    await session.page.getByTestId('workflow-save').click();
+    await expect.poll(() => session.page.getByTestId('workflow-save-name').inputValue()).toBe('E2E Built');
+    await session.page.getByTestId('workflow-save-cancel').click();
   });
 
   it('reruns an workflow and announces live progress', async () => {
     await mockApi.setWorkflows(session.page, [makeDefinition('seed', 'Seeded Run', 'FFMPEG')]);
     await gotoWorkflows(session.page);
     await openDefinition(session.page, 'seed');
-    await expect.poll(() => session.page.getByTestId('workflow-name-input').inputValue()).toBe('Seeded Run');
+    await session.page.getByTestId('workflow-save').click();
+    await expect.poll(() => session.page.getByTestId('workflow-save-name').inputValue()).toBe('Seeded Run');
+    await session.page.getByTestId('workflow-save-cancel').click();
 
     await mockApi.setWorkflowStartRunId(session.page, 'run-e2e');
     await session.page.getByTestId('workflow-run').click();

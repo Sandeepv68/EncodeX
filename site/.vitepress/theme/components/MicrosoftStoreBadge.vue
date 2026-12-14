@@ -53,6 +53,7 @@ const t = computed(() => STRINGS[lang.value] ?? STRINGS.en);
   color: #fff !important;
   line-height: 1;
   text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   transition:
     background-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -63,6 +64,19 @@ const t = computed(() => STRINGS[lang.value] ?? STRINGS.en);
   background: #2c2c2c;
   transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+:global(.dark) .ms-store-badge {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: #111 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+:global(.dark) .ms-store-badge:hover {
+  border-color: rgba(0, 0, 0, 0.14);
+  background: #ededed;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
 }
 
 .ms-store-badge:focus-visible {

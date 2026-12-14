@@ -144,7 +144,7 @@ src/
 │   │   ├── views/                     # Batch, Capabilities, Confirm, Convert, Error, Inspector, Job, Lab, MediaInfo, Plan, Profiles, Queue, Workflow
 │   │   ├── kit/                       # Shared view primitives
 │   │   └── standalone/                # Entry external hosts run in their iframe
-│   ├── components/                    # Shared UI components (72 modules: 54 top-level + copilot/ and settings/ subfolders) <!-- drift:renderer-components=94 --> <!-- drift:renderer-components-top=59 -->
+│   ├── components/                    # Shared UI components (72 modules: 54 top-level + copilot/ and settings/ subfolders) <!-- drift:renderer-components=96 --> <!-- drift:renderer-components-top=59 -->
 │   ├── constants/
 │   │   └── shortcuts.ts               # 71 keyboard shortcuts registry (11 sections) + tooltip hints <!-- drift:shortcuts=71 --> <!-- drift:shortcut-sections=11 -->
 │   ├── hooks/                         # useConversion, useErrorHandler, useFormErrors, useMediaTask, useCapabilities, useHotkeys, useFieldId

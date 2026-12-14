@@ -5,6 +5,7 @@
  */
 
 import { NAV_ITEMS } from '../../shared/app-constants';
+import { WORKFLOWS_PAGE_FLAG } from '../../shared/analytics/featureFlags';
 import type { QuickLink } from '../stores/types';
 
 /** localStorage key holding the serialized dashboard layout. */
@@ -365,7 +366,7 @@ export const QUICK_LINKS: readonly QuickLink[] = [
   {
     id: 'build-workflow',
     to: '/workflows',
-    featureFlag: 'workflows_page',
+    featureFlag: WORKFLOWS_PAGE_FLAG,
     iconKey: 'workflow',
     labelKey: 'quickLinks.links.buildWorkflow.title',
     descriptionKey: 'quickLinks.links.buildWorkflow.description',
@@ -373,7 +374,7 @@ export const QUICK_LINKS: readonly QuickLink[] = [
   {
     id: 'run-workflow',
     to: '/workflows',
-    featureFlag: 'workflows_page',
+    featureFlag: WORKFLOWS_PAGE_FLAG,
     iconKey: 'run',
     labelKey: 'quickLinks.links.runWorkflow.title',
     descriptionKey: 'quickLinks.links.runWorkflow.description',
@@ -381,7 +382,7 @@ export const QUICK_LINKS: readonly QuickLink[] = [
   {
     id: 'view-run-history',
     to: '/workflows',
-    featureFlag: 'workflows_page',
+    featureFlag: WORKFLOWS_PAGE_FLAG,
     iconKey: 'history',
     labelKey: 'quickLinks.links.viewRunHistory.title',
     descriptionKey: 'quickLinks.links.viewRunHistory.description',
@@ -389,7 +390,7 @@ export const QUICK_LINKS: readonly QuickLink[] = [
   {
     id: 'save-workflow-pipeline',
     to: '/workflows',
-    featureFlag: 'workflows_page',
+    featureFlag: WORKFLOWS_PAGE_FLAG,
     iconKey: 'save',
     labelKey: 'quickLinks.links.saveWorkflowPipeline.title',
     descriptionKey: 'quickLinks.links.saveWorkflowPipeline.description',

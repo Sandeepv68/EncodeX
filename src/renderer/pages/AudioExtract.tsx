@@ -19,9 +19,11 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, TextField, MenuItem, Button, Stack, Typography, Tooltip } from '@mui/material';
-import { faMusic, faPause, faPlay, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { Box, TextField, MenuItem, Button, Stack, Typography, Tooltip, IconButton } from '@mui/material';
+import { faMusic, faPause, faPlay, faXmark, faEye, faArrowsRotate } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import ConvertWorkspace from '../components/ConvertWorkspace';
+import MediaPlayer from '../components/MediaPlayer';
 import CodecSelect from '../components/CodecSelect';
 import FileDropZone from '../components/FileDropZone';
 import ProgressBar from '../components/ProgressBar';
@@ -45,12 +47,14 @@ import { BITRATE_OPTIONS } from '../../shared/media-options';
 import { VIDEO_DROPZONE_ACCEPT } from '../../shared/file-extensions';
 import { replaceExtension, suggestedExtensionForAudioCodec, withExtension } from '../../shared/codec-containers';
 import { useAudioExtractStore } from '../stores/audioExtractStore';
+import { useConvertLayoutStore } from '../stores/convertLayoutStore';
 import type { MediaStreamInfo } from '../../shared/types';
 import { recordAnalyticsEvent } from '../../shared/analytics/AnalyticsService';
 import { createAnalyticsEvent } from '../../shared/analytics/events';
 import MediaPreview from '../components/MediaPreview';
 import { FieldBox, FieldLabel } from '../styles/form.styles';
 import { SelectedFileName, ActionRow } from '../styles/AudioExtract.styles';
+import { PreviewPanel, ShowPreviewButton } from '../styles/Convert.styles';
 import {
   LOG_ARROW,
   LOG_CODEC,
@@ -93,6 +97,8 @@ export default function AudioExtract() {
   const store = useAudioExtractStore();
   const { errors, setErrors, clearFieldError, setFieldError } = useFormErrors();
   const [cancelConfirmOpen, setCancelConfirmOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(true);
+  const resetLayout = useConvertLayoutStore((s) => s.resetLayout);
 
   const suggestedExt = suggestedExtensionForAudioCodec(store.audioCodec);
 
@@ -218,174 +224,222 @@ export default function AudioExtract() {
   ]);
 
   return (
-    <PageContainer title={t('audioExtract.title')} icon={pageIcons['/audio-extract']}>
-      <Box>
-        <FieldLabel>
-          {t('audioExtract.videoFile')}
-          <InfoTooltip title={t('audioExtract.videoFileHint')} />
-        </FieldLabel>
-        {!store.input && (
-          <ErrorBoundary fallback={null}>
-            <FileDropZone onFileSelect={handleFileSelect} label={t('audioExtract.dropLabel')} accept={VIDEO_DROPZONE_ACCEPT} />
-          </ErrorBoundary>
-        )}
-        {store.input && (
-          <MediaPreview
-            imageSrc={store.preview}
-            alt={fileName(store.input)}
-            removeLabel={t('batchQueue.remove')}
-            testId="video-preview"
-            removeTestId="remove-video"
-            variant="wide"
-            onRemove={clearSelection}
+    <PageContainer
+      title={t('audioExtract.title')}
+      icon={pageIcons['/audio-extract']}
+      paper={false}
+      headerActions={
+        <Tooltip title={t('convert.resetLayout')} arrow>
+          <IconButton
+            size="small"
+            color="primary"
+            aria-label={t('convert.resetLayout')}
+            data-testid="audio-extract-reset-layout"
+            onClick={resetLayout}
           >
-            <Typography variant="body2" color="text.secondary" data-testid="selected-video">
-              {(() => {
-                const template = t('audioExtract.selectedVideo', { file: '{{file}}' });
-                const [before, after] = template.split('{{file}}');
-                return (
-                  <>
-                    {before}
-                    <SelectedFileName component="span">{fileName(store.input)}</SelectedFileName>
-                    {after}
-                  </>
-                );
-              })()}
-            </Typography>
-            {store.audioStreams.length > 0 && (
+            <FontAwesomeIcon icon={faArrowsRotate} />
+          </IconButton>
+        </Tooltip>
+      }
+    >
+      <ConvertWorkspace
+        formTitle={t('audioExtract.settingsTitle')}
+        previewTitle={t('convert.preview')}
+        showPreview={previewOpen && !!store.input}
+        previewActions={
+          <IconButton size="small" aria-label={t('convert.closePreview')} onClick={() => setPreviewOpen(false)}>
+            <FontAwesomeIcon icon={faXmark} />
+          </IconButton>
+        }
+        previewContent={
+          <PreviewPanel>
+            <ErrorBoundary fallback={null}>
+              <MediaPlayer filePath={store.input!} />
+            </ErrorBoundary>
+          </PreviewPanel>
+        }
+        formContent={
+          <>
+            <Box>
+              <FieldLabel>
+                {t('audioExtract.videoFile')}
+                <InfoTooltip title={t('audioExtract.videoFileHint')} />
+              </FieldLabel>
+              {!store.input && (
+                <ErrorBoundary fallback={null}>
+                  <FileDropZone onFileSelect={handleFileSelect} label={t('audioExtract.dropLabel')} accept={VIDEO_DROPZONE_ACCEPT} />
+                </ErrorBoundary>
+              )}
+              {store.input && (
+                <MediaPreview
+                  imageSrc={store.preview}
+                  alt={fileName(store.input)}
+                  removeLabel={t('batchQueue.remove')}
+                  testId="video-preview"
+                  removeTestId="remove-video"
+                  variant="wide"
+                  onRemove={clearSelection}
+                >
+                  <Typography variant="body2" color="text.secondary" data-testid="selected-video">
+                    {(() => {
+                      const template = t('audioExtract.selectedVideo', { file: '{{file}}' });
+                      const [before, after] = template.split('{{file}}');
+                      return (
+                        <>
+                          {before}
+                          <SelectedFileName component="span">{fileName(store.input)}</SelectedFileName>
+                          {after}
+                        </>
+                      );
+                    })()}
+                  </Typography>
+                  {store.audioStreams.length > 0 && (
+                    <ErrorBoundary fallback={null}>
+                      <AudioStreamInfo streams={store.audioStreams} />
+                    </ErrorBoundary>
+                  )}
+                </MediaPreview>
+              )}
+              {store.input && !previewOpen && (
+                <ShowPreviewButton
+                  variant="outlined"
+                  size="small"
+                  startIcon={<FontAwesomeIcon icon={faEye} />}
+                  onClick={() => setPreviewOpen(true)}
+                >
+                  {t('convert.showPreview')}
+                </ShowPreviewButton>
+              )}
+            </Box>
+
+            <FilePathField
+              label={t('audioExtract.outputFile')}
+              hint={t('audioExtract.outputFileHint')}
+              required
+              value={store.output}
+              placeholder={t('audioExtract.placeholderOutput')}
+              buttonLabel={t('convert.browse')}
+              onChange={handleOutputChange}
+              testId="audio-extract-output"
+              onBlur={() => {
+                if (!store.output.trim()) setFieldError('output', t('validation.outputRequired'));
+              }}
+              error={errors.output}
+              onBrowse={async () => {
+                const f = await window.electronAPI.selectOutput();
+                if (f) {
+                  store.setOutput(withExtension(f, suggestedExt));
+                  clearFieldError('output');
+                }
+              }}
+            />
+
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+              <FieldBox>
+                <FieldLabel>
+                  {t('audioExtract.audioCodec')}
+                  <InfoTooltip title={t('audioExtract.audioCodecHint')} />
+                </FieldLabel>
+                <ErrorBoundary fallback={null}>
+                  <CodecSelect
+                    type="audio"
+                    value={store.audioCodec}
+                    onChange={handleCodecChange}
+                    ariaLabel={t('audioExtract.audioCodec')}
+                    testId="audio-extract-codec"
+                  />
+                </ErrorBoundary>
+              </FieldBox>
+              <FieldBox>
+                <FieldLabel>
+                  {t('audioExtract.bitrate')}
+                  <InfoTooltip title={t('audioExtract.bitrateHint')} />
+                </FieldLabel>
+                <TextField
+                  select
+                  fullWidth
+                  size="small"
+                  value={store.audioBitrate}
+                  onChange={(e) => store.setAudioBitrate(e.target.value)}
+                  data-testid="audio-extract-bitrate"
+                  slotProps={{ htmlInput: { 'aria-label': t('audioExtract.bitrate') } }}
+                >
+                  {BITRATE_OPTIONS.map((b) => (
+                    <MenuItem key={b} value={b}>
+                      {b}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </FieldBox>
+            </Stack>
+
+            <ActionRow direction="row" spacing={1} useFlexGap>
+              <Tooltip title={shortcutHint(t, 'audioExtract.extract', SHORTCUT_BY_ID['audioExtract.extract'].keys)} arrow>
+                <span>
+                  <Button
+                    variant="contained"
+                    startIcon={<FontAwesomeIcon icon={faMusic} />}
+                    onClick={handleExtract}
+                    disabled={!store.input || !store.output || store.isConverting}
+                    data-testid="audio-extract-extract"
+                  >
+                    {store.isConverting ? t('audioExtract.extracting') : t('audioExtract.extract')}
+                  </Button>
+                </span>
+              </Tooltip>
+              {store.isConverting && !store.isPaused && (
+                <Button
+                  variant="contained"
+                  color="warning"
+                  startIcon={<FontAwesomeIcon icon={faPause} />}
+                  onClick={() => {
+                    store.pauseExtract();
+                    recordAnalyticsEvent(createAnalyticsEvent('audio_extract_paused', {}));
+                  }}
+                >
+                  {t('audioExtract.pause')}
+                </Button>
+              )}
+              {store.isConverting && store.isPaused && (
+                <Button
+                  variant="contained"
+                  color="success"
+                  startIcon={<FontAwesomeIcon icon={faPlay} />}
+                  onClick={() => {
+                    store.resumeExtract();
+                    recordAnalyticsEvent(createAnalyticsEvent('audio_extract_resumed', {}));
+                  }}
+                >
+                  {t('audioExtract.resume')}
+                </Button>
+              )}
+              {store.isConverting && (
+                <Button
+                  variant="contained"
+                  color="error"
+                  startIcon={<FontAwesomeIcon icon={faXmark} />}
+                  onClick={() => setCancelConfirmOpen(true)}
+                >
+                  {t('audioExtract.cancel')}
+                </Button>
+              )}
+              <ViewLogsButton />
+            </ActionRow>
+
+            {store.progress && (
               <ErrorBoundary fallback={null}>
-                <AudioStreamInfo streams={store.audioStreams} />
+                <ProgressBar
+                  percent={store.progress.percent}
+                  time={store.progress.time}
+                  speed={store.progress.speed}
+                  eta={store.progress.eta}
+                  paused={store.isPaused}
+                />
               </ErrorBoundary>
             )}
-          </MediaPreview>
-        )}
-      </Box>
-
-      <FilePathField
-        label={t('audioExtract.outputFile')}
-        hint={t('audioExtract.outputFileHint')}
-        required
-        value={store.output}
-        placeholder={t('audioExtract.placeholderOutput')}
-        buttonLabel={t('convert.browse')}
-        onChange={handleOutputChange}
-        testId="audio-extract-output"
-        onBlur={() => {
-          if (!store.output.trim()) setFieldError('output', t('validation.outputRequired'));
-        }}
-        error={errors.output}
-        onBrowse={async () => {
-          const f = await window.electronAPI.selectOutput();
-          if (f) {
-            store.setOutput(withExtension(f, suggestedExt));
-            clearFieldError('output');
-          }
-        }}
+          </>
+        }
       />
-
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <FieldBox>
-          <FieldLabel>
-            {t('audioExtract.audioCodec')}
-            <InfoTooltip title={t('audioExtract.audioCodecHint')} />
-          </FieldLabel>
-          <ErrorBoundary fallback={null}>
-            <CodecSelect
-              type="audio"
-              value={store.audioCodec}
-              onChange={handleCodecChange}
-              ariaLabel={t('audioExtract.audioCodec')}
-              testId="audio-extract-codec"
-            />
-          </ErrorBoundary>
-        </FieldBox>
-        <FieldBox>
-          <FieldLabel>
-            {t('audioExtract.bitrate')}
-            <InfoTooltip title={t('audioExtract.bitrateHint')} />
-          </FieldLabel>
-          <TextField
-            select
-            fullWidth
-            size="small"
-            value={store.audioBitrate}
-            onChange={(e) => store.setAudioBitrate(e.target.value)}
-            data-testid="audio-extract-bitrate"
-            slotProps={{ htmlInput: { 'aria-label': t('audioExtract.bitrate') } }}
-          >
-            {BITRATE_OPTIONS.map((b) => (
-              <MenuItem key={b} value={b}>
-                {b}
-              </MenuItem>
-            ))}
-          </TextField>
-        </FieldBox>
-      </Stack>
-
-      <ActionRow direction="row" spacing={1} useFlexGap>
-        <Tooltip title={shortcutHint(t, 'audioExtract.extract', SHORTCUT_BY_ID['audioExtract.extract'].keys)} arrow>
-          <span>
-            <Button
-              variant="contained"
-              startIcon={<FontAwesomeIcon icon={faMusic} />}
-              onClick={handleExtract}
-              disabled={!store.input || !store.output || store.isConverting}
-              data-testid="audio-extract-extract"
-            >
-              {store.isConverting ? t('audioExtract.extracting') : t('audioExtract.extract')}
-            </Button>
-          </span>
-        </Tooltip>
-        {store.isConverting && !store.isPaused && (
-          <Button
-            variant="contained"
-            color="warning"
-            startIcon={<FontAwesomeIcon icon={faPause} />}
-            onClick={() => {
-              store.pauseExtract();
-              recordAnalyticsEvent(createAnalyticsEvent('audio_extract_paused', {}));
-            }}
-          >
-            {t('audioExtract.pause')}
-          </Button>
-        )}
-        {store.isConverting && store.isPaused && (
-          <Button
-            variant="contained"
-            color="success"
-            startIcon={<FontAwesomeIcon icon={faPlay} />}
-            onClick={() => {
-              store.resumeExtract();
-              recordAnalyticsEvent(createAnalyticsEvent('audio_extract_resumed', {}));
-            }}
-          >
-            {t('audioExtract.resume')}
-          </Button>
-        )}
-        {store.isConverting && (
-          <Button
-            variant="contained"
-            color="error"
-            startIcon={<FontAwesomeIcon icon={faXmark} />}
-            onClick={() => setCancelConfirmOpen(true)}
-          >
-            {t('audioExtract.cancel')}
-          </Button>
-        )}
-        <ViewLogsButton />
-      </ActionRow>
-
-      {store.progress && (
-        <ErrorBoundary fallback={null}>
-          <ProgressBar
-            percent={store.progress.percent}
-            time={store.progress.time}
-            speed={store.progress.speed}
-            eta={store.progress.eta}
-            paused={store.isPaused}
-          />
-        </ErrorBoundary>
-      )}
 
       <ConfirmDialog
         open={cancelConfirmOpen}

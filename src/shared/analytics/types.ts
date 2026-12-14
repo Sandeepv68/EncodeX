@@ -166,6 +166,13 @@ export interface AnalyticsProvider {
   getAllFeatureFlags?(): Record<string, boolean | string | number> | undefined;
 
   /**
+   * Analytics groups whose events the remote gate suppresses. Empty when the
+   * gate is unavailable, which means every group is emitted.
+   * @returns {string[]} Group names to suppress.
+   */
+  getDisabledAnalyticsGroups?(): string[];
+
+  /**
    * Enables/disables recording at runtime (user consent toggle). Disabling
    * must stop ALL future tracks, including any buffered internal events.
    * @param {boolean} enabled - Whether recording should occur.
@@ -654,9 +661,18 @@ export interface RemuxAnalyticsContext {
 }
 
 /**
+ * Payload of the remote-configuration flag that suppresses analytics groups:
+ * the groups whose events are suppressed while the flag is enabled.
+ * @interface AnalyticsGroupGatePayload
+ * @property {string[]} [disabled_groups] - Analytics group names to suppress.
+ */
+export interface AnalyticsGroupGatePayload {
+  disabled_groups?: string[];
+}
+
+/**
  * Feature-flag definition (CP4). Lives in the shared types file so the
- *
-o-local-types rule is satisfied; consumed by src/main/analytics/flags.ts.
+ * no-local-types rule is satisfied; consumed by src/main/analytics/flags.ts.
  */
 export interface FeatureFlagDefinition {
   /** Flag name as it exists in the PostHog project. */

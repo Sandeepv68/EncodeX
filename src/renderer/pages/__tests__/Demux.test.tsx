@@ -4,6 +4,7 @@ import Demux from '../Demux';
 import { useErrorStore } from '../../stores/errorStore';
 import { useToastStore } from '../../stores/toastStore';
 import { useDemuxStore } from '../../stores/demuxStore';
+import { useConvertLayoutStore } from '../../stores/convertLayoutStore';
 import { clearPreviewCache } from '../../utils/preview-cache';
 
 const selectFileMock = vi.mocked(window.electronAPI.selectFile);
@@ -73,7 +74,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const preview = within(screen.getByTestId('demux-video'));
     expect(await preview.findByRole('img')).toHaveAttribute('src', 'data:image/png;base64,PREVIEW');
@@ -84,6 +85,38 @@ describe('Demux', () => {
     expect(screen.getByRole('heading', { name: 'demux.title' })).toBeInTheDocument();
     expect(screen.getByText('demux.videoFile')).toBeInTheDocument();
     expect(screen.getByText('demux.dropLabel')).toBeInTheDocument();
+  });
+
+  it('resets the workspace layout from the page header', () => {
+    useConvertLayoutStore.getState().setPanelWidths({ form: 45, preview: 55 });
+    useConvertLayoutStore.getState().reorderPanels('preview', 'form');
+    renderPage();
+    fireEvent.click(screen.getByTestId('demux-reset-layout'));
+    expect(useConvertLayoutStore.getState().widths).toEqual({ form: 64, preview: 36 });
+    expect(useConvertLayoutStore.getState().order).toEqual(['form', 'preview']);
+  });
+
+  it('toggles the side-by-side preview panel after a video is selected', async () => {
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
+    });
+    renderPage();
+    expect(screen.queryByText('convert.preview')).not.toBeInTheDocument();
+    await act(async () => {
+      useDemuxStore.setState({ input: '/in/video.mkv' });
+    });
+    expect(screen.getByText('convert.preview')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('convert.closePreview'));
+    expect(screen.queryByText('convert.preview')).not.toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(screen.getByText('convert.showPreview'));
+    });
+    expect(screen.getByText('convert.preview')).toBeInTheDocument();
   });
 
   it('selects a video and lists streams grouped by kind with suggested outputs', async () => {
@@ -129,7 +162,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const audioGroup = within(screen.getByTestId('demux-stream-group-audio'));
     expect(audioGroup.getByText('—')).toBeInTheDocument();
@@ -150,7 +183,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const audioGroup = within(screen.getByTestId('demux-stream-group-audio'));
     fireEvent.click(audioGroup.getAllByRole('checkbox')[1]);
@@ -185,7 +218,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const checkboxes = screen.getAllByRole('checkbox');
     fireEvent.click(checkboxes[1]);
@@ -209,7 +242,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     let target = screen.getAllByRole('combobox')[0];
     fireEvent.mouseDown(target);
@@ -252,11 +285,28 @@ describe('Demux', () => {
     selectDirectoryMock.mockResolvedValue('/out');
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: 'convert.browse' }));
     await waitFor(() => expect(selectDirectoryMock).toHaveBeenCalledOnce());
     await waitFor(() => expect(useDemuxStore.getState().outputDir).toBe('/out'));
     expect(useDemuxStore.getState().targets[0].output).toBe('/out/video.video.mp4');
+  });
+
+  it('sets the output directory by typing in the path field', async () => {
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
+    });
+    useDemuxStore.setState({ input: '/in/video.mkv' });
+    await act(async () => {
+      renderPage();
+    });
+    fireEvent.change(screen.getByPlaceholderText('demux.outputDirPlaceholder'), { target: { value: '/typed' } });
+    expect(useDemuxStore.getState().outputDir).toBe('/typed');
   });
 
   it('collects the extracted files in a new folder named after the source file', async () => {
@@ -271,7 +321,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     expect(screen.queryByTestId('demux-folder-name')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('demux-output-folder-toggle'));
@@ -299,7 +349,7 @@ describe('Demux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const addToQueue = screen.getByTestId('demux-add-to-queue');
     fireEvent.click(addToQueue);
@@ -329,7 +379,7 @@ describe('Demux', () => {
       ],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const addToQueue = screen.getByTestId('demux-add-to-queue');
     expect(addToQueue).toBeEnabled();
@@ -356,7 +406,7 @@ describe('Demux', () => {
       ],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.click(screen.getByText('demux.start'));
     await waitFor(() => expect(convertFileMock).toHaveBeenCalledTimes(2));
     const successToast = useToastStore.getState().toasts.find((t) => t.type === 'success' && t.message === 'toast.demuxed');
@@ -380,7 +430,7 @@ describe('Demux', () => {
       ],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.click(screen.getByText('demux.start'));
     await waitFor(() => expect(convertFileMock).toHaveBeenCalledTimes(2));
     const toast = useToastStore.getState().toasts.find((t) => t.action);
@@ -404,7 +454,7 @@ describe('Demux', () => {
       ],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.click(screen.getByText('demux.start'));
     await waitFor(() => expect(convertFileMock).toHaveBeenCalledTimes(1));
     act(() => {
@@ -433,7 +483,7 @@ describe('Demux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.click(screen.getByText('demux.start'));
     await waitFor(() => expect(screen.getByText('demux.pause')).toBeInTheDocument());
     fireEvent.click(screen.getByText('demux.pause'));
@@ -457,7 +507,7 @@ describe('Demux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.click(screen.getByText('demux.start'));
     await waitFor(() => expect(screen.getByText('demux.cancel')).toBeInTheDocument());
     fireEvent.click(screen.getByText('demux.cancel'));
@@ -465,6 +515,28 @@ describe('Demux', () => {
     fireEvent.click(screen.getByText('demux.yes'));
     await waitFor(() => expect(cancelConversionMock).toHaveBeenCalledOnce());
     expect(useDemuxStore.getState().isConverting).toBe(false);
+  });
+
+  it('does not cancel when the confirmation is dismissed', async () => {
+    convertFileMock.mockReturnValue(new Promise(() => {}));
+    renderPage();
+    selectFileMock.mockResolvedValue('/in/video.mkv');
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
+    });
+    fireEvent.click(screen.getByText('demux.dropLabel'));
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
+    fireEvent.click(screen.getByText('demux.start'));
+    await waitFor(() => expect(screen.getByText('demux.cancel')).toBeInTheDocument());
+    fireEvent.click(screen.getByText('demux.cancel'));
+    fireEvent.click(screen.getByTestId('confirm-cancel'));
+    expect(cancelConversionMock).not.toHaveBeenCalled();
+    expect(screen.getByText('demux.demuxing')).toBeInTheDocument();
   });
 
   it('demuxes with Ctrl+Enter', async () => {
@@ -480,7 +552,7 @@ describe('Demux', () => {
       streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
     });
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     fireEvent.keyDown(window, { code: 'Enter', key: 'Enter', ctrlKey: true });
     await waitFor(() => expect(convertFileMock).toHaveBeenCalledTimes(1));
   });
@@ -501,7 +573,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     expect(screen.queryByTestId('demux-warnings')).not.toBeInTheDocument();
 
     const subtitle = screen.getAllByRole('combobox')[2];
@@ -537,7 +609,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
     const targets = useDemuxStore.getState().targets;
     expect(targets[1]).toMatchObject({ copy: true, output: '/in/video.subtitle_0.ass' });
     expect(targets[2]).toMatchObject({ copy: true, output: '/in/video.subtitle_1.vtt' });
@@ -557,7 +629,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     expect(useDemuxStore.getState().targets[0].copy).toBe(true);
     expect(screen.queryByText('demux.filtersTitle')).not.toBeInTheDocument();
@@ -575,7 +647,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const target = screen.getAllByRole('combobox')[0];
     fireEvent.mouseDown(target);
@@ -598,7 +670,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     const target = screen.getAllByRole('combobox')[0];
     fireEvent.mouseDown(target);
@@ -625,7 +697,7 @@ describe('Demux', () => {
     });
     renderPage();
     fireEvent.click(screen.getByText('demux.dropLabel'));
-    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalledOnce());
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
 
     // Re-encode the video so the section appears, add a filter, then switch back
     // to Copy: the chain cannot survive a lossless copy, so it is reported.

@@ -1,11 +1,9 @@
 import type { WorkflowBackend, WorkflowNode } from '../../../shared/workflows/types';
 
 export interface WorkflowToolbarProps {
-  name: string;
   issueCount: number;
   isDirty: boolean;
   hasDefinition: boolean;
-  onRename: (name: string) => void;
   onNew: () => void;
   onOpenLibrary: () => void;
   onSave: () => void;
@@ -22,6 +20,28 @@ export interface WorkflowToolbarProps {
 }
 
 export interface WorkflowRunPanelProps {
+  embedded?: boolean;
+  onCancel: (runId: string) => void;
+  onRerun: () => void;
+  onProbeInput: (path?: string) => void;
+  onSelectRuntimeInput: () => void;
+}
+
+export interface WorkflowInspectorProps {
+  embedded?: boolean;
+}
+
+export interface WorkflowNodePaletteProps {
+  embedded?: boolean;
+}
+
+export interface WorkflowStageListProps {
+  embedded?: boolean;
+}
+
+export type WorkflowDetailTab = 'inspector' | 'console';
+
+export interface WorkflowDetailPanelProps {
   onCancel: (runId: string) => void;
   onRerun: () => void;
   onProbeInput: (path?: string) => void;

@@ -5,12 +5,14 @@ import type { DragEvent } from 'react';
 import { Background, Controls, MiniMap, ReactFlow, useReactFlow } from '@xyflow/react';
 import type { Edge, NodeChange, NodeTypes, OnConnect, OnEdgesChange, OnNodesChange } from '@xyflow/react';
 import { useTranslation } from 'react-i18next';
-import { CanvasSurface } from '../../styles/Workflows.styles';
+import { useTheme } from '@mui/material/styles';
+import { CanvasPanel, CanvasSurface } from '../../styles/Workflows.styles';
 import { currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
+import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import type { WorkflowNodeKind } from '../../../shared/workflows/types';
 import { newWorkflowNodeId } from '../../../shared/workflows/defaults';
 import type { WorkflowFlowNode } from './WorkflowNode.types';
-import { WORKFLOW_DND_MIME } from './WorkflowNode.types';
+import { WORKFLOW_DND_MIME, WORKFLOW_STAGE_DND_MIME } from './WorkflowNode.types';
 import InputNode from './nodes/InputNode';
 import StageNode from './nodes/StageNode';
 import OperationNode from './nodes/OperationNode';
@@ -51,6 +53,7 @@ function applyLocalNodeChanges(nodes: WorkflowFlowNode[], changes: Iterable<Node
 /** Renders the visual graph and commits user edits to the workflow store. */
 export default function WorkflowCanvas() {
   const { t } = useTranslation();
+  const theme = useTheme();
   const { screenToFlowPosition } = useReactFlow();
   const activeDefinition = useWorkflowStore((state) => state.activeDefinition);
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
@@ -139,56 +142,69 @@ export default function WorkflowCanvas() {
   const onDrop = useCallback(
     (event: DragEvent<HTMLDivElement>) => {
       event.preventDefault();
+      const position = screenToFlowPosition({ x: event.clientX, y: event.clientY });
+      const stageId = event.dataTransfer.getData(WORKFLOW_STAGE_DND_MIME);
+      const stageNode = stageId
+        ? activeDefinition?.graph.nodes.find((node) => node.id === stageId && node.kind === WORKFLOW_KIND.STAGE)
+        : undefined;
+      if (stageNode) {
+        updateNode(stageNode.id, { position });
+        selectNode(stageNode.id);
+        return;
+      }
       const kind = event.dataTransfer.getData(WORKFLOW_DND_MIME);
       if (!kind) return;
-      const position = screenToFlowPosition({ x: event.clientX, y: event.clientY });
       addNode(kind as WorkflowNodeKind, position);
     },
-    [addNode, screenToFlowPosition],
+    [activeDefinition, addNode, screenToFlowPosition, selectNode, updateNode],
   );
 
   return (
-    <CanvasSurface data-testid="workflow-canvas">
-      <ReactFlow<WorkflowFlowNode>
-        nodes={flowNodes}
-        edges={edges}
-        nodeTypes={nodeTypes}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        onNodeClick={(_, node) => selectNode(node.id)}
-        onPaneClick={() => selectNode(null)}
-        onNodeDragStart={() => {
-          draggingRef.current = true;
-        }}
-        onNodeDragStop={() => {
-          draggingRef.current = false;
-          setDragVersion((version) => version + 1);
-        }}
-        onDragOver={onDragOver}
-        onDrop={onDrop}
-        fitView
-        deleteKeyCode="Delete"
-        proOptions={{ hideAttribution: true }}
-        aria-label={t('workflows.canvasLabel')}
-        ariaLabelConfig={{
-          'node.a11yDescription.default': t('workflows.canvasNodeDescription'),
-          'node.a11yDescription.keyboardDisabled': t('workflows.canvasNodeKeyboardDescription'),
-          'node.a11yDescription.ariaLiveMessage': ({ direction, x, y }) => t('workflows.canvasNodeMove', { direction, x, y }),
-          'edge.a11yDescription.default': t('workflows.canvasEdgeDescription'),
-          'controls.ariaLabel': t('workflows.canvasControlsLabel'),
-          'controls.zoomIn.ariaLabel': t('workflows.canvasZoomIn'),
-          'controls.zoomOut.ariaLabel': t('workflows.canvasZoomOut'),
-          'controls.fitView.ariaLabel': t('workflows.canvasFitView'),
-          'controls.interactive.ariaLabel': t('workflows.canvasInteractive'),
-          'minimap.ariaLabel': t('workflows.canvasMiniMapLabel'),
-          'handle.ariaLabel': t('workflows.canvasHandleLabel'),
-        }}
-      >
-        <Background />
-        <Controls />
-        <MiniMap ariaLabel={t('workflows.canvasMiniMapLabel')} />
-      </ReactFlow>
-    </CanvasSurface>
+    <CanvasPanel data-testid="workflow-canvas">
+      <CanvasSurface>
+        <ReactFlow<WorkflowFlowNode>
+          nodes={flowNodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onConnect={onConnect}
+          onNodeClick={(_, node) => selectNode(node.id)}
+          onPaneClick={() => selectNode(null)}
+          onNodeDragStart={() => {
+            draggingRef.current = true;
+          }}
+          onNodeDragStop={() => {
+            draggingRef.current = false;
+            setDragVersion((version) => version + 1);
+          }}
+          onDragOver={onDragOver}
+          onDrop={onDrop}
+          forceColorMode={theme.palette.mode}
+          defaultMarkerColor={null}
+          fitView
+          deleteKeyCode="Delete"
+          proOptions={{ hideAttribution: true }}
+          aria-label={t('workflows.canvasLabel')}
+          ariaLabelConfig={{
+            'node.a11yDescription.default': t('workflows.canvasNodeDescription'),
+            'node.a11yDescription.keyboardDisabled': t('workflows.canvasNodeKeyboardDescription'),
+            'node.a11yDescription.ariaLiveMessage': ({ direction, x, y }) => t('workflows.canvasNodeMove', { direction, x, y }),
+            'edge.a11yDescription.default': t('workflows.canvasEdgeDescription'),
+            'controls.ariaLabel': t('workflows.canvasControlsLabel'),
+            'controls.zoomIn.ariaLabel': t('workflows.canvasZoomIn'),
+            'controls.zoomOut.ariaLabel': t('workflows.canvasZoomOut'),
+            'controls.fitView.ariaLabel': t('workflows.canvasFitView'),
+            'controls.interactive.ariaLabel': t('workflows.canvasInteractive'),
+            'minimap.ariaLabel': t('workflows.canvasMiniMapLabel'),
+            'handle.ariaLabel': t('workflows.canvasHandleLabel'),
+          }}
+        >
+          <Background />
+          <Controls />
+          <MiniMap ariaLabel={t('workflows.canvasMiniMapLabel')} />
+        </ReactFlow>
+      </CanvasSurface>
+    </CanvasPanel>
   );
 }

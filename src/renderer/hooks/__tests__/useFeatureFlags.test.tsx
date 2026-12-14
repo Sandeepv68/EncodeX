@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { resetFeatureFlagsForTests, useFeatureFlag, useFeatureFlags } from '../useFeatureFlags';
+import { resetFeatureFlagsForTests, useFeatureFlag, useFeatureFlags, useFeatureFlagsResolved } from '../useFeatureFlags';
 
 describe('useFeatureFlag', () => {
   beforeEach(() => {
@@ -16,6 +16,22 @@ describe('useFeatureFlag', () => {
     expect(result.current).toBe(true);
     await waitFor(() => {
       expect(result.current).toBe(false);
+    });
+  });
+
+  it('reports the flags as unresolved until the main process answers', async () => {
+    const { result } = renderHook(() => useFeatureFlagsResolved());
+    expect(result.current).toBe(false);
+    await waitFor(() => {
+      expect(result.current).toBe(true);
+    });
+  });
+
+  it('reports the flags as resolved when the state bridge rejects', async () => {
+    (window as any).electronAPI.analyticsGetState = vi.fn().mockRejectedValue(new Error('bridge boom'));
+    const { result } = renderHook(() => useFeatureFlagsResolved());
+    await waitFor(() => {
+      expect(result.current).toBe(true);
     });
   });
 

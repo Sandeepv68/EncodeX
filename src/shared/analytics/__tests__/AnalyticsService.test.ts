@@ -27,6 +27,7 @@ import {
   captureAnalyticsException,
   isFeatureFlagEnabled,
   getAllFeatureFlags,
+  getDisabledAnalyticsGroups,
 } from '../AnalyticsService';
 
 /** Minimal trackable fake provider asserting delegation. */
@@ -40,6 +41,7 @@ class FakeProvider implements AnalyticsProvider {
   spans: AiSpan[] = [];
   exceptions: Array<{ error: unknown; context?: unknown }> = [];
   flags: Record<string, boolean | string | number> = { alpha: true, beta: 'x' };
+  disabledGroups: string[] = [];
 
   init(): void {
     this.inits += 1;
@@ -68,6 +70,10 @@ class FakeProvider implements AnalyticsProvider {
 
   getAllFeatureFlags(): Record<string, boolean | string | number> | undefined {
     return { ...this.flags };
+  }
+
+  getDisabledAnalyticsGroups(): string[] {
+    return this.disabledGroups;
   }
 
   setEnabled(enabled: boolean): void {
@@ -100,6 +106,9 @@ class ThrowingProvider implements AnalyticsProvider {
   }
   getAllFeatureFlags(): Record<string, boolean | string | number> | undefined {
     throw new Error('flags boom');
+  }
+  getDisabledAnalyticsGroups(): string[] {
+    throw new Error('groups boom');
   }
   setEnabled(): void {}
   isEnabled(): boolean {
@@ -361,8 +370,21 @@ describe('AnalyticsService', () => {
   it('returns defaults for flags when consent is off', async () => {
     resetAnalyticsForTests();
     await initAnalytics({ enabled: false, provider: 'fake' }, () => provider);
-    expect(isFeatureFlagEnabled('mcp_server_default_on')).toBe(false);
-    expect(getAllFeatureFlags()).toMatchObject({ mcp_server_default_on: false });
+    expect(isFeatureFlagEnabled('analytics_group_gate')).toBe(true);
+    expect(getAllFeatureFlags()).toMatchObject({ analytics_group_gate: true });
+  });
+
+  it('resolves disabled analytics groups through the provider', async () => {
+    resetAnalyticsForTests();
+    await initAnalytics({ enabled: true, provider: 'fake' }, () => provider);
+    provider.disabledGroups = ['convert', 'batch'];
+    expect(getDisabledAnalyticsGroups()).toEqual(['convert', 'batch']);
+  });
+
+  it('returns no disabled groups when the provider gate throws', async () => {
+    resetAnalyticsForTests();
+    await initAnalytics({ enabled: true, provider: 'throwing' }, () => new ThrowingProvider());
+    expect(getDisabledAnalyticsGroups()).toEqual([]);
   });
 
   it('never throws when the provider fails', async () => {

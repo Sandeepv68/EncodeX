@@ -1,5 +1,6 @@
 /** Inspector for the selected node on the Workflows canvas. */
 
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
@@ -11,9 +12,10 @@ import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import { useWorkflowStore } from '../../stores/workflowStore';
 import { EditorPanel, PanelHint, PanelTitle } from '../../styles/Workflows.styles';
 import WorkflowOperationFields from './WorkflowOperationFields';
+import type { WorkflowInspectorProps } from './Workflow.types';
 
 /** Edits the label, payload, and stage assignment of the selected node. */
-export default function WorkflowInspector() {
+export default function WorkflowInspector({ embedded = false }: WorkflowInspectorProps) {
   const { t } = useTranslation();
   const activeDefinition = useWorkflowStore((state) => state.activeDefinition);
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
@@ -22,21 +24,25 @@ export default function WorkflowInspector() {
   const detectedMediaKind = useWorkflowStore((state) => state.detectedMediaKind);
   const node = activeDefinition?.graph.nodes.find((item) => item.id === selectedNodeId);
 
-  if (!node) {
-    return (
+  const renderPanel = (content: ReactNode) =>
+    embedded ? (
+      <>{content}</>
+    ) : (
       <EditorPanel role="complementary" aria-label={t('workflows.inspectorLabel')}>
         <PanelTitle variant="h2">{t('workflows.inspectorTitle')}</PanelTitle>
-        <PanelHint>{t('workflows.inspectorEmpty')}</PanelHint>
+        {content}
       </EditorPanel>
     );
+
+  if (!node) {
+    return renderPanel(<PanelHint>{t('workflows.inspectorEmpty')}</PanelHint>);
   }
 
   const inputData = node.data.kind === WORKFLOW_KIND.INPUT ? node.data : null;
   const outputData = node.data.kind === WORKFLOW_KIND.OUTPUT ? node.data : null;
 
-  return (
-    <EditorPanel role="complementary" aria-label={t('workflows.inspectorLabel')}>
-      <PanelTitle variant="h2">{t('workflows.inspectorTitle')}</PanelTitle>
+  return renderPanel(
+    <>
       <TextField
         data-testid="workflow-node-label"
         size="small"
@@ -128,6 +134,6 @@ export default function WorkflowInspector() {
       >
         {t('workflows.deleteNode')}
       </Button>
-    </EditorPanel>
+    </>,
   );
 }

@@ -11,6 +11,7 @@
   "audioExtract.bitrate": "Kadar bit",
   "audioExtract.no": "Tidak",
   "audioExtract.pause": "Jeda",
+  "audioExtract.settingsTitle": "Tetapan Pengekstrakan Audio",
   "workflows.addStage": "Tambah peringkat",
   "workflows.browse": "Semak imbas",
   "workflows.cancel": "Batal",
@@ -279,6 +280,7 @@
   "demux.videoFile": "Fail video",
   "demux.videoFileHint": "Fail media sumber yang strimnya akan diekstrak. Setiap strim terpilih ditulis ke fail output sendiri.",
   "demux.yes": "Ya",
+  "demux.settingsTitle": "Tetapan Demuks",
   "filters.params.blur.strength": "Kekuatan",
   "filters.params.color.brightness": "Kecerahan",
   "filters.params.color.contrast": "Kontras",
@@ -754,6 +756,7 @@
   "remux.warnings": "Amaran keserasian",
   "remux.warningsHint": "Nota tidak menyekat tentang sama ada strim dan tetapan terpilih sesuai dengan bekas terpilih. Amaran masih membenarkan permulaan; ralat menyekatnya.",
   "remux.yes": "Ya",
+  "remux.settingsTitle": "Tetapan Remuks",
   "settings.ai.advanced": "Lanjutan",
   "settings.ai.apiKey": "Kunci API",
   "settings.ai.apiKeyPlaceholder": "Tampal kunci API anda",
@@ -843,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Trek video",
   "videoTimeline.zoomIn": "Zum masuk",
-  "videoTimeline.zoomOut": "Zum keluar"
+  "videoTimeline.zoomOut": "Zum keluar",
+  "workflows.saveTitle": "Simpan automasi",
+  "workflows.detailTabsLabel": "Sifat dan konsol",
+  "workflows.libraryPanelLabel": "Pustaka nod dan peringkat",
+  "workflows.dragStage": "Seret peringkat {{name}}"
 }

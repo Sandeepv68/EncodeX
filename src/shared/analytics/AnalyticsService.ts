@@ -396,6 +396,20 @@ export function getAllFeatureFlags(): Record<string, boolean | string | number> 
 }
 
 /**
+ * Analytics groups whose events the remote gate suppresses. Empty when the
+ * gate is unavailable, which means every group is emitted.
+ * @returns {string[]} Group names to suppress.
+ */
+export function getDisabledAnalyticsGroups(): string[] {
+  try {
+    return activeProvider.getDisabledAnalyticsGroups?.() ?? [];
+  } catch (err) {
+    log.debug(LOG_ANALYTICS_TRACK_FAILED, err);
+    return [];
+  }
+}
+
+/**
  * Flushes queued backend events within the timeout. Never rejects.
  * @param {number} [timeoutMs] - Max milliseconds to wait.
  * @returns {Promise<boolean>} True when flushed cleanly (noop => true).

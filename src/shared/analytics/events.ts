@@ -184,6 +184,18 @@ export const ANALYTICS_EVENT_GROUP: Record<AnalyticsEventName, AnalyticsGroup> =
 };
 
 /**
+ * Every functional group an event can belong to, derived from the taxonomy so
+ * the list cannot drift from {@link ANALYTICS_EVENT_GROUP}.
+ *
+ * The remote group gate lists group names in its payload; this list is what
+ * those names are validated against, so a typo in the payload is ignored
+ * instead of silently muting nothing.
+ *
+ * @const {readonly string[]}
+ */
+export const ANALYTICS_GROUPS: readonly string[] = [...new Set(Object.values(ANALYTICS_EVENT_GROUP))].sort();
+
+/**
  * Rollout tier of every event ('v1' launch cut vs 'v2' gated follow-up, D10).
  * @const {Record<AnalyticsEventName, AnalyticsTier>}
  */

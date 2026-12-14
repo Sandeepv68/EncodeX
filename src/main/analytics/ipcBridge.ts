@@ -34,7 +34,9 @@ import {
 } from '../../shared/analytics/AnalyticsService';
 import { createErrorFromAnalyticsExceptionPayload, parseAnalyticsExceptionPayload } from '../../shared/analytics/sanitize';
 import type { AnalyticsState } from '../../shared/analytics/types';
+import { WORKFLOWS_PAGE_FLAG } from '../../shared/analytics/featureFlags';
 import { hasAnalyticsConsentAnswer, writeAnalyticsConsent } from './consent';
+import { isDevelopmentBuild, resolveAnalyticsChannel, resolveAnalyticsEnvironment } from './buildInfo';
 import { POSTHOG_BUILD_CONFIG } from '../generated/posthogBuildConfig';
 
 /** Per-module logger for the analytics IPC bridge. @const {Logger} */
@@ -58,10 +60,15 @@ function resolveSurveysEnabled(): boolean {
 function resolveRendererFeatureFlags(): Record<string, boolean | string | number> | undefined {
   const flags = getAllFeatureFlags();
   if (!flags) return flags;
-  if (app.isPackaged || process.env.NODE_ENV === 'production') {
-    return { ...flags, workflows_page: false };
-  }
-  return flags;
+  // The remote value wins when it resolved. When it did not (offline start,
+  // request still in flight, consent off), fall back to the build-type
+  // default so a development build still sees the Workflows page and a
+  // packaged build still hides it.
+  const remote = flags[WORKFLOWS_PAGE_FLAG];
+  return {
+    ...flags,
+    [WORKFLOWS_PAGE_FLAG]: typeof remote === 'boolean' ? remote : isDevelopmentBuild(),
+  };
 }
 
 /**
@@ -134,13 +141,12 @@ export function registerAnalyticsIpcBridge(options: { userDataDir: string; conse
     } => {
       const token = process.env.POSTHOG_PROJECT_TOKEN ?? POSTHOG_BUILD_CONFIG.projectToken;
       const host = process.env.POSTHOG_HOST ?? POSTHOG_BUILD_CONFIG.host;
-      const isDevelopment = process.env.NODE_ENV === 'development' || !app.isPackaged;
       return {
         projectToken: token,
         host,
         surveysEnabled: resolveSurveysEnabled(),
-        environment: process.env.POSTHOG_ENVIRONMENT || (isDevelopment ? 'development' : 'production'),
-        channel: isDevelopment ? 'dev' : 'prod',
+        environment: resolveAnalyticsEnvironment(),
+        channel: resolveAnalyticsChannel(),
         appVersion: process.env.npm_package_version,
         platform: process.platform,
         arch: process.arch,

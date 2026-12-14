@@ -50,8 +50,12 @@ import {
   faPlus,
   faTrashCan,
   faImage,
+  faEye,
+  faArrowsRotate,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import ConvertWorkspace from '../components/ConvertWorkspace';
+import MediaPlayer from '../components/MediaPlayer';
 import FileDropZone from '../components/FileDropZone';
 import ProgressBar from '../components/ProgressBar';
 import PageContainer from '../components/PageContainer';
@@ -84,11 +88,12 @@ import {
   type RemuxWarning,
 } from '../../shared/codec-containers';
 import { useRemuxStore } from '../stores/remuxStore';
+import { useConvertLayoutStore } from '../stores/convertLayoutStore';
 import { usePreviewThumbnail } from '../hooks/usePreviewThumbnail';
 import { formatBitrate, formatSampleRate } from '../utils/formatters';
 import type { MediaStreamInfo, RemuxInput } from '../../shared/types';
 import { FieldBox, FieldLabel } from '../styles/form.styles';
-import { CompatAlert } from '../styles/Convert.styles';
+import { CompatAlert, PreviewPanel, ShowPreviewButton } from '../styles/Convert.styles';
 import { DispositionChip, DispositionRow } from '../styles/StreamDetails.styles';
 import { StreamTable } from '../styles/StreamTable.styles';
 import { SelectedFileName, ActionRow } from '../styles/AudioExtract.styles';
@@ -168,6 +173,8 @@ export default function RemuxPage() {
    * @type {boolean}
    */
   const [enqueuePending, setEnqueuePending] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(true);
+  const resetLayout = useConvertLayoutStore((s) => s.resetLayout);
 
   /**
    * Data URL of the chosen cover-art image, or null while none is picked or the
@@ -427,540 +434,592 @@ export default function RemuxPage() {
   ]);
 
   return (
-    <PageContainer title={t('remux.title')} icon={pageIcons['/remux']}>
-      <Box>
-        <FieldLabel>
-          {t('remux.videoFile')}
-          <InfoTooltip title={t('remux.videoFileHint')} />
-        </FieldLabel>
-        {!store.input && (
-          <ErrorBoundary fallback={null}>
-            <FileDropZone onFileSelect={handleFileSelect} label={t('remux.dropLabel')} accept={VIDEO_DROPZONE_ACCEPT} />
-          </ErrorBoundary>
-        )}
-        {store.input && (
-          <MediaPreview
-            imageSrc={inputPreview}
-            alt={fileName(store.input)}
-            removeLabel={t('batchQueue.remove')}
-            testId="remux-video"
-            removeTestId="remove-remux-video"
-            variant="wide"
-            onRemove={clearSelection}
-          >
-            <Typography variant="body2" color="text.secondary" data-testid="selected-video">
-              {(() => {
-                const template = t('remux.selectedVideo', { file: '{{file}}' });
-                const [before, after] = template.split('{{file}}');
-                return (
-                  <>
-                    {before}
-                    <SelectedFileName component="span">{fileName(store.input)}</SelectedFileName>
-                    {after}
-                  </>
-                );
-              })()}
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {store.streams.length > 0 ? t('remux.streamCount', { selected: store.selectedMaps.length, total: store.streams.length }) : ''}
-            </Typography>
-          </MediaPreview>
-        )}
-      </Box>
-
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <FieldBox>
-          <FieldLabel>
-            {t('remux.container')}
-            <InfoTooltip title={t('remux.containerHint')} />
-          </FieldLabel>
-          <TextField
-            select
-            fullWidth
+    <PageContainer
+      title={t('remux.title')}
+      icon={pageIcons['/remux']}
+      paper={false}
+      headerActions={
+        <Tooltip title={t('convert.resetLayout')} arrow>
+          <IconButton
             size="small"
-            value={store.container}
-            onChange={(e) => store.setContainer(e.target.value)}
-            data-testid="remux-container"
-            slotProps={{ htmlInput: { 'aria-label': t('remux.container') } }}
+            color="primary"
+            aria-label={t('convert.resetLayout')}
+            data-testid="remux-reset-layout"
+            onClick={resetLayout}
           >
-            {OUTPUT_VIDEO_EXTENSIONS.map((ext) => (
-              <MenuItem key={ext} value={ext}>
-                {ext}
-              </MenuItem>
-            ))}
-          </TextField>
-        </FieldBox>
-      </Stack>
-
-      <FieldBox>
-        <FieldLabel>
-          {t('remux.streams')}
-          <InfoTooltip title={t('remux.streamsHint')} />
-        </FieldLabel>
-        <StreamsHeaderBox>
-          <StreamsSelectStack direction="row" spacing={1} useFlexGap>
-            <Button
-              size="small"
-              variant="outlined"
-              disabled={store.isConverting}
-              onClick={() => store.setAllStreamsSelected(true)}
-              data-testid="remux-select-all"
-            >
-              {t('remux.selectAll')}
-            </Button>
-            <Button
-              size="small"
-              variant="outlined"
-              disabled={store.isConverting}
-              onClick={() => store.setAllStreamsSelected(false)}
-              data-testid="remux-select-none"
-            >
-              {t('remux.selectNone')}
-            </Button>
-          </StreamsSelectStack>
-        </StreamsHeaderBox>
-        <ErrorBoundary fallback={null}>
-          <TableContainer tabIndex={0}>
-            <StreamTable size="small" aria-label={t('remux.streams')}>
-              <TableHead>
-                <TableRow>
-                  <TableCell padding="checkbox">
-                    <VisuallyHidden>{t('remux.selectAll')}</VisuallyHidden>
-                  </TableCell>
-                  <TableCell>{t('remux.streamIndex')}</TableCell>
-                  <TableCell>{t('remux.kind')}</TableCell>
-                  <TableCell>{t('mediaInfo.codec')}</TableCell>
-                  <TableCell>{t('mediaInfo.resolution')}</TableCell>
-                  <TableCell>{t('mediaInfo.frameRate')}</TableCell>
-                  <TableCell>{t('mediaInfo.bitrate')}</TableCell>
-                  <TableCell>{t('mediaInfo.language')}</TableCell>
-                  <TableCell>{t('mediaInfo.sampleRate')}</TableCell>
-                  <TableCell>{t('mediaInfo.channels')}</TableCell>
-                  <TableCell>{t('mediaInfo.streamTitle')}</TableCell>
-                  <TableCell>{t('mediaInfo.disposition')}</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {streamRows.map(({ stream, spec }) => (
-                  <TableRow key={stream.index} data-testid="remux-stream-row">
-                    <TableCell padding="checkbox">
-                      <Checkbox
-                        size="small"
-                        checked={store.selectedMaps.includes(spec)}
-                        onChange={() => store.toggleStream(spec)}
-                        aria-label={t('remux.selectStream', { kind: t(`mediaInfo.${stream.type}`), index: stream.index })}
-                      />
-                    </TableCell>
-                    <TableCell>{stream.index}</TableCell>
-                    <TableCell>{t(`mediaInfo.${stream.type}`)}</TableCell>
-                    <TableCell>{stream.codec}</TableCell>
-                    <TableCell>{stream.width && stream.height ? `${stream.width}×${stream.height}` : EMPTY_CELL}</TableCell>
-                    <TableCell>{stream.frameRate ? `${stream.frameRate} fps` : EMPTY_CELL}</TableCell>
-                    <TableCell>{stream.bitrate ? formatBitrate(stream.bitrate) : EMPTY_CELL}</TableCell>
-                    <TableCell>{stream.language ?? EMPTY_CELL}</TableCell>
-                    <TableCell>{formatSampleRate(stream.sampleRate) || EMPTY_CELL}</TableCell>
-                    <TableCell>{channelCell(stream)}</TableCell>
-                    <TableCell>{stream.title ?? EMPTY_CELL}</TableCell>
-                    <TableCell>
-                      {stream.disposition && stream.disposition.length > 0 ? (
-                        <DispositionRow>
-                          {stream.disposition.map((flag) => (
-                            <DispositionChip
-                              key={flag}
-                              label={t(`mediaInfo.dispositionFlags.${flag}`, { defaultValue: flag })}
-                              size="small"
-                            />
-                          ))}
-                        </DispositionRow>
-                      ) : (
-                        EMPTY_CELL
-                      )}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </StreamTable>
-          </TableContainer>
-        </ErrorBoundary>
-      </FieldBox>
-
-      <FieldBox>
-        <FieldLabel>
-          {t('remux.subtitles')}
-          <InfoTooltip title={t('remux.subtitlesHint')} />
-        </FieldLabel>
-        <Button
-          size="small"
-          variant="outlined"
-          startIcon={<FontAwesomeIcon icon={faPlus} />}
-          disabled={store.isConverting}
-          onClick={handleAddSubtitles}
-          data-testid="remux-add-subtitle"
-        >
-          {t('remux.addSubtitle')}
-        </Button>
-        {store.addedSubtitles.length > 0 && (
-          <AddedTrackList spacing={1} data-testid="remux-subtitles">
-            {store.addedSubtitles.map((entry, index) => (
-              <AddedTrackRow key={entry.path} data-testid="remux-added-subtitle">
-                <FlexibleText variant="body2" noWrap>
-                  {fileName(entry.path)}
-                </FlexibleText>
-                <SubtitleCodecField
-                  select
-                  size="small"
-                  value={entry.codec ?? 'copy'}
-                  onChange={(e) => store.setAddedStreamCodec(index, e.target.value)}
-                  disabled={store.isConverting}
-                  slotProps={{
-                    htmlInput: { 'data-testid': `remux-subtitle-codec-${index}`, 'aria-label': t('remux.subtitleCodec') },
-                  }}
+            <FontAwesomeIcon icon={faArrowsRotate} />
+          </IconButton>
+        </Tooltip>
+      }
+    >
+      <ConvertWorkspace
+        formTitle={t('remux.settingsTitle')}
+        previewTitle={t('convert.preview')}
+        showPreview={previewOpen && !!store.input}
+        previewActions={
+          <IconButton size="small" aria-label={t('convert.closePreview')} onClick={() => setPreviewOpen(false)}>
+            <FontAwesomeIcon icon={faXmark} />
+          </IconButton>
+        }
+        previewContent={
+          <PreviewPanel>
+            <ErrorBoundary fallback={null}>
+              <MediaPlayer filePath={store.input!} />
+            </ErrorBoundary>
+          </PreviewPanel>
+        }
+        formContent={
+          <>
+            <Box>
+              <FieldLabel>
+                {t('remux.videoFile')}
+                <InfoTooltip title={t('remux.videoFileHint')} />
+              </FieldLabel>
+              {!store.input && (
+                <ErrorBoundary fallback={null}>
+                  <FileDropZone onFileSelect={handleFileSelect} label={t('remux.dropLabel')} accept={VIDEO_DROPZONE_ACCEPT} />
+                </ErrorBoundary>
+              )}
+              {store.input && (
+                <MediaPreview
+                  imageSrc={inputPreview}
+                  alt={fileName(store.input)}
+                  removeLabel={t('batchQueue.remove')}
+                  testId="remux-video"
+                  removeTestId="remove-remux-video"
+                  variant="wide"
+                  onRemove={clearSelection}
                 >
-                  {subtitleCodecOptions.map((codec) => (
-                    <MenuItem key={codec} value={codec}>
-                      {codec}
+                  <Typography variant="body2" color="text.secondary" data-testid="selected-video">
+                    {(() => {
+                      const template = t('remux.selectedVideo', { file: '{{file}}' });
+                      const [before, after] = template.split('{{file}}');
+                      return (
+                        <>
+                          {before}
+                          <SelectedFileName component="span">{fileName(store.input)}</SelectedFileName>
+                          {after}
+                        </>
+                      );
+                    })()}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {store.streams.length > 0
+                      ? t('remux.streamCount', { selected: store.selectedMaps.length, total: store.streams.length })
+                      : ''}
+                  </Typography>
+                </MediaPreview>
+              )}
+              {store.input && !previewOpen && (
+                <ShowPreviewButton
+                  variant="outlined"
+                  size="small"
+                  startIcon={<FontAwesomeIcon icon={faEye} />}
+                  onClick={() => setPreviewOpen(true)}
+                >
+                  {t('convert.showPreview')}
+                </ShowPreviewButton>
+              )}
+            </Box>
+
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+              <FieldBox>
+                <FieldLabel>
+                  {t('remux.container')}
+                  <InfoTooltip title={t('remux.containerHint')} />
+                </FieldLabel>
+                <TextField
+                  select
+                  fullWidth
+                  size="small"
+                  value={store.container}
+                  onChange={(e) => store.setContainer(e.target.value)}
+                  data-testid="remux-container"
+                  slotProps={{ htmlInput: { 'aria-label': t('remux.container') } }}
+                >
+                  {OUTPUT_VIDEO_EXTENSIONS.map((ext) => (
+                    <MenuItem key={ext} value={ext}>
+                      {ext}
                     </MenuItem>
                   ))}
-                </SubtitleCodecField>
-                <Tooltip title={t('remux.subtitleCodecHint')} arrow>
-                  <span>
-                    <FontAwesomeIcon icon={faCircleInfo} size="sm" />
-                  </span>
-                </Tooltip>
-                <Tooltip title={t('remux.removeSubtitle')} arrow>
-                  <IconButton
+                </TextField>
+              </FieldBox>
+            </Stack>
+
+            <FieldBox>
+              <FieldLabel>
+                {t('remux.streams')}
+                <InfoTooltip title={t('remux.streamsHint')} />
+              </FieldLabel>
+              <StreamsHeaderBox>
+                <StreamsSelectStack direction="row" spacing={1} useFlexGap>
+                  <Button
                     size="small"
-                    color="error"
-                    onClick={() => store.removeAddedStream(index)}
+                    variant="outlined"
                     disabled={store.isConverting}
-                    data-testid={`remux-remove-subtitle-${index}`}
+                    onClick={() => store.setAllStreamsSelected(true)}
+                    data-testid="remux-select-all"
                   >
-                    <FontAwesomeIcon icon={faTrashCan} />
-                  </IconButton>
-                </Tooltip>
-              </AddedTrackRow>
-            ))}
-          </AddedTrackList>
-        )}
-      </FieldBox>
-
-      <FieldBox>
-        <FieldLabel>
-          {t('remux.audioTracks')}
-          <InfoTooltip title={t('remux.audioTracksHint')} />
-        </FieldLabel>
-        <Button
-          size="small"
-          variant="outlined"
-          startIcon={<FontAwesomeIcon icon={faPlus} />}
-          disabled={store.isConverting}
-          onClick={handleAddAudio}
-          data-testid="remux-add-audio"
-        >
-          {t('remux.addAudioTrack')}
-        </Button>
-        {store.addedAudio.length > 0 && (
-          <AddedTrackList spacing={1} data-testid="remux-audio-tracks">
-            {store.addedAudio.map((entry, index) => {
-              const info = store.addedAudioInfo[index];
-              const combinedIndex = store.addedSubtitles.length + index;
-              return (
-                <AddedTrackRow key={entry.path} data-testid="remux-added-audio">
-                  <FlexibleText
-                    variant="body2"
-                    noWrap
-                    title={`${fileName(entry.path)}${info ? ` • ${info.codec} ${info.channels != null ? `${info.channels}ch` : ''}` : ''}`}
-                  >
-                    {fileName(entry.path)}
-                  </FlexibleText>
-                  {info && (
-                    <Typography variant="caption" color="text.secondary" noWrap>
-                      {info.codec}
-                      {info.channels != null ? ` • ${info.channels}ch` : ''}
-                      {info.language ? ` • ${info.language}` : ''}
-                    </Typography>
-                  )}
-                  <SyncOffsetField
-                    type="number"
+                    {t('remux.selectAll')}
+                  </Button>
+                  <Button
                     size="small"
-                    value={entry.syncOffsetSeconds ?? ''}
+                    variant="outlined"
                     disabled={store.isConverting}
-                    onChange={(e) => {
-                      const raw = e.target.value;
-                      store.setAddedStreamSync(combinedIndex, raw === '' ? 0 : Number(raw));
-                    }}
-                    slotProps={{
-                      htmlInput: {
-                        'aria-label': t('remux.addedTrackDelay'),
-                        step: '0.1',
-                        'data-testid': `remux-audio-delay-${index}`,
-                      },
-                      input: {
-                        endAdornment: <InputAdornment position="end">s</InputAdornment>,
-                      },
-                    }}
-                  />
-                  <Tooltip title={t('remux.removeAudioTrack')} arrow>
-                    <IconButton
-                      size="small"
-                      color="error"
-                      onClick={() => store.removeAddedStream(combinedIndex)}
-                      disabled={store.isConverting}
-                      data-testid={`remux-remove-audio-${index}`}
-                    >
-                      <FontAwesomeIcon icon={faTrashCan} />
-                    </IconButton>
-                  </Tooltip>
-                </AddedTrackRow>
-              );
-            })}
-          </AddedTrackList>
-        )}
-      </FieldBox>
+                    onClick={() => store.setAllStreamsSelected(false)}
+                    data-testid="remux-select-none"
+                  >
+                    {t('remux.selectNone')}
+                  </Button>
+                </StreamsSelectStack>
+              </StreamsHeaderBox>
+              <ErrorBoundary fallback={null}>
+                <TableContainer tabIndex={0}>
+                  <StreamTable size="small" aria-label={t('remux.streams')}>
+                    <TableHead>
+                      <TableRow>
+                        <TableCell padding="checkbox">
+                          <VisuallyHidden>{t('remux.selectAll')}</VisuallyHidden>
+                        </TableCell>
+                        <TableCell>{t('remux.streamIndex')}</TableCell>
+                        <TableCell>{t('remux.kind')}</TableCell>
+                        <TableCell>{t('mediaInfo.codec')}</TableCell>
+                        <TableCell>{t('mediaInfo.resolution')}</TableCell>
+                        <TableCell>{t('mediaInfo.frameRate')}</TableCell>
+                        <TableCell>{t('mediaInfo.bitrate')}</TableCell>
+                        <TableCell>{t('mediaInfo.language')}</TableCell>
+                        <TableCell>{t('mediaInfo.sampleRate')}</TableCell>
+                        <TableCell>{t('mediaInfo.channels')}</TableCell>
+                        <TableCell>{t('mediaInfo.streamTitle')}</TableCell>
+                        <TableCell>{t('mediaInfo.disposition')}</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {streamRows.map(({ stream, spec }) => (
+                        <TableRow key={stream.index} data-testid="remux-stream-row">
+                          <TableCell padding="checkbox">
+                            <Checkbox
+                              size="small"
+                              checked={store.selectedMaps.includes(spec)}
+                              onChange={() => store.toggleStream(spec)}
+                              aria-label={t('remux.selectStream', { kind: t(`mediaInfo.${stream.type}`), index: stream.index })}
+                            />
+                          </TableCell>
+                          <TableCell>{stream.index}</TableCell>
+                          <TableCell>{t(`mediaInfo.${stream.type}`)}</TableCell>
+                          <TableCell>{stream.codec}</TableCell>
+                          <TableCell>{stream.width && stream.height ? `${stream.width}×${stream.height}` : EMPTY_CELL}</TableCell>
+                          <TableCell>{stream.frameRate ? `${stream.frameRate} fps` : EMPTY_CELL}</TableCell>
+                          <TableCell>{stream.bitrate ? formatBitrate(stream.bitrate) : EMPTY_CELL}</TableCell>
+                          <TableCell>{stream.language ?? EMPTY_CELL}</TableCell>
+                          <TableCell>{formatSampleRate(stream.sampleRate) || EMPTY_CELL}</TableCell>
+                          <TableCell>{channelCell(stream)}</TableCell>
+                          <TableCell>{stream.title ?? EMPTY_CELL}</TableCell>
+                          <TableCell>
+                            {stream.disposition && stream.disposition.length > 0 ? (
+                              <DispositionRow>
+                                {stream.disposition.map((flag) => (
+                                  <DispositionChip
+                                    key={flag}
+                                    label={t(`mediaInfo.dispositionFlags.${flag}`, { defaultValue: flag })}
+                                    size="small"
+                                  />
+                                ))}
+                              </DispositionRow>
+                            ) : (
+                              EMPTY_CELL
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </StreamTable>
+                </TableContainer>
+              </ErrorBoundary>
+            </FieldBox>
 
-      <FieldBox>
-        <FieldLabel>
-          {t('remux.thumbnail')}
-          <InfoTooltip title={t('remux.thumbnailHint')} />
-        </FieldLabel>
-        <Button
-          size="small"
-          variant="outlined"
-          startIcon={<FontAwesomeIcon icon={faImage} />}
-          disabled={store.isConverting || !thumbnailSupported}
-          onClick={handleAddThumbnail}
-          data-testid="remux-add-thumbnail"
-        >
-          {t('remux.addThumbnail')}
-        </Button>
-        {!thumbnailSupported && (
-          <Typography variant="caption" color="text.secondary" data-testid="remux-thumbnail-unsupported">
-            {t('remux.thumbnailUnsupported', { container: store.container })}
-          </Typography>
-        )}
-        {store.thumbnail && (
-          <MediaPreview
-            imageSrc={thumbnailPreview}
-            alt={fileName(store.thumbnail.path)}
-            removeLabel={t('remux.removeThumbnail')}
-            testId="remux-thumbnail"
-            removeTestId="remux-remove-thumbnail"
-            variant="square"
-            onRemove={() => store.setThumbnail(null)}
-          >
-            <Typography variant="body2" color="text.secondary" data-testid="selected-thumbnail">
-              {fileName(store.thumbnail.path)}
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {t('remux.thumbnailMode', {
-                mode: store.thumbnail.attachment ? t('remux.thumbnailAttached') : t('remux.thumbnailDisposition'),
-              })}
-            </Typography>
-          </MediaPreview>
-        )}
-      </FieldBox>
-
-      <FieldBox>
-        <FieldLabel>
-          {t('remux.chapters')}
-          <InfoTooltip title={t('remux.chaptersHint')} />
-        </FieldLabel>
-        <ChaptersColumn>
-          <Tooltip title={t('remux.copyChaptersHint')} arrow>
-            <span>
+            <FieldBox>
+              <FieldLabel>
+                {t('remux.subtitles')}
+                <InfoTooltip title={t('remux.subtitlesHint')} />
+              </FieldLabel>
               <Button
                 size="small"
-                variant={store.copyChapters && !store.chaptersFile ? 'contained' : 'outlined'}
-                disabled={store.isConverting || !!store.chaptersFile}
-                onClick={() => store.setCopyChapters(!store.copyChapters)}
-                data-testid="remux-copy-chapters"
+                variant="outlined"
+                startIcon={<FontAwesomeIcon icon={faPlus} />}
+                disabled={store.isConverting}
+                onClick={handleAddSubtitles}
+                data-testid="remux-add-subtitle"
               >
-                {t('remux.copyChapters')}
+                {t('remux.addSubtitle')}
               </Button>
-            </span>
-          </Tooltip>
-          <Button
-            size="small"
-            variant="outlined"
-            startIcon={<FontAwesomeIcon icon={faPlus} />}
-            disabled={store.isConverting || !chaptersSupported}
-            onClick={handleAddChapters}
-            data-testid="remux-add-chapters"
-          >
-            {t('remux.importChapters')}
-          </Button>
-          {!chaptersSupported && (
-            <Typography variant="caption" color="text.secondary" data-testid="remux-chapters-unsupported">
-              {t('remux.chaptersUnsupported', { container: store.container })}
-            </Typography>
-          )}
-          {store.chaptersFile && (
-            <AddedTrackRow key={store.chaptersFile} data-testid="remux-chapters-file">
-              <FlexibleText variant="body2" noWrap>
-                {fileName(store.chaptersFile)}
-              </FlexibleText>
-              <Tooltip title={t('remux.removeChapters')} arrow>
-                <IconButton
-                  size="small"
-                  color="error"
-                  onClick={() => store.setChaptersFile(null)}
-                  disabled={store.isConverting}
-                  data-testid="remux-remove-chapters"
-                >
-                  <FontAwesomeIcon icon={faTrashCan} />
-                </IconButton>
-              </Tooltip>
-            </AddedTrackRow>
-          )}
-        </ChaptersColumn>
-      </FieldBox>
+              {store.addedSubtitles.length > 0 && (
+                <AddedTrackList spacing={1} data-testid="remux-subtitles">
+                  {store.addedSubtitles.map((entry, index) => (
+                    <AddedTrackRow key={entry.path} data-testid="remux-added-subtitle">
+                      <FlexibleText variant="body2" noWrap>
+                        {fileName(entry.path)}
+                      </FlexibleText>
+                      <SubtitleCodecField
+                        select
+                        size="small"
+                        value={entry.codec ?? 'copy'}
+                        onChange={(e) => store.setAddedStreamCodec(index, e.target.value)}
+                        disabled={store.isConverting}
+                        slotProps={{
+                          htmlInput: { 'data-testid': `remux-subtitle-codec-${index}`, 'aria-label': t('remux.subtitleCodec') },
+                        }}
+                      >
+                        {subtitleCodecOptions.map((codec) => (
+                          <MenuItem key={codec} value={codec}>
+                            {codec}
+                          </MenuItem>
+                        ))}
+                      </SubtitleCodecField>
+                      <Tooltip title={t('remux.subtitleCodecHint')} arrow>
+                        <span>
+                          <FontAwesomeIcon icon={faCircleInfo} size="sm" />
+                        </span>
+                      </Tooltip>
+                      <Tooltip title={t('remux.removeSubtitle')} arrow>
+                        <IconButton
+                          size="small"
+                          color="error"
+                          onClick={() => store.removeAddedStream(index)}
+                          disabled={store.isConverting}
+                          data-testid={`remux-remove-subtitle-${index}`}
+                        >
+                          <FontAwesomeIcon icon={faTrashCan} />
+                        </IconButton>
+                      </Tooltip>
+                    </AddedTrackRow>
+                  ))}
+                </AddedTrackList>
+              )}
+            </FieldBox>
 
-      {hasSelectedAudio && (
-        <FieldBox>
-          <FieldLabel>
-            {t('remux.audioSync')}
-            <InfoTooltip title={t('remux.audioSyncHint')} />
-          </FieldLabel>
-          <TextField
-            type="number"
-            size="small"
-            fullWidth
-            disabled={store.isConverting}
-            value={store.audioSyncSeconds ?? ''}
-            onChange={(e) => {
-              const raw = e.target.value;
-              store.setAudioSync(raw === '' ? null : Number(raw));
-            }}
-            slotProps={{
-              htmlInput: {
-                'aria-label': t('remux.audioSync'),
-                step: '0.1',
-                'data-testid': 'remux-audio-sync',
-              },
-              input: {
-                endAdornment: <InputAdornment position="end">s</InputAdornment>,
-              },
-            }}
-          />
-          <Typography variant="caption" color="text.secondary">
-            {t('remux.audioSyncLossless')}
-          </Typography>
-        </FieldBox>
-      )}
+            <FieldBox>
+              <FieldLabel>
+                {t('remux.audioTracks')}
+                <InfoTooltip title={t('remux.audioTracksHint')} />
+              </FieldLabel>
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<FontAwesomeIcon icon={faPlus} />}
+                disabled={store.isConverting}
+                onClick={handleAddAudio}
+                data-testid="remux-add-audio"
+              >
+                {t('remux.addAudioTrack')}
+              </Button>
+              {store.addedAudio.length > 0 && (
+                <AddedTrackList spacing={1} data-testid="remux-audio-tracks">
+                  {store.addedAudio.map((entry, index) => {
+                    const info = store.addedAudioInfo[index];
+                    const combinedIndex = store.addedSubtitles.length + index;
+                    return (
+                      <AddedTrackRow key={entry.path} data-testid="remux-added-audio">
+                        <FlexibleText
+                          variant="body2"
+                          noWrap
+                          title={`${fileName(entry.path)}${info ? ` • ${info.codec} ${info.channels != null ? `${info.channels}ch` : ''}` : ''}`}
+                        >
+                          {fileName(entry.path)}
+                        </FlexibleText>
+                        {info && (
+                          <Typography variant="caption" color="text.secondary" noWrap>
+                            {info.codec}
+                            {info.channels != null ? ` • ${info.channels}ch` : ''}
+                            {info.language ? ` • ${info.language}` : ''}
+                          </Typography>
+                        )}
+                        <SyncOffsetField
+                          type="number"
+                          size="small"
+                          value={entry.syncOffsetSeconds ?? ''}
+                          disabled={store.isConverting}
+                          onChange={(e) => {
+                            const raw = e.target.value;
+                            store.setAddedStreamSync(combinedIndex, raw === '' ? 0 : Number(raw));
+                          }}
+                          slotProps={{
+                            htmlInput: {
+                              'aria-label': t('remux.addedTrackDelay'),
+                              step: '0.1',
+                              'data-testid': `remux-audio-delay-${index}`,
+                            },
+                            input: {
+                              endAdornment: <InputAdornment position="end">s</InputAdornment>,
+                            },
+                          }}
+                        />
+                        <Tooltip title={t('remux.removeAudioTrack')} arrow>
+                          <IconButton
+                            size="small"
+                            color="error"
+                            onClick={() => store.removeAddedStream(combinedIndex)}
+                            disabled={store.isConverting}
+                            data-testid={`remux-remove-audio-${index}`}
+                          >
+                            <FontAwesomeIcon icon={faTrashCan} />
+                          </IconButton>
+                        </Tooltip>
+                      </AddedTrackRow>
+                    );
+                  })}
+                </AddedTrackList>
+              )}
+            </FieldBox>
 
-      <FieldBox>
-        <FieldLabel>
-          {t('remux.filtersTitle')}
-          <InfoTooltip title={t('remux.filtersHint')} />
-        </FieldLabel>
-        <VideoFiltersSection filterEntries={store.videoFilters} onChange={store.setVideoFilters} disabled={store.isConverting} />
-      </FieldBox>
-
-      {store.videoFilters.length > 0 && (
-        <CompatAlert severity="warning" data-testid="remux-filters-reencode">
-          {t('remux.filtersReencodeWarning', { count: store.videoFilters.length })}
-        </CompatAlert>
-      )}
-
-      {store.warnings.length > 0 && (
-        <FieldBox>
-          <FieldLabel>
-            {t('remux.warnings')}
-            <InfoTooltip title={t('remux.warningsHint')} />
-          </FieldLabel>
-          <Stack spacing={1} data-testid="remux-warnings">
-            {store.warnings.map((warning: RemuxWarning, i) => (
-              <WarningRow key={i} data-testid="remux-warning">
-                <FontAwesomeIcon
-                  icon={warning.icon === 'error' ? faCircleExclamation : warning.icon === 'warning' ? faTriangleExclamation : faCircleInfo}
-                  color={warning.icon === 'error' ? 'error' : warning.icon === 'warning' ? 'warning' : undefined}
-                />
-                <Typography variant="body2" color="text.secondary">
-                  {warning.message}
+            <FieldBox>
+              <FieldLabel>
+                {t('remux.thumbnail')}
+                <InfoTooltip title={t('remux.thumbnailHint')} />
+              </FieldLabel>
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<FontAwesomeIcon icon={faImage} />}
+                disabled={store.isConverting || !thumbnailSupported}
+                onClick={handleAddThumbnail}
+                data-testid="remux-add-thumbnail"
+              >
+                {t('remux.addThumbnail')}
+              </Button>
+              {!thumbnailSupported && (
+                <Typography variant="caption" color="text.secondary" data-testid="remux-thumbnail-unsupported">
+                  {t('remux.thumbnailUnsupported', { container: store.container })}
                 </Typography>
-              </WarningRow>
-            ))}
-          </Stack>
-        </FieldBox>
-      )}
+              )}
+              {store.thumbnail && (
+                <MediaPreview
+                  imageSrc={thumbnailPreview}
+                  alt={fileName(store.thumbnail.path)}
+                  removeLabel={t('remux.removeThumbnail')}
+                  testId="remux-thumbnail"
+                  removeTestId="remux-remove-thumbnail"
+                  variant="square"
+                  onRemove={() => store.setThumbnail(null)}
+                >
+                  <Typography variant="body2" color="text.secondary" data-testid="selected-thumbnail">
+                    {fileName(store.thumbnail.path)}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {t('remux.thumbnailMode', {
+                      mode: store.thumbnail.attachment ? t('remux.thumbnailAttached') : t('remux.thumbnailDisposition'),
+                    })}
+                  </Typography>
+                </MediaPreview>
+              )}
+            </FieldBox>
 
-      <FilePathField
-        label={t('remux.outputFile')}
-        hint={t('remux.outputFileHint')}
-        required
-        value={store.output}
-        placeholder={t('remux.placeholderOutput')}
-        buttonLabel={t('convert.browse')}
-        onChange={handleOutputChange}
-        testId="remux-output"
-        onBlur={() => {
-          if (!store.output.trim()) setFieldError('output', t('validation.outputRequired'));
-        }}
-        error={errors.output}
-        onBrowse={async () => {
-          const f = await window.electronAPI.selectOutput();
-          if (f) applyBrowsedOutput(f);
-        }}
+            <FieldBox>
+              <FieldLabel>
+                {t('remux.chapters')}
+                <InfoTooltip title={t('remux.chaptersHint')} />
+              </FieldLabel>
+              <ChaptersColumn>
+                <Tooltip title={t('remux.copyChaptersHint')} arrow>
+                  <span>
+                    <Button
+                      size="small"
+                      variant={store.copyChapters && !store.chaptersFile ? 'contained' : 'outlined'}
+                      disabled={store.isConverting || !!store.chaptersFile}
+                      onClick={() => store.setCopyChapters(!store.copyChapters)}
+                      data-testid="remux-copy-chapters"
+                    >
+                      {t('remux.copyChapters')}
+                    </Button>
+                  </span>
+                </Tooltip>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  startIcon={<FontAwesomeIcon icon={faPlus} />}
+                  disabled={store.isConverting || !chaptersSupported}
+                  onClick={handleAddChapters}
+                  data-testid="remux-add-chapters"
+                >
+                  {t('remux.importChapters')}
+                </Button>
+                {!chaptersSupported && (
+                  <Typography variant="caption" color="text.secondary" data-testid="remux-chapters-unsupported">
+                    {t('remux.chaptersUnsupported', { container: store.container })}
+                  </Typography>
+                )}
+                {store.chaptersFile && (
+                  <AddedTrackRow key={store.chaptersFile} data-testid="remux-chapters-file">
+                    <FlexibleText variant="body2" noWrap>
+                      {fileName(store.chaptersFile)}
+                    </FlexibleText>
+                    <Tooltip title={t('remux.removeChapters')} arrow>
+                      <IconButton
+                        size="small"
+                        color="error"
+                        onClick={() => store.setChaptersFile(null)}
+                        disabled={store.isConverting}
+                        data-testid="remux-remove-chapters"
+                      >
+                        <FontAwesomeIcon icon={faTrashCan} />
+                      </IconButton>
+                    </Tooltip>
+                  </AddedTrackRow>
+                )}
+              </ChaptersColumn>
+            </FieldBox>
+
+            {hasSelectedAudio && (
+              <FieldBox>
+                <FieldLabel>
+                  {t('remux.audioSync')}
+                  <InfoTooltip title={t('remux.audioSyncHint')} />
+                </FieldLabel>
+                <TextField
+                  type="number"
+                  size="small"
+                  fullWidth
+                  disabled={store.isConverting}
+                  value={store.audioSyncSeconds ?? ''}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    store.setAudioSync(raw === '' ? null : Number(raw));
+                  }}
+                  slotProps={{
+                    htmlInput: {
+                      'aria-label': t('remux.audioSync'),
+                      step: '0.1',
+                      'data-testid': 'remux-audio-sync',
+                    },
+                    input: {
+                      endAdornment: <InputAdornment position="end">s</InputAdornment>,
+                    },
+                  }}
+                />
+                <Typography variant="caption" color="text.secondary">
+                  {t('remux.audioSyncLossless')}
+                </Typography>
+              </FieldBox>
+            )}
+
+            <FieldBox>
+              <FieldLabel>
+                {t('remux.filtersTitle')}
+                <InfoTooltip title={t('remux.filtersHint')} />
+              </FieldLabel>
+              <VideoFiltersSection filterEntries={store.videoFilters} onChange={store.setVideoFilters} disabled={store.isConverting} />
+            </FieldBox>
+
+            {store.videoFilters.length > 0 && (
+              <CompatAlert severity="warning" data-testid="remux-filters-reencode">
+                {t('remux.filtersReencodeWarning', { count: store.videoFilters.length })}
+              </CompatAlert>
+            )}
+
+            {store.warnings.length > 0 && (
+              <FieldBox>
+                <FieldLabel>
+                  {t('remux.warnings')}
+                  <InfoTooltip title={t('remux.warningsHint')} />
+                </FieldLabel>
+                <Stack spacing={1} data-testid="remux-warnings">
+                  {store.warnings.map((warning: RemuxWarning, i) => (
+                    <WarningRow key={i} data-testid="remux-warning">
+                      <FontAwesomeIcon
+                        icon={
+                          warning.icon === 'error' ? faCircleExclamation : warning.icon === 'warning' ? faTriangleExclamation : faCircleInfo
+                        }
+                        color={warning.icon === 'error' ? 'error' : warning.icon === 'warning' ? 'warning' : undefined}
+                      />
+                      <Typography variant="body2" color="text.secondary">
+                        {warning.message}
+                      </Typography>
+                    </WarningRow>
+                  ))}
+                </Stack>
+              </FieldBox>
+            )}
+
+            <FilePathField
+              label={t('remux.outputFile')}
+              hint={t('remux.outputFileHint')}
+              required
+              value={store.output}
+              placeholder={t('remux.placeholderOutput')}
+              buttonLabel={t('convert.browse')}
+              onChange={handleOutputChange}
+              testId="remux-output"
+              onBlur={() => {
+                if (!store.output.trim()) setFieldError('output', t('validation.outputRequired'));
+              }}
+              error={errors.output}
+              onBrowse={async () => {
+                const f = await window.electronAPI.selectOutput();
+                if (f) applyBrowsedOutput(f);
+              }}
+            />
+
+            <ActionRow direction="row" spacing={1} useFlexGap>
+              <Button
+                variant="contained"
+                onClick={handleEnqueue}
+                disabled={!store.input || !store.output || store.isConverting || enqueuePending}
+                data-testid="remux-add-to-queue"
+              >
+                {t('muxQueue.addToQueue')}
+              </Button>
+              <Tooltip title={shortcutHint(t, 'remux.start', SHORTCUT_BY_ID['remux.start'].keys)} arrow>
+                <span>
+                  <Button
+                    variant="outlined"
+                    startIcon={<FontAwesomeIcon icon={faClone} />}
+                    onClick={handleStart}
+                    disabled={!store.input || !store.output || store.isConverting}
+                    data-testid="remux-start"
+                  >
+                    {store.isConverting ? t('remux.remuxing') : t('remux.start')}
+                  </Button>
+                </span>
+              </Tooltip>
+              {run.isConverting && !run.isPaused && (
+                <Button variant="contained" color="warning" startIcon={<FontAwesomeIcon icon={faPause} />} onClick={() => run.pause()}>
+                  {t('remux.pause')}
+                </Button>
+              )}
+              {run.isConverting && run.isPaused && (
+                <Button variant="contained" color="success" startIcon={<FontAwesomeIcon icon={faPlay} />} onClick={() => run.resume()}>
+                  {t('remux.resume')}
+                </Button>
+              )}
+              {run.isConverting && (
+                <Button
+                  variant="contained"
+                  color="error"
+                  startIcon={<FontAwesomeIcon icon={faXmark} />}
+                  onClick={() => setCancelConfirmOpen(true)}
+                >
+                  {t('remux.cancel')}
+                </Button>
+              )}
+              <ViewLogsButton />
+            </ActionRow>
+
+            <MuxQueueStatusIndicator />
+
+            {run.progress && (
+              <ErrorBoundary fallback={null}>
+                <ProgressBar
+                  percent={run.progress.percent}
+                  time={run.progress.time}
+                  speed={run.progress.speed}
+                  eta={run.progress.eta}
+                  paused={run.isPaused}
+                />
+              </ErrorBoundary>
+            )}
+          </>
+        }
       />
-
-      <ActionRow direction="row" spacing={1} useFlexGap>
-        <Button
-          variant="contained"
-          onClick={handleEnqueue}
-          disabled={!store.input || !store.output || store.isConverting || enqueuePending}
-          data-testid="remux-add-to-queue"
-        >
-          {t('muxQueue.addToQueue')}
-        </Button>
-        <Tooltip title={shortcutHint(t, 'remux.start', SHORTCUT_BY_ID['remux.start'].keys)} arrow>
-          <span>
-            <Button
-              variant="outlined"
-              startIcon={<FontAwesomeIcon icon={faClone} />}
-              onClick={handleStart}
-              disabled={!store.input || !store.output || store.isConverting}
-              data-testid="remux-start"
-            >
-              {store.isConverting ? t('remux.remuxing') : t('remux.start')}
-            </Button>
-          </span>
-        </Tooltip>
-        {run.isConverting && !run.isPaused && (
-          <Button variant="contained" color="warning" startIcon={<FontAwesomeIcon icon={faPause} />} onClick={() => run.pause()}>
-            {t('remux.pause')}
-          </Button>
-        )}
-        {run.isConverting && run.isPaused && (
-          <Button variant="contained" color="success" startIcon={<FontAwesomeIcon icon={faPlay} />} onClick={() => run.resume()}>
-            {t('remux.resume')}
-          </Button>
-        )}
-        {run.isConverting && (
-          <Button
-            variant="contained"
-            color="error"
-            startIcon={<FontAwesomeIcon icon={faXmark} />}
-            onClick={() => setCancelConfirmOpen(true)}
-          >
-            {t('remux.cancel')}
-          </Button>
-        )}
-        <ViewLogsButton />
-      </ActionRow>
-
-      <MuxQueueStatusIndicator />
-
-      {run.progress && (
-        <ErrorBoundary fallback={null}>
-          <ProgressBar
-            percent={run.progress.percent}
-            time={run.progress.time}
-            speed={run.progress.speed}
-            eta={run.progress.eta}
-            paused={run.isPaused}
-          />
-        </ErrorBoundary>
-      )}
 
       <ConfirmDialog
         open={cancelConfirmOpen}
