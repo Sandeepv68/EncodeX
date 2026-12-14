@@ -132,6 +132,21 @@ describe('Remux', () => {
     expect(screen.getByText('remux.start')).toBeEnabled();
   });
 
+  it('updates the output container from the selector', () => {
+    renderPage();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'remux.container' }));
+    fireEvent.click(screen.getByRole('option', { name: 'mp4' }));
+    expect(useRemuxStore.getState().container).toBe('mp4');
+  });
+
+  it('browses for the output file and applies the container extension', async () => {
+    selectOutputMock.mockResolvedValue('/out/browsed');
+    renderPage();
+    fireEvent.click(screen.getByText('convert.browse'));
+    await waitFor(() => expect(selectOutputMock).toHaveBeenCalledOnce());
+    expect(useRemuxStore.getState().output).toBe('/out/browsed.mkv');
+  });
+
   it('selects a video and lists its source streams with checkboxes bound to the selection', async () => {
     selectFileMock.mockResolvedValue('/in/video.mkv');
     getMediaInfoMock.mockResolvedValue({

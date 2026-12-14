@@ -102,6 +102,13 @@ describe('AudioExtract', () => {
     expect(screen.getByRole('combobox', { name: 'audioExtract.bitrate' })).toBeInTheDocument();
   });
 
+  it('updates the bitrate from the selector', () => {
+    renderPage();
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'audioExtract.bitrate' }));
+    fireEvent.click(screen.getByRole('option', { name: '320k' }));
+    expect(useAudioExtractStore.getState().audioBitrate).toBe('320k');
+  });
+
   it('renders an info tooltip for each field', () => {
     renderPage();
     expect(screen.getAllByTestId('info-tooltip')).toHaveLength(4);

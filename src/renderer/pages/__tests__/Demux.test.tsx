@@ -292,6 +292,23 @@ describe('Demux', () => {
     expect(useDemuxStore.getState().targets[0].output).toBe('/out/video.video.mp4');
   });
 
+  it('sets the output directory by typing in the path field', async () => {
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
+    });
+    useDemuxStore.setState({ input: '/in/video.mkv' });
+    await act(async () => {
+      renderPage();
+    });
+    fireEvent.change(screen.getByPlaceholderText('demux.outputDirPlaceholder'), { target: { value: '/typed' } });
+    expect(useDemuxStore.getState().outputDir).toBe('/typed');
+  });
+
   it('collects the extracted files in a new folder named after the source file', async () => {
     selectFileMock.mockResolvedValue('/in/video.mkv');
     getMediaInfoMock.mockResolvedValue({
@@ -498,6 +515,28 @@ describe('Demux', () => {
     fireEvent.click(screen.getByText('demux.yes'));
     await waitFor(() => expect(cancelConversionMock).toHaveBeenCalledOnce());
     expect(useDemuxStore.getState().isConverting).toBe(false);
+  });
+
+  it('does not cancel when the confirmation is dismissed', async () => {
+    convertFileMock.mockReturnValue(new Promise(() => {}));
+    renderPage();
+    selectFileMock.mockResolvedValue('/in/video.mkv');
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [{ index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 }],
+    });
+    fireEvent.click(screen.getByText('demux.dropLabel'));
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
+    fireEvent.click(screen.getByText('demux.start'));
+    await waitFor(() => expect(screen.getByText('demux.cancel')).toBeInTheDocument());
+    fireEvent.click(screen.getByText('demux.cancel'));
+    fireEvent.click(screen.getByTestId('confirm-cancel'));
+    expect(cancelConversionMock).not.toHaveBeenCalled();
+    expect(screen.getByText('demux.demuxing')).toBeInTheDocument();
   });
 
   it('demuxes with Ctrl+Enter', async () => {

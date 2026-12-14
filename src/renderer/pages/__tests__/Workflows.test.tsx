@@ -197,6 +197,21 @@ describe('Workflows page', () => {
     expect(useWorkflowStore.getState().isDirty).toBe(false);
   });
 
+  it('closes the save dialog from the backdrop and cancel button', async () => {
+    useWorkflowStore.setState({ activeDefinition: definition('a', 'Alpha'), isDirty: true });
+    renderPage('Workflows');
+    fireEvent.click(screen.getByRole('button', { name: 'workflows.save' }));
+    await screen.findByTestId('workflow-save-dialog');
+    fireEvent.click(document.querySelector('.MuiBackdrop-root') as Element);
+    await waitFor(() => expect(screen.queryByTestId('workflow-save-dialog')).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: 'workflows.save' }));
+    const dialog = await screen.findByTestId('workflow-save-dialog');
+    fireEvent.click(within(dialog).getByTestId('workflow-save-cancel'));
+    await waitFor(() => expect(screen.queryByTestId('workflow-save-dialog')).not.toBeInTheDocument());
+    expect(bridge().workflowSave).not.toHaveBeenCalled();
+  });
+
   it('updates workflow settings from the settings dialog', async () => {
     renderPage('Workflows');
     await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
