@@ -661,9 +661,18 @@ export interface RemuxAnalyticsContext {
 }
 
 /**
+ * Payload of the remote-configuration flag that suppresses analytics groups:
+ * the groups whose events are suppressed while the flag is enabled.
+ * @interface AnalyticsGroupGatePayload
+ * @property {string[]} [disabled_groups] - Analytics group names to suppress.
+ */
+export interface AnalyticsGroupGatePayload {
+  disabled_groups?: string[];
+}
+
+/**
  * Feature-flag definition (CP4). Lives in the shared types file so the
- *
-o-local-types rule is satisfied; consumed by src/main/analytics/flags.ts.
+ * no-local-types rule is satisfied; consumed by src/main/analytics/flags.ts.
  */
 export interface FeatureFlagDefinition {
   /** Flag name as it exists in the PostHog project. */

@@ -18,6 +18,7 @@
  */
 
 import { ANALYTICS_GROUPS } from './events';
+import type { AnalyticsGroupGatePayload } from './types';
 
 /** Key of the flag that gates the Workflows page. @const {string} */
 export const WORKFLOWS_PAGE_FLAG = 'workflows_page';
@@ -27,16 +28,6 @@ export const ANALYTICS_GROUP_GATE_FLAG = 'analytics_group_gate';
 
 /** Every flag key the app evaluates. @const {readonly string[]} */
 export const FEATURE_FLAG_KEYS: readonly string[] = [WORKFLOWS_PAGE_FLAG, ANALYTICS_GROUP_GATE_FLAG];
-
-/**
- * Payload of {@link ANALYTICS_GROUP_GATE_FLAG}: the groups whose events are
- * suppressed while the flag is enabled.
- * @typedef {object} AnalyticsGroupGatePayload
- * @property {string[]} [disabled_groups] - Analytics group names to suppress.
- */
-export interface AnalyticsGroupGatePayload {
-  disabled_groups?: string[];
-}
 
 /**
  * Reads the suppressed-group list out of a gate payload.
