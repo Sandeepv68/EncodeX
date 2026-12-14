@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "影片軌道",
   "videoTimeline.zoomIn": "放大",
-  "videoTimeline.zoomOut": "縮小"
+  "videoTimeline.zoomOut": "縮小",
+  "workflows.saveTitle": "儲存自動化",
+  "workflows.detailTabsLabel": "屬性與主控台",
+  "workflows.libraryPanelLabel": "節點與階段資料庫",
+  "workflows.dragStage": "拖曳階段 {{name}}"
 }

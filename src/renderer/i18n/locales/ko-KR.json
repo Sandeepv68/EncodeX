@@ -1561,7 +1561,11 @@
       "overwrite": "기존 파일 덮어쓰기",
       "uniqueSuffix": "고유 접미사 추가",
       "prompt": "교체하기 전에 확인"
-    }
+    },
+    "saveTitle": "자동화 저장",
+    "detailTabsLabel": "속성 및 콘솔",
+    "libraryPanelLabel": "노드 및 단계 라이브러리",
+    "dragStage": "단계 {{name}} 드래그"
   },
   "quickLinks": {
     "title": "빠른 링크",

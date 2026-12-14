@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "वीडियो ट्रैक",
   "videoTimeline.zoomIn": "ज़ूम इन",
-  "videoTimeline.zoomOut": "ज़ूम आउट"
+  "videoTimeline.zoomOut": "ज़ूम आउट",
+  "workflows.saveTitle": "ऑटोमेशन सहेजें",
+  "workflows.detailTabsLabel": "गुण और कंसोल",
+  "workflows.libraryPanelLabel": "नोड और चरण लाइब्रेरी",
+  "workflows.dragStage": "चरण {{name}} खींचें"
 }

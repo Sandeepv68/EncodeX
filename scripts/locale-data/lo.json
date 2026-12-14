@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "ເພງວິດີໂອ",
   "videoTimeline.zoomIn": "ຂະຫຍາຍເຂົ້າ",
-  "videoTimeline.zoomOut": "ຂະຫຍາຍອອກ"
+  "videoTimeline.zoomOut": "ຂະຫຍາຍອອກ",
+  "workflows.saveTitle": "ບັນທຶກອັຕະໂນມັດຕິ",
+  "workflows.detailTabsLabel": "ຄຸນລະສາມ ແລະ ຄອນໂສລ",
+  "workflows.libraryPanelLabel": "ຫ້ອງສະສາມຂອດ ແລະ ຂັ້ນຕອງ",
+  "workflows.dragStage": "ລາກຂັ້ນຕອງ {{name}}"
 }

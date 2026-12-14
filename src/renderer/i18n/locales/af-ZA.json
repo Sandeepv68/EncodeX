@@ -1561,7 +1561,11 @@
       "overwrite": "Oorskryf bestaande lêers",
       "uniqueSuffix": "Voeg 'n unieke agtervoegsel by",
       "prompt": "Vra voordat daar vervang word"
-    }
+    },
+    "saveTitle": "Stoor outomatisering",
+    "detailTabsLabel": "Eienskappe en konsole",
+    "libraryPanelLabel": "Knooppunt- en fasebibliotheek",
+    "dragStage": "Sleep fase {{name}}"
   },
   "quickLinks": {
     "title": "Vinnige skakels",

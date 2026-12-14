@@ -1561,7 +1561,11 @@
       "overwrite": "الكتابة فوق الملفات الموجودة",
       "uniqueSuffix": "إلحاق لاحقة فريدة",
       "prompt": "السؤال قبل الاستبدال"
-    }
+    },
+    "saveTitle": "حفظ الأتمتة",
+    "detailTabsLabel": "الخصائص ووحدة التحكم",
+    "libraryPanelLabel": "مكتبة العقد والمراحل",
+    "dragStage": "اسحب المرحلة {{name}}"
   },
   "quickLinks": {
     "title": "روابط سريعة",

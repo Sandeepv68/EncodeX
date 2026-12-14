@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Pista de video",
   "videoTimeline.zoomIn": "Acercar",
-  "videoTimeline.zoomOut": "Alejar"
+  "videoTimeline.zoomOut": "Alejar",
+  "workflows.saveTitle": "Guardar automatización",
+  "workflows.detailTabsLabel": "Propiedades y consola",
+  "workflows.libraryPanelLabel": "Biblioteca de nodos y etapas",
+  "workflows.dragStage": "Arrastrar la etapa {{name}}"
 }

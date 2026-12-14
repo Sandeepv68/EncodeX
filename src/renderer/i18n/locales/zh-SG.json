@@ -1561,7 +1561,11 @@
       "overwrite": "覆盖现有文件",
       "uniqueSuffix": "追加唯一后缀",
       "prompt": "替换前询问"
-    }
+    },
+    "saveTitle": "保存自动化",
+    "detailTabsLabel": "属性和控制台",
+    "libraryPanelLabel": "节点和阶段库",
+    "dragStage": "拖动阶段 {{name}}"
   },
   "quickLinks": {
     "title": "快捷链接",

@@ -1561,7 +1561,11 @@
       "overwrite": "Skrifa yfir núverandi skrár",
       "uniqueSuffix": "Bæta við einstöku viðskeyti",
       "prompt": "Spyrja fyrir yfirskrift"
-    }
+    },
+    "saveTitle": "Vista sjálfvirkni",
+    "detailTabsLabel": "Eiginleikar og stjórnborð",
+    "libraryPanelLabel": "Safn hnúta og stiga",
+    "dragStage": "Dragðu stigið {{name}}"
   },
   "quickLinks": {
     "title": "Flýtileiðir",

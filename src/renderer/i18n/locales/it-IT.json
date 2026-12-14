@@ -1561,7 +1561,11 @@
       "overwrite": "Sovrascrivi file esistenti",
       "uniqueSuffix": "Aggiungi un suffisso univoco",
       "prompt": "Chiedi prima di sostituire"
-    }
+    },
+    "saveTitle": "Salva automazione",
+    "detailTabsLabel": "Proprietà e console",
+    "libraryPanelLabel": "Libreria di nodi e fasi",
+    "dragStage": "Trascina la fase {{name}}"
   },
   "quickLinks": {
     "title": "Collegamenti rapidi",

@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Videospur",
   "videoTimeline.zoomIn": "Vergrößern",
-  "videoTimeline.zoomOut": "Verkleinern"
+  "videoTimeline.zoomOut": "Verkleinern",
+  "workflows.saveTitle": "Automatisierung speichern",
+  "workflows.detailTabsLabel": "Eigenschaften und Konsole",
+  "workflows.libraryPanelLabel": "Knoten- und Stufenbibliothek",
+  "workflows.dragStage": "Stufe {{name}} ziehen"
 }

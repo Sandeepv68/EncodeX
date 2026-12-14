@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "បទវីដេអូ",
   "videoTimeline.zoomIn": "ពង្រីក",
-  "videoTimeline.zoomOut": "បង្រួម"
+  "videoTimeline.zoomOut": "បង្រួម",
+  "workflows.saveTitle": "រក្សាស្វ័ព័ន្ធកម្មវិធី",
+  "workflows.detailTabsLabel": "លកម្បតិយោ និងកុងសូល",
+  "workflows.libraryPanelLabel": "បណ្ណមាត្រយូបនូវ និងដំណើង",
+  "workflows.dragStage": "អូន់ដំណើង {{name}}"
 }

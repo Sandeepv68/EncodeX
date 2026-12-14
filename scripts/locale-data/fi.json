@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Videoraita",
   "videoTimeline.zoomIn": "Lähennä",
-  "videoTimeline.zoomOut": "Kaukenna"
+  "videoTimeline.zoomOut": "Kaukenna",
+  "workflows.saveTitle": "Tallenna automaatio",
+  "workflows.detailTabsLabel": "Ominaisuudet ja konsoli",
+  "workflows.libraryPanelLabel": "Solmu- ja vaihekirjasto",
+  "workflows.dragStage": "Vedä vaihe {{name}}"
 }

@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Видео дуу",
   "videoTimeline.zoomIn": "Томруулах",
-  "videoTimeline.zoomOut": "Жижиглэх"
+  "videoTimeline.zoomOut": "Жижиглэх",
+  "workflows.saveTitle": "Автоматжуулалтыг хадгалах",
+  "workflows.detailTabsLabel": "Шинж чанарууд ба Консол",
+  "workflows.libraryPanelLabel": "Зангилаан ба Үе шатуудын санхүү",
+  "workflows.dragStage": "Үе шат {{name}}-ийг чирнэ"
 }

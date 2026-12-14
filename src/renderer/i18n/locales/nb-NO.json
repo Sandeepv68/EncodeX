@@ -1561,7 +1561,11 @@
       "overwrite": "Overskriv eksisterende filer",
       "uniqueSuffix": "Legg til et unikt suffiks",
       "prompt": "Spør før erstatning"
-    }
+    },
+    "saveTitle": "Lagre automatisering",
+    "detailTabsLabel": "Egenskaper og konsoll",
+    "libraryPanelLabel": "Node- og trinnbibliotek",
+    "dragStage": "Dra trinnet {{name}}"
   },
   "quickLinks": {
     "title": "Hurtiglenker",

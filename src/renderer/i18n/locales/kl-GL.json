@@ -1561,7 +1561,11 @@
       "overwrite": "Filiussat pioreersut allaguk",
       "uniqueSuffix": "Suffiksi nammineq ilannguk",
       "prompt": "Allaanginnermi aperuk"
-    }
+    },
+    "saveTitle": "Nammineersinnaasoq toqqoruk",
+    "detailTabsLabel": "Piginnaasat aamma aqutsisoq",
+    "libraryPanelLabel": "Nodit aamma killiffiit ammaruk",
+    "dragStage": "Killiffik {{name}} drag-immik"
   },
   "quickLinks": {
     "title": "Attaveqaat akikkaartut",

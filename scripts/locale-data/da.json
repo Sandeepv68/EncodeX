@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Videospor",
   "videoTimeline.zoomIn": "Zoom ind",
-  "videoTimeline.zoomOut": "Zoom ud"
+  "videoTimeline.zoomOut": "Zoom ud",
+  "workflows.saveTitle": "Gem automatisering",
+  "workflows.detailTabsLabel": "Egenskaber og konsol",
+  "workflows.libraryPanelLabel": "Node- og trinsbibliotek",
+  "workflows.dragStage": "Træk trin {{name}}"
 }

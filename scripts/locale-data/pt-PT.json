@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Faixa de vídeo",
   "videoTimeline.zoomIn": "Ampliar",
-  "videoTimeline.zoomOut": "Reduzir"
+  "videoTimeline.zoomOut": "Reduzir",
+  "workflows.saveTitle": "Guardar automação",
+  "workflows.detailTabsLabel": "Propriedades e consola",
+  "workflows.libraryPanelLabel": "Biblioteca de nós e etapas",
+  "workflows.dragStage": "Arraste a etapa {{name}}"
 }

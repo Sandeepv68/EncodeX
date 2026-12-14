@@ -1561,7 +1561,11 @@
       "overwrite": "Bestaande bestanden overschrijven",
       "uniqueSuffix": "Een uniek achtervoegsel toevoegen",
       "prompt": "Vragen voordat wordt vervangen"
-    }
+    },
+    "saveTitle": "Automatisering opslaan",
+    "detailTabsLabel": "Eigenschappen en console",
+    "libraryPanelLabel": "Bibliotheek voor knooppunten en fasen",
+    "dragStage": "Fase {{name}} slepen"
   },
   "quickLinks": {
     "title": "Snelkoppelingen",

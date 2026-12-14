@@ -1561,7 +1561,11 @@
       "overwrite": "ຂຽນທັບໄຟລ໌ທີ່ມີຢູ່",
       "uniqueSuffix": "ເພີ່ມຄຳຕໍ່ທ້າຍທີ່ເປັນເອກະລັກ",
       "prompt": "ຖາມກ່ອນທີ່ຈະປ່ຽນ"
-    }
+    },
+    "saveTitle": "ບັນທຶກອັຕະໂນມັດຕິ",
+    "detailTabsLabel": "ຄຸນລະສາມ ແລະ ຄອນໂສລ",
+    "libraryPanelLabel": "ຫ້ອງສະສາມຂອດ ແລະ ຂັ້ນຕອງ",
+    "dragStage": "ລາກຂັ້ນຕອງ {{name}}"
   },
   "quickLinks": {
     "title": "ລິ້ງດ່ວນ",

@@ -1561,7 +1561,11 @@
       "overwrite": "Substituir ficheiros existentes",
       "uniqueSuffix": "Adicionar um sufixo exclusivo",
       "prompt": "Perguntar antes de substituir"
-    }
+    },
+    "saveTitle": "Guardar automação",
+    "detailTabsLabel": "Propriedades e consola",
+    "libraryPanelLabel": "Biblioteca de nós e etapas",
+    "dragStage": "Arraste a etapa {{name}}"
   },
   "quickLinks": {
     "title": "Ligações rápidas",

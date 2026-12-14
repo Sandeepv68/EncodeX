@@ -1561,7 +1561,11 @@
       "overwrite": "Overskriv eksisterende filer",
       "uniqueSuffix": "Tilføj et unikt suffiks",
       "prompt": "Spørg før erstatning"
-    }
+    },
+    "saveTitle": "Gem automatisering",
+    "detailTabsLabel": "Egenskaber og konsol",
+    "libraryPanelLabel": "Node- og trinsbibliotek",
+    "dragStage": "Træk trin {{name}}"
   },
   "quickLinks": {
     "title": "Hurtige links",

@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Track ng video",
   "videoTimeline.zoomIn": "I-zoom in",
-  "videoTimeline.zoomOut": "I-zoom out"
+  "videoTimeline.zoomOut": "I-zoom out",
+  "workflows.saveTitle": "I-save ang awtomasyon",
+  "workflows.detailTabsLabel": "Mga property at console",
+  "workflows.libraryPanelLabel": "Library ng mga node at yugto",
+  "workflows.dragStage": "I-drag ang yugto {{name}}"
 }

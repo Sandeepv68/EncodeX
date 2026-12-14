@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "비디오 트랙",
   "videoTimeline.zoomIn": "확대",
-  "videoTimeline.zoomOut": "축소"
+  "videoTimeline.zoomOut": "축소",
+  "workflows.saveTitle": "자동화 저장",
+  "workflows.detailTabsLabel": "속성 및 콘솔",
+  "workflows.libraryPanelLabel": "노드 및 단계 라이브러리",
+  "workflows.dragStage": "단계 {{name}} 드래그"
 }

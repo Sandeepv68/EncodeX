@@ -1561,7 +1561,11 @@
       "overwrite": "Nadpisuj istniejące pliki",
       "uniqueSuffix": "Dodaj unikalny przyrostek",
       "prompt": "Pytaj przed zastąpieniem"
-    }
+    },
+    "saveTitle": "Zapisz automatyzację",
+    "detailTabsLabel": "Właściwości i konsola",
+    "libraryPanelLabel": "Biblioteka węzłów i etapów",
+    "dragStage": "Przeciągnij etap {{name}}"
   },
   "quickLinks": {
     "title": "Szybkie linki",

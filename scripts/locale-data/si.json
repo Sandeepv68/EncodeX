@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "වීඩියෝ ධාවන පථය",
   "videoTimeline.zoomIn": "විශාලනය",
-  "videoTimeline.zoomOut": "කුඩාකරණය"
+  "videoTimeline.zoomOut": "කුඩාකරණය",
+  "workflows.saveTitle": "ස්වයංක්‍රීයකරණය සුරකින්න",
+  "workflows.detailTabsLabel": "ගුණාංග සහ කොන්සෝලය",
+  "workflows.libraryPanelLabel": "නෝඩ සහ අදියර පුස්තකාලය",
+  "workflows.dragStage": "අදියර {{name}} ඇදගෙන යන්න"
 }

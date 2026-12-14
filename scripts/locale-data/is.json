@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Myndalag",
   "videoTimeline.zoomIn": "Stækka",
-  "videoTimeline.zoomOut": "Minnka"
+  "videoTimeline.zoomOut": "Minnka",
+  "workflows.saveTitle": "Vista sjálfvirkni",
+  "workflows.detailTabsLabel": "Eiginleikar og stjórnborð",
+  "workflows.libraryPanelLabel": "Safn hnúta og stiga",
+  "workflows.dragStage": "Dragðu stigið {{name}}"
 }

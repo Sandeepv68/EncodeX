@@ -1561,7 +1561,11 @@
       "overwrite": "Écraser les fichiers existants",
       "uniqueSuffix": "Ajouter un suffixe unique",
       "prompt": "Demander avant de remplacer"
-    }
+    },
+    "saveTitle": "Enregistrer l'automatisation",
+    "detailTabsLabel": "Propriétés et console",
+    "libraryPanelLabel": "Bibliothèque de nœuds et d’étapes",
+    "dragStage": "Glisser l'étape {{name}}"
   },
   "quickLinks": {
     "title": "Liens rapides",

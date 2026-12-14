@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "רצועת וידאו",
   "videoTimeline.zoomIn": "התקרבות",
-  "videoTimeline.zoomOut": "התרחקות"
+  "videoTimeline.zoomOut": "התרחקות",
+  "workflows.saveTitle": "שמירת אוטומציה",
+  "workflows.detailTabsLabel": "מאפיינים ומסוף",
+  "workflows.libraryPanelLabel": "ספריית הצמתים והשלבים",
+  "workflows.dragStage": "גרור את השלב {{name}}"
 }

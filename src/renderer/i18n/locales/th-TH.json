@@ -1561,7 +1561,11 @@
       "overwrite": "เขียนทับไฟล์ที่มีอยู่",
       "uniqueSuffix": "เพิ่มคำต่อท้ายที่ไม่ซ้ำ",
       "prompt": "ถามก่อนแทนที่"
-    }
+    },
+    "saveTitle": "บันทึกระบบอัตโนมัติ",
+    "detailTabsLabel": "คุณสมบัติและคอนโซล",
+    "libraryPanelLabel": "คลังโหนดและขั้นตอน",
+    "dragStage": "ลากขั้นตอน {{name}}"
   },
   "quickLinks": {
     "title": "ลิงก์ด่วน",

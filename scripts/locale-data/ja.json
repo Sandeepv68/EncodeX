@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "映像トラック",
   "videoTimeline.zoomIn": "拡大",
-  "videoTimeline.zoomOut": "縮小"
+  "videoTimeline.zoomOut": "縮小",
+  "workflows.saveTitle": "オートメーションを保存",
+  "workflows.detailTabsLabel": "プロパティとコンソール",
+  "workflows.libraryPanelLabel": "ノードとステージのライブラリ",
+  "workflows.dragStage": "ステージ {{name}} をドラッグ"
 }

@@ -1561,7 +1561,11 @@
       "overwrite": "Ghi đè tệp hiện có",
       "uniqueSuffix": "Thêm hậu tố duy nhất",
       "prompt": "Hỏi trước khi thay thế"
-    }
+    },
+    "saveTitle": "Lưu tự động hóa",
+    "detailTabsLabel": "Thuộc tính và bảng điều khiển",
+    "libraryPanelLabel": "Thư viện node và giai đoạn",
+    "dragStage": "Kéo giai đoạn {{name}}"
   },
   "quickLinks": {
     "title": "Liên kết nhanh",

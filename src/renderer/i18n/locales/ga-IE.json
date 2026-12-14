@@ -1561,7 +1561,11 @@
       "overwrite": "Scríobh thar comhaid reatha",
       "uniqueSuffix": "Cuir iarmhír uathúil leis",
       "prompt": "Fiafraigh roimh athsholáthar"
-    }
+    },
+    "saveTitle": "Sábháil an uathoibríocht",
+    "detailTabsLabel": "Airíonna agus consól",
+    "libraryPanelLabel": "Leabharlann na nóid agus na céimeanna",
+    "dragStage": "Tarraing céim {{name}}"
   },
   "quickLinks": {
     "title": "Naisc thapa",

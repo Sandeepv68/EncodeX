@@ -1561,7 +1561,11 @@
       "overwrite": "Skriv över befintliga filer",
       "uniqueSuffix": "Lägg till en unik ändelse",
       "prompt": "Fråga innan ersättning"
-    }
+    },
+    "saveTitle": "Spara automatisering",
+    "detailTabsLabel": "Egenskaper och konsol",
+    "libraryPanelLabel": "Bibliotek för noder och steg",
+    "dragStage": "Dra steget {{name}}"
   },
   "quickLinks": {
     "title": "Snabblänkar",

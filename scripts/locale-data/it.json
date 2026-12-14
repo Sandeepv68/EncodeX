@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Traccia video",
   "videoTimeline.zoomIn": "Ingrandisci",
-  "videoTimeline.zoomOut": "Riduci"
+  "videoTimeline.zoomOut": "Riduci",
+  "workflows.saveTitle": "Salva automazione",
+  "workflows.detailTabsLabel": "Proprietà e console",
+  "workflows.libraryPanelLabel": "Libreria di nodi e fasi",
+  "workflows.dragStage": "Trascina la fase {{name}}"
 }

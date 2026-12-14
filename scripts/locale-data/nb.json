@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Videospor",
   "videoTimeline.zoomIn": "Zoom inn",
-  "videoTimeline.zoomOut": "Zoom ut"
+  "videoTimeline.zoomOut": "Zoom ut",
+  "workflows.saveTitle": "Lagre automatisering",
+  "workflows.detailTabsLabel": "Egenskaper og konsoll",
+  "workflows.libraryPanelLabel": "Node- og trinnbibliotek",
+  "workflows.dragStage": "Dra trinnet {{name}}"
 }

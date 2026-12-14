@@ -1561,7 +1561,11 @@
       "overwrite": "Timpa file yang ada",
       "uniqueSuffix": "Tambahkan akhiran unik",
       "prompt": "Tanyakan sebelum mengganti"
-    }
+    },
+    "saveTitle": "Simpan otomatisasi",
+    "detailTabsLabel": "Properti dan konsol",
+    "libraryPanelLabel": "Pustaka node dan tahap",
+    "dragStage": "Seret tahap {{name}}"
   },
   "quickLinks": {
     "title": "Tautan cepat",

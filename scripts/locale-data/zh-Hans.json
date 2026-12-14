@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "视频轨道",
   "videoTimeline.zoomIn": "放大",
-  "videoTimeline.zoomOut": "缩小"
+  "videoTimeline.zoomOut": "缩小",
+  "workflows.saveTitle": "保存自动化",
+  "workflows.detailTabsLabel": "属性和控制台",
+  "workflows.libraryPanelLabel": "节点和阶段库",
+  "workflows.dragStage": "拖动阶段 {{name}}"
 }

@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "مسار الفيديو",
   "videoTimeline.zoomIn": "تكبير",
-  "videoTimeline.zoomOut": "تصغير"
+  "videoTimeline.zoomOut": "تصغير",
+  "workflows.saveTitle": "حفظ الأتمتة",
+  "workflows.detailTabsLabel": "الخصائص ووحدة التحكم",
+  "workflows.libraryPanelLabel": "مكتبة العقد والمراحل",
+  "workflows.dragStage": "اسحب المرحلة {{name}}"
 }

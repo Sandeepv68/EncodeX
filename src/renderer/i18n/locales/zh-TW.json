@@ -1561,7 +1561,11 @@
       "overwrite": "覆寫現有檔案",
       "uniqueSuffix": "附加唯一後綴",
       "prompt": "取代前詢問"
-    }
+    },
+    "saveTitle": "儲存自動化",
+    "detailTabsLabel": "屬性與主控台",
+    "libraryPanelLabel": "節點與階段資料庫",
+    "dragStage": "拖曳階段 {{name}}"
   },
   "quickLinks": {
     "title": "快速連結",

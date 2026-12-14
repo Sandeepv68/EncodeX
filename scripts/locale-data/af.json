@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Videospoor",
   "videoTimeline.zoomIn": "Inzoem",
-  "videoTimeline.zoomOut": "Uitzoem"
+  "videoTimeline.zoomOut": "Uitzoem",
+  "workflows.saveTitle": "Stoor outomatisering",
+  "workflows.detailTabsLabel": "Eienskappe en konsole",
+  "workflows.libraryPanelLabel": "Knooppunt- en fasebibliotheek",
+  "workflows.dragStage": "Sleep fase {{name}}"
 }

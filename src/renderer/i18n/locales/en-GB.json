@@ -1561,7 +1561,11 @@
       "overwrite": "Overwrite the existing file",
       "uniqueSuffix": "Append a unique suffix",
       "prompt": "Prompt before replacing"
-    }
+    },
+    "saveTitle": "Save workflow",
+    "detailTabsLabel": "Inspector and console",
+    "libraryPanelLabel": "Node and stage library",
+    "dragStage": "Drag stage {{name}}"
   },
   "quickLinks": {
     "title": "Quick Links",

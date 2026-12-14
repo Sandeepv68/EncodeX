@@ -1561,7 +1561,11 @@
       "overwrite": "Tindih fail sedia ada",
       "uniqueSuffix": "Tambah akhiran unik",
       "prompt": "Tanya sebelum menggantikan"
-    }
+    },
+    "saveTitle": "Simpan automasi",
+    "detailTabsLabel": "Sifat dan konsol",
+    "libraryPanelLabel": "Pustaka nod dan peringkat",
+    "dragStage": "Seret peringkat {{name}}"
   },
   "quickLinks": {
     "title": "Pautan pantas",

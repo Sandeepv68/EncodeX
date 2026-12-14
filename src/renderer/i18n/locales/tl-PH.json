@@ -1561,7 +1561,11 @@
       "overwrite": "I-overwrite ang mga umiiral na file",
       "uniqueSuffix": "Magdagdag ng natatanging hulapi",
       "prompt": "Magtanong bago palitan"
-    }
+    },
+    "saveTitle": "I-save ang awtomasyon",
+    "detailTabsLabel": "Mga property at console",
+    "libraryPanelLabel": "Library ng mga node at yugto",
+    "dragStage": "I-drag ang yugto {{name}}"
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "แทร็กวิดีโอ",
   "videoTimeline.zoomIn": "ซูมเข้า",
-  "videoTimeline.zoomOut": "ซูมออก"
+  "videoTimeline.zoomOut": "ซูมออก",
+  "workflows.saveTitle": "บันทึกระบบอัตโนมัติ",
+  "workflows.detailTabsLabel": "คุณสมบัติและคอนโซล",
+  "workflows.libraryPanelLabel": "คลังโหนดและขั้นตอน",
+  "workflows.dragStage": "ลากขั้นตอน {{name}}"
 }

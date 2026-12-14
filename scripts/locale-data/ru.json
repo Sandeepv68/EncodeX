@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Видеодорожка",
   "videoTimeline.zoomIn": "Увеличить",
-  "videoTimeline.zoomOut": "Уменьшить"
+  "videoTimeline.zoomOut": "Уменьшить",
+  "workflows.saveTitle": "Сохранить автоматизацию",
+  "workflows.detailTabsLabel": "Свойства и консоль",
+  "workflows.libraryPanelLabel": "Библиотека узлов и этапов",
+  "workflows.dragStage": "Перетащите этап {{name}}"
 }

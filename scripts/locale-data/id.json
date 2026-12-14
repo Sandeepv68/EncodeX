@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Trek video",
   "videoTimeline.zoomIn": "Perbesar",
-  "videoTimeline.zoomOut": "Perkecil"
+  "videoTimeline.zoomOut": "Perkecil",
+  "workflows.saveTitle": "Simpan otomatisasi",
+  "workflows.detailTabsLabel": "Properti dan konsol",
+  "workflows.libraryPanelLabel": "Pustaka node dan tahap",
+  "workflows.dragStage": "Seret tahap {{name}}"
 }

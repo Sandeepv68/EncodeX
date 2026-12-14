@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Videospår",
   "videoTimeline.zoomIn": "Zooma in",
-  "videoTimeline.zoomOut": "Zooma ut"
+  "videoTimeline.zoomOut": "Zooma ut",
+  "workflows.saveTitle": "Spara automatisering",
+  "workflows.detailTabsLabel": "Egenskaper och konsol",
+  "workflows.libraryPanelLabel": "Bibliotek för noder och steg",
+  "workflows.dragStage": "Dra steget {{name}}"
 }

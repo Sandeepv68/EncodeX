@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Luồng video",
   "videoTimeline.zoomIn": "Phóng to",
-  "videoTimeline.zoomOut": "Thu nhỏ"
+  "videoTimeline.zoomOut": "Thu nhỏ",
+  "workflows.saveTitle": "Lưu tự động hóa",
+  "workflows.detailTabsLabel": "Thuộc tính và bảng điều khiển",
+  "workflows.libraryPanelLabel": "Thư viện node và giai đoạn",
+  "workflows.dragStage": "Kéo giai đoạn {{name}}"
 }

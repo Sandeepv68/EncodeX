@@ -1561,7 +1561,11 @@
       "overwrite": "Vorhandene Dateien überschreiben",
       "uniqueSuffix": "Eindeutiges Suffix anhängen",
       "prompt": "Vor dem Ersetzen nachfragen"
-    }
+    },
+    "saveTitle": "Automatisierung speichern",
+    "detailTabsLabel": "Eigenschaften und Konsole",
+    "libraryPanelLabel": "Knoten- und Stufenbibliothek",
+    "dragStage": "Stufe {{name}} ziehen"
   },
   "quickLinks": {
     "title": "Schnellzugriff",

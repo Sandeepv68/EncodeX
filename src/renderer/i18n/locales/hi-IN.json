@@ -1561,7 +1561,11 @@
       "overwrite": "मौजूदा फ़ाइलें अधिलेखित करें",
       "uniqueSuffix": "एक अद्वितीय सफ़िक्स जोड़ें",
       "prompt": "बदलने से पहले पूछें"
-    }
+    },
+    "saveTitle": "ऑटोमेशन सहेजें",
+    "detailTabsLabel": "गुण और कंसोल",
+    "libraryPanelLabel": "नोड और चरण लाइब्रेरी",
+    "dragStage": "चरण {{name}} खींचें"
   },
   "quickLinks": {
     "title": "त्वरित लिंक",

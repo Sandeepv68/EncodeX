@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Videotrack",
   "videoTimeline.zoomIn": "Inzoomen",
-  "videoTimeline.zoomOut": "Uitzoomen"
+  "videoTimeline.zoomOut": "Uitzoomen",
+  "workflows.saveTitle": "Automatisering opslaan",
+  "workflows.detailTabsLabel": "Eigenschappen en console",
+  "workflows.libraryPanelLabel": "Bibliotheek voor knooppunten en fasen",
+  "workflows.dragStage": "Fase {{name}} slepen"
 }

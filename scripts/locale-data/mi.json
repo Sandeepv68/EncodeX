@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Rīpene ataata",
   "videoTimeline.zoomIn": "Whakanui",
-  "videoTimeline.zoomOut": "Whakamāmā"
+  "videoTimeline.zoomOut": "Whakamāmā",
+  "workflows.saveTitle": "Tiaki aunoatanga",
+  "workflows.detailTabsLabel": "Ngā whakaarotanga me te papatohu",
+  "workflows.libraryPanelLabel": "Whare pukapuka o ngā kōpuku me ngā wāhanga",
+  "workflows.dragStage": "Tōia i te wāhanga {{name}}"
 }

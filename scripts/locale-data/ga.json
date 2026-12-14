@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Rian físeáin",
   "videoTimeline.zoomIn": "Zúmáil isteach",
-  "videoTimeline.zoomOut": "Zúmáil amach"
+  "videoTimeline.zoomOut": "Zúmáil amach",
+  "workflows.saveTitle": "Sábháil an uathoibríocht",
+  "workflows.detailTabsLabel": "Airíonna agus consól",
+  "workflows.libraryPanelLabel": "Leabharlann na nóid agus na céimeanna",
+  "workflows.dragStage": "Tarraing céim {{name}}"
 }

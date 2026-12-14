@@ -1561,7 +1561,11 @@
       "overwrite": "Tuhia ki runga i ngā kōnae o nāianei",
       "uniqueSuffix": "Tāpirihia he kūmuri ahurei",
       "prompt": "Pātai i mua i te whakakapi"
-    }
+    },
+    "saveTitle": "Tiaki aunoatanga",
+    "detailTabsLabel": "Ngā whakaarotanga me te papatohu",
+    "libraryPanelLabel": "Whare pukapuka o ngā kōpuku me ngā wāhanga",
+    "dragStage": "Tōia i te wāhanga {{name}}"
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",

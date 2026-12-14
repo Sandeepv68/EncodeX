@@ -1561,7 +1561,11 @@
       "overwrite": "Kirjoita olemassa olevien tiedostojen päälle",
       "uniqueSuffix": "Lisää yksilöllinen pääte",
       "prompt": "Kysy ennen korvaamista"
-    }
+    },
+    "saveTitle": "Tallenna automaatio",
+    "detailTabsLabel": "Ominaisuudet ja konsoli",
+    "libraryPanelLabel": "Solmu- ja vaihekirjasto",
+    "dragStage": "Vedä vaihe {{name}}"
   },
   "quickLinks": {
     "title": "Pikalinkit",

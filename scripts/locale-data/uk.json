@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Відеодоріжка",
   "videoTimeline.zoomIn": "Збільшити",
-  "videoTimeline.zoomOut": "Зменшити"
+  "videoTimeline.zoomOut": "Зменшити",
+  "workflows.saveTitle": "Зберегти автоматизацію",
+  "workflows.detailTabsLabel": "Властивості та консоль",
+  "workflows.libraryPanelLabel": "Бібліотека вузлів та етапів",
+  "workflows.dragStage": "Перетягніть етап {{name}}"
 }

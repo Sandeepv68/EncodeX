@@ -846,5 +846,9 @@
   "videoCut.placeholderStart": "00:00:00",
   "videoTimeline.videoTrack": "Piste vidéo",
   "videoTimeline.zoomIn": "Zoom avant",
-  "videoTimeline.zoomOut": "Zoom arrière"
+  "videoTimeline.zoomOut": "Zoom arrière",
+  "workflows.saveTitle": "Enregistrer l'automatisation",
+  "workflows.detailTabsLabel": "Propriétés et console",
+  "workflows.libraryPanelLabel": "Bibliothèque de nœuds et d’étapes",
+  "workflows.dragStage": "Glisser l'étape {{name}}"
 }

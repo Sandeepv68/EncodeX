@@ -1561,7 +1561,11 @@
       "overwrite": "החלף קבצים קיימים",
       "uniqueSuffix": "הוסף סיומת ייחודית",
       "prompt": "שאל לפני החלפה"
-    }
+    },
+    "saveTitle": "שמירת אוטומציה",
+    "detailTabsLabel": "מאפיינים ומסוף",
+    "libraryPanelLabel": "ספריית הצמתים והשלבים",
+    "dragStage": "גרור את השלב {{name}}"
   },
   "quickLinks": {
     "title": "קישורים מהירים",
