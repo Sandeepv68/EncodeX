@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Tab, Tabs } from '@mui/material';
+import { Tab } from '@mui/material';
 import { latestWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
 import { WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
-import { DetailTabPanel, EditorPanel } from '../../styles/Workflows.styles';
+import { DetailTabPanel, DetailTabs, EditorPanel } from '../../styles/Workflows.styles';
 import WorkflowInspector from './WorkflowInspector';
 import WorkflowRunPanel from './WorkflowRunPanel';
 import type { WorkflowDetailPanelProps, WorkflowDetailTab } from './Workflow.types';
@@ -29,7 +29,7 @@ export default function WorkflowDetailPanel({ onCancel, onRerun, onProbeInput, o
 
   return (
     <EditorPanel>
-      <Tabs
+      <DetailTabs
         value={tab}
         onChange={(_event, next: WorkflowDetailTab) => setTab(next)}
         aria-label={t('workflows.detailTabsLabel')}
@@ -49,7 +49,7 @@ export default function WorkflowDetailPanel({ onCancel, onRerun, onProbeInput, o
           aria-controls="workflow-tabpanel-console"
           data-testid="workflow-tab-console"
         />
-      </Tabs>
+      </DetailTabs>
       <DetailTabPanel
         role="tabpanel"
         id="workflow-tabpanel-inspector"

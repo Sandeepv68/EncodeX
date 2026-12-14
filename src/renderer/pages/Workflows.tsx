@@ -159,12 +159,12 @@ export default function Workflows() {
         <DialogTitle id="workflow-save-title">{t('workflows.saveTitle')}</DialogTitle>
         <DialogContent>
           <TextField
-            data-testid="workflow-save-name"
             fullWidth
             size="small"
             label={t('workflows.fields.name')}
             value={saveName}
             onChange={(event) => setSaveName(event.target.value)}
+            slotProps={{ htmlInput: { 'data-testid': 'workflow-save-name' } }}
           />
         </DialogContent>
         <DialogActions>
@@ -187,12 +187,12 @@ export default function Workflows() {
         <DialogTitle id="workflow-save-as-title">{t('workflows.saveAsTitle')}</DialogTitle>
         <DialogContent>
           <TextField
-            data-testid="workflow-save-as-name"
             fullWidth
             size="small"
             label={t('workflows.fields.name')}
             value={saveAsName}
             onChange={(event) => setSaveAsName(event.target.value)}
+            slotProps={{ htmlInput: { 'data-testid': 'workflow-save-as-name' } }}
           />
         </DialogContent>
         <DialogActions>

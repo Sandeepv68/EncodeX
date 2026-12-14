@@ -6,7 +6,7 @@
  */
 
 import { alpha, styled } from '@mui/material/styles';
-import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Stack, Typography } from '@mui/material';
+import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Stack, Tabs, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import type { WorkflowRunStatus } from '../../shared/workflows/types';
 import { WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
@@ -62,6 +62,12 @@ export const EditorPanel = styled(Paper)(({ theme }) => ({
   minHeight: 0,
   overflow: 'auto',
   boxShadow: softShadow(theme),
+}));
+
+/** Tabs for the merged inspector/console card with contrast-safe labels. */
+export const DetailTabs = styled(Tabs)(({ theme }) => ({
+  '& .MuiTab-root': { color: theme.palette.text.secondary },
+  '& .MuiTab-root.Mui-selected': { color: theme.palette.text.primary },
 }));
 
 /**
@@ -308,10 +314,11 @@ export const IssueCountChip = styled(Chip)(({ theme }) => ({
   },
 }));
 
-/** Tinted info badge for the unsaved-changes indicator. */
+/** Solid info badge for the unsaved-changes indicator. */
 export const UnsavedChip = styled(Chip)(({ theme }) => ({
   '&.MuiChip-colorInfo': {
-    backgroundColor: alpha(theme.palette.info.main, 0.18),
+    color: theme.palette.info.contrastText,
+    backgroundColor: theme.palette.info.main,
   },
 }));
 
