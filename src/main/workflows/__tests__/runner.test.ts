@@ -138,7 +138,9 @@ describe('WorkflowRunner', () => {
     expect(FakeTranscoder.instances[1].calls[0].output).toBe('C:/final.m4a');
     expect(events.some((event) => event.nodeId === 'op-1' && event.status === 'running' && typeof event.progress === 'number')).toBe(true);
     expect(events.some((event) => event.nodeId === 'op-2' && event.status === 'succeeded')).toBe(true);
-    expect(events.some((event) => event.nodeId === 'op-1' && event.status === 'running' && typeof event.nodeProgress === 'number')).toBe(true);
+    expect(events.some((event) => event.nodeId === 'op-1' && event.status === 'running' && typeof event.nodeProgress === 'number')).toBe(
+      true,
+    );
     expect(events.some((event) => event.nodeId === 'op-1' && event.status === 'succeeded' && event.nodeProgress === 100)).toBe(true);
     expect(historyRecorder.record).toHaveBeenCalledTimes(1);
     expect(historyRecorder.record).toHaveBeenCalledWith(

@@ -9,18 +9,8 @@ function twoStepDefinition(): WorkflowDefinition {
     graph: {
       nodes: [
         createWorkflowNode('input-1', 'input', { x: 0, y: 0 }, { data: { kind: 'input', path: 'C:/source.mov' } }),
-        createWorkflowNode(
-          'op-1',
-          'transcode',
-          { x: 2, y: 0 },
-          { data: { kind: 'transcode', options: { videoCodec: 'libx264' } } },
-        ),
-        createWorkflowNode(
-          'op-2',
-          'extractAudio',
-          { x: 4, y: 0 },
-          { data: { kind: 'extractAudio', options: { audioCodec: 'aac' } } },
-        ),
+        createWorkflowNode('op-1', 'transcode', { x: 2, y: 0 }, { data: { kind: 'transcode', options: { videoCodec: 'libx264' } } }),
+        createWorkflowNode('op-2', 'extractAudio', { x: 4, y: 0 }, { data: { kind: 'extractAudio', options: { audioCodec: 'aac' } } }),
         createWorkflowNode('output-1', 'output', { x: 5, y: 0 }, { data: { kind: 'output', path: 'C:/final.m4a' } }),
       ],
       edges: [createWorkflowEdge('input-1', 'op-1'), createWorkflowEdge('op-1', 'op-2'), createWorkflowEdge('op-2', 'output-1')],

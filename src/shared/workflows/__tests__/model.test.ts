@@ -8,12 +8,7 @@ function makeValidDefinition(): WorkflowDefinition {
     graph: {
       nodes: [
         createWorkflowNode('input-1', 'input', { x: 0, y: 0 }, { data: { kind: 'input', path: 'C:/source.mp4' } }),
-        createWorkflowNode(
-          'op-1',
-          'transcode',
-          { x: 2, y: 0 },
-          { data: { kind: 'transcode', options: { videoCodec: 'libx264' } } },
-        ),
+        createWorkflowNode('op-1', 'transcode', { x: 2, y: 0 }, { data: { kind: 'transcode', options: { videoCodec: 'libx264' } } }),
         createWorkflowNode('output-1', 'output', { x: 3, y: 0 }, { data: { kind: 'output', path: 'C:/out.mp4' } }),
       ],
       edges: [createWorkflowEdge('input-1', 'op-1'), createWorkflowEdge('op-1', 'output-1')],

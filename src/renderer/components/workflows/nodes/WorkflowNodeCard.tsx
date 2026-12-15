@@ -48,12 +48,7 @@ export default function WorkflowNodeCard({ id, data, selected, children }: Workf
   const showProgress = status === WORKFLOW_RUN_STATUS.RUNNING && progress !== undefined;
 
   return (
-    <NodeCard
-      data-testid={`workflow-canvas-node-${id}`}
-      $selected={selected}
-      $status={data.status}
-      $hasIssue={data.issueCodes.length > 0}
-    >
+    <NodeCard data-testid={`workflow-canvas-node-${id}`} $selected={selected} $status={data.status} $hasIssue={data.issueCodes.length > 0}>
       {children}
       <NodeHeader>
         <NodeKindIcon>

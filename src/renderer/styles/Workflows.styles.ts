@@ -448,7 +448,8 @@ export const NodeCard = styled(Paper, {
   shouldForwardProp: (prop) => prop !== '$selected' && prop !== '$status' && prop !== '$hasIssue',
 })<WorkflowStatusProps>(({ theme, $selected, $status, $hasIssue }) => {
   const accent = $hasIssue ? theme.palette.error.main : $selected ? theme.palette.primary.main : statusColor(theme, $status);
-  const isSettled = $status === WORKFLOW_RUN_STATUS.SUCCEEDED || $status === WORKFLOW_RUN_STATUS.FAILED || $status === WORKFLOW_RUN_STATUS.CANCELLED;
+  const isSettled =
+    $status === WORKFLOW_RUN_STATUS.SUCCEEDED || $status === WORKFLOW_RUN_STATUS.FAILED || $status === WORKFLOW_RUN_STATUS.CANCELLED;
   const isGlowing = isSettled || $status === WORKFLOW_RUN_STATUS.RUNNING;
   const shadows = [softShadow(theme)];
   if (isGlowing) {

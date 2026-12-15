@@ -5,13 +5,7 @@
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft, faChevronRight, faDiagramProject } from '@fortawesome/free-solid-svg-icons';
-import {
-  EditorPanel,
-  LibraryHeader,
-  LibraryHeaderGlyph,
-  LibraryToggleButton,
-  PanelTitle,
-} from '../../styles/Workflows.styles';
+import { EditorPanel, LibraryHeader, LibraryHeaderGlyph, LibraryToggleButton, PanelTitle } from '../../styles/Workflows.styles';
 import TooltipIfEnabled from '../TooltipIfEnabled';
 import WorkflowNodePalette from './WorkflowNodePalette';
 import type { WorkflowNodeLibraryProps } from './Workflow.types';

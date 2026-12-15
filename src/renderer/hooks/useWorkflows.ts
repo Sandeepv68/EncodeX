@@ -199,9 +199,7 @@ export function useWorkflows(): UseWorkflowsResult {
         recordError(probe.error);
         return null;
       }
-      useWorkflowStore
-        .getState()
-        .updateNode(nodeId, { data: { kind: WORKFLOW_KIND.INPUT, path, mediaKind: probe.kind } });
+      useWorkflowStore.getState().updateNode(nodeId, { data: { kind: WORKFLOW_KIND.INPUT, path, mediaKind: probe.kind } });
       useWorkflowStore.getState().setDetectedMediaKind(probe.kind);
       notify.success('workflows.inputProbed');
       return probe.kind;

@@ -77,9 +77,7 @@ export default function WorkflowCanvas() {
         label: workflowNode.label,
         status: currentRun?.nodeStatuses[workflowNode.id],
         issueCodes: validationIssues.filter((issue) => issue.nodeId === workflowNode.id).map((issue) => issue.code),
-        ...(currentRun?.nodeProgress?.[workflowNode.id] !== undefined
-          ? { progress: currentRun.nodeProgress[workflowNode.id] }
-          : {}),
+        ...(currentRun?.nodeProgress?.[workflowNode.id] !== undefined ? { progress: currentRun.nodeProgress[workflowNode.id] } : {}),
         ...(workflowNode.data.kind === WORKFLOW_KIND.INPUT || workflowNode.data.kind === WORKFLOW_KIND.OUTPUT
           ? {}
           : { backend: workflowNode.data.backend ?? defaultBackend }),

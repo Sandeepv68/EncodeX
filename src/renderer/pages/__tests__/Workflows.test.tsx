@@ -81,7 +81,6 @@ function bmfDefinition(): WorkflowDefinition {
   return candidate;
 }
 
-
 function bridge(): Record<string, unknown> {
   return window.electronAPI as unknown as Record<string, unknown>;
 }

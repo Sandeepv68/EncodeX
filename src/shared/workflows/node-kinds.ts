@@ -6,16 +6,7 @@
 import type { WorkflowNodeKind, WorkflowMediaKind } from './types';
 
 /** All node kinds in the canonical workflow model. */
-export const WORKFLOW_NODE_KINDS = [
-  'input',
-  'transcode',
-  'extractAudio',
-  'cut',
-  'remux',
-  'demux',
-  'compressImage',
-  'output',
-] as const;
+export const WORKFLOW_NODE_KINDS = ['input', 'transcode', 'extractAudio', 'cut', 'remux', 'demux', 'compressImage', 'output'] as const;
 
 /** Operation node kinds that the main-process runner can execute. */
 export const EXECUTABLE_WORKFLOW_NODE_KINDS = ['transcode', 'extractAudio', 'cut', 'remux', 'demux', 'compressImage'] as const;

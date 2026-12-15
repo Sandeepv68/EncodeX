@@ -164,7 +164,7 @@ describe('Workflows page branch coverage', () => {
           status: WORKFLOW_RUN_STATUS.RUNNING,
           progress: 25,
           nodeStatuses: {},
-          
+
           events: [],
         },
       },

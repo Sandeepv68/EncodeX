@@ -62,12 +62,7 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput }: W
             value={inputData?.path ?? ''}
             onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.INPUT, path: event.target.value } })}
           />
-          <Button
-            data-testid="workflow-browse-input"
-            size="small"
-            variant="outlined"
-            onClick={() => void onBrowseInput?.(node.id)}
-          >
+          <Button data-testid="workflow-browse-input" size="small" variant="outlined" onClick={() => void onBrowseInput?.(node.id)}>
             {t('workflows.browse')}
           </Button>
         </InspectorPathRow>

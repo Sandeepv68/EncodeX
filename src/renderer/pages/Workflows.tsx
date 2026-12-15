@@ -137,10 +137,7 @@ export default function Workflows() {
           onCancel={() => latestRun && void cancel(latestRun.runId)}
         />
         <EditorGrid $collapsed={libraryCollapsed}>
-          <WorkflowNodeLibrary
-            collapsed={libraryCollapsed}
-            onToggleCollapsed={() => setLibraryCollapsed((current) => !current)}
-          />
+          <WorkflowNodeLibrary collapsed={libraryCollapsed} onToggleCollapsed={() => setLibraryCollapsed((current) => !current)} />
           <ReactFlowProvider>
             <WorkflowCanvas />
           </ReactFlowProvider>

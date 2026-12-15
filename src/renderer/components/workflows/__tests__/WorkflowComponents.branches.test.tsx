@@ -154,9 +154,7 @@ describe('workflow component branches', () => {
     expect(props.deleteKeyCode).toBe('Delete');
 
     act(() => {
-      props.onNodesChange?.([
-        { id: 'op-1', type: 'remove' },
-      ]);
+      props.onNodesChange?.([{ id: 'op-1', type: 'remove' }]);
       props.onEdgesChange?.([{ id: 'edge-1', type: 'remove' }]);
       props.onConnect?.({ source: undefined, target: 'output-1' });
       props.onConnect?.({ source: 'input-1', target: 'output-1', sourceHandle: 'out', targetHandle: 'in' });
@@ -222,7 +220,6 @@ describe('workflow component branches', () => {
     ).toBe('workflows.canvasNodeMove');
   });
 
-
   it('offers a browse button on the input path field of an input node', () => {
     const onBrowseInput = vi.fn().mockResolvedValue(null);
     render(<WorkflowInspector onBrowseInput={onBrowseInput} />);
@@ -233,7 +230,8 @@ describe('workflow component branches', () => {
     expect(onBrowseInput).toHaveBeenCalledWith('input-1');
   });
 
-  it('deletes the selected node from the inspector', () => {    render(<WorkflowInspector />);
+  it('deletes the selected node from the inspector', () => {
+    render(<WorkflowInspector />);
     act(() => useWorkflowStore.setState({ selectedNodeId: 'op-1' }));
     fireEvent.click(screen.getByTestId('workflow-delete-node'));
 
@@ -254,8 +252,6 @@ describe('workflow component branches', () => {
     expect(edges.some((edge) => edge.source === created?.id && edge.target === 'op-1')).toBe(true);
     expect(edges.some((edge) => edge.source === 'input-1' && edge.target === 'op-1')).toBe(false);
   });
-
-
 
   it('rewires the incoming edges when a node is inserted before the selected output node', () => {
     const definition = graphDefinition();
@@ -417,7 +413,7 @@ describe('workflow component branches', () => {
             startedAt: 1,
             updatedAt: 2,
             nodeStatuses: {},
-            
+
             events: [],
           },
         },
@@ -426,9 +422,6 @@ describe('workflow component branches', () => {
     );
     expect(screen.getByTestId('workflow-tabpanel-console')).not.toHaveAttribute('hidden');
   });
-
-
-
 
   it('opens settings from the toolbar', () => {
     const onSettings = vi.fn();
@@ -456,8 +449,6 @@ describe('workflow component branches', () => {
     expect(onSettings).toHaveBeenCalled();
   });
 
-
-
   it('titles a node with its kind and lists what the node does', () => {
     render(
       <InputNode
@@ -465,9 +456,14 @@ describe('workflow component branches', () => {
           id: 'input-1',
           selected: false,
           data: {
-            workflowNode: createWorkflowNode('input-1', 'input', { x: 0, y: 0 }, {
-              data: { kind: 'input', path: '/in.mp4', mediaKind: 'video' },
-            }),
+            workflowNode: createWorkflowNode(
+              'input-1',
+              'input',
+              { x: 0, y: 0 },
+              {
+                data: { kind: 'input', path: '/in.mp4', mediaKind: 'video' },
+              },
+            ),
             label: 'Source clip',
             issueCodes: [],
           },
@@ -481,7 +477,6 @@ describe('workflow component branches', () => {
     expect(card.textContent).toContain('workflows.mediaKind.video');
     expect(within(card).getByTestId('workflow-node-status')).toBeTruthy();
   });
-
 
   it('shows a progress bar and percentage for a running node', () => {
     render(
@@ -550,7 +545,7 @@ describe('workflow component branches', () => {
       startedAt: 1,
       updatedAt: 2,
       nodeStatuses: {},
-      
+
       events: [],
     };
     useWorkflowStore.setState({ runs: { 'run-1': run }, selectedRunId: 'run-1' });

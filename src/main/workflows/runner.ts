@@ -262,14 +262,14 @@ export class WorkflowRunner {
           break;
         }
 
-            this.emitNode(active, step, 'running', { progress: aggregateProgress(index, plan.steps.length, 0), nodeProgress: 0 });
+        this.emitNode(active, step, 'running', { progress: aggregateProgress(index, plan.steps.length, 0), nodeProgress: 0 });
         if (step.outputPath && isAbsolute(step.outputPath)) ensureOutputDirectory(step.outputPath);
         const execution = executeWorkflowStep(
           step,
           currentInput,
           (progress) => {
             const percent = aggregateProgress(index, plan.steps.length, progress.percent ?? 0);
-                this.emitNode(active, step, 'running', { progress: percent, nodeProgress: progress.percent ?? 0, message: progress.time });
+            this.emitNode(active, step, 'running', { progress: percent, nodeProgress: progress.percent ?? 0, message: progress.time });
             this.emitRun(active, 'running', { progress: percent, message: `Running ${step.kind}` });
           },
           this.transcoderFactory,
