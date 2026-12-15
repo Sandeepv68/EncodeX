@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @fileoverview Constants describing the workflow node kinds and the
  * executable/media-aware capabilities of each kind.
  */
@@ -8,7 +8,6 @@ import type { WorkflowNodeKind, WorkflowMediaKind } from './types';
 /** All node kinds in the canonical workflow model. */
 export const WORKFLOW_NODE_KINDS = [
   'input',
-  'stage',
   'transcode',
   'extractAudio',
   'cut',

@@ -1,4 +1,4 @@
-/** Validation console and interactive local run console for Workflows. */
+﻿/** Validation console and interactive local run console for Workflows. */
 
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +23,6 @@ import {
   RunProgress,
   RuntimeInputRow,
   StatusChip,
-  TimelineRow,
 } from '../../styles/Workflows.styles';
 import type { WorkflowRunPanelProps } from './Workflow.types';
 
@@ -55,18 +54,6 @@ export default function WorkflowRunPanel({
   const inputNode = activeDefinition?.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
   const inputPath = inputNode?.data.kind === WORKFLOW_KIND.INPUT ? inputNode.data.path : undefined;
   const probePath = runtimeInputPath ?? inputPath;
-  const stageNodes = activeDefinition?.graph.nodes.filter((node) => node.kind === WORKFLOW_KIND.STAGE) ?? [];
-  const stageStatuses = currentRun?.stageStatuses ?? {};
-  const timeline = stageNodes.map((stage) => ({
-    id: stage.id,
-    name: stage.data.kind === WORKFLOW_KIND.STAGE ? stage.data.name : stage.label,
-    status: stageStatuses[stage.id],
-  }));
-  for (const [stageId, status] of Object.entries(stageStatuses)) {
-    if (!timeline.some((item) => item.id === stageId)) {
-      timeline.push({ id: stageId, name: t('workflows.node.stage'), status });
-    }
-  }
   const runEvents = currentRun?.events ?? [];
   const isActive = latestRun?.status === WORKFLOW_RUN_STATUS.QUEUED || latestRun?.status === WORKFLOW_RUN_STATUS.RUNNING;
 
@@ -204,23 +191,6 @@ export default function WorkflowRunPanel({
               </Typography>
             </DetailRow>
           )}
-        </ConsoleSection>
-      )}
-
-      {currentRun && (
-        <ConsoleSection>
-          <PanelTitle variant="body2">{t('workflows.stageTimeline')}</PanelTitle>
-          {timeline.length === 0 && <PanelHint>{t('workflows.noStages')}</PanelHint>}
-          {timeline.map((stage) => (
-            <TimelineRow key={stage.id} data-testid={`workflow-stage-${stage.id}`}>
-              <Typography variant="body2">{stage.name}</Typography>
-              <StatusChip
-                label={t(`workflows.status.${stage.status ?? WORKFLOW_RUN_STATUS.QUEUED}`)}
-                $status={stage.status}
-                variant="outlined"
-              />
-            </TimelineRow>
-          ))}
         </ConsoleSection>
       )}
 

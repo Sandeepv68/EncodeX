@@ -193,6 +193,9 @@ describe('useWorkflows branch coverage', () => {
     expect(useWorkflowStore.getState().activeDefinition?.graph.nodes[0].data).toEqual({
       kind: WORKFLOW_KIND.INPUT,
       path: '/selected.mp4',
+      // The probed file carries no streams, so the node keeps an unknown kind
+      // instead of the one of the file it pointed at before.
+      mediaKind: 'unknown',
     });
     expect(getMediaInfoMock).toHaveBeenCalledWith('/selected.mp4', 'FFMPEG');
   });

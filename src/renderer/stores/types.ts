@@ -349,13 +349,11 @@ export interface WorkflowState {
   renameWorkflow: (name: string) => void;
   updateSettings: (patch: Partial<WorkflowSettings>) => void;
   selectNode: (id: string | null) => void;
-  addNode: (kind: WorkflowNodeKind, position: WorkflowPosition, stageId?: string) => string;
+  addNode: (kind: WorkflowNodeKind, position: WorkflowPosition) => string;
   removeNode: (id: string) => void;
   updateNode: (id: string, patch: Partial<WorkflowNode>) => void;
   addEdge: (edge: WorkflowEdge) => void;
   removeEdge: (id: string) => void;
-  addStage: (name: string) => string;
-  renameStage: (id: string, name: string) => void;
   validate: () => WorkflowIssue[];
   setBackendStatus: (backend: WorkflowBackend, available: boolean) => void;
   setRuntimeInputPath: (path: string | null) => void;

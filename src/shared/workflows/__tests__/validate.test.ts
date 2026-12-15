@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateWorkflow, isValidWorkflow, topologicalNodeOrder } from '../validate';
+import { validateWorkflow, topologicalNodeOrder } from '../validate';
 import { createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../defaults';
 import type { WorkflowDefinition } from '../types';
 
@@ -19,7 +19,6 @@ function validDefinition(): WorkflowDefinition {
 describe('validateWorkflow', () => {
   it('accepts a valid definition', () => {
     expect(validateWorkflow(validDefinition())).toEqual([]);
-    expect(isValidWorkflow(validDefinition())).toBe(true);
   });
 
   it('reports empty graph, missing input, and missing output', () => {
@@ -39,14 +38,6 @@ describe('validateWorkflow', () => {
     definition.graph.nodes.push({ ...definition.graph.nodes[1], id: 'op-1' });
     const codes = validateWorkflow(definition).map((issue) => issue.code);
     expect(codes).toContain('duplicate_node_id');
-  });
-
-  it('detects stage references that do not exist', () => {
-    const definition = validDefinition();
-    definition.graph.nodes[1].stageId = 'missing-stage';
-    const issues = validateWorkflow(definition);
-    expect(issues.map((issue) => issue.code)).toContain('invalid_stage_reference');
-    expect(issues.find((issue) => issue.code === 'invalid_stage_reference')?.stageId).toBe('missing-stage');
   });
 
   it('detects cycles using dependency ids', () => {

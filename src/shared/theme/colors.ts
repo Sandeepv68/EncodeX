@@ -411,6 +411,18 @@ export const COLORS = {
 } as const;
 
 /**
+ * Fixed decorative colours for the Workflows editor. They stay the same in
+ * every theme because they mark the run state of a node on the canvas rather
+ * than belonging to the palette.
+ * @const {Object} WORKFLOW_COLORS
+ * @property {string} spinner - Golden yellow of the node run spinner.
+ */
+export const WORKFLOW_COLORS = {
+  /** Golden yellow of the node run spinner and the spot inside it. */
+  spinner: '#ffc107',
+} as const;
+
+/**
  * Channel colors for the Red/Green/Blue/Luma histogram charts in the Media Info
  * panel. They are intentionally fixed (material red/green/blue plus a neutral
  * grey for luma) so the charts read the same in every theme.

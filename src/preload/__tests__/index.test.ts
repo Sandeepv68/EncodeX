@@ -88,7 +88,6 @@ describe('preload', () => {
     runId: 'run-1',
     workflowId: 'auto-1',
     nodeId: 'node-1',
-    stageId: 'stage-1',
     status: 'running',
     progress: 42,
     message: 'Working',

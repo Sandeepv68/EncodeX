@@ -52,6 +52,25 @@ function runnableDefinition(): WorkflowDefinition {
   return candidate;
 }
 
+/** Single input node with no detected media kind, so the palette stays unfiltered. */
+function libraryDefinition(): WorkflowDefinition {
+  const candidate = definition('a', 'Alpha');
+  candidate.graph = {
+    nodes: [
+      createWorkflowNode(
+        'n1',
+        WORKFLOW_KIND.INPUT,
+        { x: 0, y: 0 },
+        {
+          data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'unknown' },
+        },
+      ),
+    ],
+    edges: [],
+  };
+  return candidate;
+}
+
 function bmfDefinition(): WorkflowDefinition {
   const candidate = runnableDefinition();
   const transcode = createWorkflowNode('n3', 'transcode', { x: 1, y: 0 }, { data: { kind: 'transcode', backend: 'BMF', options: {} } });
@@ -61,6 +80,7 @@ function bmfDefinition(): WorkflowDefinition {
   candidate.graph.edges = [createWorkflowEdge('n1', 'n3'), createWorkflowEdge('n3', 'n2')];
   return candidate;
 }
+
 
 function bridge(): Record<string, unknown> {
   return window.electronAPI as unknown as Record<string, unknown>;
@@ -384,9 +404,9 @@ describe('Workflows page', () => {
     expect(useWorkflowStore.getState().detectedMediaKind).toBe('video');
   });
 
-  it('shows run history details, stage timeline, and events', async () => {
+  it('shows run history details and events', async () => {
     const definition = runnableDefinition();
-    const stageId = definition.id;
+    const nodeId = definition.id;
     useWorkflowStore.setState({
       activeDefinition: definition,
       selectedRunId: 'run-history',
@@ -402,15 +422,13 @@ describe('Workflows page', () => {
           runtimeInputPath: '/in.mp4',
           outputPath: '/out.mp4',
           error: 'boom',
-          nodeStatuses: {},
-          stageStatuses: { [stageId]: WORKFLOW_RUN_STATUS.FAILED },
+          nodeStatuses: { [nodeId]: WORKFLOW_RUN_STATUS.FAILED },
           events: [
             {
               timestamp: 2,
               status: WORKFLOW_RUN_STATUS.FAILED,
               message: 'step failed',
-              nodeId: 'n1',
-              stageId,
+              nodeId,
             },
           ],
         },
@@ -419,9 +437,9 @@ describe('Workflows page', () => {
     renderPage('Workflows');
     await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
 
-    expect(screen.getByText('workflows.stageTimeline')).toBeInTheDocument();
     expect(screen.getByText('workflows.runEvents')).toBeInTheDocument();
-    expect(screen.getByText('/out.mp4')).toBeInTheDocument();
+    // The output path is shown by the run panel and by the output node card.
+    expect(screen.getAllByText('/out.mp4').length).toBeGreaterThan(0);
     expect(screen.getByText('boom')).toBeInTheDocument();
     expect(screen.getByText('step failed')).toBeInTheDocument();
   });
@@ -515,5 +533,59 @@ describe('Workflows page', () => {
     fireEvent.click(screen.getByTestId('workflow-run'));
     await waitFor(() => expect(screen.getByTestId('workflow-issue-backend_unavailable')).toBeInTheDocument());
     expect(bridge().workflowStart).not.toHaveBeenCalled();
+  });
+
+  it('browses for an input file and fills in the media kind of that file', async () => {
+    vi.mocked(window.electronAPI.selectFile).mockResolvedValue('/movies/clip.mkv');
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    fireEvent.click(screen.getByTestId('workflow-palette-input'));
+    await waitFor(() => expect(useWorkflowStore.getState().selectedNodeId).not.toBeNull());
+
+    fireEvent.click(screen.getByTestId('workflow-browse-input'));
+    await waitFor(() => {
+      const input = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
+      expect(input?.data).toMatchObject({ kind: 'input', path: '/movies/clip.mkv', mediaKind: 'video' });
+    });
+  });
+
+  it('collapses the library into icon-only entries with tooltips', async () => {
+    useWorkflowStore.setState({ activeDefinition: libraryDefinition() });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    const toggle = screen.getByTestId('workflow-library-toggle');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(toggle).toHaveAttribute('aria-label', 'workflows.collapseLibrary');
+    expect(screen.getByText('workflows.libraryPanelTitle')).toBeInTheDocument();
+    expect(screen.getByText('workflows.paletteTitle')).toBeInTheDocument();
+    expect(screen.getByText('workflows.paletteHint')).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+
+    expect(screen.getByTestId('workflow-library-toggle')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByTestId('workflow-library-toggle')).toHaveAttribute('aria-label', 'workflows.expandLibrary');
+    expect(screen.queryByText('workflows.libraryPanelTitle')).not.toBeInTheDocument();
+    expect(screen.queryByText('workflows.paletteHint')).not.toBeInTheDocument();
+
+    // The section titles stay, and the labels survive as accessible names.
+    expect(screen.getByText('workflows.paletteTitle')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'workflows.node.input' })).toBeInTheDocument();
+    expect(screen.getByTestId('workflow-palette-hint')).toHaveAttribute('aria-label', 'workflows.paletteHint');
+  });
+
+  it('adds a node from the collapsed palette and expands the library again', async () => {
+    useWorkflowStore.setState({ activeDefinition: libraryDefinition() });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    fireEvent.click(screen.getByTestId('workflow-library-toggle'));
+    fireEvent.click(screen.getByRole('button', { name: 'workflows.node.input' }));
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition?.graph.nodes).toHaveLength(2));
+
+    fireEvent.click(screen.getByTestId('workflow-library-toggle'));
+    expect(screen.getByTestId('workflow-library-toggle')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('workflows.paletteTitle')).toBeInTheDocument();
   });
 });

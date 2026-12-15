@@ -79,7 +79,6 @@ describe('workflowStore branch coverage', () => {
     store.updateNode('missing', { label: 'x' });
     store.addEdge({ id: 'edge', source: 'a', target: 'b' });
     store.removeEdge('edge');
-    expect(store.addStage('Stage')).toBe('');
     expect(useWorkflowStore.getState().activeDefinition).toBeNull();
   });
 

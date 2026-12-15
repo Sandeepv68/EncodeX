@@ -1,4 +1,4 @@
-/** Inspector for the selected node on the Workflows canvas. */
+﻿/** Inspector for the selected node on the Workflows canvas. */
 
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,12 +10,12 @@ import type { WorkflowMediaKind } from '../../../shared/workflows/types';
 import { WORKFLOW_BACKENDS } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import { useWorkflowStore } from '../../stores/workflowStore';
-import { EditorPanel, PanelHint, PanelTitle } from '../../styles/Workflows.styles';
+import { EditorPanel, InspectorPathRow, PanelHint, PanelTitle } from '../../styles/Workflows.styles';
 import WorkflowOperationFields from './WorkflowOperationFields';
 import type { WorkflowInspectorProps } from './Workflow.types';
 
-/** Edits the label, payload, and stage assignment of the selected node. */
-export default function WorkflowInspector({ embedded = false }: WorkflowInspectorProps) {
+/** Edits the label and payload of the selected node. */
+export default function WorkflowInspector({ embedded = false, onBrowseInput }: WorkflowInspectorProps) {
   const { t } = useTranslation();
   const activeDefinition = useWorkflowStore((state) => state.activeDefinition);
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
@@ -53,27 +53,28 @@ export default function WorkflowInspector({ embedded = false }: WorkflowInspecto
       <PanelHint>{t(`workflows.node.${node.kind}`)}</PanelHint>
 
       {node.data.kind === WORKFLOW_KIND.INPUT && (
-        <TextField
-          data-testid="workflow-input-path"
-          size="small"
-          label={t('workflows.fields.inputPath')}
-          value={inputData?.path ?? ''}
-          onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.INPUT, path: event.target.value } })}
-        />
+        <InspectorPathRow>
+          <TextField
+            data-testid="workflow-input-path"
+            size="small"
+            fullWidth
+            label={t('workflows.fields.inputPath')}
+            value={inputData?.path ?? ''}
+            onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.INPUT, path: event.target.value } })}
+          />
+          <Button
+            data-testid="workflow-browse-input"
+            size="small"
+            variant="outlined"
+            onClick={() => void onBrowseInput?.(node.id)}
+          >
+            {t('workflows.browse')}
+          </Button>
+        </InspectorPathRow>
       )}
 
       {node.data.kind === WORKFLOW_KIND.INPUT && detectedMediaKind && detectedMediaKind !== 'unknown' && (
         <PanelHint>{t('workflows.detectedMediaKind', { mediaKind: t(`workflows.mediaKind.${detectedMediaKind}`) })}</PanelHint>
-      )}
-
-      {node.data.kind === WORKFLOW_KIND.STAGE && (
-        <TextField
-          data-testid="workflow-stage-name"
-          size="small"
-          label={t('workflows.fields.stageName')}
-          value={node.data.name}
-          onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.STAGE, name: event.target.value } })}
-        />
       )}
 
       {node.data.kind === WORKFLOW_KIND.OUTPUT && (
@@ -97,7 +98,7 @@ export default function WorkflowInspector({ embedded = false }: WorkflowInspecto
         </>
       )}
 
-      {node.data.kind !== WORKFLOW_KIND.INPUT && node.data.kind !== WORKFLOW_KIND.STAGE && node.data.kind !== WORKFLOW_KIND.OUTPUT && (
+      {node.data.kind !== WORKFLOW_KIND.INPUT && node.data.kind !== WORKFLOW_KIND.OUTPUT && (
         <WorkflowOperationFields node={node} defaultBackend={activeDefinition?.settings.defaultBackend ?? WORKFLOW_BACKENDS[0]} />
       )}
 

@@ -1,27 +1,25 @@
-/** React Flow canvas for the Workflows graph editor. */
+﻿/** React Flow canvas for the Workflows graph editor. */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
-import { Background, Controls, MiniMap, ReactFlow, useReactFlow } from '@xyflow/react';
+import { Background, Controls, MarkerType, MiniMap, ReactFlow, useReactFlow } from '@xyflow/react';
 import type { Edge, NodeChange, NodeTypes, OnConnect, OnEdgesChange, OnNodesChange } from '@xyflow/react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/material/styles';
-import { CanvasPanel, CanvasSurface } from '../../styles/Workflows.styles';
+import { CanvasPanel, CanvasSurface, pendingEdgeColor } from '../../styles/Workflows.styles';
 import { currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
-import { WORKFLOW_KIND } from '../../../shared/workflows/types';
+import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 import type { WorkflowNodeKind } from '../../../shared/workflows/types';
 import { newWorkflowNodeId } from '../../../shared/workflows/defaults';
 import type { WorkflowFlowNode } from './WorkflowNode.types';
-import { WORKFLOW_DND_MIME, WORKFLOW_STAGE_DND_MIME } from './WorkflowNode.types';
+import { WORKFLOW_DND_MIME } from './WorkflowNode.types';
 import InputNode from './nodes/InputNode';
-import StageNode from './nodes/StageNode';
 import OperationNode from './nodes/OperationNode';
 import OutputNode from './nodes/OutputNode';
 
 /** Custom node renderer registry. @const {NodeTypes} */
 const nodeTypes: NodeTypes = {
   input: InputNode,
-  stage: StageNode,
   transcode: OperationNode,
   extractAudio: OperationNode,
   cut: OperationNode,
@@ -68,6 +66,7 @@ export default function WorkflowCanvas() {
 
   const storeNodes = useMemo<WorkflowFlowNode[]>(() => {
     if (!activeDefinition) return [];
+    const defaultBackend = activeDefinition.settings.defaultBackend;
     return activeDefinition.graph.nodes.map((workflowNode) => ({
       id: workflowNode.id,
       type: workflowNode.kind,
@@ -76,11 +75,14 @@ export default function WorkflowCanvas() {
       data: {
         workflowNode,
         label: workflowNode.label,
-        status:
-          workflowNode.kind === 'stage'
-            ? (currentRun?.stageStatuses[workflowNode.id] ?? currentRun?.nodeStatuses[workflowNode.id])
-            : currentRun?.nodeStatuses[workflowNode.id],
+        status: currentRun?.nodeStatuses[workflowNode.id],
         issueCodes: validationIssues.filter((issue) => issue.nodeId === workflowNode.id).map((issue) => issue.code),
+        ...(currentRun?.nodeProgress?.[workflowNode.id] !== undefined
+          ? { progress: currentRun.nodeProgress[workflowNode.id] }
+          : {}),
+        ...(workflowNode.data.kind === WORKFLOW_KIND.INPUT || workflowNode.data.kind === WORKFLOW_KIND.OUTPUT
+          ? {}
+          : { backend: workflowNode.data.backend ?? defaultBackend }),
       },
     }));
   }, [activeDefinition, currentRun, selectedNodeId, validationIssues]);
@@ -93,7 +95,24 @@ export default function WorkflowCanvas() {
     if (!draggingRef.current) setFlowNodes(storeNodes);
   }, [storeNodes, dragVersion]);
 
-  const edges = useMemo<Edge[]>(() => activeDefinition?.graph.edges ?? [], [activeDefinition]);
+  const edges = useMemo<Edge[]>(() => {
+    if (!activeDefinition) return [];
+    const done = theme.palette.success.main;
+    const pending = pendingEdgeColor(theme);
+    return activeDefinition.graph.edges.map((edge) => {
+      const sourceStatus = currentRun?.nodeStatuses[edge.source];
+      const complete = sourceStatus === WORKFLOW_RUN_STATUS.SUCCEEDED;
+      return {
+        ...edge,
+        animated: !complete,
+        ...(complete ? { style: { stroke: done } } : {}),
+        markerEnd: {
+          type: MarkerType.ArrowClosed,
+          color: complete ? done : pending,
+        },
+      };
+    });
+  }, [activeDefinition, currentRun, theme]);
 
   const onNodesChange = useCallback<OnNodesChange<WorkflowFlowNode>>(
     (changes) => {
@@ -142,21 +161,12 @@ export default function WorkflowCanvas() {
   const onDrop = useCallback(
     (event: DragEvent<HTMLDivElement>) => {
       event.preventDefault();
-      const position = screenToFlowPosition({ x: event.clientX, y: event.clientY });
-      const stageId = event.dataTransfer.getData(WORKFLOW_STAGE_DND_MIME);
-      const stageNode = stageId
-        ? activeDefinition?.graph.nodes.find((node) => node.id === stageId && node.kind === WORKFLOW_KIND.STAGE)
-        : undefined;
-      if (stageNode) {
-        updateNode(stageNode.id, { position });
-        selectNode(stageNode.id);
-        return;
-      }
       const kind = event.dataTransfer.getData(WORKFLOW_DND_MIME);
       if (!kind) return;
+      const position = screenToFlowPosition({ x: event.clientX, y: event.clientY });
       addNode(kind as WorkflowNodeKind, position);
     },
-    [activeDefinition, addNode, screenToFlowPosition, selectNode, updateNode],
+    [addNode, screenToFlowPosition],
   );
 
   return (

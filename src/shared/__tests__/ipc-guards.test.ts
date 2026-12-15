@@ -149,7 +149,6 @@ describe('event envelope guards', () => {
     expect(isWorkflowProgressEvent({ ...event, status: 'bogus' })).toBe(false);
     expect(isWorkflowProgressEvent({ ...event, runId: 1 })).toBe(false);
     expect(isWorkflowProgressEvent({ ...event, progress: '50' })).toBe(false);
-    expect(isWorkflowProgressEvent({ ...event, stageId: 3 })).toBe(false);
     expect(isWorkflowProgressEvent({ ...event, message: 42 })).toBe(false);
     expect(isWorkflowProgressEvent({ ...event, error: {} })).toBe(false);
     expect(isWorkflowProgressEvent({ ...event, outputPath: false })).toBe(false);

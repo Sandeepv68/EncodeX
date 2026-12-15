@@ -10,8 +10,8 @@ import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Stack, T
 import type { Theme } from '@mui/material/styles';
 import type { WorkflowRunStatus } from '../../shared/workflows/types';
 import { WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
-import { SHADOWS } from '../../shared/theme/colors';
-import type { WorkflowStatusProps, KindBadgeProps, RunDetailProps } from './Workflows.styles.types';
+import { SHADOWS, WORKFLOW_COLORS } from '../../shared/theme/colors';
+import type { WorkflowStatusProps, RunDetailProps } from './Workflows.styles.types';
 
 /** Resolves a run status to a palette colour. */
 export function statusColor(theme: Theme, status?: WorkflowRunStatus): string {
@@ -34,6 +34,19 @@ function softShadow(theme: Theme): string {
   return theme.palette.mode === 'dark' ? SHADOWS(theme).SOFT_DARK : SHADOWS(theme).SOFT_LIGHT;
 }
 
+/**
+ * Stroke colour of an edge whose source has not finished yet.
+ *
+ * The canvas paints the edge paths from the `--xy-edge-stroke` variable, and
+ * the arrow head of that edge is painted from the same colour, so the two are
+ * resolved through this helper to stay in step.
+ * @param {Theme} theme - The active MUI theme.
+ * @returns {string} The translucent stroke colour of a pending edge.
+ */
+export function pendingEdgeColor(theme: Theme): string {
+  return alpha(theme.palette.text.primary, 0.4);
+}
+
 /** Full-height column containing the toolbar, editor grid, and console. */
 export const EditorLayout = styled(Stack)(({ theme }) => ({
   flex: 1,
@@ -41,10 +54,20 @@ export const EditorLayout = styled(Stack)(({ theme }) => ({
   gap: theme.spacing(2),
 }));
 
-/** Top-level editor grid: node library and canvas. */
-export const EditorGrid = styled(Box)(({ theme }) => ({
+/**
+ * Top-level editor grid: node library and canvas.
+ *
+ * `$collapsed` narrows the library column to a slim icon rail. The rail is
+ * wide enough to keep the section title and its hint
+ * icons readable next to the icon-only entries.
+ */
+export const EditorGrid = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   display: 'grid',
-  gridTemplateColumns: `minmax(${theme.spacing(24)}, ${theme.spacing(30)}) minmax(0, 1fr)`,
+  gridTemplateColumns: $collapsed
+    ? `${theme.spacing(12)} minmax(0, 1fr)`
+    : `minmax(${theme.spacing(24)}, ${theme.spacing(30)}) minmax(0, 1fr)`,
   gap: theme.spacing(2),
   flex: 1,
   minHeight: 0,
@@ -53,8 +76,15 @@ export const EditorGrid = styled(Box)(({ theme }) => ({
   },
 }));
 
-/** Shared panel chrome for the palette, inspector, and bottom console. */
-export const EditorPanel = styled(Paper)(({ theme }) => ({
+/**
+ * Shared panel chrome for the palette, inspector, and bottom console.
+ *
+ * `$collapsed` tightens the padding and spacing so the panel reads as a slim
+ * icon rail next to the canvas, and centres the icon-only entries in it.
+ */
+export const EditorPanel = styled(Paper, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   padding: theme.spacing(2),
   display: 'flex',
   flexDirection: 'column',
@@ -62,6 +92,13 @@ export const EditorPanel = styled(Paper)(({ theme }) => ({
   minHeight: 0,
   overflow: 'auto',
   boxShadow: softShadow(theme),
+  ...($collapsed
+    ? {
+        padding: theme.spacing(1),
+        gap: theme.spacing(0.75),
+        alignItems: 'center',
+      }
+    : {}),
 }));
 
 /** Tabs for the merged inspector/console card with contrast-safe labels. */
@@ -119,7 +156,7 @@ export const CanvasSurface = styled(Box)(({ theme }) => ({
   colorScheme: theme.palette.mode,
   '--xy-background-color': theme.palette.background.paper,
   '--xy-background-pattern-color': alpha(theme.palette.text.primary, 0.25),
-  '--xy-edge-stroke': alpha(theme.palette.text.primary, 0.4),
+  '--xy-edge-stroke': pendingEdgeColor(theme),
   '--xy-edge-stroke-selected': theme.palette.primary.main,
   '--xy-edge-label-background-color': theme.palette.background.paper,
   '--xy-edge-label-color': theme.palette.text.primary,
@@ -203,14 +240,121 @@ export const PanelTitle = styled(Typography)(({ theme }) => ({
   lineHeight: theme.typography.subtitle1.lineHeight,
 }));
 
+/**
+ * Header row of the node library.
+ *
+ * The collapse toggle sits at the inline end of this row, so the control that
+ * shrinks the library is always where the eye expects it.
+ *
+ * The bottom rule is drawn flush with the card edges: the row cancels the
+ * panel padding with negative inline margins and puts that padding back on
+ * its own content, so the rule spans the whole card while the title and the
+ * toggle stay aligned with the content underneath them.
+ */
+export const LibraryHeader = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: theme.spacing(1),
+  flexShrink: 0,
+  alignSelf: 'stretch',
+  marginInline: $collapsed ? theme.spacing(-1) : theme.spacing(-2),
+  paddingInline: $collapsed ? theme.spacing(1) : theme.spacing(2),
+  paddingBottom: theme.spacing(1),
+  borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+}));
+
+/** Glyph that replaces the library title while the rail is collapsed. */
+export const LibraryHeaderGlyph = styled('span')(({ theme }) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  color: theme.palette.text.secondary,
+}));
+
+/** Outlined icon-only toggle that collapses and expands the library. */
+export const LibraryToggleButton = styled(IconButton)(({ theme }) => ({
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  borderRadius: theme.shape.borderRadius,
+  flexShrink: 0,
+  '&:hover': {
+    borderColor: theme.palette.mode === 'dark' ? theme.palette.grey[500] : theme.palette.grey[600],
+  },
+}));
+
+/**
+ * Header row of one library section: title plus optional hint icon.
+ *
+ * `$collapsed` centres the title and its hint icon in the icon rail.
+ */
+export const LibrarySectionHeader = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(0.5),
+  minWidth: 0,
+  width: '100%',
+  ...($collapsed ? { justifyContent: 'center' } : {}),
+}));
+
+/**
+ * Section title that truncates instead of pushing the hint icon out of view.
+ *
+ * `$collapsed` stops the title from filling the row so the title and the hint
+ * icon can be centred together in the icon rail.
+ */
+export const LibrarySectionTitle = styled(PanelTitle, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
+  flex: $collapsed ? '0 1 auto' : 1,
+  minWidth: 0,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}));
+
+/** Icon button that carries a section hint as its tooltip. */
+export const LibraryHintButton = styled(IconButton)(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  padding: theme.spacing(0.25),
+  flexShrink: 0,
+}));
+
+/** Icon-only button used for icon-only library actions. */
+export const LibraryIconButton = styled(IconButton)(({ theme }) => ({
+  width: theme.typography.pxToRem(44),
+  height: theme.typography.pxToRem(44),
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  borderRadius: theme.spacing(1),
+  color: theme.palette.text.secondary,
+  fontSize: theme.typography.pxToRem(20),
+  flexShrink: 0,
+}));
+
+/** Row that pairs the input path field of the inspector with its browse button. */
+export const InspectorPathRow = styled(Stack)(({ theme }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+}));
+
 /** Muted helper text under headings. */
 export const PanelHint = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.secondary,
   fontSize: theme.typography.pxToRem(12),
 }));
 
-/** A single draggable palette entry. */
-export const PaletteItem = styled(Button)(({ theme }) => ({
+/**
+ * A single draggable palette entry.
+ *
+ * `$collapsed` turns the row into an icon-only button: the grip and the label
+ * are dropped, the kind glyph stays, and the label moves into a tooltip.
+ */
+export const PaletteItem = styled(Button, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   justifyContent: 'flex-start',
   gap: theme.spacing(1),
   textTransform: 'none',
@@ -219,6 +363,16 @@ export const PaletteItem = styled(Button)(({ theme }) => ({
   padding: theme.spacing(1),
   cursor: 'grab',
   '&:active': { cursor: 'grabbing' },
+  ...($collapsed
+    ? {
+        width: theme.typography.pxToRem(44),
+        height: theme.typography.pxToRem(44),
+        minWidth: theme.typography.pxToRem(44),
+        padding: 0,
+        justifyContent: 'center',
+        fontSize: theme.typography.pxToRem(20),
+      }
+    : {}),
 }));
 
 /** Grip affordance inside a draggable library entry. */
@@ -248,14 +402,6 @@ export const LibraryItemLabel = styled('span')(({ theme }) => ({
   lineHeight: theme.typography.body2.lineHeight,
 }));
 
-/** Small icon-button drag handle for stage rows. */
-export const StageDragHandle = styled(IconButton)(({ theme }) => ({
-  cursor: 'grab',
-  color: theme.palette.text.secondary,
-  padding: theme.spacing(0.5),
-  '&:active': { cursor: 'grabbing' },
-}));
-
 /** Flex wrapper that lets a text field shrink inside a library row. */
 export const LibraryField = styled(Box)(({ theme }) => ({
   flex: 1,
@@ -263,38 +409,216 @@ export const LibraryField = styled(Box)(({ theme }) => ({
   display: 'flex',
 }));
 
-/** Divider separating the node palette from the stage list. */
-export const LibraryDivider = styled(Divider)({
+/**
+ * Divider separating library sections.
+ *
+ * The rule is drawn flush with the card edges: it cancels the panel padding
+ * with negative inline margins, and `align-self: stretch` keeps it spanning
+ * the card in the collapsed rail too, where the panel centres its children
+ * and a divider without an explicit width would collapse to nothing.
+ */
+export const LibraryDivider = styled(Divider, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   margin: 0,
+  marginInline: $collapsed ? theme.spacing(-1) : theme.spacing(-2),
+  alignSelf: 'stretch',
   flexShrink: 0,
-});
+}));
 
-/** Titled group of library rows inside the merged node and stage card. */
+/** Titled group of library rows inside the library card. */
 export const LibrarySection = styled(Stack)(({ theme }) => ({
   flexDirection: 'column',
   gap: theme.spacing(0.5),
 }));
 
-/** Card used by every custom React Flow node. */
+/**
+ * Card used by every custom React Flow node.
+ *
+ * The resting shadow is the shared soft shadow of the editor, the same one the
+ * palette, the toolbar, and the inspector sit on, so a node belongs to the
+ * same surface language as the panels around it.
+ *
+ * A node that reached a terminal state keeps the colour of that state on its
+ * border - green once it succeeded, danger red once it failed - and lights up
+ * from within: the inset glow spreads over a wide area and fades out gradually
+ * instead of ending in a hard rim.
+ */
 export const NodeCard = styled(Paper, {
   shouldForwardProp: (prop) => prop !== '$selected' && prop !== '$status' && prop !== '$hasIssue',
-})<WorkflowStatusProps>(({ theme, $selected, $status, $hasIssue }) => ({
-  minWidth: theme.spacing(18),
-  padding: theme.spacing(1.25),
-  border: `${theme.typography.pxToRem(2)} solid ${
-    $hasIssue ? theme.palette.error.main : $selected ? theme.palette.primary.main : alpha(statusColor(theme, $status), 0.6)
-  }`,
-  borderRadius: theme.spacing(1),
-  backgroundColor: theme.palette.background.paper,
-  boxShadow: softShadow(theme),
-}));
+})<WorkflowStatusProps>(({ theme, $selected, $status, $hasIssue }) => {
+  const accent = $hasIssue ? theme.palette.error.main : $selected ? theme.palette.primary.main : statusColor(theme, $status);
+  const isSettled = $status === WORKFLOW_RUN_STATUS.SUCCEEDED || $status === WORKFLOW_RUN_STATUS.FAILED || $status === WORKFLOW_RUN_STATUS.CANCELLED;
+  const isGlowing = isSettled || $status === WORKFLOW_RUN_STATUS.RUNNING;
+  const shadows = [softShadow(theme)];
+  if (isGlowing) {
+    // The inner glow is built from three layers: a bright rim close to the
+    // border, a band around it, and a wide haze that reaches far into the
+    // card. The alphas are low enough for the layers to blend into one soft
+    // falloff instead of three visible rings.
+    shadows.push(`inset 0 0 ${theme.typography.pxToRem(10)} ${alpha(accent, 0.22)}`);
+    shadows.push(`inset 0 0 ${theme.typography.pxToRem(26)} ${alpha(accent, 0.18)}`);
+    shadows.push(`inset 0 0 ${theme.typography.pxToRem(48)} ${alpha(accent, 0.1)}`);
+  }
+  return {
+    minWidth: theme.spacing(20),
+    padding: theme.spacing(1.25),
+    border: `${theme.typography.pxToRem(2)} solid ${isSettled || $selected ? accent : alpha(accent, 0.6)}`,
+    borderRadius: theme.spacing(1),
+    backgroundColor: theme.palette.background.paper,
+    boxShadow: shadows.join(', '),
+  };
+});
 
-/** Node heading row. */
+/**
+ * Heading row of a canvas node: kind glyph, kind title, and status indicator.
+ *
+ * The bottom rule is drawn flush with the card edges: the row cancels the card
+ * padding with negative inline margins and restores it as its own padding, so
+ * the rule spans the whole card while the title and the status indicator stay
+ * aligned with the content underneath them.
+ */
 export const NodeHeader = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
   alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: theme.spacing(1),
+  gap: theme.spacing(0.75),
+  marginInline: theme.spacing(-1.25),
+  paddingInline: theme.spacing(1.25),
+  paddingBottom: theme.spacing(0.75),
+  borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+}));
+
+/** Kind glyph inside a node header. */
+export const NodeKindIcon = styled('span')(({ theme }) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  color: theme.palette.text.secondary,
+  flexShrink: 0,
+}));
+
+/** Node kind name shown as the title of a node. */
+export const NodeKindTitle = styled(Typography)(({ theme }) => ({
+  flex: 1,
+  minWidth: 0,
+  fontWeight: theme.typography.fontWeightMedium,
+  fontSize: theme.typography.subtitle2.fontSize,
+  lineHeight: theme.typography.subtitle2.lineHeight,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}));
+
+/** Slot that holds the circular status indicator of a node. */
+export const NodeStatusSlot = styled('span', {
+  shouldForwardProp: (prop) => prop !== '$status',
+})<WorkflowStatusProps>(({ theme, $status }) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  color: statusColor(theme, $status),
+  flexShrink: 0,
+}));
+
+/**
+ * Golden run spinner of a node: the progress ring plus the glow around it.
+ *
+ * The spinner marks a node that is queued or doing work, so it keeps one
+ * fixed colour instead of borrowing the run status colour. The glow is spread
+ * over two layers so it reads as a soft halo rather than a hard rim.
+ */
+export const NodeSpinner = styled('span')(({ theme }) => ({
+  position: 'relative',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: '50%',
+  color: WORKFLOW_COLORS.spinner,
+  boxShadow: `0 0 ${theme.typography.pxToRem(6)} ${alpha(WORKFLOW_COLORS.spinner, 0.7)}, 0 0 ${theme.typography.pxToRem(14)} ${alpha(WORKFLOW_COLORS.spinner, 0.35)}`,
+}));
+
+/** Glowing spot in the centre of the node spinner. */
+export const NodeSpinnerSpot = styled('span')(({ theme }) => ({
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: theme.typography.pxToRem(4),
+  height: theme.typography.pxToRem(4),
+  borderRadius: '50%',
+  backgroundColor: WORKFLOW_COLORS.spinner,
+  boxShadow: `0 0 ${theme.typography.pxToRem(4)} ${WORKFLOW_COLORS.spinner}`,
+}));
+
+/**
+ * Round badge that shows a finished run status.
+ *
+ * A succeeded node is filled with the success colour and carries a contrast
+ * coloured tick, so a completed node reads as a solid mark. The other
+ * outcomes keep an outlined ring in their own colour.
+ */
+export const NodeStatusBadge = styled('span', {
+  shouldForwardProp: (prop) => prop !== '$status',
+})<WorkflowStatusProps>(({ theme, $status }) => {
+  const color = statusColor(theme, $status);
+  const filled = $status === WORKFLOW_RUN_STATUS.SUCCEEDED;
+  return {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: theme.typography.pxToRem(18),
+    height: theme.typography.pxToRem(18),
+    borderRadius: '50%',
+    color: filled ? theme.palette.success.contrastText : color,
+    backgroundColor: filled ? color : 'transparent',
+    border: `${theme.typography.pxToRem(1)} solid ${color}`,
+    fontSize: theme.typography.pxToRem(10),
+  };
+});
+
+/** Body of a canvas node, below the header rule. */
+export const NodeBody = styled(Stack)(({ theme }) => ({
+  gap: theme.spacing(0.5),
+  paddingTop: theme.spacing(0.75),
+}));
+
+/** User-facing label of a canvas node. */
+export const NodeLabel = styled(Typography)(({ theme }) => ({
+  fontSize: theme.typography.body2.fontSize,
+  fontWeight: theme.typography.fontWeightMedium,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}));
+
+/** Muted detail line describing what a node does. */
+export const NodeDetail = styled(Typography)(({ theme }) => ({
+  fontSize: theme.typography.pxToRem(11),
+  color: theme.palette.text.secondary,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}));
+
+/** Progress bar of a node that is doing work. */
+export const NodeProgress = styled(LinearProgress)(({ theme }) => ({
+  height: theme.typography.pxToRem(4),
+  borderRadius: theme.spacing(0.5),
+  flex: 1,
+  minWidth: 0,
+}));
+
+/** Row that pairs the progress bar with its percentage. */
+export const NodeProgressRow = styled(Stack)(({ theme }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(0.75),
+  marginTop: theme.spacing(0.25),
+}));
+
+/** Percentage rendered next to the progress bar of a node. */
+export const NodeProgressValue = styled(Typography)(({ theme }) => ({
+  fontSize: theme.typography.pxToRem(11),
+  color: theme.palette.text.secondary,
+  flexShrink: 0,
 }));
 
 /** Small status/issue chip rendered inside nodes and run rows. */
@@ -339,21 +663,6 @@ export const LibraryRow = styled(Stack)(({ theme }) => ({
   paddingBlock: theme.spacing(0.5),
 }));
 
-/** One stage entry: drag handle, kind icon, rename field, and status chip. */
-export const StageItem = styled(Stack)({
-  flexDirection: 'column',
-  alignItems: 'stretch',
-  gap: 0,
-});
-
-/** Row that right-aligns the stage status chip under the rename field. */
-export const StageStatusRow = styled(Stack)(({ theme }) => ({
-  flexDirection: 'row',
-  justifyContent: 'flex-end',
-  gap: theme.spacing(1),
-  paddingBottom: theme.spacing(0.5),
-}));
-
 export const LibraryActions = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
   alignItems: 'center',
@@ -371,14 +680,6 @@ export const IssueCode = styled(Typography)(({ theme }) => ({
   fontFamily: 'monospace',
   fontSize: theme.typography.pxToRem(11),
   color: theme.palette.mode === 'dark' ? theme.palette.error.light : theme.palette.error.dark,
-}));
-
-/** Small kind badge shown in node headers. */
-export const KindBadge = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== '$code',
-})<KindBadgeProps>(({ theme }) => ({
-  color: theme.palette.text.secondary,
-  fontSize: theme.typography.pxToRem(11),
 }));
 
 /** Vertical grouping inside the run console. */
@@ -405,7 +706,7 @@ export const RuntimeInputRow = styled(Stack)(({ theme }) => ({
   },
 }));
 
-/** One stage/status pair in the run timeline. */
+/** One status pair in a run timeline. */
 export const TimelineRow = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
   alignItems: 'center',

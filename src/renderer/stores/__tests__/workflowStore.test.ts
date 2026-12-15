@@ -20,7 +20,6 @@ function progressEvent(overrides: Partial<WorkflowProgressEvent> = {}): Workflow
     runId: 'run-1',
     workflowId: 'workflow-1',
     nodeId: 'node-1',
-    stageId: 'stage-1',
     status: WORKFLOW_RUN_STATUS.RUNNING,
     progress: 42,
     ...overrides,
@@ -80,14 +79,6 @@ describe('workflowStore', () => {
     expect(useWorkflowStore.getState().activeDefinition?.graph.nodes).toHaveLength(0);
   });
 
-  it('creates and renames stages', () => {
-    useWorkflowStore.getState().newWorkflow();
-    const id = useWorkflowStore.getState().addStage('Stage A');
-    useWorkflowStore.getState().renameStage(id, 'Stage B');
-    const stage = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === id);
-    expect(stage?.data).toEqual({ kind: WORKFLOW_KIND.STAGE, name: 'Stage B' });
-  });
-
   it('adds and removes edges without duplicates', () => {
     useWorkflowStore.getState().newWorkflow();
     const source = useWorkflowStore.getState().addNode(WORKFLOW_KIND.INPUT, { x: 0, y: 0 });
@@ -122,14 +113,16 @@ describe('workflowStore', () => {
       nodeId: 'node-1',
       status: WORKFLOW_RUN_STATUS.RUNNING,
       progress: 42,
+      nodeProgress: 17,
     });
     const run = useWorkflowStore.getState().runs['run-1'];
     expect(run.status).toBe(WORKFLOW_RUN_STATUS.RUNNING);
     expect(run.progress).toBe(42);
     expect(run.nodeStatuses['node-1']).toBe(WORKFLOW_RUN_STATUS.RUNNING);
+    expect(run.nodeProgress?.['node-1']).toBe(17);
   });
 
-  it('records run metadata, stage status, and meaningful log events', () => {
+  it('records run metadata and meaningful log events', () => {
     useWorkflowStore.getState().newWorkflow();
     useWorkflowStore.getState().startRun('run-1', 'auto-9', 'Pipeline');
     useWorkflowStore.getState().updateRun(progressEvent());
@@ -145,8 +138,7 @@ describe('workflowStore', () => {
       progress: 43,
     });
     expect(state.selectedRunId).toBe('run-1');
-    expect(run.stageStatuses['stage-1']).toBe(WORKFLOW_RUN_STATUS.RUNNING);
-    expect(run.events).toEqual([expect.objectContaining({ stageId: 'stage-1', status: WORKFLOW_RUN_STATUS.RUNNING })]);
+    expect(run.events).toEqual([expect.objectContaining({ nodeId: 'node-1', status: WORKFLOW_RUN_STATUS.RUNNING })]);
   });
 
   it('bounds run history to the latest 20 runs', () => {

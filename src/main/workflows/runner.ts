@@ -196,7 +196,7 @@ export class WorkflowRunner {
     extra: Partial<WorkflowProgressEvent> = {},
   ): void {
     if (active.terminal) return;
-    const payload = runEvent(active.runId, active.workflowId, status, step.nodeId, { stageId: step.stageId, ...extra });
+    const payload = runEvent(active.runId, active.workflowId, status, step.nodeId, extra);
     this.eventBus.emitStatus(payload);
     this.eventBus.emitProgress(payload);
   }
@@ -262,14 +262,14 @@ export class WorkflowRunner {
           break;
         }
 
-        this.emitNode(active, step, 'running', { progress: aggregateProgress(index, plan.steps.length, 0) });
+            this.emitNode(active, step, 'running', { progress: aggregateProgress(index, plan.steps.length, 0), nodeProgress: 0 });
         if (step.outputPath && isAbsolute(step.outputPath)) ensureOutputDirectory(step.outputPath);
         const execution = executeWorkflowStep(
           step,
           currentInput,
           (progress) => {
             const percent = aggregateProgress(index, plan.steps.length, progress.percent ?? 0);
-            this.emitNode(active, step, 'running', { progress: percent, message: progress.time });
+                this.emitNode(active, step, 'running', { progress: percent, nodeProgress: progress.percent ?? 0, message: progress.time });
             this.emitRun(active, 'running', { progress: percent, message: `Running ${step.kind}` });
           },
           this.transcoderFactory,
@@ -294,7 +294,7 @@ export class WorkflowRunner {
         completedOutputs.set(step.nodeId, step.outputPath);
         currentInput = step.outputPath;
         const percent = aggregateProgress(index, plan.steps.length, 100);
-        this.emitNode(active, step, 'succeeded', { progress: percent, outputPath: step.outputPath });
+        this.emitNode(active, step, 'succeeded', { progress: percent, nodeProgress: 100, outputPath: step.outputPath });
         this.emitRun(active, 'running', { progress: percent });
       }
 

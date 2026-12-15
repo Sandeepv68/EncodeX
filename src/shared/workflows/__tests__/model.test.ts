@@ -8,12 +8,11 @@ function makeValidDefinition(): WorkflowDefinition {
     graph: {
       nodes: [
         createWorkflowNode('input-1', 'input', { x: 0, y: 0 }, { data: { kind: 'input', path: 'C:/source.mp4' } }),
-        createWorkflowNode('stage-1', 'stage', { x: 1, y: 0 }, { data: { kind: 'stage', name: 'Normalize' } }),
         createWorkflowNode(
           'op-1',
           'transcode',
           { x: 2, y: 0 },
-          { stageId: 'stage-1', data: { kind: 'transcode', options: { videoCodec: 'libx264' } } },
+          { data: { kind: 'transcode', options: { videoCodec: 'libx264' } } },
         ),
         createWorkflowNode('output-1', 'output', { x: 3, y: 0 }, { data: { kind: 'output', path: 'C:/out.mp4' } }),
       ],
@@ -45,6 +44,6 @@ describe('workflow defaults and node kinds', () => {
   });
 
   it('builds a fully connected valid definition fixture', () => {
-    expect(makeValidDefinition().graph.nodes).toHaveLength(4);
+    expect(makeValidDefinition().graph.nodes).toHaveLength(3);
   });
 });

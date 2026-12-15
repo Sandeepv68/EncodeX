@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @fileoverview Compiles a validated workflow definition into a normalized,
  * deterministic execution plan for the main-process runner.
  */
@@ -151,7 +151,6 @@ export function compileWorkflow(definition: WorkflowDefinition, runtime: Workflo
     const template = resolveWorkflowOutputTemplate(data.outputTemplate, {
       workflowName: definition.name,
       inputName: basenameWithoutExtension(inputPath),
-      stageId: node.stageId ?? 'unstaged',
       nodeId: node.id,
       index: String(steps.length),
       ext: intermediateExtension,
@@ -161,7 +160,6 @@ export function compileWorkflow(definition: WorkflowDefinition, runtime: Workflo
       : workflowTempPath(runtime, id, steps.length, outputExtension);
     const step: WorkflowStep = {
       nodeId: node.id,
-      stageId: node.stageId,
       kind: node.kind,
       backend: (data.backend ?? definition.settings.defaultBackend) as WorkflowStep['backend'],
       inputRef: previousRef,

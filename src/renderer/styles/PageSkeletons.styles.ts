@@ -280,3 +280,101 @@ export const SkeletonThumb = styled(Skeleton)({
   height: '100%',
   borderRadius: 0,
 });
+
+/** Toolbar button placeholder matching the Workflows icon-button row. */
+export const SkeletonToolbarButton = styled(Skeleton)(({ theme }) => ({
+  width: theme.typography.pxToRem(30),
+  height: theme.typography.pxToRem(30),
+  borderRadius: theme.spacing(0.75),
+  flexShrink: 0,
+}));
+
+/** Vertical list used for the Workflows palette entries. */
+export const SkeletonPaletteList = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(0.5),
+}));
+
+/** One bordered palette entry placeholder. */
+export const SkeletonPaletteItem = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  height: theme.typography.pxToRem(40),
+  paddingInline: theme.spacing(1),
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  borderRadius: theme.spacing(1),
+}));
+
+/** One palette row placeholder: icon and field. */
+export const SkeletonPaletteFieldRow = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+}));
+
+/** Canvas surface placeholder that hosts the pipeline bones. */
+export const SkeletonCanvasArea = styled(Box)(({ theme }) => ({
+  position: 'relative',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flex: 1,
+  minHeight: theme.spacing(40),
+  padding: theme.spacing(3),
+  overflow: 'hidden',
+}));
+
+/** Horizontal pipeline of node and edge placeholders inside the canvas. */
+export const SkeletonCanvasFlow = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexWrap: 'wrap',
+  gap: theme.spacing(1),
+}));
+
+/** One pipeline node placeholder. */
+export const SkeletonCanvasNode = styled(Skeleton)(({ theme }) => ({
+  width: theme.typography.pxToRem(152),
+  height: theme.typography.pxToRem(56),
+  borderRadius: theme.spacing(1),
+}));
+
+/** Connector placeholder between two pipeline nodes. */
+export const SkeletonCanvasEdge = styled(Skeleton)(({ theme }) => ({
+  width: theme.typography.pxToRem(36),
+  height: theme.typography.pxToRem(3),
+  borderRadius: theme.typography.pxToRem(2),
+}));
+
+/** Zoom-control stack pinned to the canvas corner. */
+export const SkeletonCanvasControls = styled(Box)(({ theme }) => ({
+  position: 'absolute',
+  top: theme.spacing(1.5),
+  left: theme.spacing(1.5),
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(0.5),
+}));
+
+/** Minimap placeholder pinned to the opposite canvas corner. */
+export const SkeletonCanvasMinimap = styled(Skeleton)(({ theme }) => ({
+  position: 'absolute',
+  right: theme.spacing(1.5),
+  bottom: theme.spacing(1.5),
+  width: theme.typography.pxToRem(120),
+  height: theme.typography.pxToRem(80),
+  borderRadius: theme.spacing(0.5),
+}));
+
+/** Tab strip placeholder for the merged inspector and console card. */
+export const SkeletonTabRow = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(3),
+  paddingBottom: theme.spacing(1),
+  borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+}));

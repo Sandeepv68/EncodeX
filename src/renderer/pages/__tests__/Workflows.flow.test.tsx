@@ -4,7 +4,7 @@
  * The per-component and store suites already cover the individual pieces. These
  * tests walk the user-visible flow through the real page (real React Flow, real
  * store, real hook) to prove the pieces are wired together: pushed runtime
- * progress events must update the live node/stage badges and the run console,
+ * progress events must update the live node badges and the run console,
  * and validation issues must surface inline and block the run.
  */
 
@@ -34,12 +34,8 @@ function backendStatus(): Record<WorkflowBackend, boolean> {
   );
 }
 
-/**
- * A two-node definition: input -> stage(s1) wrapping a transcode operation ->
- * output. The operation carries `stageId: 's1'` so a single pushed event can
- * drive the stage badge, the node badge, the stage timeline, and the run status.
- */
-function stagedDefinition(): WorkflowDefinition {
+/** A definition: input -> transcode operation -> output. */
+function simpleDefinition(): WorkflowDefinition {
   return createWorkflowDefinition('a', 'Alpha', 1, {
     graph: {
       nodes: [
@@ -49,12 +45,11 @@ function stagedDefinition(): WorkflowDefinition {
           { x: 0, y: 0 },
           { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'video' } },
         ),
-        createWorkflowNode('s1', WORKFLOW_KIND.STAGE, { x: 1, y: 0 }, { data: { kind: WORKFLOW_KIND.STAGE, name: 'Stage One' } }),
         createWorkflowNode(
           'op1',
           WORKFLOW_KIND.TRANSCODE,
           { x: 2, y: 0 },
-          { stageId: 's1', data: { kind: WORKFLOW_KIND.TRANSCODE, backend: 'FFMPEG', options: {} } },
+          { data: { kind: WORKFLOW_KIND.TRANSCODE, backend: 'FFMPEG', options: {} } },
         ),
         createWorkflowNode('n2', WORKFLOW_KIND.OUTPUT, { x: 3, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.mp4' } }),
       ],
@@ -142,10 +137,10 @@ describe('Workflows user flow', () => {
     Object.assign(current, originalMethods);
   });
 
-  it('streams a run to success and updates node, stage, and console badges live', async () => {
+  it('streams a run to success and updates node and console badges live', async () => {
     const progress = captureProgressListener();
     const start = bridge().workflowStart as ReturnType<typeof vi.fn>;
-    useWorkflowStore.setState({ activeDefinition: stagedDefinition() });
+    useWorkflowStore.setState({ activeDefinition: simpleDefinition() });
     renderPage('Workflows');
     await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
     await waitFor(() => expect(progress.listeners.length).toBeGreaterThan(0));
@@ -158,23 +153,17 @@ describe('Workflows user flow', () => {
       runId: 'run-flow',
       workflowId: 'a',
       nodeId: 'op1',
-      stageId: 's1',
       status: WORKFLOW_RUN_STATUS.RUNNING,
       progress: 50,
       message: 'encoding',
     });
 
     await waitFor(() => expect(useWorkflowStore.getState().runs['run-flow']?.nodeStatuses['op1']).toBe(WORKFLOW_RUN_STATUS.RUNNING));
-    expect(useWorkflowStore.getState().runs['run-flow']?.stageStatuses['s1']).toBe(WORKFLOW_RUN_STATUS.RUNNING);
     await waitFor(() => expect(screen.getByTestId('workflow-canvas-node-op1').textContent).toContain('workflows.status.running'));
-    await waitFor(() => expect(screen.getByTestId('workflow-canvas-node-s1').textContent).toContain('workflows.status.running'));
-    await waitFor(() => expect(screen.getByTestId('workflow-stage-s1').textContent).toContain('workflows.status.running'));
-
     pushEvent(progress, {
       runId: 'run-flow',
       workflowId: 'a',
       nodeId: 'op1',
-      stageId: 's1',
       status: WORKFLOW_RUN_STATUS.SUCCEEDED,
       progress: 100,
       outputPath: '/out.mp4',

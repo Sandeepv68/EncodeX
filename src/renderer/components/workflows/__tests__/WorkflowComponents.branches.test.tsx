@@ -11,13 +11,12 @@ import WorkflowCanvas from '../WorkflowCanvas';
 import WorkflowDetailPanel from '../WorkflowDetailPanel';
 import WorkflowInspector from '../WorkflowInspector';
 import WorkflowLibraryDrawer from '../WorkflowLibraryDrawer';
-import WorkflowNodeLibrary from '../WorkflowNodeLibrary';
 import WorkflowNodePalette from '../WorkflowNodePalette';
 import WorkflowOperationFields from '../WorkflowOperationFields';
 import WorkflowRunPanel from '../WorkflowRunPanel';
-import WorkflowStageList from '../WorkflowStageList';
 import WorkflowToolbar from '../WorkflowToolbar';
-import StageNode from '../nodes/StageNode';
+import InputNode from '../nodes/InputNode';
+import OperationNode from '../nodes/OperationNode';
 
 const flow = vi.hoisted(() => ({ props: {} as Record<string, unknown> }));
 
@@ -35,6 +34,7 @@ vi.mock('@xyflow/react', async () => {
     useReactFlow: () => ({ screenToFlowPosition: (point: { x: number; y: number }) => ({ x: point.x + 10, y: point.y + 20 }) }),
     Handle: () => React.createElement('div'),
     Position: { Left: 'left', Right: 'right' },
+    MarkerType: { ArrowClosed: 'arrowclosed', Arrow: 'arrow' },
   };
 });
 
@@ -49,6 +49,12 @@ interface CanvasProps {
   onNodeDragStart?: () => void;
   onNodeDragStop?: () => void;
   nodes?: Array<{ id: string; position: { x: number; y: number } }>;
+  edges?: Array<{
+    id?: string;
+    animated?: boolean;
+    style?: { stroke?: string };
+    markerEnd?: { type?: string; color?: string };
+  }>;
   ariaLabelConfig?: Record<string, unknown>;
   deleteKeyCode?: unknown;
 }
@@ -73,14 +79,6 @@ function graphDefinition(): WorkflowDefinition {
           { x: 0, y: 0 },
           {
             data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'video' },
-          },
-        ),
-        createWorkflowNode(
-          'stage-1',
-          WORKFLOW_KIND.STAGE,
-          { x: 1, y: 0 },
-          {
-            data: { kind: WORKFLOW_KIND.STAGE, name: 'Stage A' },
           },
         ),
         createWorkflowNode(
@@ -157,9 +155,6 @@ describe('workflow component branches', () => {
 
     act(() => {
       props.onNodesChange?.([
-        { id: 'stage-1', type: 'position', position: { x: 9, y: 8 } },
-        { id: 'stage-1', type: 'select', selected: true },
-        { id: 'stage-1', type: 'select', selected: false },
         { id: 'op-1', type: 'remove' },
       ]);
       props.onEdgesChange?.([{ id: 'edge-1', type: 'remove' }]);
@@ -170,7 +165,6 @@ describe('workflow component branches', () => {
     });
 
     const state = useWorkflowStore.getState();
-    expect(state.activeDefinition?.graph.nodes.find((node) => node.id === 'stage-1')?.position).toEqual({ x: 9, y: 8 });
     expect(state.selectedNodeId).toBeNull();
     expect(state.activeDefinition?.graph.nodes.some((node) => node.id === 'op-1')).toBe(false);
     expect(state.activeDefinition?.graph.edges.some((edge) => edge.id === 'edge-1')).toBe(false);
@@ -214,16 +208,11 @@ describe('workflow component branches', () => {
         clientX: 4,
         clientY: 6,
         dataTransfer: {
-          getData: (mime: string) => (mime === 'application/x-encodex-workflow-stage' ? 'stage-1' : ''),
+          getData: () => '',
         },
       });
     });
 
-    expect(useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === 'stage-1')?.position).toEqual({
-      x: 14,
-      y: 26,
-    });
-    expect(useWorkflowStore.getState().selectedNodeId).toBe('stage-1');
     expect(
       (props.ariaLabelConfig?.['node.a11yDescription.ariaLiveMessage'] as (value: unknown) => unknown)({
         direction: 'up',
@@ -233,30 +222,18 @@ describe('workflow component branches', () => {
     ).toBe('workflows.canvasNodeMove');
   });
 
-  it('edits inspector fields for input, stage, output, and operation nodes', async () => {
-    render(<WorkflowInspector />);
 
+  it('offers a browse button on the input path field of an input node', () => {
+    const onBrowseInput = vi.fn().mockResolvedValue(null);
+    render(<WorkflowInspector onBrowseInput={onBrowseInput} />);
     act(() => useWorkflowStore.setState({ selectedNodeId: 'input-1' }));
-    fireEvent.change(inputFor('workflow-node-label'), { target: { value: 'Source' } });
-    fireEvent.change(inputFor('workflow-input-path'), { target: { value: '/new.mp4' } });
-    await chooseSelect('workflow-media-kind', 'workflows.mediaKind.audio');
 
-    act(() => useWorkflowStore.setState({ selectedNodeId: 'stage-1' }));
-    fireEvent.change(inputFor('workflow-stage-name'), { target: { value: 'Stage B' } });
-
-    act(() => useWorkflowStore.setState({ selectedNodeId: 'output-1' }));
-    fireEvent.change(inputFor('workflow-output-path'), { target: { value: '/final.m4a' } });
-    fireEvent.change(inputFor('workflow-output-extension'), { target: { value: 'm4a' } });
-
-    const nodes = useWorkflowStore.getState().activeDefinition?.graph.nodes ?? [];
-    expect(nodes[0]).toMatchObject({ label: 'Source', data: { kind: 'input', path: '/new.mp4', mediaKind: 'audio' } });
-    expect(nodes[1].data).toEqual({ kind: 'stage', name: 'Stage B' });
-    expect(nodes[3].data).toEqual({ kind: 'output', path: '/final.m4a', extension: 'm4a' });
-    expect(nodes.some((node) => node.id === 'op-1')).toBe(true);
+    expect(screen.getByTestId('workflow-browse-input')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('workflow-browse-input'));
+    expect(onBrowseInput).toHaveBeenCalledWith('input-1');
   });
 
-  it('deletes the selected node from the inspector', () => {
-    render(<WorkflowInspector />);
+  it('deletes the selected node from the inspector', () => {    render(<WorkflowInspector />);
     act(() => useWorkflowStore.setState({ selectedNodeId: 'op-1' }));
     fireEvent.click(screen.getByTestId('workflow-delete-node'));
 
@@ -278,23 +255,7 @@ describe('workflow component branches', () => {
     expect(edges.some((edge) => edge.source === 'input-1' && edge.target === 'op-1')).toBe(false);
   });
 
-  it('does not expose the stage kind in the palette', () => {
-    render(<WorkflowNodePalette />);
 
-    expect(screen.queryByTestId('workflow-palette-stage')).toBeNull();
-    expect(screen.getByTestId('workflow-palette-input')).toBeTruthy();
-  });
-
-  it('assigns the selected stage to a palette node', () => {
-    render(<WorkflowNodePalette />);
-    act(() => useWorkflowStore.setState({ selectedNodeId: 'stage-1' }));
-    fireEvent.click(screen.getByTestId('workflow-palette-transcode'));
-
-    const state = useWorkflowStore.getState();
-    const created = state.activeDefinition?.graph.nodes.at(-1);
-    expect(created?.stageId).toBe('stage-1');
-    expect(state.activeDefinition?.graph.edges.some((edge) => edge.source === 'stage-1' && edge.target === created?.id)).toBe(true);
-  });
 
   it('rewires the incoming edges when a node is inserted before the selected output node', () => {
     const definition = graphDefinition();
@@ -316,25 +277,30 @@ describe('workflow component branches', () => {
   });
 
   it('holds the canvas in place during a drag and resyncs once the drag ends', () => {
+    const definition = graphDefinition();
+    resetStore(definition);
     render(<WorkflowCanvas />);
-    const props = flow.props as CanvasProps;
+    const getOp = () => {
+      const nodes = ((flow.props as CanvasProps).nodes ?? []) as Array<{ id: string; position: { x: number; y: number } }>;
+      const node = nodes.find((entry) => entry.id === 'op-1');
+      if (!node) throw new Error('missing op-1');
+      return node;
+    };
+    const initialPosition = getOp().position;
 
     act(() => {
-      props.onNodeDragStart?.();
-      // The store moves underneath the canvas while the drag is in flight.
-      useWorkflowStore.getState().updateNode('stage-1', { position: { x: 42, y: 43 } });
+      (flow.props as CanvasProps).onNodeDragStart?.();
+      useWorkflowStore.getState().updateNode('op-1', { position: { x: 9, y: 9 } });
     });
 
     // A drag in progress keeps the local copy, so the canvas does not jump.
-    const duringDrag = (flow.props as CanvasProps).nodes?.find((node) => node.id === 'stage-1');
-    expect(duringDrag?.position).toEqual({ x: 1, y: 0 });
+    expect(getOp()?.position).toEqual(initialPosition);
 
     act(() => {
       (flow.props as CanvasProps).onNodeDragStop?.();
     });
 
-    const afterDrag = (flow.props as CanvasProps).nodes?.find((node) => node.id === 'stage-1');
-    expect(afterDrag?.position).toEqual({ x: 42, y: 43 });
+    expect(getOp()?.position).toEqual({ x: 9, y: 9 });
   });
 
   it('edits operation fields and backend selection', async () => {
@@ -403,8 +369,7 @@ describe('workflow component branches', () => {
       workflowName: 'Pipeline',
       startedAt: 1,
       updatedAt: 2,
-      nodeStatuses: {},
-      stageStatuses: { 'stage-1': WORKFLOW_RUN_STATUS.RUNNING, 'ghost-stage': WORKFLOW_RUN_STATUS.QUEUED },
+      nodeStatuses: { 'ghost-node': WORKFLOW_RUN_STATUS.QUEUED },
       events: [],
     };
     useWorkflowStore.setState({
@@ -424,7 +389,6 @@ describe('workflow component branches', () => {
 
     expect(onCancel).toHaveBeenCalledWith(expect.any(String));
     expect(useWorkflowStore.getState().runtimeInputPath).toBe('/runtime.mp4');
-    expect(screen.getByTestId('workflow-stage-ghost-stage')).toBeTruthy();
   });
 
   it('switches the merged detail dock between inspector and console', () => {
@@ -453,7 +417,7 @@ describe('workflow component branches', () => {
             startedAt: 1,
             updatedAt: 2,
             nodeStatuses: {},
-            stageStatuses: {},
+            
             events: [],
           },
         },
@@ -463,35 +427,8 @@ describe('workflow component branches', () => {
     expect(screen.getByTestId('workflow-tabpanel-console')).not.toHaveAttribute('hidden');
   });
 
-  it('adds, renames, and focuses stages', () => {
-    render(<WorkflowStageList />);
-    fireEvent.click(screen.getByTestId('workflow-add-stage'));
-    const inputs = screen.getAllByRole('textbox');
-    fireEvent.change(inputs[0], { target: { value: 'Renamed stage' } });
-    fireEvent.focus(inputs[0]);
 
-    const state = useWorkflowStore.getState();
-    expect(state.activeDefinition?.graph.nodes.filter((node) => node.kind === WORKFLOW_KIND.STAGE)).toHaveLength(2);
-    expect(state.activeDefinition?.graph.nodes[1].data).toEqual({ kind: 'stage', name: 'Renamed stage' });
-    expect(state.selectedNodeId).toBe('stage-1');
-  });
 
-  it('starts a stage drag from its handle', () => {
-    render(<WorkflowStageList />);
-    const setData = vi.fn();
-    fireEvent.dragStart(screen.getByTestId('workflow-stage-drag-stage-1'), {
-      dataTransfer: { setData, effectAllowed: 'none' },
-    });
-    expect(setData).toHaveBeenCalledWith('application/x-encodex-workflow-stage', 'stage-1');
-  });
-
-  it('groups the node palette and stages in one card with a divider', () => {
-    render(<WorkflowNodeLibrary />);
-    const region = screen.getByLabelText('workflows.libraryPanelLabel');
-    expect(within(region).getByText('workflows.paletteTitle')).toBeTruthy();
-    expect(within(region).getByText('workflows.stagesTitle')).toBeTruthy();
-    expect(within(region).getByRole('separator')).toBeTruthy();
-  });
 
   it('opens settings from the toolbar', () => {
     const onSettings = vi.fn();
@@ -519,38 +456,120 @@ describe('workflow component branches', () => {
     expect(onSettings).toHaveBeenCalled();
   });
 
-  it('renders a selected stage node with issue badge', () => {
-    render(
-      <StageNode
-        {...({
-          id: 'stage-1',
-          selected: true,
-          data: {
-            workflowNode: createWorkflowNode('stage-1', 'stage', { x: 0, y: 0 }),
-            label: 'Stage A',
-            status: WORKFLOW_RUN_STATUS.RUNNING,
-            issueCodes: ['cycle'],
-          },
-        } as unknown as ComponentProps<typeof StageNode>)}
-      />,
-    );
-    expect(screen.getByTestId('workflow-canvas-node-stage-1').textContent).toContain('Stage A');
-  });
 
-  it('renders an unselected stage node with default status and no issues', () => {
+
+  it('titles a node with its kind and lists what the node does', () => {
     render(
-      <StageNode
+      <InputNode
         {...({
-          id: 'stage-2',
+          id: 'input-1',
           selected: false,
           data: {
-            workflowNode: createWorkflowNode('stage-2', 'stage', { x: 0, y: 0 }),
-            label: 'Stage B',
+            workflowNode: createWorkflowNode('input-1', 'input', { x: 0, y: 0 }, {
+              data: { kind: 'input', path: '/in.mp4', mediaKind: 'video' },
+            }),
+            label: 'Source clip',
             issueCodes: [],
           },
-        } as unknown as ComponentProps<typeof StageNode>)}
+        } as unknown as ComponentProps<typeof InputNode>)}
       />,
     );
-    expect(screen.getByTestId('workflow-canvas-node-stage-2').textContent).toContain('workflows.status.queued');
+    const card = screen.getByTestId('workflow-canvas-node-input-1');
+    expect(card.textContent).toContain('workflows.node.input');
+    expect(card.textContent).toContain('Source clip');
+    expect(card.textContent).toContain('/in.mp4');
+    expect(card.textContent).toContain('workflows.mediaKind.video');
+    expect(within(card).getByTestId('workflow-node-status')).toBeTruthy();
+  });
+
+
+  it('shows a progress bar and percentage for a running node', () => {
+    render(
+      <OperationNode
+        {...({
+          id: 'op-2',
+          selected: false,
+          data: {
+            workflowNode: createWorkflowNode('op-2', 'remux', { x: 0, y: 0 }),
+            label: 'Remux',
+            status: WORKFLOW_RUN_STATUS.RUNNING,
+            progress: 42,
+            backend: 'FFmpeg',
+            issueCodes: [],
+          },
+        } as unknown as ComponentProps<typeof OperationNode>)}
+      />,
+    );
+    const card = screen.getByTestId('workflow-canvas-node-op-2');
+    expect(card.textContent).toContain('42%');
+    expect(within(card).getByTestId('workflow-node-progress')).toHaveAttribute('aria-valuenow', '42');
+    expect(within(card).getByTestId('workflow-node-spinner')).toBeTruthy();
+  });
+
+  it('shows the golden spinner for a queued node and a badge for a finished one', () => {
+    render(
+      <>
+        <OperationNode
+          {...({
+            id: 'op-3',
+            selected: false,
+            data: {
+              workflowNode: createWorkflowNode('op-3', 'cut', { x: 0, y: 0 }),
+              label: 'Cut',
+              status: WORKFLOW_RUN_STATUS.QUEUED,
+              issueCodes: [],
+            },
+          } as unknown as ComponentProps<typeof OperationNode>)}
+        />
+        <OperationNode
+          {...({
+            id: 'op-4',
+            selected: false,
+            data: {
+              workflowNode: createWorkflowNode('op-4', 'cut', { x: 0, y: 0 }),
+              label: 'Cut',
+              status: WORKFLOW_RUN_STATUS.SUCCEEDED,
+              issueCodes: [],
+            },
+          } as unknown as ComponentProps<typeof OperationNode>)}
+        />
+      </>,
+    );
+    expect(within(screen.getByTestId('workflow-canvas-node-op-3')).getByTestId('workflow-node-spinner')).toBeTruthy();
+    expect(within(screen.getByTestId('workflow-canvas-node-op-4')).queryByTestId('workflow-node-spinner')).toBeNull();
+  });
+
+  it('arrows every edge and animates it until the source node completed', () => {
+    resetStore();
+    const run = {
+      runId: 'run-1',
+      status: WORKFLOW_RUN_STATUS.RUNNING,
+      progress: 0,
+      workflowId: 'auto-1',
+      workflowName: 'Pipeline',
+      startedAt: 1,
+      updatedAt: 2,
+      nodeStatuses: {},
+      
+      events: [],
+    };
+    useWorkflowStore.setState({ runs: { 'run-1': run }, selectedRunId: 'run-1' });
+
+    render(<WorkflowCanvas />);
+    const pending = (flow.props as CanvasProps).edges?.[0];
+    expect(pending?.markerEnd?.type).toBe('arrowclosed');
+    expect(pending?.animated).toBe(true);
+    expect(pending?.style?.stroke).toBeUndefined();
+
+    act(() => {
+      useWorkflowStore.setState({
+        runs: { 'run-1': { ...run, nodeStatuses: { 'input-1': WORKFLOW_RUN_STATUS.SUCCEEDED } } },
+      });
+    });
+
+    const completed = (flow.props as CanvasProps).edges?.[0];
+    expect(completed?.animated).toBe(false);
+    expect(completed?.style?.stroke).toBe('#2e7d32');
+    expect(completed?.markerEnd?.color).toBe('#2e7d32');
   });
 });

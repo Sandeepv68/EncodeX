@@ -11,7 +11,13 @@ import WorkflowRunPanel from './WorkflowRunPanel';
 import type { WorkflowDetailPanelProps, WorkflowDetailTab } from './Workflow.types';
 
 /** Shows the node inspector and run console as tabs in a single card. */
-export default function WorkflowDetailPanel({ onCancel, onRerun, onProbeInput, onSelectRuntimeInput }: WorkflowDetailPanelProps) {
+export default function WorkflowDetailPanel({
+  onCancel,
+  onRerun,
+  onProbeInput,
+  onSelectRuntimeInput,
+  onBrowseInput,
+}: WorkflowDetailPanelProps) {
   const { t } = useTranslation();
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
   const latestRun = useWorkflowStore(latestWorkflowRun);
@@ -58,7 +64,7 @@ export default function WorkflowDetailPanel({ onCancel, onRerun, onProbeInput, o
         data-testid="workflow-tabpanel-inspector"
         tabIndex={0}
       >
-        <WorkflowInspector embedded />
+        <WorkflowInspector embedded onBrowseInput={onBrowseInput} />
       </DetailTabPanel>
       <DetailTabPanel
         role="tabpanel"

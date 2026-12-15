@@ -8,7 +8,6 @@ import type { ITranscoder } from '../../transcoders/types';
 function step(kind: WorkflowStep['kind'], options: Record<string, unknown> = {}): WorkflowStep {
   return {
     nodeId: 'n1',
-    stageId: 's1',
     kind,
     backend: 'FFMPEG',
     inputRef: '{{previous.output}}',
@@ -34,9 +33,7 @@ function fakeTranscoder(emitter: EventEmitter, convertError?: unknown): ITransco
 describe('workflow step executors', () => {
   it('rejects invalid and unsupported step options', () => {
     expect(() => conversionOptionsForStep(step('transcode', null as never))).toThrow();
-    expect(() => conversionOptionsForStep(step('stage', { videoCodec: 'x' }))).toThrow(
-      expect.objectContaining({ detail: 'Unsupported workflow step kind: stage' }),
-    );
+    expect(() => conversionOptionsForStep(step('transcode', { videoCodec: 1 as never }))).toThrow();
   });
 
   it('normalizes conversion options for each executable operation', () => {

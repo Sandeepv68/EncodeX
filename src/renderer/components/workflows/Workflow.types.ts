@@ -29,14 +29,18 @@ export interface WorkflowRunPanelProps {
 
 export interface WorkflowInspectorProps {
   embedded?: boolean;
+  /** Opens the native file dialog for the given input node. */
+  onBrowseInput?: (nodeId: string) => Promise<unknown>;
 }
 
 export interface WorkflowNodePaletteProps {
   embedded?: boolean;
+  collapsed?: boolean;
 }
 
-export interface WorkflowStageListProps {
-  embedded?: boolean;
+export interface WorkflowNodeLibraryProps {
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
 }
 
 export type WorkflowDetailTab = 'inspector' | 'console';
@@ -46,6 +50,8 @@ export interface WorkflowDetailPanelProps {
   onRerun: () => void;
   onProbeInput: (path?: string) => void;
   onSelectRuntimeInput: () => void;
+  /** Opens the native file dialog for the given input node. */
+  onBrowseInput?: (nodeId: string) => Promise<unknown>;
 }
 
 export interface WorkflowLibraryDrawerProps {

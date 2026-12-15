@@ -51,8 +51,8 @@ describe('workflow helper branches', () => {
   });
 
   it('reports capability differences for executable and non-executable kinds', () => {
-    expect(isExecutableWorkflowNodeKind('stage')).toBe(false);
-    expect(workflowOperationSupportsMedia('stage', 'video')).toBe(false);
+    expect(isExecutableWorkflowNodeKind('input')).toBe(false);
+    expect(workflowOperationSupportsMedia('input', 'video')).toBe(false);
     expect(workflowOperationSupportsMedia('transcode', 'video')).toBe(true);
   });
 
