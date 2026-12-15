@@ -3,9 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Tab } from '@mui/material';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faSliders, faTerminal } from '@fortawesome/free-solid-svg-icons';
 import { latestWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
 import { WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
-import { DetailTabPanel, DetailTabs, EditorPanel } from '../../styles/Workflows.styles';
+import { DetailPanel, DetailTabPanel, DetailTabs } from '../../styles/Workflows.styles';
 import WorkflowInspector from './WorkflowInspector';
 import WorkflowRunPanel from './WorkflowRunPanel';
 import type { WorkflowDetailPanelProps, WorkflowDetailTab } from './Workflow.types';
@@ -34,38 +36,33 @@ export default function WorkflowDetailPanel({
   }, [isActive]);
 
   return (
-    <EditorPanel>
+    <DetailPanel>
       <DetailTabs
         value={tab}
         onChange={(_event, next: WorkflowDetailTab) => setTab(next)}
+        textColor="inherit"
         aria-label={t('workflows.detailTabsLabel')}
         data-testid="workflow-detail-tabs"
       >
         <Tab
-          id="workflow-tab-inspector"
-          value="inspector"
-          label={t('workflows.inspectorTitle')}
-          aria-controls="workflow-tabpanel-inspector"
-          data-testid="workflow-tab-inspector"
-        />
-        <Tab
           id="workflow-tab-console"
           value="console"
           label={t('workflows.runPanelTitle')}
+          icon={<FontAwesomeIcon icon={faTerminal} />}
+          iconPosition="start"
           aria-controls="workflow-tabpanel-console"
           data-testid="workflow-tab-console"
         />
+        <Tab
+          id="workflow-tab-inspector"
+          value="inspector"
+          label={t('workflows.inspectorTitle')}
+          icon={<FontAwesomeIcon icon={faSliders} />}
+          iconPosition="start"
+          aria-controls="workflow-tabpanel-inspector"
+          data-testid="workflow-tab-inspector"
+        />
       </DetailTabs>
-      <DetailTabPanel
-        role="tabpanel"
-        id="workflow-tabpanel-inspector"
-        aria-labelledby="workflow-tab-inspector"
-        hidden={tab !== 'inspector'}
-        data-testid="workflow-tabpanel-inspector"
-        tabIndex={0}
-      >
-        <WorkflowInspector embedded onBrowseInput={onBrowseInput} />
-      </DetailTabPanel>
       <DetailTabPanel
         role="tabpanel"
         id="workflow-tabpanel-console"
@@ -82,6 +79,16 @@ export default function WorkflowDetailPanel({
           onSelectRuntimeInput={onSelectRuntimeInput}
         />
       </DetailTabPanel>
-    </EditorPanel>
+      <DetailTabPanel
+        role="tabpanel"
+        id="workflow-tabpanel-inspector"
+        aria-labelledby="workflow-tab-inspector"
+        hidden={tab !== 'inspector'}
+        data-testid="workflow-tabpanel-inspector"
+        tabIndex={0}
+      >
+        <WorkflowInspector embedded onBrowseInput={onBrowseInput} />
+      </DetailTabPanel>
+    </DetailPanel>
   );
 }

@@ -102,24 +102,24 @@ export default function WorkflowNodePalette({ embedded = false, collapsed = fals
       onClick={() => handleAdd(kind)}
       aria-label={label}
     >
-      {!collapsed && (
-        <LibraryDragHandle aria-hidden="true">
-          <FontAwesomeIcon icon={faGripVertical} />
-        </LibraryDragHandle>
-      )}
+      <LibraryDragHandle $collapsed={collapsed} aria-hidden="true">
+        <FontAwesomeIcon icon={faGripVertical} />
+      </LibraryDragHandle>
       <LibraryItemIcon>
         <FontAwesomeIcon icon={WORKFLOW_KIND_ICON[kind]} />
       </LibraryItemIcon>
-      {!collapsed && <LibraryItemLabel>{label}</LibraryItemLabel>}
+      <LibraryItemLabel $collapsed={collapsed}>{label}</LibraryItemLabel>
     </PaletteItem>
   );
 
   const content = (
     <>
       <LibrarySectionHeader $collapsed={collapsed}>
-        <LibrarySectionTitle variant="h2" $collapsed={collapsed}>
-          {t('workflows.paletteTitle')}
-        </LibrarySectionTitle>
+        {!collapsed && (
+          <LibrarySectionTitle variant="h2" $collapsed={collapsed}>
+            {t('workflows.paletteTitle')}
+          </LibrarySectionTitle>
+        )}
         {collapsed && (
           <TooltipIfEnabled title={hintLabel} placement="right">
             <LibraryHintButton size="small" data-testid="workflow-palette-hint" aria-label={hintLabel}>
@@ -130,7 +130,7 @@ export default function WorkflowNodePalette({ embedded = false, collapsed = fals
       </LibrarySectionHeader>
       {!collapsed && <PanelHint>{t('workflows.paletteHint')}</PanelHint>}
       {!collapsed && filteredHint && <PanelHint data-testid="workflow-palette-filtered-hint">{filteredHint}</PanelHint>}
-      <LibrarySection>
+      <LibrarySection $collapsed={collapsed}>
         {visibleKinds.map((kind) => {
           const label = t(`workflows.node.${kind}`);
           return collapsed ? (

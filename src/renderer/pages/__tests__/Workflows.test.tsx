@@ -568,8 +568,9 @@ describe('Workflows page', () => {
     expect(screen.queryByText('workflows.libraryPanelTitle')).not.toBeInTheDocument();
     expect(screen.queryByText('workflows.paletteHint')).not.toBeInTheDocument();
 
-    // The section titles stay, and the labels survive as accessible names.
-    expect(screen.getByText('workflows.paletteTitle')).toBeInTheDocument();
+    // The rail drops the panel title and the "Nodes" section header, and the
+    // node labels survive as accessible names.
+    expect(screen.queryByText('workflows.paletteTitle')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'workflows.node.input' })).toBeInTheDocument();
     expect(screen.getByTestId('workflow-palette-hint')).toHaveAttribute('aria-label', 'workflows.paletteHint');
   });

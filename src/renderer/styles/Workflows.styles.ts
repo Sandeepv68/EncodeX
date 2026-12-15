@@ -58,19 +58,20 @@ export const EditorLayout = styled(Stack)(({ theme }) => ({
  * Top-level editor grid: node library and canvas.
  *
  * `$collapsed` narrows the library column to a slim icon rail. The rail is
- * wide enough to keep the section title and its hint
- * icons readable next to the icon-only entries.
+ * exactly as wide as an icon entry plus the panel padding on both sides, so
+ * every entry keeps the same inset from the edges of the card.
  */
 export const EditorGrid = styled(Box, {
   shouldForwardProp: (prop) => prop !== '$collapsed',
 })<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   display: 'grid',
-  gridTemplateColumns: $collapsed
-    ? `${theme.spacing(12)} minmax(0, 1fr)`
-    : `minmax(${theme.spacing(24)}, ${theme.spacing(30)}) minmax(0, 1fr)`,
+  gridTemplateColumns: $collapsed ? `${theme.spacing(7.5)} minmax(0, 1fr)` : `${theme.spacing(28)} minmax(0, 1fr)`,
   gap: theme.spacing(2),
   flex: 1,
   minHeight: 0,
+  // Both columns are fixed lengths so the library can slide between the rail
+  // and the full card instead of snapping.
+  transition: `grid-template-columns ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
   [theme.breakpoints.down('md')]: {
     gridTemplateColumns: 'minmax(0, 1fr)',
   },
@@ -92,19 +93,73 @@ export const EditorPanel = styled(Paper, {
   minHeight: 0,
   overflow: 'auto',
   boxShadow: softShadow(theme),
+  transition: `padding ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, gap ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
   ...($collapsed
     ? {
         padding: theme.spacing(1),
-        gap: theme.spacing(0.75),
+        gap: theme.spacing(1),
         alignItems: 'center',
       }
     : {}),
 }));
 
-/** Tabs for the merged inspector/console card with contrast-safe labels. */
+/**
+ * The node library card.
+ *
+ * It fills the whole height of the editor grid, so the palette always has the
+ * full column to itself and never needs a scrollbar of its own.
+ */
+export const LibraryCard = styled(EditorPanel, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(() => ({}));
+
+/**
+ * Tabs for the merged inspector/console card with contrast-safe labels.
+ *
+ * The strip keeps one page padding of breathing room below it, so the console
+ * content starts at the same inset the page itself uses.
+ *
+ * The tabs follow the same treatment as the queue tabs on the Batch Queue
+ * page: they use MUI's `inherit` text colour so the theme's own colours apply
+ * instead of the primary tint (which sits just under the 4.5:1 contrast ratio
+ * axe requires), and the unselected tabs keep full opacity. `&&&` outranks
+ * the library's own `.MuiTab-textColorInherit` rules whatever the injection
+ * order.
+ *
+ * The tabs carry an icon next to the label. MUI grows a tab that has both an
+ * icon and a label to a 72px minimum height, so the height and padding are
+ * pinned back below to the values a plain label-only tab uses.
+ */
 export const DetailTabs = styled(Tabs)(({ theme }) => ({
-  '& .MuiTab-root': { color: theme.palette.text.secondary },
-  '& .MuiTab-root.Mui-selected': { color: theme.palette.text.primary },
+  minWidth: 0,
+  '&&& .MuiTab-root': {
+    minWidth: theme.typography.pxToRem(140),
+    // MUI grows a tab that carries both an icon and a label to a 72px
+    // minimum height, which would make this strip taller than the queue
+    // tabs. The height and padding are pinned back to the values a plain
+    // label-only tab uses, so the strip matches the queue tabs exactly.
+    minHeight: theme.typography.pxToRem(48),
+    padding: theme.spacing(1.5, 2),
+    whiteSpace: 'nowrap',
+    opacity: 1,
+    color: theme.palette.text.secondary,
+    textTransform: 'none',
+  },
+  '&&& .MuiTab-root.Mui-selected': {
+    color: theme.palette.text.primary,
+    fontWeight: theme.typography.fontWeightBold,
+  },
+  '&&& .MuiTab-root svg': { fontSize: theme.typography.pxToRem(16) },
+  marginBottom: theme.spacing(2),
+  [theme.breakpoints.up('sm')]: {
+    marginBottom: theme.spacing(3),
+  },
+}));
+
+/** Card that holds the detail tabs and the panel they switch between. */
+export const DetailPanel = styled(EditorPanel)(({ theme }) => ({
+  gap: 0,
+  marginBottom: theme.spacing(2),
 }));
 
 /**
@@ -244,7 +299,9 @@ export const PanelTitle = styled(Typography)(({ theme }) => ({
  * Header row of the node library.
  *
  * The collapse toggle sits at the inline end of this row, so the control that
- * shrinks the library is always where the eye expects it.
+ * shrinks the library is always where the eye expects it. In the collapsed
+ * rail the title is dropped and the toggle centres itself in the narrow
+ * column.
  *
  * The bottom rule is drawn flush with the card edges: the row cancels the
  * panel padding with negative inline margins and puts that padding back on
@@ -256,7 +313,7 @@ export const LibraryHeader = styled(Stack, {
 })<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   flexDirection: 'row',
   alignItems: 'center',
-  justifyContent: 'space-between',
+  justifyContent: $collapsed ? 'center' : 'space-between',
   gap: theme.spacing(1),
   flexShrink: 0,
   alignSelf: 'stretch',
@@ -264,13 +321,7 @@ export const LibraryHeader = styled(Stack, {
   paddingInline: $collapsed ? theme.spacing(1) : theme.spacing(2),
   paddingBottom: theme.spacing(1),
   borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
-}));
-
-/** Glyph that replaces the library title while the rail is collapsed. */
-export const LibraryHeaderGlyph = styled('span')(({ theme }) => ({
-  display: 'inline-flex',
-  alignItems: 'center',
-  color: theme.palette.text.secondary,
+  transition: `margin ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, padding ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
 }));
 
 /** Outlined icon-only toggle that collapses and expands the library. */
@@ -278,6 +329,7 @@ export const LibraryToggleButton = styled(IconButton)(({ theme }) => ({
   border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
   borderRadius: theme.shape.borderRadius,
   flexShrink: 0,
+  transition: `transform ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
   '&:hover': {
     borderColor: theme.palette.mode === 'dark' ? theme.palette.grey[500] : theme.palette.grey[600],
   },
@@ -363,11 +415,13 @@ export const PaletteItem = styled(Button, {
   padding: theme.spacing(1),
   cursor: 'grab',
   '&:active': { cursor: 'grabbing' },
+  transition: `padding ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, font-size ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, background-color ${theme.transitions.duration.short}ms ${theme.transitions.easing.easeInOut}`,
   ...($collapsed
     ? {
-        width: theme.typography.pxToRem(44),
-        height: theme.typography.pxToRem(44),
-        minWidth: theme.typography.pxToRem(44),
+        width: '100%',
+        maxWidth: theme.typography.pxToRem(44),
+        minWidth: 0,
+        aspectRatio: '1 / 1',
         padding: 0,
         justifyContent: 'center',
         fontSize: theme.typography.pxToRem(20),
@@ -376,10 +430,16 @@ export const PaletteItem = styled(Button, {
 }));
 
 /** Grip affordance inside a draggable library entry. */
-export const LibraryDragHandle = styled('span')(({ theme }) => ({
+export const LibraryDragHandle = styled('span', {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   display: 'inline-flex',
   alignItems: 'center',
   color: theme.palette.text.secondary,
+  maxWidth: $collapsed ? 0 : theme.typography.pxToRem(16),
+  opacity: $collapsed ? 0 : 1,
+  overflow: 'hidden',
+  transition: `max-width ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, opacity ${theme.transitions.duration.short}ms ${theme.transitions.easing.easeInOut}`,
 }));
 
 /** Node-kind glyph inside a library entry. */
@@ -390,8 +450,16 @@ export const LibraryItemIcon = styled('span')(({ theme }) => ({
   flexShrink: 0,
 }));
 
-/** Truncating label inside a draggable library entry. */
-export const LibraryItemLabel = styled('span')(({ theme }) => ({
+/**
+ * Truncating label inside a draggable library entry.
+ *
+ * The label stays mounted while the rail is collapsed so it can fade out
+ * instead of vanishing, and it is hidden from the accessibility tree once the
+ * rail is narrow.
+ */
+export const LibraryItemLabel = styled('span', {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   flex: 1,
   minWidth: 0,
   textAlign: 'left',
@@ -400,6 +468,9 @@ export const LibraryItemLabel = styled('span')(({ theme }) => ({
   whiteSpace: 'nowrap',
   fontSize: theme.typography.body2.fontSize,
   lineHeight: theme.typography.body2.lineHeight,
+  maxWidth: $collapsed ? 0 : theme.typography.pxToRem(160),
+  opacity: $collapsed ? 0 : 1,
+  transition: `max-width ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, opacity ${theme.transitions.duration.short}ms ${theme.transitions.easing.easeInOut}`,
 }));
 
 /** Flex wrapper that lets a text field shrink inside a library row. */
@@ -426,10 +497,18 @@ export const LibraryDivider = styled(Divider, {
   flexShrink: 0,
 }));
 
-/** Titled group of library rows inside the library card. */
-export const LibrarySection = styled(Stack)(({ theme }) => ({
+/**
+ * Titled group of library rows inside the library card.
+ *
+ * `$collapsed` gives the group the full width of the rail and the same gap as
+ * the panel padding, so an icon entry keeps the same inset on every side.
+ */
+export const LibrarySection = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== '$collapsed',
+})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
   flexDirection: 'column',
-  gap: theme.spacing(0.5),
+  gap: $collapsed ? theme.spacing(1) : theme.spacing(0.5),
+  ...($collapsed ? { width: '100%', alignItems: 'stretch' } : {}),
 }));
 
 /**
