@@ -526,24 +526,28 @@ export const LibrarySection = styled(Stack, {
 export const NodeCard = styled(Paper, {
   shouldForwardProp: (prop) => prop !== '$selected' && prop !== '$status' && prop !== '$hasIssue',
 })<WorkflowStatusProps>(({ theme, $selected, $status, $hasIssue }) => {
-  const accent = $hasIssue ? theme.palette.error.main : $selected ? theme.palette.primary.main : statusColor(theme, $status);
+  // An errored node lights up from within in the danger colour, and so does a
+  // selected node in the theme colour its selection border is drawn in.
+  const isErrored = $hasIssue === true;
+  const isSelected = $selected === true;
+  const accent = isErrored ? theme.palette.error.main : isSelected ? theme.palette.primary.main : statusColor(theme, $status);
   const isSettled =
     $status === WORKFLOW_RUN_STATUS.SUCCEEDED || $status === WORKFLOW_RUN_STATUS.FAILED || $status === WORKFLOW_RUN_STATUS.CANCELLED;
-  const isGlowing = isSettled || $status === WORKFLOW_RUN_STATUS.RUNNING;
+  const isGlowing = isSettled || isErrored || isSelected || $status === WORKFLOW_RUN_STATUS.RUNNING;
   const shadows = [softShadow(theme)];
   if (isGlowing) {
     // The inner glow is built from three layers: a bright rim close to the
     // border, a band around it, and a wide haze that reaches far into the
     // card. The alphas are low enough for the layers to blend into one soft
     // falloff instead of three visible rings.
-    shadows.push(`inset 0 0 ${theme.typography.pxToRem(10)} ${alpha(accent, 0.22)}`);
-    shadows.push(`inset 0 0 ${theme.typography.pxToRem(26)} ${alpha(accent, 0.18)}`);
-    shadows.push(`inset 0 0 ${theme.typography.pxToRem(48)} ${alpha(accent, 0.1)}`);
+    shadows.push(`inset 0 0 ${theme.typography.pxToRem(10)} ${alpha(accent, 0.14)}`);
+    shadows.push(`inset 0 0 ${theme.typography.pxToRem(26)} ${alpha(accent, 0.1)}`);
+    shadows.push(`inset 0 0 ${theme.typography.pxToRem(48)} ${alpha(accent, 0.06)}`);
   }
   return {
     minWidth: theme.spacing(20),
     padding: theme.spacing(1.25),
-    border: `${theme.typography.pxToRem(2)} solid ${isSettled || $selected ? accent : alpha(accent, 0.6)}`,
+    border: `${theme.typography.pxToRem(2)} solid ${isSettled || isErrored || $selected ? accent : alpha(accent, 0.6)}`,
     borderRadius: theme.spacing(1),
     backgroundColor: theme.palette.background.paper,
     boxShadow: shadows.join(', '),
