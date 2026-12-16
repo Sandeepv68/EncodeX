@@ -152,6 +152,8 @@ describe('event envelope guards', () => {
     expect(isWorkflowProgressEvent({ ...event, message: 42 })).toBe(false);
     expect(isWorkflowProgressEvent({ ...event, error: {} })).toBe(false);
     expect(isWorkflowProgressEvent({ ...event, outputPath: false })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, nodeProgress: '50' })).toBe(false);
+    expect(isWorkflowProgressEvent({ ...event, nodeProgress: 25 })).toBe(true);
     expect(isWorkflowProgressEvent(null)).toBe(false);
   });
 });
