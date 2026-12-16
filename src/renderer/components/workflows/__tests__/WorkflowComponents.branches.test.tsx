@@ -310,15 +310,13 @@ describe('workflow component branches', () => {
     });
     const currentData = () => useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === 'op-1')?.data;
 
-    fireEvent.change(screen.getByLabelText('workflows.fields.videoCodec'), { target: { value: 'h264' } });
-    expect(currentData()).toMatchObject({ options: { videoCodec: 'h264' } });
-    fireEvent.change(screen.getByLabelText('workflows.fields.audioCodec'), { target: { value: 'aac' } });
+    await chooseSelect('workflow-video-codec', 'H.264 (libx264)');
+    expect(currentData()).toMatchObject({ options: { videoCodec: 'libx264' } });
+    await chooseSelect('workflow-audio-codec', 'AAC (native)');
     expect(currentData()).toMatchObject({ options: { audioCodec: 'aac' } });
-    fireEvent.change(screen.getByLabelText('workflows.fields.startTime'), { target: { value: '1' } });
-    expect(currentData()).toMatchObject({ options: { startTime: '1' } });
-    fireEvent.change(screen.getByLabelText('workflows.fields.endTime'), { target: { value: '2' } });
-    expect(currentData()).toMatchObject({ options: { endTime: '2' } });
-    fireEvent.click(screen.getByRole('switch'));
+    fireEvent.change(screen.getByLabelText('workflows.fields.qscale'), { target: { value: '20' } });
+    expect(currentData()).toMatchObject({ options: { qscale: 20 } });
+    fireEvent.click(screen.getByLabelText('workflows.fields.copy'));
     expect(currentData()).toMatchObject({ options: { copy: true } });
   });
 

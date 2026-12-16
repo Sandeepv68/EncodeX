@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
+import { Button, FormControl, MenuItem, Select, TextField } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
@@ -10,7 +10,17 @@ import type { WorkflowMediaKind } from '../../../shared/workflows/types';
 import { WORKFLOW_BACKENDS } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import { useWorkflowStore } from '../../stores/workflowStore';
-import { EditorPanel, InspectorPathRow, PanelHint, PanelTitle } from '../../styles/Workflows.styles';
+import {
+  EditorPanel,
+  InspectorField,
+  InspectorFieldsRow,
+  InspectorPathBrowseButton,
+  InspectorPathField,
+  InspectorPathRow,
+  InspectorSectionHint,
+  PanelHint,
+} from '../../styles/Workflows.styles';
+import { FieldLabel } from '../../styles/form.styles';
 import WorkflowOperationFields from './WorkflowOperationFields';
 import type { WorkflowInspectorProps } from './Workflow.types';
 
@@ -29,7 +39,6 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput }: W
       <>{content}</>
     ) : (
       <EditorPanel role="complementary" aria-label={t('workflows.inspectorLabel')}>
-        <PanelTitle variant="h2">{t('workflows.inspectorTitle')}</PanelTitle>
         {content}
       </EditorPanel>
     );
@@ -43,93 +52,124 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput }: W
 
   return renderPanel(
     <>
-      <TextField
-        data-testid="workflow-node-label"
-        size="small"
-        label={t('workflows.fields.label')}
-        value={node.label}
-        onChange={(event) => updateNode(node.id, { label: event.target.value })}
-      />
-      <PanelHint>{t(`workflows.node.${node.kind}`)}</PanelHint>
-
-      {node.data.kind === WORKFLOW_KIND.INPUT && (
-        <InspectorPathRow>
+      <InspectorSectionHint>{t(`workflows.node.${node.kind}`)}</InspectorSectionHint>
+      <InspectorFieldsRow>
+        <InspectorField>
+          <FieldLabel htmlFor="workflow-node-label">{t('workflows.fields.label')}</FieldLabel>
           <TextField
-            data-testid="workflow-input-path"
+            id="workflow-node-label"
+            data-testid="workflow-node-label"
             size="small"
             fullWidth
-            label={t('workflows.fields.inputPath')}
-            value={inputData?.path ?? ''}
-            onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.INPUT, path: event.target.value } })}
+            value={node.label}
+            onChange={(event) => updateNode(node.id, { label: event.target.value })}
           />
-          <Button data-testid="workflow-browse-input" size="small" variant="outlined" onClick={() => void onBrowseInput?.(node.id)}>
-            {t('workflows.browse')}
-          </Button>
-        </InspectorPathRow>
-      )}
+        </InspectorField>
 
-      {node.data.kind === WORKFLOW_KIND.INPUT && detectedMediaKind && detectedMediaKind !== 'unknown' && (
-        <PanelHint>{t('workflows.detectedMediaKind', { mediaKind: t(`workflows.mediaKind.${detectedMediaKind}`) })}</PanelHint>
-      )}
+        {node.data.kind === WORKFLOW_KIND.INPUT && (
+          <InspectorField>
+            <FieldLabel htmlFor="workflow-input-path">{t('workflows.fields.inputPath')}</FieldLabel>
+            <InspectorPathRow>
+              <InspectorPathField>
+                <TextField
+                  id="workflow-input-path"
+                  data-testid="workflow-input-path"
+                  size="small"
+                  fullWidth
+                  value={inputData?.path ?? ''}
+                  onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.INPUT, path: event.target.value } })}
+                />
+              </InspectorPathField>
+              <InspectorPathBrowseButton
+                data-testid="workflow-browse-input"
+                size="small"
+                variant="outlined"
+                onClick={() => void onBrowseInput?.(node.id)}
+              >
+                {t('workflows.browse')}
+              </InspectorPathBrowseButton>
+            </InspectorPathRow>
+          </InspectorField>
+        )}
 
-      {node.data.kind === WORKFLOW_KIND.OUTPUT && (
-        <>
-          <TextField
-            data-testid="workflow-output-path"
+        {node.data.kind === WORKFLOW_KIND.OUTPUT && (
+          <>
+            <InspectorField>
+              <FieldLabel htmlFor="workflow-output-path">{t('workflows.fields.outputPath')}</FieldLabel>
+              <TextField
+                id="workflow-output-path"
+                data-testid="workflow-output-path"
+                size="small"
+                fullWidth
+                value={outputData?.path ?? ''}
+                onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.OUTPUT, path: event.target.value } })}
+              />
+            </InspectorField>
+            <InspectorField>
+              <FieldLabel htmlFor="workflow-output-extension">{t('workflows.fields.extension')}</FieldLabel>
+              <TextField
+                id="workflow-output-extension"
+                data-testid="workflow-output-extension"
+                size="small"
+                fullWidth
+                value={outputData?.extension ?? ''}
+                onChange={(event) =>
+                  updateNode(node.id, { data: { kind: WORKFLOW_KIND.OUTPUT, path: outputData?.path ?? '', extension: event.target.value } })
+                }
+              />
+            </InspectorField>
+          </>
+        )}
+
+        {node.data.kind === WORKFLOW_KIND.INPUT && (
+          <InspectorField>
+            <FieldLabel htmlFor="workflow-media-kind">{t('workflows.fields.mediaKind')}</FieldLabel>
+            <FormControl size="small" fullWidth>
+              <Select
+                id="workflow-media-kind"
+                data-testid="workflow-media-kind"
+                value={inputData?.mediaKind ?? 'unknown'}
+                onChange={(event: SelectChangeEvent) =>
+                  updateNode(node.id, {
+                    data: { kind: WORKFLOW_KIND.INPUT, path: inputData?.path, mediaKind: event.target.value as WorkflowMediaKind },
+                  })
+                }
+              >
+                {(['unknown', 'video', 'audio', 'image'] as WorkflowMediaKind[]).map((mediaKind) => (
+                  <MenuItem key={mediaKind} value={mediaKind}>
+                    {t(`workflows.mediaKind.${mediaKind}`)}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </InspectorField>
+        )}
+
+        {node.data.kind === WORKFLOW_KIND.INPUT && detectedMediaKind && detectedMediaKind !== 'unknown' && (
+          <InspectorField>
+            <FieldLabel>{t('workflows.detectedMediaKind')}</FieldLabel>
+            <PanelHint>{t(`workflows.mediaKind.${detectedMediaKind}`)}</PanelHint>
+          </InspectorField>
+        )}
+
+        {node.data.kind !== WORKFLOW_KIND.INPUT && node.data.kind !== WORKFLOW_KIND.OUTPUT && (
+          <WorkflowOperationFields node={node} defaultBackend={activeDefinition?.settings.defaultBackend ?? WORKFLOW_BACKENDS[0]} />
+        )}
+
+        <InspectorField>
+          <Button
+            data-testid="workflow-delete-node"
             size="small"
-            label={t('workflows.fields.outputPath')}
-            value={outputData?.path ?? ''}
-            onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.OUTPUT, path: event.target.value } })}
-          />
-          <TextField
-            data-testid="workflow-output-extension"
-            size="small"
-            label={t('workflows.fields.extension')}
-            value={outputData?.extension ?? ''}
-            onChange={(event) =>
-              updateNode(node.id, { data: { kind: WORKFLOW_KIND.OUTPUT, path: outputData?.path ?? '', extension: event.target.value } })
-            }
-          />
-        </>
-      )}
-
-      {node.data.kind !== WORKFLOW_KIND.INPUT && node.data.kind !== WORKFLOW_KIND.OUTPUT && (
-        <WorkflowOperationFields node={node} defaultBackend={activeDefinition?.settings.defaultBackend ?? WORKFLOW_BACKENDS[0]} />
-      )}
-
-      {node.data.kind === WORKFLOW_KIND.INPUT && (
-        <FormControl size="small" fullWidth>
-          <InputLabel id="workflow-media-kind-label">{t('workflows.fields.mediaKind')}</InputLabel>
-          <Select
-            data-testid="workflow-media-kind"
-            labelId="workflow-media-kind-label"
-            label={t('workflows.fields.mediaKind')}
-            value={inputData?.mediaKind ?? 'unknown'}
-            onChange={(event: SelectChangeEvent) =>
-              updateNode(node.id, {
-                data: { kind: WORKFLOW_KIND.INPUT, path: inputData?.path, mediaKind: event.target.value as WorkflowMediaKind },
-              })
-            }
+            variant="outlined"
+            color="error"
+            fullWidth
+            startIcon={<FontAwesomeIcon icon={faTrash} />}
+            onClick={() => removeNode(node.id)}
           >
-            {(['unknown', 'video', 'audio', 'image'] as WorkflowMediaKind[]).map((mediaKind) => (
-              <MenuItem key={mediaKind} value={mediaKind}>
-                {t(`workflows.mediaKind.${mediaKind}`)}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      )}
-
-      <Button
-        data-testid="workflow-delete-node"
-        size="small"
-        variant="outlined"
-        color="error"
-        startIcon={<FontAwesomeIcon icon={faTrash} />}
-        onClick={() => removeNode(node.id)}
-      >
-        {t('workflows.deleteNode')}
-      </Button>
+            {t('workflows.deleteNode')}
+          </Button>
+        </InspectorField>
+      </InspectorFieldsRow>
     </>,
   );
 }

@@ -8,6 +8,7 @@
 import { alpha, styled } from '@mui/material/styles';
 import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Stack, Tabs, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
+import type { ElementType } from 'react';
 import type { WorkflowRunStatus } from '../../shared/workflows/types';
 import { WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
 import { SHADOWS, WORKFLOW_COLORS } from '../../shared/theme/colors';
@@ -289,8 +290,8 @@ export const ToolbarIconButton = styled(IconButton)(({ theme }) => ({
 }));
 
 /** Panel heading. */
-export const PanelTitle = styled(Typography)(({ theme }) => ({
-  fontWeight: theme.typography.fontWeightMedium,
+export const PanelTitle = styled(Typography)<{ component?: ElementType }>(({ theme }) => ({
+  fontWeight: 700,
   fontSize: theme.typography.subtitle1.fontSize,
   lineHeight: theme.typography.subtitle1.lineHeight,
 }));
@@ -388,14 +389,84 @@ export const LibraryIconButton = styled(IconButton)(({ theme }) => ({
 /** Row that pairs the input path field of the inspector with its browse button. */
 export const InspectorPathRow = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
+  alignItems: 'flex-end',
+  gap: theme.spacing(1),
+  flexWrap: 'nowrap',
+}));
+
+/** Path text field that fills remaining space in the path row. */
+export const InspectorPathField = styled(Box)({
+  flex: '1 1 auto',
+  minWidth: 0,
+});
+
+/** Browse button aligned with the input field in the path row. */
+export const InspectorPathBrowseButton = styled(Button)({
+  flexShrink: 0,
+});
+
+/** Wraps inspector fields in a 4-column layout. */
+export const InspectorFieldsRow = styled(Box)(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+  gap: theme.spacing(1.5),
+  alignItems: 'end',
+  [theme.breakpoints.down('lg')]: {
+    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  },
+  [theme.breakpoints.down('sm')]: {
+    gridTemplateColumns: 'minmax(0, 1fr)',
+  },
+}));
+
+/** Grid item wrapper for inspector fields (keeps label + control together). */
+export const InspectorField = styled(Box)(() => ({
+  minWidth: 0,
+  width: '100%',
+}));
+
+/** Grid item wrapper for wider fields (kept for compatibility; single column in 4-col grid). */
+export const InspectorFieldWide = styled(Box)({
+  minWidth: 0,
+  width: '100%',
+});
+
+/** Grid item wrapper that spans every inspector column (filters, multi-line inputs). */
+export const InspectorFieldFull = styled(Box)({
+  minWidth: 0,
+  width: '100%',
+  gridColumn: '1 / -1',
+});
+
+/** Horizontal flex row used inside inspector fields. */
+export const InspectorFlexRow = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'row',
   alignItems: 'center',
   gap: theme.spacing(1),
 }));
 
+/** Vertical flex stack used inside inspector fields. */
+export const InspectorFlexColumn = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(1),
+}));
+
 /** Muted helper text under headings. */
-export const PanelHint = styled(Typography)(({ theme }) => ({
+export const PanelHint = styled(Typography)<{ component?: ElementType }>(({ theme }) => ({
   color: theme.palette.text.secondary,
   fontSize: theme.typography.pxToRem(12),
+  fontWeight: 700,
+}));
+
+/** Header-style hint used in Workflow Details inspector. */
+export const InspectorSectionHint = styled(PanelHint)(({ theme }) => ({
+  color: theme.palette.text.primary,
+  fontSize: theme.typography.pxToRem(16),
+  fontWeight: 700,
+  letterSpacing: theme.typography.pxToRem(0.2),
+  marginBottom: theme.spacing(0.5),
 }));
 
 /**
@@ -546,6 +617,7 @@ export const NodeCard = styled(Paper, {
   }
   return {
     minWidth: theme.spacing(20),
+    maxWidth: theme.spacing(36),
     padding: theme.spacing(1.25),
     border: `${theme.typography.pxToRem(2)} solid ${isSettled || isErrored || $selected ? accent : alpha(accent, 0.6)}`,
     borderRadius: theme.spacing(1),
@@ -662,6 +734,51 @@ export const NodeStatusBadge = styled('span', {
 export const NodeBody = styled(Stack)(({ theme }) => ({
   gap: theme.spacing(0.5),
   paddingTop: theme.spacing(0.75),
+}));
+
+/** Preview area for a canvas node (thumbnail / audio icon). */
+export const NodePreviewWrap = styled('div')(({ theme }) => ({
+  width: theme.spacing(6),
+  height: theme.spacing(6),
+  flexShrink: 0,
+  borderRadius: theme.spacing(0.75),
+  overflow: 'hidden',
+  backgroundColor: theme.palette.action.hover,
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+}));
+
+/** Row wrapping a small preview and node detail text. */
+export const NodePreviewRow = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'flex-start',
+  gap: theme.spacing(1),
+}));
+
+/** Detail text stack next to a node preview. */
+export const NodePreviewDetails = styled(Stack)(({ theme }) => ({
+  minWidth: 0,
+  flex: 1,
+  gap: theme.spacing(0.5),
+}));
+
+/** Image thumbnail in a canvas node preview. */
+export const NodePreviewImage = styled('img')({
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  display: 'block',
+});
+
+/** Audio placeholder in a canvas node preview. */
+export const NodePreviewAudio = styled('div')(({ theme }) => ({
+  width: '100%',
+  height: '100%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: theme.palette.text.secondary,
+  fontSize: theme.typography.pxToRem(24),
 }));
 
 /** User-facing label of a canvas node. */

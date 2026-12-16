@@ -1,3 +1,4 @@
+import type { ConversionOptions } from '../../../shared/types';
 import type { WorkflowBackend, WorkflowNode } from '../../../shared/workflows/types';
 
 export interface WorkflowToolbarProps {
@@ -62,4 +63,12 @@ export interface WorkflowLibraryDrawerProps {
 export interface WorkflowOperationFieldsProps {
   node: WorkflowNode;
   defaultBackend: WorkflowBackend;
+}
+
+/** Props shared by the per-operation property forms of the workflow inspector. */
+export interface WorkflowNodeOptionFieldsProps {
+  /** The conversion options currently stored on the operation node. */
+  options: ConversionOptions;
+  /** Writes a single conversion option back onto the operation node. */
+  updateOption: <K extends keyof ConversionOptions>(key: K, value: ConversionOptions[K]) => void;
 }
