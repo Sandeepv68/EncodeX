@@ -63,4 +63,16 @@ describe('PageSkeletons', () => {
     expect(container.querySelector('[data-testid="history-skeleton-toolbar"]')).not.toBeNull();
     expect(container.querySelectorAll('[data-testid="history-skeleton-row"]')).toHaveLength(8);
   });
+
+  it('WorkflowsSkeleton mirrors the editor layout', () => {
+    const { container } = render(
+      <ColorModeProvider>
+        <WorkflowsSkeleton />
+      </ColorModeProvider>,
+    );
+    expect(container.querySelector('[data-testid="workflow-skeleton-toolbar"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="workflow-skeleton-library"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="workflow-skeleton-canvas"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="workflow-skeleton-detail"]')).not.toBeNull();
+  });
 });

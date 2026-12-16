@@ -126,7 +126,7 @@ function pruneRuns(
 function isMeaningfulRunEvent(
   previous: WorkflowRunState,
   event: WorkflowProgressEvent,
-  next: Pick<WorkflowRunState, 'message' | 'outputPath' | 'error' | 'nodeStatuses' | 'stageStatuses'>,
+  next: Pick<WorkflowRunState, 'message' | 'outputPath' | 'error' | 'nodeStatuses'>,
 ): boolean {
   return (
     previous.status !== event.status ||
@@ -134,7 +134,6 @@ function isMeaningfulRunEvent(
     event.status === WORKFLOW_RUN_STATUS.FAILED ||
     event.status === WORKFLOW_RUN_STATUS.CANCELLED ||
     (Boolean(event.nodeId) && previous.nodeStatuses[event.nodeId] !== event.status) ||
-    (Boolean(event.stageId) && previous.stageStatuses[event.stageId ?? ''] !== event.status) ||
     next.message !== previous.message ||
     next.outputPath !== previous.outputPath ||
     next.error !== previous.error
@@ -148,7 +147,6 @@ function createRunLogEntry(event: WorkflowProgressEvent, timestamp: number): Wor
     status: event.status,
     ...(message !== undefined ? { message } : {}),
     ...(event.nodeId ? { nodeId: event.nodeId } : {}),
-    ...(event.stageId ? { stageId: event.stageId } : {}),
   };
 }
 
@@ -434,11 +432,11 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
 
   selectNode: (id) => set({ selectedNodeId: id }),
 
-  addNode: (kind, position, stageId) => {
+  addNode: (kind, position) => {
     const state = get();
     if (!state.activeDefinition) return '';
     const id = newWorkflowNodeId();
-    const node = createWorkflowNode(id, kind, position, kind === WORKFLOW_KIND.STAGE ? { stageId: id } : stageId ? { stageId } : {});
+    const node = createWorkflowNode(id, kind, position);
     const graph = {
       ...state.activeDefinition.graph,
       nodes: [...state.activeDefinition.graph.nodes, node],
@@ -487,28 +485,6 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
       edges: state.activeDefinition.graph.edges.filter((edge) => edge.id !== id),
     };
     set(graphPatch(state, graph));
-  },
-
-  addStage: (name) => {
-    const state = get();
-    if (!state.activeDefinition) return '';
-    const id = newWorkflowNodeId();
-    const node = createWorkflowNode(
-      id,
-      WORKFLOW_KIND.STAGE,
-      {
-        x: 0,
-        y: state.activeDefinition.graph.nodes.length * 2,
-      },
-      { stageId: id, data: { kind: WORKFLOW_KIND.STAGE, name } },
-    );
-    const graph = { ...state.activeDefinition.graph, nodes: [...state.activeDefinition.graph.nodes, node] };
-    set(graphPatch(state, graph, id));
-    return id;
-  },
-
-  renameStage: (id, name) => {
-    get().updateNode(id, { label: name, data: { kind: WORKFLOW_KIND.STAGE, name } });
   },
 
   validate: () => {
@@ -566,7 +542,7 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
         startedAt: timestamp,
         updatedAt: timestamp,
         nodeStatuses: {},
-        stageStatuses: {},
+        nodeProgress: {},
         events: [],
         ...(state.runtimeInputPath ? { runtimeInputPath: state.runtimeInputPath } : {}),
       };
@@ -579,11 +555,14 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
       if (!previous) return {};
       const timestamp = Date.now();
       const nodeStatuses = event.nodeId ? { ...previous.nodeStatuses, [event.nodeId]: event.status } : previous.nodeStatuses;
-      const stageStatuses = event.stageId ? { ...previous.stageStatuses, [event.stageId]: event.status } : previous.stageStatuses;
       const message = event.message !== undefined ? event.message : previous.message;
       const outputPath = event.outputPath !== undefined ? event.outputPath : previous.outputPath;
       const error = event.error !== undefined ? event.error : previous.error;
-      const nextDetails = { message, outputPath, error, nodeStatuses, stageStatuses };
+      const nodeProgress =
+        event.nodeId && event.nodeProgress !== undefined
+          ? { ...(previous.nodeProgress ?? {}), [event.nodeId]: event.nodeProgress }
+          : previous.nodeProgress;
+      const nextDetails = { message, outputPath, error, nodeStatuses };
       const events = isMeaningfulRunEvent(previous, event, nextDetails)
         ? [...previous.events, createRunLogEntry(event, timestamp)].slice(-MAX_RUN_EVENTS)
         : previous.events.slice(-MAX_RUN_EVENTS);
@@ -596,7 +575,7 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
         outputPath,
         error,
         nodeStatuses,
-        stageStatuses,
+        nodeProgress,
         events,
         updatedAt: timestamp,
       };

@@ -184,7 +184,7 @@ describe('workflow runner branch coverage', () => {
       terminal: true,
     };
     const internals = instance as unknown as {
-      emitNode: (run: typeof active, step: { nodeId: string; stageId?: string }, status: WorkflowProgressEvent['status']) => void;
+      emitNode: (run: typeof active, step: { nodeId: string }, status: WorkflowProgressEvent['status']) => void;
       finishRun: (run: typeof active, status: WorkflowProgressEvent['status']) => void;
     };
     internals.emitNode(active, { nodeId: 'op-1' }, 'running');

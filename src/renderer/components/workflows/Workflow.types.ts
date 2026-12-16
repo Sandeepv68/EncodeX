@@ -1,3 +1,4 @@
+import type { ConversionOptions } from '../../../shared/types';
 import type { WorkflowBackend, WorkflowNode } from '../../../shared/workflows/types';
 
 export interface WorkflowToolbarProps {
@@ -29,14 +30,18 @@ export interface WorkflowRunPanelProps {
 
 export interface WorkflowInspectorProps {
   embedded?: boolean;
+  /** Opens the native file dialog for the given input node. */
+  onBrowseInput?: (nodeId: string) => Promise<unknown>;
 }
 
 export interface WorkflowNodePaletteProps {
   embedded?: boolean;
+  collapsed?: boolean;
 }
 
-export interface WorkflowStageListProps {
-  embedded?: boolean;
+export interface WorkflowNodeLibraryProps {
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
 }
 
 export type WorkflowDetailTab = 'inspector' | 'console';
@@ -46,6 +51,8 @@ export interface WorkflowDetailPanelProps {
   onRerun: () => void;
   onProbeInput: (path?: string) => void;
   onSelectRuntimeInput: () => void;
+  /** Opens the native file dialog for the given input node. */
+  onBrowseInput?: (nodeId: string) => Promise<unknown>;
 }
 
 export interface WorkflowLibraryDrawerProps {
@@ -56,4 +63,12 @@ export interface WorkflowLibraryDrawerProps {
 export interface WorkflowOperationFieldsProps {
   node: WorkflowNode;
   defaultBackend: WorkflowBackend;
+}
+
+/** Props shared by the per-operation property forms of the workflow inspector. */
+export interface WorkflowNodeOptionFieldsProps {
+  /** The conversion options currently stored on the operation node. */
+  options: ConversionOptions;
+  /** Writes a single conversion option back onto the operation node. */
+  updateOption: <K extends keyof ConversionOptions>(key: K, value: ConversionOptions[K]) => void;
 }

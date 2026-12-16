@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @fileoverview Factory helpers for creating valid empty workflow
  * definitions, nodes, and default settings.
  */
@@ -54,7 +54,6 @@ export const WORKFLOW_BACKENDS: readonly WorkflowBackend[] = TRANSCODER_TYPES;
 
 const DEFAULT_LABELS: Record<WorkflowNodeKind, string> = {
   input: 'Input',
-  stage: 'Stage',
   transcode: 'Transcode',
   extractAudio: 'Extract Audio',
   cut: 'Cut',
@@ -74,8 +73,6 @@ export function createWorkflowNodeData(kind: WorkflowNodeKind): WorkflowNodeData
   switch (kind) {
     case 'input':
       return { kind: 'input' };
-    case 'stage':
-      return { kind: 'stage', name: 'New Stage' };
     case 'output':
       return { kind: 'output', path: '' };
     default:

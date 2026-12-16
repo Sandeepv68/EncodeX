@@ -69,8 +69,8 @@ function availableBmf(): { available: boolean; missing: string[] } {
   return { available: true, missing: [] };
 }
 
-function twoStageDefinition() {
-  return createWorkflowDefinition('auto-1', 'Two stage', 1, {
+function twoStepDefinition() {
+  return createWorkflowDefinition('auto-1', 'Two step', 1, {
     graph: {
       nodes: [
         createWorkflowNode('input-1', 'input', { x: 0, y: 0 }, { data: { kind: 'input', path: 'C:/source.mov' } }),
@@ -112,7 +112,7 @@ describe('WorkflowRunner', () => {
     return events.some((event) => event.nodeId === '' && event.status === status);
   }
 
-  it('runs a two-stage pipeline, emits progress/status events, and removes the run directory', async () => {
+  it('runs a two-step pipeline, emits progress/status events, and removes the run directory', async () => {
     const historyRecorder = { record: vi.fn().mockResolvedValue({ id: 'entry' }) };
     const runner = new WorkflowRunner({
       userDataDir,
@@ -127,7 +127,7 @@ describe('WorkflowRunner', () => {
     bus.on('status', (event: WorkflowProgressEvent) => {
       if (event.nodeId === '' && event.status === 'running') writeRunSentinel(directory);
     });
-    const runId = runner.start(twoStageDefinition(), { tempRoot: 'custom' });
+    const runId = runner.start(twoStepDefinition(), { tempRoot: 'custom' });
     expect(runId).toBe('run-1');
     await waitFor(() => hasRunStatus('succeeded'));
     await waitFor(() => !existsSync(directory));
@@ -138,6 +138,10 @@ describe('WorkflowRunner', () => {
     expect(FakeTranscoder.instances[1].calls[0].output).toBe('C:/final.m4a');
     expect(events.some((event) => event.nodeId === 'op-1' && event.status === 'running' && typeof event.progress === 'number')).toBe(true);
     expect(events.some((event) => event.nodeId === 'op-2' && event.status === 'succeeded')).toBe(true);
+    expect(events.some((event) => event.nodeId === 'op-1' && event.status === 'running' && typeof event.nodeProgress === 'number')).toBe(
+      true,
+    );
+    expect(events.some((event) => event.nodeId === 'op-1' && event.status === 'succeeded' && event.nodeProgress === 100)).toBe(true);
     expect(historyRecorder.record).toHaveBeenCalledTimes(1);
     expect(historyRecorder.record).toHaveBeenCalledWith(
       expect.objectContaining({ family: 'workflow', source: 'workflow', status: 'succeeded', runId: 'run-1' }),
@@ -153,7 +157,7 @@ describe('WorkflowRunner', () => {
       runIdGenerator: () => 'run-keep',
     });
     const directory = runDirectory('run-keep');
-    const definition = twoStageDefinition();
+    const definition = twoStepDefinition();
     definition.settings.keepIntermediateFiles = true;
     bus.on('status', (event: WorkflowProgressEvent) => {
       if (event.nodeId === '' && event.status === 'running') writeRunSentinel(directory);
@@ -172,7 +176,7 @@ describe('WorkflowRunner', () => {
       transcoderFactory: () => new FakeTranscoder('succeed'),
       runIdGenerator: () => 'run-invalid',
     });
-    const definition = twoStageDefinition();
+    const definition = twoStepDefinition();
     definition.graph.nodes = definition.graph.nodes.filter((node) => node.kind !== 'input');
 
     expect(() => runner.start(definition)).toThrow();
@@ -185,7 +189,7 @@ describe('WorkflowRunner', () => {
       checkBmfAvailability: () => ({ available: false, missing: ['bmf_ffmpeg'] }),
       transcoderFactory: () => new FakeTranscoder('succeed'),
     });
-    const definition = twoStageDefinition();
+    const definition = twoStepDefinition();
     definition.settings.defaultBackend = 'BMF';
 
     expect(() => runner.start(definition)).toThrow(/BMF/);
@@ -200,7 +204,7 @@ describe('WorkflowRunner', () => {
       runIdGenerator: () => 'run-escape',
     });
 
-    expect(() => runner.start(twoStageDefinition(), { tempRoot: '../escape' })).toThrow(/temp root/);
+    expect(() => runner.start(twoStepDefinition(), { tempRoot: '../escape' })).toThrow(/temp root/);
     expect(existsSync(join(userDataDir, 'workflows', 'tmp'))).toBe(false);
   });
 
@@ -216,7 +220,7 @@ describe('WorkflowRunner', () => {
     });
     const directory = runDirectory('run-cancel');
 
-    runner.start(twoStageDefinition());
+    runner.start(twoStepDefinition());
     await waitFor(() => FakeTranscoder.instances.length === 1);
     writeRunSentinel(directory);
     expect(runner.cancel('run-cancel')).toBe(true);
@@ -240,7 +244,7 @@ describe('WorkflowRunner', () => {
       runIdGenerator: () => 'run-idempotent',
     });
 
-    runner.start(twoStageDefinition());
+    runner.start(twoStepDefinition());
     await waitFor(() => FakeTranscoder.instances.length === 1);
     expect(runner.cancel('run-idempotent')).toBe(true);
     expect(runner.cancel('run-idempotent')).toBe(true);
@@ -265,7 +269,7 @@ describe('WorkflowRunner', () => {
       if (event.nodeId === '' && event.status === 'succeeded') lateCancelResult = runner.cancel('run-late');
     });
 
-    runner.start(twoStageDefinition());
+    runner.start(twoStepDefinition());
     await waitFor(() => lateCancelResult !== undefined);
 
     expect(lateCancelResult).toBe(false);
@@ -288,7 +292,7 @@ describe('WorkflowRunner', () => {
       if (event.nodeId === '' && event.status === 'running') writeRunSentinel(directory);
     });
 
-    runner.start(twoStageDefinition());
+    runner.start(twoStepDefinition());
     await waitFor(() => hasRunStatus('failed'));
     await waitFor(() => !existsSync(directory));
 
@@ -323,8 +327,8 @@ describe('WorkflowRunner', () => {
       runIdGenerator: () => 'run-all-b',
     });
 
-    runnerA.start(twoStageDefinition());
-    runnerB.start(twoStageDefinition());
+    runnerA.start(twoStepDefinition());
+    runnerB.start(twoStepDefinition());
     await waitFor(() => FakeTranscoder.instances.length === 2);
 
     expect(runnerA.cancelAll()).toBe(1);

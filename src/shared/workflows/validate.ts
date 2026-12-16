@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @fileoverview Pure validation for workflow definitions.
  *
  * Produces stable, code-tagged issues for editor display and for the main
@@ -105,18 +105,6 @@ export function validateWorkflow(definition: WorkflowDefinition, runtime: Workfl
     issues.push({ code: 'missing_output', message: 'The workflow has no output node and no runtime output path.' });
   }
 
-  const stageIds = new Set(nodes.filter((node) => node.kind === 'stage').map((node) => node.id));
-  for (const node of nodes) {
-    if (node.stageId && !stageIds.has(node.stageId)) {
-      issues.push({
-        code: 'invalid_stage_reference',
-        message: `Node "${node.id}" references unknown stage "${node.stageId}".`,
-        nodeId: node.id,
-        stageId: node.stageId,
-      });
-    }
-  }
-
   const deps = dependencyIds(nodes, definition);
   for (const node of nodes) {
     if (!validIds.has(node.id)) continue;
@@ -159,7 +147,7 @@ export function validateWorkflow(definition: WorkflowDefinition, runtime: Workfl
       for (const ref of workflowReferences(options)) hasExplicitReference.add(ref.nodeId);
     }
     for (const node of nodes) {
-      if (node.kind === 'stage' || connected.has(node.id) || hasExplicitReference.has(node.id)) continue;
+      if (connected.has(node.id) || hasExplicitReference.has(node.id)) continue;
       issues.push({
         code: 'disconnected_node',
         message: `Node "${node.id}" is not connected to the workflow flow.`,
@@ -216,9 +204,4 @@ export function validateWorkflow(definition: WorkflowDefinition, runtime: Workfl
   }
 
   return issues;
-}
-
-/** True when a definition (and optional runtime context) has no validation issues. */
-export function isValidWorkflow(definition: WorkflowDefinition, runtime: WorkflowRuntime = {}): boolean {
-  return validateWorkflow(definition, runtime).length === 0;
 }

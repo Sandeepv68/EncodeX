@@ -3,7 +3,7 @@
  * definition library.
  *
  * This page composes the shared editor store, React Flow canvas, node palette,
- * inspector, stage list, validation console, local run panel, and library
+ * inspector, validation console, local run panel, and library
  * drawer. The bridge-loaded library is initialized on mount before a blank
  * definition is created for a new session.
  */
@@ -45,6 +45,7 @@ import { EditorGrid, EditorLayout } from '../styles/Workflows.styles';
 export default function Workflows() {
   const { t } = useTranslation();
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [libraryCollapsed, setLibraryCollapsed] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
   const [saveAsOpen, setSaveAsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -64,6 +65,7 @@ export default function Workflows() {
     importWorkflow,
     exportWorkflow,
     selectInput,
+    browseInput,
     updateSettings,
     run,
     rerun,
@@ -134,8 +136,8 @@ export default function Workflows() {
           isRunning={isRunning}
           onCancel={() => latestRun && void cancel(latestRun.runId)}
         />
-        <EditorGrid>
-          <WorkflowNodeLibrary />
+        <EditorGrid $collapsed={libraryCollapsed}>
+          <WorkflowNodeLibrary collapsed={libraryCollapsed} onToggleCollapsed={() => setLibraryCollapsed((current) => !current)} />
           <ReactFlowProvider>
             <WorkflowCanvas />
           </ReactFlowProvider>
@@ -145,6 +147,7 @@ export default function Workflows() {
           onRerun={() => void rerun()}
           onProbeInput={(path) => void probeInput(path)}
           onSelectRuntimeInput={() => void selectRuntimeInput()}
+          onBrowseInput={browseInput}
         />
       </EditorLayout>
       <WorkflowLibraryDrawer open={libraryOpen} onClose={() => setLibraryOpen(false)} />

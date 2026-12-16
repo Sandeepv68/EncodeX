@@ -22,9 +22,16 @@ import {
 import { ModeSettingsSection, SettingsHeader, SettingsRoot, SettingsSection, SettingsTitle } from '../styles/Settings.styles';
 import { ThemeSettingsSection } from '../styles/settings/ThemeSettingsSection.styles';
 import { InfoPaper } from '../styles/MediaInfo.styles';
+import { CanvasPanel, EditorGrid, EditorLayout, EditorPanel, ToolbarCard, ToolbarStatus } from '../styles/Workflows.styles';
 import {
   LoadingRegion,
   SkeletonButton,
+  SkeletonCanvasArea,
+  SkeletonCanvasControls,
+  SkeletonCanvasEdge,
+  SkeletonCanvasFlow,
+  SkeletonCanvasMinimap,
+  SkeletonCanvasNode,
   SkeletonChatArea,
   SkeletonChipRow,
   SkeletonComposer,
@@ -49,6 +56,8 @@ import {
   SkeletonPageHeaderRow,
   SkeletonPageIcon,
   SkeletonPageTitle,
+  SkeletonPaletteItem,
+  SkeletonPaletteList,
   SkeletonPlayer,
   SkeletonProgress,
   SkeletonPushEnd,
@@ -56,13 +65,16 @@ import {
   SkeletonSearchField,
   SkeletonSettingsLabelBlock,
   SkeletonStack,
+  SkeletonPaletteFieldRow,
   SkeletonSwitch,
   SkeletonTable,
   SkeletonTableRow,
+  SkeletonTabRow,
   SkeletonThemeCard,
   SkeletonThumb,
   SkeletonTimeline,
   SkeletonToggleRow,
+  SkeletonToolbarButton,
 } from '../styles/PageSkeletons.styles';
 
 function Bone(props: BoneProps) {
@@ -693,24 +705,86 @@ export function WorkflowsSkeleton() {
     <SkeletonStatus>
       <PageRoot $hasAside={false} $fill>
         <PageBody $fill>
-          <SkeletonCopilotLayout>
-            <SkeletonChatArea>
-              <Bone width={240} height={30} />
-              <Bone width={420} height={14} />
-              <SkeletonChipRow>
-                <Bone width={160} height={32} />
-                <Bone width={160} height={32} />
-                <Bone width={160} height={32} />
-              </SkeletonChipRow>
-            </SkeletonChatArea>
-            <SkeletonComposer>
-              <SkeletonFieldGrid>
-                <Bone width={180} height={40} />
-                <Bone width={180} height={40} />
-                <Bone width={180} height={40} />
-              </SkeletonFieldGrid>
-            </SkeletonComposer>
-          </SkeletonCopilotLayout>
+          <PageHeaderSkeleton />
+          <EditorLayout>
+            <ToolbarCard data-testid="workflow-skeleton-toolbar" aria-hidden="true">
+              {Array.from({ length: 12 }, (_, index) => (
+                <SkeletonToolbarButton key={`workflow-toolbar-action-${index}`} variant="rounded" />
+              ))}
+              <ToolbarStatus>
+                <Bone width={96} height={24} />
+                <Bone width={80} height={24} />
+              </ToolbarStatus>
+            </ToolbarCard>
+            <EditorGrid>
+              <EditorPanel data-testid="workflow-skeleton-library" aria-hidden="true">
+                <SkeletonMetaRow>
+                  <Bone width={150} height={20} />
+                  <SkeletonPushEnd>
+                    <Bone width={30} height={30} />
+                  </SkeletonPushEnd>
+                </SkeletonMetaRow>
+                <Bone width={130} height={20} />
+                <Bone width={180} height={12} />
+                <SkeletonPaletteList>
+                  {Array.from({ length: 7 }, (_, index) => (
+                    <SkeletonPaletteItem key={`workflow-palette-item-${index}`}>
+                      <SkeletonIconButtonSmall variant="rounded" />
+                      <Bone width={`${72 - (index % 3) * 8}%`} height={12} />
+                    </SkeletonPaletteItem>
+                  ))}
+                </SkeletonPaletteList>
+                <SkeletonDivider />
+                <Bone width={110} height={20} />
+                <Bone width={160} height={12} />
+                <Bone width={132} height={36} />
+                <SkeletonPaletteList>
+                  {Array.from({ length: 2 }, (_, index) => (
+                    <SkeletonPaletteFieldRow key={`workflow-palette-row-${index}`}>
+                      <SkeletonIconButtonSmall variant="rounded" />
+                      <SkeletonInput height={32} />
+                    </SkeletonPaletteFieldRow>
+                  ))}
+                </SkeletonPaletteList>
+              </EditorPanel>
+              <CanvasPanel data-testid="workflow-skeleton-canvas" aria-hidden="true">
+                <SkeletonCanvasArea>
+                  <SkeletonCanvasFlow>
+                    <SkeletonCanvasNode variant="rounded" />
+                    <SkeletonCanvasEdge variant="rounded" />
+                    <SkeletonCanvasNode variant="rounded" />
+                    <SkeletonCanvasEdge variant="rounded" />
+                    <SkeletonCanvasNode variant="rounded" />
+                  </SkeletonCanvasFlow>
+                  <SkeletonCanvasControls>
+                    <Bone width={28} height={28} />
+                    <Bone width={28} height={28} />
+                  </SkeletonCanvasControls>
+                  <SkeletonCanvasMinimap variant="rounded" />
+                </SkeletonCanvasArea>
+              </CanvasPanel>
+            </EditorGrid>
+            <EditorPanel data-testid="workflow-skeleton-detail" aria-hidden="true">
+              <SkeletonTabRow>
+                <Bone width={88} height={20} />
+                <Bone width={112} height={20} />
+              </SkeletonTabRow>
+              <SkeletonMetaRow>
+                <Bone width={150} height={14} />
+                <SkeletonPushEnd>
+                  <Bone width={96} height={28} />
+                </SkeletonPushEnd>
+              </SkeletonMetaRow>
+              <SkeletonProgress />
+              {Array.from({ length: 3 }, (_, index) => (
+                <SkeletonLogRow key={`workflow-run-row-${index}`}>
+                  <Bone width={64} height={10} />
+                  <Bone width={96} height={10} />
+                  <Bone width="40%" height={10} />
+                </SkeletonLogRow>
+              ))}
+            </EditorPanel>
+          </EditorLayout>
         </PageBody>
       </PageRoot>
     </SkeletonStatus>

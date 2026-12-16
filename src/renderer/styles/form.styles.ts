@@ -17,7 +17,7 @@ export const FieldLabel = styled('label')(({ theme }) => ({
   display: 'block',
   marginBottom: theme.spacing(0.5),
   fontWeight: theme.typography.fontWeightBold,
-  fontSize: theme.typography.pxToRem(12),
+  fontSize: theme.typography.pxToRem(13),
   lineHeight: 1.2,
   color: theme.palette.text.secondary,
 }));

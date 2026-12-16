@@ -196,8 +196,8 @@ export function isQueueMovedEvent(value: unknown): value is { id: string; toPosi
  */
 export function isWorkflowProgressEvent(value: unknown): value is WorkflowProgressEvent {
   if (!isRecord(value)) return false;
-  if ('stageId' in value && value.stageId !== undefined && !isString(value.stageId)) return false;
   if ('progress' in value && value.progress !== undefined && !isFiniteNumber(value.progress)) return false;
+  if ('nodeProgress' in value && value.nodeProgress !== undefined && !isFiniteNumber(value.nodeProgress)) return false;
   if ('message' in value && value.message !== undefined && !isString(value.message)) return false;
   if ('error' in value && value.error !== undefined && !isString(value.error)) return false;
   if ('outputPath' in value && value.outputPath !== undefined && !isString(value.outputPath)) return false;

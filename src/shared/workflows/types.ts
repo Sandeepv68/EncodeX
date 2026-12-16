@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @fileoverview Canonical, versioned data model for Workflows pipelines.
  *
  * These types describe the persisted graph and its compiled execution plan.
@@ -13,7 +13,6 @@ import type { TRANSCODER_TYPES } from '../transcoder-constants';
 /** Stable node-kind identifiers, exported so renderer code avoids literal copy. */
 export const WORKFLOW_KIND = {
   INPUT: 'input',
-  STAGE: 'stage',
   TRANSCODE: 'transcode',
   EXTRACT_AUDIO: 'extractAudio',
   CUT: 'cut',
@@ -45,7 +44,6 @@ export type WorkflowIssueCode =
   | 'missing_output'
   | 'duplicate_node_id'
   | 'invalid_node_kind'
-  | 'invalid_stage_reference'
   | 'unknown_dependency'
   | 'self_dependency'
   | 'cycle'
@@ -72,12 +70,6 @@ export interface InputNodeData {
   mediaKind?: WorkflowMediaKind;
 }
 
-/** Payload for a visual/logical stage grouping. */
-export interface StageNodeData {
-  kind: 'stage';
-  name: string;
-}
-
 /** Payload for an executable operation node. */
 export interface OperationNodeData {
   kind: 'transcode' | 'extractAudio' | 'cut' | 'remux' | 'demux' | 'compressImage';
@@ -94,7 +86,7 @@ export interface OutputNodeData {
 }
 
 /** Discriminated payload carried by an workflow node. */
-export type WorkflowNodeData = InputNodeData | StageNodeData | OperationNodeData | OutputNodeData;
+export type WorkflowNodeData = InputNodeData | OperationNodeData | OutputNodeData;
 
 /** Node kinds understood by the model, validator, and compiler. */
 export type WorkflowNodeKind = WorkflowNodeData['kind'];
@@ -104,7 +96,6 @@ export interface WorkflowNode {
   id: string;
   kind: WorkflowNodeKind;
   label: string;
-  stageId?: string;
   position: WorkflowPosition;
   data: WorkflowNodeData;
 }
@@ -176,7 +167,6 @@ export interface WorkflowIssue {
   code: WorkflowIssueCode;
   message: string;
   nodeId?: string;
-  stageId?: string;
 }
 
 /** Runtime inputs that can override persisted defaults at execution time. */
@@ -202,7 +192,6 @@ export interface WorkflowCancelRequest {
 /** One normalized step in a compiled execution plan. */
 export interface WorkflowStep {
   nodeId: string;
-  stageId?: string;
   kind: WorkflowNodeKind;
   backend?: WorkflowBackend;
   inputRef: string;
@@ -225,7 +214,6 @@ export interface WorkflowRunLogEntry {
   status: WorkflowRunStatus;
   message?: string;
   nodeId?: string;
-  stageId?: string;
 }
 
 export interface WorkflowRunState {
@@ -241,7 +229,8 @@ export interface WorkflowRunState {
   outputPath?: string;
   error?: string;
   nodeStatuses: Record<string, WorkflowRunStatus>;
-  stageStatuses: Record<string, WorkflowRunStatus>;
+  /** Progress of each node in the run, as a percentage of that node's own work. */
+  nodeProgress?: Record<string, number>;
   events: WorkflowRunLogEntry[];
 }
 
@@ -250,9 +239,11 @@ export interface WorkflowProgressEvent {
   runId: string;
   workflowId: string;
   nodeId: string;
-  stageId?: string;
   status: WorkflowRunStatus;
+  /** Progress of the whole run, as a percentage of the compiled plan. */
   progress?: number;
+  /** Progress of the node this event belongs to, as a percentage of its own work. */
+  nodeProgress?: number;
   message?: string;
   outputPath?: string;
   error?: string;

@@ -16,7 +16,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { ThemeProvider } from '@mui/material/styles';
 import { createAppTheme } from '../../../shared/theme/theme';
-import { CanvasSurface } from '../Workflows.styles';
+import { CanvasSurface, NodeCard } from '../Workflows.styles';
+import { WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 
 /** The CSS Emotion emitted for the given element's classes. */
 function cssFor(element: HTMLElement): string {
@@ -69,5 +70,45 @@ describe('Workflows canvas theme bridge', () => {
     expect(css).toContain('.react-flow__node-output');
     expect(css).toContain('padding:0');
     expect(css).toContain('width:auto');
+  });
+});
+
+/** Renders a node card under the given theme and returns its emitted CSS. */
+function nodeCardCss(props: {
+  $hasIssue?: boolean;
+  $selected?: boolean;
+  $status?: (typeof WORKFLOW_RUN_STATUS)[keyof typeof WORKFLOW_RUN_STATUS];
+}): string {
+  const { container } = render(
+    <ThemeProvider theme={createAppTheme('light', 'ltr')}>
+      <NodeCard {...props}>node</NodeCard>
+    </ThemeProvider>,
+  );
+  return cssFor(container.firstElementChild as HTMLElement);
+}
+
+describe('Workflows node card glow', () => {
+  it('glows an errored node inward with the danger colour', () => {
+    const theme = createAppTheme('light', 'ltr');
+    const danger = theme.palette.error.main;
+    for (const props of [{ $hasIssue: true }, { $status: WORKFLOW_RUN_STATUS.FAILED }]) {
+      const css = nodeCardCss(props);
+      expect(css).toContain('box-shadow');
+      expect(css).toContain('inset');
+      expect(css.toLowerCase()).toContain(danger.toLowerCase());
+    }
+  });
+
+  it('leaves a healthy node without an inward glow', () => {
+    const css = nodeCardCss({ $status: WORKFLOW_RUN_STATUS.QUEUED });
+    expect(css).not.toContain('inset');
+  });
+
+  it('glows a selected node inward with the selection colour', () => {
+    const theme = createAppTheme('light', 'ltr');
+    const selection = theme.palette.primary.main;
+    const css = nodeCardCss({ $selected: true });
+    expect(css).toContain('inset');
+    expect(css.toLowerCase()).toContain(selection.toLowerCase());
   });
 });

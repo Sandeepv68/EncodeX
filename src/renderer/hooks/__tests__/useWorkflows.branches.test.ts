@@ -193,8 +193,31 @@ describe('useWorkflows branch coverage', () => {
     expect(useWorkflowStore.getState().activeDefinition?.graph.nodes[0].data).toEqual({
       kind: WORKFLOW_KIND.INPUT,
       path: '/selected.mp4',
+      // The probed file carries no streams, so the node keeps an unknown kind
+      // instead of the one of the file it pointed at before.
+      mediaKind: 'unknown',
     });
     expect(getMediaInfoMock).toHaveBeenCalledWith('/selected.mp4', 'FFMPEG');
+  });
+
+  it('reports an unavailable or failed probe when browsing for an input file', async () => {
+    selectFileMock.mockResolvedValue('/selected.mp4');
+    useWorkflowStore.setState({ activeDefinition: validDefinition() });
+    const { result } = renderHook(() => useWorkflows());
+
+    delete api.getMediaInfo;
+    await act(async () => {
+      expect(await result.current.browseInput('n1')).toBeNull();
+    });
+    expect(hasToast('workflows.probeUnavailable')).toBe(true);
+
+    api.getMediaInfo = originalApi.getMediaInfo;
+    getMediaInfoMock.mockRejectedValue(new Error('probe failed'));
+    await act(async () => {
+      expect(await result.current.browseInput('n1')).toBeNull();
+    });
+    expect(hasToast('workflows.probeFailed')).toBe(true);
+    expect(useErrorStore.getState().errorHistory.length).toBeGreaterThan(0);
   });
 
   it('returns null when no runtime input file is selected', async () => {

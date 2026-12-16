@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @fileoverview Zod schemas for persisted workflow definitions and imports.
  *
  * Used on load, save, and import so untrusted JSON never reaches native code
@@ -48,7 +48,6 @@ export const workflowNodeDataSchema = z.discriminatedUnion('kind', [
     path: optionalText(WORKFLOW_LIMITS.maxStringLength),
     mediaKind: z.enum(['video', 'audio', 'image', 'unknown']).optional(),
   }),
-  z.object({ kind: z.literal('stage'), name: requiredText(WORKFLOW_LIMITS.maxStringLength) }),
   z.object({
     kind: z.enum(['transcode', 'extractAudio', 'cut', 'remux', 'demux', 'compressImage']),
     backend: z.enum(WORKFLOW_BACKENDS as [string, ...string[]]).optional(),
@@ -67,7 +66,6 @@ export const workflowNodeSchema = z.object({
   id: requiredText(WORKFLOW_LIMITS.maxStringLength),
   kind: z.enum(WORKFLOW_NODE_KINDS),
   label: requiredText(WORKFLOW_LIMITS.maxNameLength),
-  stageId: optionalText(WORKFLOW_LIMITS.maxStringLength),
   position: workflowPositionSchema,
   data: workflowNodeDataSchema,
 });

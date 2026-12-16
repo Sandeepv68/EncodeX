@@ -14,24 +14,15 @@ import { useErrorStore } from '../stores/errorStore';
 import { notify } from '../utils/notify';
 import { bridgePromise } from '../utils/bridge-call';
 import { openFileDialog } from '../utils/fileDialog';
+import { probeWorkflowMediaKind } from '../utils/workflow-media-kind';
 import { WORKFLOW_BACKENDS } from '../../shared/workflows/defaults';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
-import type { WorkflowMediaKind, WorkflowProgressEvent, WorkflowRuntime, WorkflowStartRequest } from '../../shared/workflows/types';
+import type { WorkflowProgressEvent, WorkflowRuntime, WorkflowStartRequest } from '../../shared/workflows/types';
 import { validateWorkflow } from '../../shared/workflows/validate';
-import { isImageFile } from '../../shared/file-extensions';
-import type { MediaInfo } from '../../shared/types';
 import type { UseWorkflowsResult } from './useWorkflows.types';
 
 const MAX_PENDING_RUN_EVENTS = 64;
 const MAX_PENDING_RUN_IDS = 16;
-
-function inferWorkflowMediaKind(info: MediaInfo, path: string): WorkflowMediaKind {
-  if (isImageFile(path)) return 'image';
-  const streams = (info.streams ?? []).filter((stream) => !stream.disposition?.includes('attached_pic'));
-  if (streams.some((stream) => stream.type === 'video')) return 'video';
-  if (streams.some((stream) => stream.type === 'audio')) return 'audio';
-  return 'unknown';
-}
 
 /** Hook used by the Workflows page and its child components. */
 export function useWorkflows(): UseWorkflowsResult {
@@ -171,26 +162,58 @@ export function useWorkflows(): UseWorkflowsResult {
         notify.warning('workflows.probeNoInput');
         return null;
       }
-      const probe = window.electronAPI?.getMediaInfo;
-      if (!probe) {
-        current.setDetectedMediaKind(null);
+      const probe = await probeWorkflowMediaKind(path);
+      if (probe.status === 'unavailable') {
+        useWorkflowStore.getState().setDetectedMediaKind(null);
         notify.error('workflows.probeUnavailable');
         return null;
       }
-      try {
-        const info = await bridgePromise(() => probe(path, 'FFMPEG'));
-        const kind = inferWorkflowMediaKind(info, path);
-        useWorkflowStore.getState().setDetectedMediaKind(kind);
-        notify.success('workflows.inputProbed');
-        return kind;
-      } catch (err) {
+      if (probe.status === 'failed') {
         useWorkflowStore.getState().setDetectedMediaKind(null);
         notify.error('workflows.probeFailed');
-        recordError(err);
+        recordError(probe.error);
         return null;
       }
+      useWorkflowStore.getState().setDetectedMediaKind(probe.kind);
+      notify.success('workflows.inputProbed');
+      return probe.kind;
     },
     [recordError],
+  );
+
+  /**
+   * Points an input node at a file chosen in the native dialog and fills in
+   * the media kind of that file, so the node never keeps the kind of the file
+   * it used to point at.
+   */
+  const applyInputPath = useCallback(
+    async (nodeId: string, path: string) => {
+      useWorkflowStore.getState().updateNode(nodeId, { data: { kind: WORKFLOW_KIND.INPUT, path } });
+      const probe = await probeWorkflowMediaKind(path);
+      if (probe.status === 'unavailable') {
+        notify.error('workflows.probeUnavailable');
+        return null;
+      }
+      if (probe.status === 'failed') {
+        notify.error('workflows.probeFailed');
+        recordError(probe.error);
+        return null;
+      }
+      useWorkflowStore.getState().updateNode(nodeId, { data: { kind: WORKFLOW_KIND.INPUT, path, mediaKind: probe.kind } });
+      useWorkflowStore.getState().setDetectedMediaKind(probe.kind);
+      notify.success('workflows.inputProbed');
+      return probe.kind;
+    },
+    [recordError],
+  );
+
+  const browseInput = useCallback(
+    async (nodeId: string) => {
+      const path = await openFileDialog();
+      if (!path) return null;
+      return applyInputPath(nodeId, path);
+    },
+    [applyInputPath],
   );
 
   const selectInput = useCallback(async () => {
@@ -201,9 +224,8 @@ export function useWorkflows(): UseWorkflowsResult {
     current.setDetectedMediaKind(null);
     const input = current.activeDefinition?.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
     if (!input) return;
-    current.updateNode(input.id, { data: { kind: WORKFLOW_KIND.INPUT, path } });
-    await probeInput(path);
-  }, [probeInput]);
+    await applyInputPath(input.id, path);
+  }, [applyInputPath]);
 
   const selectRuntimeInput = useCallback(async () => {
     const path = await openFileDialog();
@@ -309,6 +331,7 @@ export function useWorkflows(): UseWorkflowsResult {
     importWorkflow: importDefinition,
     exportWorkflow: exportDefinition,
     selectInput,
+    browseInput,
     selectRuntimeInput,
     probeInput,
     startRun,
