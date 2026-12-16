@@ -6,6 +6,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
+import type { ReactElement } from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createWorkflowDefinition, createWorkflowNode } from '../../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../../shared/workflows/types';
@@ -23,13 +24,13 @@ import WorkflowCompressImageFields from '../fields/WorkflowCompressImageFields';
 let options: ConversionOptions = {};
 
 /** Spy that records every option write performed by a form. */
-let updateOption: ReturnType<typeof vi.fn>;
+let updateOption: ReturnType<typeof vi.fn<(key: string, value: unknown) => void>>;
 
 /** Form component under test. */
-type FieldsForm = (props: { options: ConversionOptions; updateOption: (key: string, value: unknown) => void }) => JSX.Element;
+type FieldsForm = (props: { options: ConversionOptions; updateOption: (key: string, value: unknown) => void }) => ReactElement;
 
 /** Renders a form with the current options and returns the spy. */
-function renderForm(Form: FieldsForm): ReturnType<typeof vi.fn> {
+function renderForm(Form: FieldsForm): ReturnType<typeof vi.fn<(key: string, value: unknown) => void>> {
   updateOption = vi.fn();
   const Harness = () => {
     const [state, setState] = useState<ConversionOptions>(options);

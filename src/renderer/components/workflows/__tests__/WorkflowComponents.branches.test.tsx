@@ -48,7 +48,7 @@ interface CanvasProps {
   onPaneClick?: () => void;
   onNodeDragStart?: () => void;
   onNodeDragStop?: () => void;
-  nodes?: Array<{ id: string; position: { x: number; y: number } }>;
+  nodes?: Array<{ id: string; position: { x: number; y: number }; data?: { progress?: number } }>;
   edges?: Array<{
     id?: string;
     animated?: boolean;
@@ -146,6 +146,61 @@ describe('workflow component branches', () => {
       </ThemeProvider>,
     );
     expect((flow.props as { forceColorMode?: string }).forceColorMode).toBe('dark');
+  });
+
+  it('applies position and selection changes and connects nodes without handles', () => {
+    render(<WorkflowCanvas />);
+    const props = flow.props as CanvasProps;
+
+    act(() => {
+      props.onNodesChange?.([{ id: 'op-1', type: 'position', position: { x: 7, y: 8 } }]);
+    });
+    expect(useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === 'op-1')?.position).toEqual({
+      x: 7,
+      y: 8,
+    });
+
+    act(() => {
+      props.onNodesChange?.([{ id: 'input-1', type: 'select', selected: true }]);
+    });
+    expect(useWorkflowStore.getState().selectedNodeId).toBe('input-1');
+
+    act(() => {
+      props.onNodesChange?.([{ id: 'input-1', type: 'select', selected: false }]);
+    });
+    expect(useWorkflowStore.getState().selectedNodeId).toBe('input-1');
+
+    act(() => {
+      props.onConnect?.({ source: 'input-1', target: 'op-1' });
+    });
+    const edge = useWorkflowStore.getState().activeDefinition?.graph.edges.at(-1);
+    expect(edge?.sourceHandle).toBeUndefined();
+    expect(edge?.targetHandle).toBeUndefined();
+  });
+
+  it('passes the per-node run progress to the canvas nodes', () => {
+    useWorkflowStore.setState({
+      runs: {
+        'run-1': {
+          runId: 'run-1',
+          status: WORKFLOW_RUN_STATUS.RUNNING,
+          progress: 10,
+          workflowId: 'auto-1',
+          workflowName: 'Pipeline',
+          startedAt: 0,
+          updatedAt: 0,
+          nodeStatuses: { 'op-1': WORKFLOW_RUN_STATUS.RUNNING },
+          nodeProgress: { 'op-1': 55 },
+          events: [],
+        },
+      },
+      selectedRunId: 'run-1',
+    });
+
+    render(<WorkflowCanvas />);
+    const props = flow.props as CanvasProps & { nodes?: Array<{ id: string; data: { progress?: number } }> };
+    const node = props.nodes?.find((entry) => entry.id === 'op-1');
+    expect(node?.data?.progress).toBe(55);
   });
 
   it('commits canvas node, edge, connect, drop, click, and accessibility callbacks', () => {

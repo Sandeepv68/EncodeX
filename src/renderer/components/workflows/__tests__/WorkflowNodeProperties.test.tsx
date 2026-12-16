@@ -55,10 +55,14 @@ function definitionWith(kind: WorkflowNodeKind): WorkflowDefinition {
         ),
         createWorkflowNode(
           'op-1',
-          kind,
+          kind as 'transcode' | 'extractAudio' | 'cut' | 'remux' | 'demux' | 'compressImage',
           { x: 2, y: 0 },
           {
-            data: { kind, backend: 'FFMPEG', options: {} },
+            data: {
+              kind: kind as 'transcode' | 'extractAudio' | 'cut' | 'remux' | 'demux' | 'compressImage',
+              backend: 'FFMPEG',
+              options: {},
+            },
           },
         ),
         createWorkflowNode(
