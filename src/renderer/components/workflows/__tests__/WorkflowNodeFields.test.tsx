@@ -60,6 +60,12 @@ function changeInput(testId: string, value: string): void {
   fireEvent.change(inputFor(testId), { target: { value } });
 }
 
+/** Adds a custom video filter through the shared filter section. */
+function addCustomFilter(chain: string): void {
+  changeInput('filters-custom-input', chain);
+  fireEvent.click(screen.getByTestId('filters-add-custom'));
+}
+
 /** Finds the editable input behind a test id (MUI puts the id on the wrapper). */
 function inputFor(testId: string): HTMLElement {
   const matches = screen.getAllByTestId(testId);
@@ -97,9 +103,12 @@ describe('workflow node property forms', () => {
   it('edits every transcode setting', async () => {
     const update = renderForm(WorkflowTranscodeFields);
 
+    // Filters need a re-encode, so they are added before lossless copy is on.
+    addCustomFilter('fps=30');
+    expect(update).toHaveBeenCalledWith('videoFilters', ['fps=30']);
+
     fireEvent.click(screen.getByLabelText('workflows.fields.copy'));
     expect(update).toHaveBeenCalledWith('copy', true);
-
     fireEvent.click(screen.getByLabelText('workflows.fields.hardwareAcceleration'));
     expect(update).toHaveBeenCalledWith('hardwareAcceleration', true);
 
@@ -164,6 +173,9 @@ describe('workflow node property forms', () => {
     changeInput('workflow-duration', '00:00:20');
     expect(update).toHaveBeenCalledWith('duration', '00:00:20');
 
+    fireEvent.click(screen.getByLabelText('videoCut.useDuration'));
+    expect(update).toHaveBeenCalledWith('duration', undefined);
+
     fireEvent.click(screen.getByLabelText('workflows.fields.includeAudio'));
     expect(update).toHaveBeenCalledWith('audio', false);
   });
@@ -195,6 +207,9 @@ describe('workflow node property forms', () => {
     fireEvent.click(screen.getByTestId('workflow-track-remove-0'));
     expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], attachment: true }]);
 
+    changeInput('workflow-cover-art', '');
+    expect(update).toHaveBeenCalledWith('additionalInputs', undefined);
+
     fireEvent.click(screen.getByLabelText('workflows.fields.copyChapters'));
     expect(update).toHaveBeenCalledWith('copyChapters', true);
 
@@ -205,6 +220,9 @@ describe('workflow node property forms', () => {
     expect(update).toHaveBeenCalledWith('audioSyncSeconds', 0.5);
     changeInput('workflow-audio-sync', '');
     expect(update).toHaveBeenCalledWith('audioSyncSeconds', undefined);
+
+    addCustomFilter('fps=30');
+    expect(update).toHaveBeenCalledWith('videoFilters', ['fps=30']);
   });
 
   it('stores cover art as a disposition for containers without attachment support', () => {
@@ -232,6 +250,9 @@ describe('workflow node property forms', () => {
 
     fireEvent.click(screen.getByLabelText('demux.splitChannels'));
     expect(update).toHaveBeenCalledWith('audioFilters', ['pan=mono|c0=c0']);
+
+    addCustomFilter('fps=30');
+    expect(update).toHaveBeenCalledWith('videoFilters', ['fps=30']);
   });
 
   it('edits the image compression settings', async () => {

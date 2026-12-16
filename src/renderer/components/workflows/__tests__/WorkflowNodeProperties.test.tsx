@@ -107,6 +107,28 @@ describe('workflow node properties', () => {
     });
   });
 
+  it('renames the selected node', () => {
+    const definition = definitionWith(WORKFLOW_KIND.TRANSCODE);
+    selectNode('op-1', definition);
+    render(<WorkflowInspector />);
+
+    fireEvent.change(inputFor('workflow-node-label'), { target: { value: 'Encode' } });
+    const node = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((entry) => entry.id === 'op-1');
+    expect(node?.label).toBe('Encode');
+  });
+
+  it('renders no operation form for a node kind without one', () => {
+    const definition = definitionWith(WORKFLOW_KIND.TRANSCODE);
+    const output = definition.graph.nodes[2];
+    const props = {
+      node: { ...output, data: { kind: 'output', path: '/out.mp4' } },
+      defaultBackend: 'FFMPEG',
+    } as unknown as ComponentProps<typeof WorkflowOperationFields>;
+    render(<WorkflowOperationFields {...props} />);
+    expect(screen.queryByText('workflows.fields.videoCodec')).toBeNull();
+    expect(screen.queryByText('workflows.fields.map')).toBeNull();
+  });
+
   it('edits the input node path, media kind, and browse action', () => {
     const definition = definitionWith(WORKFLOW_KIND.TRANSCODE);
     selectNode('input-1', definition);
