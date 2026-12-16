@@ -32,6 +32,8 @@ export interface WorkflowInspectorProps {
   embedded?: boolean;
   /** Opens the native file dialog for the given input node. */
   onBrowseInput?: (nodeId: string) => Promise<unknown>;
+  /** Opens the native save dialog for the given output node. */
+  onBrowseOutput?: (nodeId: string) => Promise<unknown>;
 }
 
 export interface WorkflowNodePaletteProps {
@@ -53,6 +55,8 @@ export interface WorkflowDetailPanelProps {
   onSelectRuntimeInput: () => void;
   /** Opens the native file dialog for the given input node. */
   onBrowseInput?: (nodeId: string) => Promise<unknown>;
+  /** Opens the native save dialog for the given output node. */
+  onBrowseOutput?: (nodeId: string) => Promise<unknown>;
 }
 
 export interface WorkflowLibraryDrawerProps {

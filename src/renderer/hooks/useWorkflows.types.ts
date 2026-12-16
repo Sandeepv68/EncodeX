@@ -22,6 +22,7 @@ export type UseWorkflowsResult = Omit<
   exportWorkflow: (id: string) => Promise<string | null>;
   selectInput: () => Promise<void>;
   browseInput: (nodeId: string) => Promise<WorkflowMediaKind | null>;
+  browseOutput: (nodeId: string) => Promise<string | null>;
   selectRuntimeInput: () => Promise<WorkflowMediaKind | null>;
   probeInput: (pathOverride?: string) => Promise<WorkflowMediaKind | null>;
   run: (override?: Partial<WorkflowRuntime>) => Promise<string | null>;

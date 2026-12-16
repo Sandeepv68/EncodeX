@@ -66,6 +66,7 @@ export default function Workflows() {
     exportWorkflow,
     selectInput,
     browseInput,
+    browseOutput,
     updateSettings,
     run,
     rerun,
@@ -148,6 +149,7 @@ export default function Workflows() {
           onProbeInput={(path) => void probeInput(path)}
           onSelectRuntimeInput={() => void selectRuntimeInput()}
           onBrowseInput={browseInput}
+          onBrowseOutput={browseOutput}
         />
       </EditorLayout>
       <WorkflowLibraryDrawer open={libraryOpen} onClose={() => setLibraryOpen(false)} />

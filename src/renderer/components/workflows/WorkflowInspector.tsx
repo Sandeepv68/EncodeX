@@ -9,6 +9,7 @@ import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import type { WorkflowMediaKind } from '../../../shared/workflows/types';
 import { WORKFLOW_BACKENDS } from '../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
+import { outputNodeData } from '../../../shared/workflows/output';
 import { useWorkflowStore } from '../../stores/workflowStore';
 import {
   EditorPanel,
@@ -25,7 +26,7 @@ import WorkflowOperationFields from './WorkflowOperationFields';
 import type { WorkflowInspectorProps } from './Workflow.types';
 
 /** Edits the label and payload of the selected node. */
-export default function WorkflowInspector({ embedded = false, onBrowseInput }: WorkflowInspectorProps) {
+export default function WorkflowInspector({ embedded = false, onBrowseInput, onBrowseOutput }: WorkflowInspectorProps) {
   const { t } = useTranslation();
   const activeDefinition = useWorkflowStore((state) => state.activeDefinition);
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
@@ -95,14 +96,28 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput }: W
           <>
             <InspectorField>
               <FieldLabel htmlFor="workflow-output-path">{t('workflows.fields.outputPath')}</FieldLabel>
-              <TextField
-                id="workflow-output-path"
-                data-testid="workflow-output-path"
-                size="small"
-                fullWidth
-                value={outputData?.path ?? ''}
-                onChange={(event) => updateNode(node.id, { data: { kind: WORKFLOW_KIND.OUTPUT, path: event.target.value } })}
-              />
+              <InspectorPathRow>
+                <InspectorPathField>
+                  <TextField
+                    id="workflow-output-path"
+                    data-testid="workflow-output-path"
+                    size="small"
+                    fullWidth
+                    value={outputData?.path ?? ''}
+                    onChange={(event) =>
+                      updateNode(node.id, { data: outputNodeData(event.target.value, outputData?.extension) })
+                    }
+                  />
+                </InspectorPathField>
+                <InspectorPathBrowseButton
+                  data-testid="workflow-browse-output"
+                  size="small"
+                  variant="outlined"
+                  onClick={() => void onBrowseOutput?.(node.id)}
+                >
+                  {t('workflows.browse')}
+                </InspectorPathBrowseButton>
+              </InspectorPathRow>
             </InspectorField>
             <InspectorField>
               <FieldLabel htmlFor="workflow-output-extension">{t('workflows.fields.extension')}</FieldLabel>
