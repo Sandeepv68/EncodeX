@@ -1546,7 +1546,6 @@
     "noRunEvents": "Ingen hændelser ved kørsel endnu",
     "outputPath": "Outputsti",
     "error": "Fejl",
-    "detectedMediaKind": "Registreret medietype: {{mediaKind}}",
     "paletteFilteredHint": "Viser operationer, der er kompatible med {{mediaKind}}.",
     "runStatusAnnouncement": "Kørselsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller til automatiseringslærred",

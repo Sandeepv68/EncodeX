@@ -1546,7 +1546,6 @@
     "noRunEvents": "Inga körningshändelser ännu",
     "outputPath": "Utdatasökväg",
     "error": "Fel",
-    "detectedMediaKind": "Identifierad medietyp: {{mediaKind}}",
     "paletteFilteredHint": "Visar åtgärder som är kompatibla med {{mediaKind}}.",
     "runStatusAnnouncement": "Körningsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller för automatiseringsarbetsytan",

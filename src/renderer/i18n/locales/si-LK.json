@@ -1546,7 +1546,6 @@
     "noRunEvents": "තවම ධාවන සිදුවීම් නැත",
     "outputPath": "ප්‍රතිදාන මාර්ගය",
     "error": "දෝෂය",
-    "detectedMediaKind": "හඳුනාගත් මාධ්‍ය වර්ගය: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}} සමඟ අනුකූල මෙහෙයුම් පෙන්වමින්.",
     "runStatusAnnouncement": "ධාවන තත්ත්වය: {{status}}",
     "canvasControlsLabel": "ස්වයංක්‍රීයකරණ කැන්වස පාලක",

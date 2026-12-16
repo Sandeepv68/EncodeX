@@ -1546,7 +1546,6 @@
     "noRunEvents": "暂无运行事件",
     "outputPath": "输出路径",
     "error": "错误",
-    "detectedMediaKind": "检测到的媒体类型：{{mediaKind}}",
     "paletteFilteredHint": "仅显示与 {{mediaKind}} 兼容的操作。",
     "runStatusAnnouncement": "运行状态：{{status}}",
     "canvasControlsLabel": "自动化画布控制",

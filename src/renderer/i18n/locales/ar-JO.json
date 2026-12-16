@@ -1546,7 +1546,6 @@
     "noRunEvents": "لا توجد أحداث تشغيل",
     "outputPath": "مسار الإخراج",
     "error": "خطأ",
-    "detectedMediaKind": "نوع الوسائط المكتشف: {{mediaKind}}",
     "paletteFilteredHint": "عرض العمليات المتوافقة مع {{mediaKind}}.",
     "runStatusAnnouncement": "حالة التشغيل: {{status}}",
     "canvasControlsLabel": "عناصر التحكم باللوحة",

@@ -1546,7 +1546,6 @@
     "noRunEvents": "अहिलेसम्म कुनै रन घटना छैन",
     "outputPath": "आउटपुट पथ",
     "error": "त्रुटि",
-    "detectedMediaKind": "पत्ता लागेको मिडिया प्रकार: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}} सँग मिल्दो सञ्चालनहरू देखाइँदैछ।",
     "runStatusAnnouncement": "रन स्थिति: {{status}}",
     "canvasControlsLabel": "अटोमेशन क्यानभास नियन्त्रणहरू",

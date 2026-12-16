@@ -1546,7 +1546,6 @@
     "noRunEvents": "Engir keyrsluatburðir enn",
     "outputPath": "Úttaksslóð",
     "error": "Villa",
-    "detectedMediaKind": "Greind miðiltegund: {{mediaKind}}",
     "paletteFilteredHint": "Sýnir aðgerðir sem eru samhæfar {{mediaKind}}.",
     "runStatusAnnouncement": "Keyrslustaða: {{status}}",
     "canvasControlsLabel": "Stýringar vinnusvæðis sjálfvirkni",

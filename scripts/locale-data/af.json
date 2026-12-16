@@ -35,7 +35,6 @@
   "workflows.delete": "Skrap",
   "workflows.deleteFailed": "Kon nie die outomatisering skrap nie",
   "workflows.deleteSuccess": "Outomatisering geskrap",
-  "workflows.detectedMediaKind": "Opgespoorde mediatipe: {{mediaKind}}",
   "workflows.duplicate": "Dupliseer",
   "workflows.duplicateFailed": "Kon nie die outomatisering dupliseer nie",
   "workflows.duplicateSuccess": "Gedupliseer as {{name}}",

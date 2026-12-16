@@ -1546,7 +1546,6 @@
     "noRunEvents": "Brak zdarzeń uruchomienia",
     "outputPath": "Ścieżka wyjściowa",
     "error": "Błąd",
-    "detectedMediaKind": "Wykryty rodzaj mediów: {{mediaKind}}",
     "paletteFilteredHint": "Wyświetlanie operacji zgodnych z {{mediaKind}}.",
     "runStatusAnnouncement": "Stan uruchomienia: {{status}}",
     "canvasControlsLabel": "Sterowanie obszarem roboczym automatyzacji",

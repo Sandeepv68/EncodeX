@@ -1620,7 +1620,6 @@
     "noRunEvents": "No run events yet",
     "outputPath": "Output path",
     "error": "Error",
-    "detectedMediaKind": "Detected media kind: {{mediaKind}}",
     "canvasLabel": "Workflow pipeline canvas",
     "collapseLibrary": "Collapse library",
     "expandLibrary": "Expand library",

@@ -35,7 +35,6 @@
   "workflows.delete": "Verwijderen",
   "workflows.deleteFailed": "Kon de automatisering niet verwijderen",
   "workflows.deleteSuccess": "Automatisering verwijderd",
-  "workflows.detectedMediaKind": "Gedetecteerd mediatype: {{mediaKind}}",
   "workflows.duplicate": "Dupliceren",
   "workflows.duplicateFailed": "Kon de automatisering niet dupliceren",
   "workflows.duplicateSuccess": "Gedupliceerd als {{name}}",

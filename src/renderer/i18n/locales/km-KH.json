@@ -1546,7 +1546,6 @@
     "noRunEvents": "មិនទាន់មានព្រឹត្តិការដំណើត់",
     "outputPath": "ផ្លូវបង្អស់",
     "error": "កំហុស",
-    "detectedMediaKind": "ប្រភេទមេឌាដែលកំណត់រកឃើញ: {{mediaKind}}",
     "paletteFilteredHint": "បង្ហាញប្រតិបត្តិការដែលសមស្របនឹង {{mediaKind}}។",
     "runStatusAnnouncement": "ស្ថានភាពការដំណើត់: {{status}}",
     "canvasControlsLabel": "ការគ្រប់គ្រងក្រង់ដំណើរការ",

@@ -35,7 +35,6 @@
   "workflows.delete": "मेटाउनुहोस्",
   "workflows.deleteFailed": "अटोमेशन मेटाउन सकिएन",
   "workflows.deleteSuccess": "अटोमेशन मेटाइयो",
-  "workflows.detectedMediaKind": "पत्ता लागेको मिडिया प्रकार: {{mediaKind}}",
   "workflows.duplicate": "प्रतिलिपि बनाउनुहोस्",
   "workflows.duplicateFailed": "अटोमेशनको प्रतिलिपि बनाउन सकिएन",
   "workflows.duplicateSuccess": "{{name}} को रूपमा प्रतिलिपि बनाइयो",

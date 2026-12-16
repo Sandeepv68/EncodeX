@@ -1546,7 +1546,6 @@
     "noRunEvents": "Подій запуску поки немає",
     "outputPath": "Шлях вихідного файлу",
     "error": "Помилка",
-    "detectedMediaKind": "Визначений тип медіа: {{mediaKind}}",
     "paletteFilteredHint": "Показано операції, сумісні з {{mediaKind}}.",
     "runStatusAnnouncement": "Стан запуску: {{status}}",
     "canvasControlsLabel": "Керування полотном автоматизації",

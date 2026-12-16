@@ -1546,7 +1546,6 @@
     "noRunEvents": "ຍັງບໍ່ມີເຫດຸການເປີນ",
     "outputPath": "ພາດຜົນລັບ",
     "error": "ຂໍ້ຜິດພາດ",
-    "detectedMediaKind": "ປະເພດມີດີແມທີ່ກວດພົບ: {{mediaKind}}",
     "paletteFilteredHint": "ກຳລັງສະແດງງານທີ່ເຂົາກັບ {{mediaKind}}.",
     "runStatusAnnouncement": "ສະຖານະການເປີນ: {{status}}",
     "canvasControlsLabel": "ຕົວຄວບຄຸມຜ້າຂະບົນຕົນນຳ",

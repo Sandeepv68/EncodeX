@@ -1546,7 +1546,6 @@
     "noRunEvents": "実行イベントはありません",
     "outputPath": "出力パス",
     "error": "エラー",
-    "detectedMediaKind": "検出されたメディアの種類: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}} と互換性のある操作を表示しています。",
     "runStatusAnnouncement": "実行ステータス: {{status}}",
     "canvasControlsLabel": "オートメーションキャンバスの操作",

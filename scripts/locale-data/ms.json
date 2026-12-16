@@ -35,7 +35,6 @@
   "workflows.delete": "Padam",
   "workflows.deleteFailed": "Tidak dapat memadam automasi",
   "workflows.deleteSuccess": "Automasi dipadam",
-  "workflows.detectedMediaKind": "Jenis media dikesan: {{mediaKind}}",
   "workflows.duplicate": "Duplikat",
   "workflows.duplicateFailed": "Tidak dapat menduplikat automasi",
   "workflows.duplicateSuccess": "Diduplikat sebagai {{name}}",

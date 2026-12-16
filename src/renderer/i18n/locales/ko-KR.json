@@ -1546,7 +1546,6 @@
     "noRunEvents": "실행 이벤트가 없습니다",
     "outputPath": "출력 경로",
     "error": "오류",
-    "detectedMediaKind": "감지된 미디어 종류: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}}과(와) 호환되는 작업을 표시하고 있습니다.",
     "runStatusAnnouncement": "실행 상태: {{status}}",
     "canvasControlsLabel": "자동화 캔버스 컨트롤",

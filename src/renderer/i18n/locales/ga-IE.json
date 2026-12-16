@@ -1546,7 +1546,6 @@
     "noRunEvents": "Gan imeachtaí rith fós",
     "outputPath": "Conair aschuir",
     "error": "Earráid",
-    "detectedMediaKind": "Cineál meáin a braitheadh: {{mediaKind}}",
     "paletteFilteredHint": "Ag taispeáint oibríochtaí atá comhoiriúnach le {{mediaKind}}.",
     "runStatusAnnouncement": "Stádas an rith: {{status}}",
     "canvasControlsLabel": "Rialuithe chanbhás na huathoibríochta",

@@ -1546,7 +1546,6 @@
     "noRunEvents": "אין אירועי הרצה",
     "outputPath": "נתיב פלט",
     "error": "שגיאה",
-    "detectedMediaKind": "סוג מדיה שזוהה: {{mediaKind}}",
     "paletteFilteredHint": "מציג פעולות תואמות ל-{{mediaKind}}.",
     "runStatusAnnouncement": "מצב הרצה: {{status}}",
     "canvasControlsLabel": "פקדי קנבס",

@@ -1546,7 +1546,6 @@
     "noRunEvents": "No run events yet",
     "outputPath": "Output path",
     "error": "Error",
-    "detectedMediaKind": "Detected media kind: {{mediaKind}}",
     "paletteFilteredHint": "Showing operations compatible with {{mediaKind}}.",
     "runStatusAnnouncement": "Run status: {{status}}",
     "canvasControlsLabel": "Workflow canvas controls",

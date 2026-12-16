@@ -1546,7 +1546,6 @@
     "noRunEvents": "Belum ada peristiwa eksekusi",
     "outputPath": "Jalur output",
     "error": "Kesalahan",
-    "detectedMediaKind": "Jenis media terdeteksi: {{mediaKind}}",
     "paletteFilteredHint": "Menampilkan operasi yang kompatibel dengan {{mediaKind}}.",
     "runStatusAnnouncement": "Status eksekusi: {{status}}",
     "canvasControlsLabel": "Kontrol kanvas otomatisasi",

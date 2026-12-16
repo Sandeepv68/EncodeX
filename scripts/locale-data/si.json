@@ -35,7 +35,6 @@
   "workflows.delete": "මකන්න",
   "workflows.deleteFailed": "ස්වයංක්‍රීයකරණය මැකීමට නොහැකි විය",
   "workflows.deleteSuccess": "ස්වයංක්‍රීයකරණය මකා දමන ලදී",
-  "workflows.detectedMediaKind": "හඳුනාගත් මාධ්‍ය වර්ගය: {{mediaKind}}",
   "workflows.duplicate": "අනුපිටපත් කරන්න",
   "workflows.duplicateFailed": "ස්වයංක්‍රීයකරණය අනුපිටපත් කිරීමට නොහැකි විය",
   "workflows.duplicateSuccess": "{{name}} ලෙස අනුපිටපත් කරන ලදී",

@@ -1546,7 +1546,6 @@
     "noRunEvents": "尚無執行事件",
     "outputPath": "輸出路徑",
     "error": "錯誤",
-    "detectedMediaKind": "偵測到的媒體類型：{{mediaKind}}",
     "paletteFilteredHint": "只顯示與 {{mediaKind}} 相容的操作。",
     "runStatusAnnouncement": "執行狀態：{{status}}",
     "canvasControlsLabel": "自動化畫布控制項",

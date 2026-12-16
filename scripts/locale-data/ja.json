@@ -35,7 +35,6 @@
   "workflows.delete": "削除",
   "workflows.deleteFailed": "オートメーションを削除できませんでした",
   "workflows.deleteSuccess": "オートメーションを削除しました",
-  "workflows.detectedMediaKind": "検出されたメディアの種類: {{mediaKind}}",
   "workflows.duplicate": "複製",
   "workflows.duplicateFailed": "オートメーションを複製できませんでした",
   "workflows.duplicateSuccess": "{{name}} として複製しました",

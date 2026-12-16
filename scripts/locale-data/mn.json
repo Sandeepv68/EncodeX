@@ -35,7 +35,6 @@
   "workflows.delete": "Устгах",
   "workflows.deleteFailed": "Автоматжуулалтыг устгаж чадсангүй",
   "workflows.deleteSuccess": "Автоматжуулалт устгагдлаа",
-  "workflows.detectedMediaKind": "Илэрсэн медиа төрөл: {{mediaKind}}",
   "workflows.duplicate": "Хувилах",
   "workflows.duplicateFailed": "Автоматжуулалтыг хувилж чадсангүй",
   "workflows.duplicateSuccess": "{{name}} нэрээр хувилбарлагдлаа",

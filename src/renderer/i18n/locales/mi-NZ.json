@@ -1546,7 +1546,6 @@
     "noRunEvents": "Kāore anō he huihuinga whakahaere",
     "outputPath": "Ara putanga",
     "error": "Hapa",
-    "detectedMediaKind": "Momo pāpāho i kitea: {{mediaKind}}",
     "paletteFilteredHint": "E whakaatu ana i ngā mahi e rite ki te {{mediaKind}}.",
     "runStatusAnnouncement": "Tūnga whakahaere: {{status}}",
     "canvasControlsLabel": "Ngā whakawhereo kēhi",

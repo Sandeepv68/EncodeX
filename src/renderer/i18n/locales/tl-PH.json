@@ -1546,7 +1546,6 @@
     "noRunEvents": "Wala pang event ng pagpapatakbo",
     "outputPath": "Path ng output",
     "error": "Mali",
-    "detectedMediaKind": "Natukoy na uri ng media: {{mediaKind}}",
     "paletteFilteredHint": "Ipinapakita ang mga operasyong compatible sa {{mediaKind}}.",
     "runStatusAnnouncement": "Status ng pagpapatakbo: {{status}}",
     "canvasControlsLabel": "Mga kontrol ng canvas ng awtomasyon",

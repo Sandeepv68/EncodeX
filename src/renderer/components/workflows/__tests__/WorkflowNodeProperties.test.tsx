@@ -159,12 +159,11 @@ describe('workflow node properties', () => {
     expect(output?.data).toMatchObject({ kind: 'output', path: '/final.mkv', extension: 'mkv' });
   });
 
-  it('shows the detected media kind of the selected input node', () => {
+  it('shows the media kind of the selected input node', () => {
     const definition = definitionWith(WORKFLOW_KIND.TRANSCODE);
     selectNode('input-1', definition);
     useWorkflowStore.setState({ detectedMediaKind: 'video' });
     render(<WorkflowInspector />);
-    expect(screen.getByText('workflows.detectedMediaKind')).toBeTruthy();
     expect(screen.getAllByText('workflows.mediaKind.video').length).toBeGreaterThan(0);
   });
 

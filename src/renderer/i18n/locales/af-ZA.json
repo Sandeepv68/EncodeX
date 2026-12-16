@@ -1546,7 +1546,6 @@
     "noRunEvents": "Nog geen uitvoeringsgebeure nie",
     "outputPath": "Uitvoerpad",
     "error": "Fout",
-    "detectedMediaKind": "Opgespoorde mediatipe: {{mediaKind}}",
     "paletteFilteredHint": "Wys bewerkings wat versoenbaar is met {{mediaKind}}.",
     "runStatusAnnouncement": "Uitvoeringsstatus: {{status}}",
     "canvasControlsLabel": "Outomatiseringsdoek-kontroles",

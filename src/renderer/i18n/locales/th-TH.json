@@ -1546,7 +1546,6 @@
     "noRunEvents": "ยังไม่มีเหตุการณ์การเรียกใช้",
     "outputPath": "พาธเอาต์พุต",
     "error": "ข้อผิดพลาด",
-    "detectedMediaKind": "ชนิดสื่อที่ตรวจพบ: {{mediaKind}}",
     "paletteFilteredHint": "แสดงการดำเนินการที่เข้ากันได้กับ {{mediaKind}}",
     "runStatusAnnouncement": "สถานะการเรียกใช้: {{status}}",
     "canvasControlsLabel": "ตัวควบคุมแคนวาสระบบอัตโนมัติ",

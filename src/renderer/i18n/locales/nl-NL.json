@@ -1546,7 +1546,6 @@
     "noRunEvents": "Nog geen uitvoeringsgebeurtenissen",
     "outputPath": "Uitvoerpad",
     "error": "Fout",
-    "detectedMediaKind": "Gedetecteerd mediatype: {{mediaKind}}",
     "paletteFilteredHint": "Bewerkingen weergeven die compatibel zijn met {{mediaKind}}.",
     "runStatusAnnouncement": "Status van de uitvoering: {{status}}",
     "canvasControlsLabel": "Bedieningselementen voor het automatiseringscanvas",

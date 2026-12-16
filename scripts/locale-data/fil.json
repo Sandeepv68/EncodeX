@@ -35,7 +35,6 @@
   "workflows.delete": "I-delete",
   "workflows.deleteFailed": "Hindi ma-delete ang awtomasyon",
   "workflows.deleteSuccess": "Na-delete ang awtomasyon",
-  "workflows.detectedMediaKind": "Natukoy na uri ng media: {{mediaKind}}",
   "workflows.duplicate": "I-duplicate",
   "workflows.duplicateFailed": "Hindi ma-duplicate ang awtomasyon",
   "workflows.duplicateSuccess": "Na-duplicate bilang {{name}}",

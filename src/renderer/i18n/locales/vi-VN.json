@@ -1546,7 +1546,6 @@
     "noRunEvents": "Chưa có sự kiện chạy nào",
     "outputPath": "Đường dẫn đầu ra",
     "error": "Lỗi",
-    "detectedMediaKind": "Loại phương tiện đã phát hiện: {{mediaKind}}",
     "paletteFilteredHint": "Hiển thị các thao tác tương thích với {{mediaKind}}.",
     "runStatusAnnouncement": "Trạng thái chạy: {{status}}",
     "canvasControlsLabel": "Điều khiển canvas tự động hóa",

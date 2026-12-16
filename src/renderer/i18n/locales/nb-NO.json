@@ -1546,7 +1546,6 @@
     "noRunEvents": "Ingen kjøringshendelser ennå",
     "outputPath": "Utdatasti",
     "error": "Feil",
-    "detectedMediaKind": "Oppdaget medietype: {{mediaKind}}",
     "paletteFilteredHint": "Viser operasjoner som er kompatible med {{mediaKind}}.",
     "runStatusAnnouncement": "Kjøringsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller for automatiseringslerretet",

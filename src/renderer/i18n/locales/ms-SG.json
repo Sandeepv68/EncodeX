@@ -1546,7 +1546,6 @@
     "noRunEvents": "Belum ada peristiwa larian",
     "outputPath": "Laluan output",
     "error": "Ralat",
-    "detectedMediaKind": "Jenis media dikesan: {{mediaKind}}",
     "paletteFilteredHint": "Menunjukkan operasi yang serasi dengan {{mediaKind}}.",
     "runStatusAnnouncement": "Status larian: {{status}}",
     "canvasControlsLabel": "Kawalan kanvas automasi",

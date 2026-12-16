@@ -1,4 +1,4 @@
-﻿/** Inspector for the selected node on the Workflows canvas. */
+/** Inspector for the selected node on the Workflows canvas. */
 
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -31,7 +31,6 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput }: W
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
   const updateNode = useWorkflowStore((state) => state.updateNode);
   const removeNode = useWorkflowStore((state) => state.removeNode);
-  const detectedMediaKind = useWorkflowStore((state) => state.detectedMediaKind);
   const node = activeDefinition?.graph.nodes.find((item) => item.id === selectedNodeId);
 
   const renderPanel = (content: ReactNode) =>
@@ -142,13 +141,6 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput }: W
                 ))}
               </Select>
             </FormControl>
-          </InspectorField>
-        )}
-
-        {node.data.kind === WORKFLOW_KIND.INPUT && detectedMediaKind && detectedMediaKind !== 'unknown' && (
-          <InspectorField>
-            <FieldLabel>{t('workflows.detectedMediaKind')}</FieldLabel>
-            <PanelHint>{t(`workflows.mediaKind.${detectedMediaKind}`)}</PanelHint>
           </InspectorField>
         )}
 

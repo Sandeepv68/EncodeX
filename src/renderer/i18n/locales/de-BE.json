@@ -1546,7 +1546,6 @@
     "noRunEvents": "Noch keine Laufereignisse",
     "outputPath": "Ausgabepfad",
     "error": "Fehler",
-    "detectedMediaKind": "Erkannte Medienart: {{mediaKind}}",
     "paletteFilteredHint": "Zeige Operationen, die mit {{mediaKind}} kompatibel sind.",
     "runStatusAnnouncement": "Laufstatus: {{status}}",
     "canvasControlsLabel": "Steuerelemente der Automatisierungs-Arbeitsfläche",

@@ -1546,7 +1546,6 @@
     "noRunEvents": "Событий запуска пока нет",
     "outputPath": "Путь выходного файла",
     "error": "Ошибка",
-    "detectedMediaKind": "Определённый тип носителя: {{mediaKind}}",
     "paletteFilteredHint": "Показаны операции, совместимые с {{mediaKind}}.",
     "runStatusAnnouncement": "Состояние запуска: {{status}}",
     "canvasControlsLabel": "Элементы управления холстом автоматизации",

@@ -1546,7 +1546,6 @@
     "noRunEvents": "Одоогоор ажиллуулалтын үйл явдал байхгүй",
     "outputPath": "Гаралтын зам",
     "error": "Алдаа",
-    "detectedMediaKind": "Илэрсэн медиа төрөл: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}}-д тохирох үйлдлүүдийг харуулж байна.",
     "runStatusAnnouncement": "Ажиллуулалтын төлөв: {{status}}",
     "canvasControlsLabel": "Автоматжуулалтын канвасын удирдлага",

@@ -35,7 +35,6 @@
   "workflows.delete": "Slet",
   "workflows.deleteFailed": "Kunne ikke slette automatiseringen",
   "workflows.deleteSuccess": "Automatisering slettet",
-  "workflows.detectedMediaKind": "Registreret medietype: {{mediaKind}}",
   "workflows.duplicate": "Duplicér",
   "workflows.duplicateFailed": "Kunne ikke duplicere automatiseringen",
   "workflows.duplicateSuccess": "Dupliceret som {{name}}",

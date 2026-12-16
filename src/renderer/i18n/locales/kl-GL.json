@@ -1546,7 +1546,6 @@
     "noRunEvents": "Suli ingerlatitsinermi pisunik soqanngilaq",
     "outputPath": "Anisussaq aqussaa",
     "error": "Ajutoorneq",
-    "detectedMediaKind": "Media-it suussusaa paasineqarpoq: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}}-imut naleqqussartut isumaqatigiissutit takutinneqarput.",
     "runStatusAnnouncement": "Ingerlatitsinermut killiffik: {{status}}",
     "canvasControlsLabel": "Nammineersinnaasup takussutissiata aqutsinera",

@@ -1546,7 +1546,6 @@
     "noRunEvents": "Ainda não há eventos de execução",
     "outputPath": "Caminho de saída",
     "error": "Erro",
-    "detectedMediaKind": "Tipo de multimédia detetado: {{mediaKind}}",
     "paletteFilteredHint": "A mostrar operações compatíveis com {{mediaKind}}.",
     "runStatusAnnouncement": "Estado de execução: {{status}}",
     "canvasControlsLabel": "Controles do canvas de automação",

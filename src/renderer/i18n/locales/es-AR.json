@@ -1546,7 +1546,6 @@
     "noRunEvents": "Aún no hay eventos de ejecución",
     "outputPath": "Ruta de salida",
     "error": "Error",
-    "detectedMediaKind": "Tipo de medio detectado: {{mediaKind}}",
     "paletteFilteredHint": "Mostrando operaciones compatibles con {{mediaKind}}.",
     "runStatusAnnouncement": "Estado de ejecución: {{status}}",
     "canvasControlsLabel": "Controles del lienzo de automatización",

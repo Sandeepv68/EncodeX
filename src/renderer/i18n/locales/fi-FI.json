@@ -1546,7 +1546,6 @@
     "noRunEvents": "Ei suoritustapahtumia vielä",
     "outputPath": "Lähtöpolku",
     "error": "Virhe",
-    "detectedMediaKind": "Havaittu mediatyyppi: {{mediaKind}}",
     "paletteFilteredHint": "Näytetään mediatyypille {{mediaKind}} sopivat toiminnot.",
     "runStatusAnnouncement": "Suorituksen tila: {{status}}",
     "canvasControlsLabel": "Automaation työtilan hallinnat",
