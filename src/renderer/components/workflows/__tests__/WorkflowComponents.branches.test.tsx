@@ -588,7 +588,9 @@ describe('workflow component branches', () => {
   });
 
   it('arrows every edge and animates it until the source node completed', () => {
-    resetStore();
+    const definition = graphDefinition();
+    definition.graph.nodes[0].data = { kind: WORKFLOW_KIND.INPUT };
+    resetStore(definition);
     const run = {
       runId: 'run-1',
       status: WORKFLOW_RUN_STATUS.RUNNING,
@@ -619,5 +621,35 @@ describe('workflow component branches', () => {
     expect(completed?.animated).toBe(false);
     expect(completed?.style?.stroke).toBe('#2e7d32');
     expect(completed?.markerEnd?.color).toBe('#2e7d32');
+  });
+
+  it('marks the input node complete once it has a file and the output node once every node is complete', () => {
+    resetStore();
+    render(<WorkflowCanvas />);
+    const statusOf = (id: string) => {
+      const nodes = (flow.props as CanvasProps & { nodes?: Array<{ id: string; data: { status?: string } }> }).nodes ?? [];
+      return nodes.find((node) => node.id === id)?.data.status;
+    };
+
+    expect(statusOf('input-1')).toBe(WORKFLOW_RUN_STATUS.SUCCEEDED);
+    expect(statusOf('op-1')).toBeUndefined();
+    expect(statusOf('output-1')).toBeUndefined();
+
+    const run = {
+      runId: 'run-1',
+      status: WORKFLOW_RUN_STATUS.SUCCEEDED,
+      progress: 100,
+      workflowId: 'auto-1',
+      workflowName: 'Pipeline',
+      startedAt: 1,
+      updatedAt: 2,
+      nodeStatuses: { 'op-1': WORKFLOW_RUN_STATUS.SUCCEEDED },
+      events: [],
+    };
+    act(() => {
+      useWorkflowStore.setState({ runs: { 'run-1': run }, selectedRunId: 'run-1' });
+    });
+
+    expect(statusOf('output-1')).toBe(WORKFLOW_RUN_STATUS.SUCCEEDED);
   });
 });

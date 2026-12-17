@@ -11,6 +11,7 @@ import { currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 import type { WorkflowNodeKind } from '../../../shared/workflows/types';
 import { newWorkflowNodeId } from '../../../shared/workflows/defaults';
+import { workflowNodeStatuses } from '../../../shared/workflows/node-status';
 import type { WorkflowFlowNode } from './WorkflowNode.types';
 import { WORKFLOW_DND_MIME } from './WorkflowNode.types';
 import InputNode from './nodes/InputNode';
@@ -67,6 +68,7 @@ export default function WorkflowCanvas() {
   const storeNodes = useMemo<WorkflowFlowNode[]>(() => {
     if (!activeDefinition) return [];
     const defaultBackend = activeDefinition.settings.defaultBackend;
+    const statuses = workflowNodeStatuses(activeDefinition, currentRun?.nodeStatuses);
     return activeDefinition.graph.nodes.map((workflowNode) => ({
       id: workflowNode.id,
       type: workflowNode.kind,
@@ -75,7 +77,7 @@ export default function WorkflowCanvas() {
       data: {
         workflowNode,
         label: workflowNode.label,
-        status: currentRun?.nodeStatuses[workflowNode.id],
+        status: statuses.get(workflowNode.id),
         issueCodes: validationIssues.filter((issue) => issue.nodeId === workflowNode.id).map((issue) => issue.code),
         ...(currentRun?.nodeProgress?.[workflowNode.id] !== undefined ? { progress: currentRun.nodeProgress[workflowNode.id] } : {}),
         ...(workflowNode.data.kind === WORKFLOW_KIND.INPUT || workflowNode.data.kind === WORKFLOW_KIND.OUTPUT
@@ -97,8 +99,9 @@ export default function WorkflowCanvas() {
     if (!activeDefinition) return [];
     const done = theme.palette.success.main;
     const pending = pendingEdgeColor(theme);
+    const statuses = workflowNodeStatuses(activeDefinition, currentRun?.nodeStatuses);
     return activeDefinition.graph.edges.map((edge) => {
-      const sourceStatus = currentRun?.nodeStatuses[edge.source];
+      const sourceStatus = statuses.get(edge.source);
       const complete = sourceStatus === WORKFLOW_RUN_STATUS.SUCCEEDED;
       return {
         ...edge,
