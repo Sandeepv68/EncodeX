@@ -1476,7 +1476,8 @@
       "videoFilters": "Mga video filter (isang linya bawat isa)",
       "map": "Map ng stream (isang linya bawat isa)",
       "chaptersFile": "File ng kabanata",
-      "copyChapters": "Kopyahin ang mga kabanata"
+      "copyChapters": "Kopyahin ang mga kabanata",
+      "additionalInputs": "Mga karagdagang input"
     },
     "node": {
       "input": "Input",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Library ng workflow node",
     "nodeMissingPath": "Walang nakatakdang landas",
     "nodeMissingBackend": "Walang nakatakdang backend",
-    "nodeProgressLabel": "Usad ng operasyon"
+    "nodeProgressLabel": "Usad ng operasyon",
+    "canvasDeleteEdge": "I-delete ang koneksyon",
+    "canvasRerouteEdge": "I-reroute ang koneksyon",
+    "canvasEdgeFrom": "Mula",
+    "canvasEdgeTo": "Papunta sa",
+    "canvasApplyEdgeReroute": "Ilapat ang reroute",
+    "canvasCancelEdgeReroute": "Kanselahin ang reroute"
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

@@ -1476,7 +1476,8 @@
       "videoFilters": "Видеофильтры (по одному в строке)",
       "map": "Карта потоков (по одному в строке)",
       "chaptersFile": "Файл глав",
-      "copyChapters": "Копировать главы"
+      "copyChapters": "Копировать главы",
+      "additionalInputs": "Дополнительные входы"
     },
     "node": {
       "input": "Вход",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Библиотека узлов рабочего процесса",
     "nodeMissingPath": "Путь не указан",
     "nodeMissingBackend": "Движок не выбран",
-    "nodeProgressLabel": "Ход операции"
+    "nodeProgressLabel": "Ход операции",
+    "canvasDeleteEdge": "Удалить соединение",
+    "canvasRerouteEdge": "Перенаправить соединение",
+    "canvasEdgeFrom": "От",
+    "canvasEdgeTo": "К",
+    "canvasApplyEdgeReroute": "Применить перенаправление",
+    "canvasCancelEdgeReroute": "Отменить перенаправление"
   },
   "quickLinks": {
     "title": "Быстрые ссылки",

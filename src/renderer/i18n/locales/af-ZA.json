@@ -1476,7 +1476,8 @@
       "videoFilters": "Videofilters (een per reël)",
       "map": "Stroomkaart (een per reël)",
       "chaptersFile": "Hoofstuklêer",
-      "copyChapters": "Kopieer hoofstukke"
+      "copyChapters": "Kopieer hoofstukke",
+      "additionalInputs": "Bykomende insette"
     },
     "node": {
       "input": "Invoer",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Werkvloei-nodusbiblioteek",
     "nodeMissingPath": "Geen pad gestel nie",
     "nodeMissingBackend": "Geen rugsteun gestel nie",
-    "nodeProgressLabel": "Voortgang van bediening"
+    "nodeProgressLabel": "Voortgang van bediening",
+    "canvasDeleteEdge": "Verwyder verbinding",
+    "canvasRerouteEdge": "Herlei verbinding",
+    "canvasEdgeFrom": "Van",
+    "canvasEdgeTo": "Na",
+    "canvasApplyEdgeReroute": "Pas herleiding toe",
+    "canvasCancelEdgeReroute": "Kanselleer herleiding"
   },
   "quickLinks": {
     "title": "Vinnige skakels",

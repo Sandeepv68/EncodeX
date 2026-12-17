@@ -477,6 +477,29 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
     set(graphPatch(state, graph));
   },
 
+  replaceEdge: (id, patch) => {
+    const state = get();
+    const definition = state.activeDefinition;
+    if (!definition) return;
+    const existing = definition.graph.edges.find((edge) => edge.id === id);
+    if (!existing) return;
+    const next = { ...existing };
+    if (patch.source !== undefined) next.source = patch.source;
+    if (patch.target !== undefined) next.target = patch.target;
+    if (Object.prototype.hasOwnProperty.call(patch, 'sourceHandle')) next.sourceHandle = patch.sourceHandle;
+    if (Object.prototype.hasOwnProperty.call(patch, 'targetHandle')) next.targetHandle = patch.targetHandle;
+    if (!next.source || !next.target || next.source === next.target) return;
+    if (!definition.graph.nodes.some((node) => node.id === next.source)) return;
+    if (!definition.graph.nodes.some((node) => node.id === next.target)) return;
+    const duplicate = definition.graph.edges.some((edge) => edge.id !== id && edge.source === next.source && edge.target === next.target);
+    if (duplicate) return;
+    const graph = {
+      ...definition.graph,
+      edges: definition.graph.edges.map((edge) => (edge.id === id ? next : edge)),
+    };
+    set(graphPatch(state, graph));
+  },
+
   removeEdge: (id) => {
     const state = get();
     if (!state.activeDefinition) return;

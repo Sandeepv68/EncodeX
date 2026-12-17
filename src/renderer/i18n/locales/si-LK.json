@@ -1476,7 +1476,8 @@
       "videoFilters": "වීඩියෝ පෙරහන් (පේළියකට එකක්)",
       "map": "ස්ට්‍රීම් සටහන (පේළියකට එකක්)",
       "chaptersFile": "පරිච්ඡේද ගොනු",
-      "copyChapters": "පරිච්ඡේද පිටපත් කරන්න"
+      "copyChapters": "පරිච්ඡේද පිටපත් කරන්න",
+      "additionalInputs": "අමතර ආදාන"
     },
     "node": {
       "input": "ආදානය",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "කාර්යප්‍රවාහ නෝඩ පුස්තකාලය",
     "nodeMissingPath": "මාර්ගය සේට කර නැත",
     "nodeMissingBackend": "පිටුපසු එන්ජියන් සේට කර නැත",
-    "nodeProgressLabel": "ක්‍රියාවලි ප්‍රගමනය"
+    "nodeProgressLabel": "ක්‍රියාවලි ප්‍රගමනය",
+    "canvasDeleteEdge": "සම්බන්ධතාව මකන්න",
+    "canvasRerouteEdge": "සම්බන්ධතාව නැවත මාර්ගගත කරන්න",
+    "canvasEdgeFrom": "සිට",
+    "canvasEdgeTo": "වෙත",
+    "canvasApplyEdgeReroute": "නැවත මාර්ගගත කිරීම යොදන්න",
+    "canvasCancelEdgeReroute": "නැවත මාර්ගගත කිරීම අවලංගු කරන්න"
   },
   "quickLinks": {
     "title": "ඉක්මන් සබැඳි",

@@ -1476,7 +1476,8 @@
       "videoFilters": "Videosuodattimet (yksi riviä kohden)",
       "map": "Streemin valinta (yksi riviä kohden)",
       "chaptersFile": "Lukutiedosto",
-      "copyChapters": "Kopioi luvut"
+      "copyChapters": "Kopioi luvut",
+      "additionalInputs": "Lisäsyötteet"
     },
     "node": {
       "input": "Syöte",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Työnkulun solmukirjasto",
     "nodeMissingPath": "Polkua ei ole asetettu",
     "nodeMissingBackend": "Taustajärjestelmää ei ole asetettu",
-    "nodeProgressLabel": "Toiminnon edistyminen"
+    "nodeProgressLabel": "Toiminnon edistyminen",
+    "canvasDeleteEdge": "Poista yhteys",
+    "canvasRerouteEdge": "Uudelleenreititä yhteys",
+    "canvasEdgeFrom": "Mistä",
+    "canvasEdgeTo": "Mihin",
+    "canvasApplyEdgeReroute": "Käytä uudelleenreititystä",
+    "canvasCancelEdgeReroute": "Peru uudelleenreititys"
   },
   "quickLinks": {
     "title": "Pikalinkit",

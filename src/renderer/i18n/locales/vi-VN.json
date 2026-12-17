@@ -1476,7 +1476,8 @@
       "videoFilters": "Bộ lọc video (mỗi dòng một bộ lọc)",
       "map": "Bản đồ luồng (mỗi dòng một mục)",
       "chaptersFile": "Tệp chương",
-      "copyChapters": "Sao chép chương"
+      "copyChapters": "Sao chép chương",
+      "additionalInputs": "Đầu vào bổ sung"
     },
     "node": {
       "input": "Đầu vào",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Thư viện nút quy trình làm việc",
     "nodeMissingPath": "Chưa đặt đường dẫn",
     "nodeMissingBackend": "Chưa đặt động cơ",
-    "nodeProgressLabel": "Tiến trình thao tác"
+    "nodeProgressLabel": "Tiến trình thao tác",
+    "canvasDeleteEdge": "Xóa kết nối",
+    "canvasRerouteEdge": "Đổi tuyến kết nối",
+    "canvasEdgeFrom": "Từ",
+    "canvasEdgeTo": "Đến",
+    "canvasApplyEdgeReroute": "Áp dụng đổi tuyến",
+    "canvasCancelEdgeReroute": "Hủy đổi tuyến"
   },
   "quickLinks": {
     "title": "Liên kết nhanh",

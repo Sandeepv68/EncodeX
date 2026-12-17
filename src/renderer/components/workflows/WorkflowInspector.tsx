@@ -104,9 +104,7 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput, onB
                     size="small"
                     fullWidth
                     value={outputData?.path ?? ''}
-                    onChange={(event) =>
-                      updateNode(node.id, { data: outputNodeData(event.target.value, outputData?.extension) })
-                    }
+                    onChange={(event) => updateNode(node.id, { data: outputNodeData(event.target.value, outputData?.extension) })}
                   />
                 </InspectorPathField>
                 <InspectorPathBrowseButton

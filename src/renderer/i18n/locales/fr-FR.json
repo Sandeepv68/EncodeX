@@ -1476,7 +1476,8 @@
       "videoFilters": "Filtres vidéo (un par ligne)",
       "map": "Mappage des flux (un par ligne)",
       "chaptersFile": "Fichier de chapitres",
-      "copyChapters": "Copier les chapitres"
+      "copyChapters": "Copier les chapitres",
+      "additionalInputs": "Entrées supplémentaires"
     },
     "node": {
       "input": "Entrée",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Bibliothèque de nœuds de workflow",
     "nodeMissingPath": "Aucun chemin défini",
     "nodeMissingBackend": "Aucun moteur défini",
-    "nodeProgressLabel": "Progression de l'opération"
+    "nodeProgressLabel": "Progression de l'opération",
+    "canvasDeleteEdge": "Supprimer la connexion",
+    "canvasRerouteEdge": "Réacheminer la connexion",
+    "canvasEdgeFrom": "De",
+    "canvasEdgeTo": "Vers",
+    "canvasApplyEdgeReroute": "Appliquer le réacheminement",
+    "canvasCancelEdgeReroute": "Annuler le réacheminement"
   },
   "quickLinks": {
     "title": "Liens rapides",

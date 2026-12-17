@@ -1476,7 +1476,8 @@
       "videoFilters": "ビデオフィルター (1 行に 1 件)",
       "map": "ストリームマップ (1 行に 1 件)",
       "chaptersFile": "チャプターファイル",
-      "copyChapters": "チャプターをコピー"
+      "copyChapters": "チャプターをコピー",
+      "additionalInputs": "追加入力"
     },
     "node": {
       "input": "入力",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "ワークフローノードライブラリ",
     "nodeMissingPath": "パスが未設定です",
     "nodeMissingBackend": "バックエンドが未設定です",
-    "nodeProgressLabel": "処理の進捗"
+    "nodeProgressLabel": "処理の進捗",
+    "canvasDeleteEdge": "接続を削除",
+    "canvasRerouteEdge": "接続を付け替える",
+    "canvasEdgeFrom": "接続元",
+    "canvasEdgeTo": "接続先",
+    "canvasApplyEdgeReroute": "付け替えを適用",
+    "canvasCancelEdgeReroute": "付け替えをキャンセル"
   },
   "quickLinks": {
     "title": "クイックリンク",

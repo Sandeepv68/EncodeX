@@ -1476,7 +1476,8 @@
       "videoFilters": "Videofilters (één per regel)",
       "map": "Streamtoewijzing (één per regel)",
       "chaptersFile": "Hoofdstukkenbestand",
-      "copyChapters": "Hoofdstukken kopiëren"
+      "copyChapters": "Hoofdstukken kopiëren",
+      "additionalInputs": "Extra invoer"
     },
     "node": {
       "input": "Invoer",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Workflow-nodebibliotheek",
     "nodeMissingPath": "Geen pad ingesteld",
     "nodeMissingBackend": "Geen motor ingesteld",
-    "nodeProgressLabel": "Voortgang van de bewerking"
+    "nodeProgressLabel": "Voortgang van de bewerking",
+    "canvasDeleteEdge": "Verbinding verwijderen",
+    "canvasRerouteEdge": "Verbinding omleiden",
+    "canvasEdgeFrom": "Van",
+    "canvasEdgeTo": "Naar",
+    "canvasApplyEdgeReroute": "Omleiding toepassen",
+    "canvasCancelEdgeReroute": "Omleiding annuleren"
   },
   "quickLinks": {
     "title": "Snelkoppelingen",

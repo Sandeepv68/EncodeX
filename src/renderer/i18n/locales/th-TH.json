@@ -1476,7 +1476,8 @@
       "videoFilters": "ตัวกรองวิดีโอ (หนึ่งรายการต่อบรรทัด)",
       "map": "แผนผังสตรีม (หนึ่งรายการต่อบรรทัด)",
       "chaptersFile": "ไฟล์บท",
-      "copyChapters": "คัดลอกบท"
+      "copyChapters": "คัดลอกบท",
+      "additionalInputs": "อินพุตเพิ่มเติม"
     },
     "node": {
       "input": "อินพุต",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "ไลบรารีโหนดเวิร์กโฟลว์",
     "nodeMissingPath": "ยังไม่ได้ตั้งค่าเส้นทาง",
     "nodeMissingBackend": "ยังไม่ได้ตั้งค่าแบ็กเอนด์",
-    "nodeProgressLabel": "ความคืบหน้าของการดำเนินการ"
+    "nodeProgressLabel": "ความคืบหน้าของการดำเนินการ",
+    "canvasDeleteEdge": "ลบการเชื่อมต่อ",
+    "canvasRerouteEdge": "เปลี่ยนเส้นทางการเชื่อมต่อ",
+    "canvasEdgeFrom": "จาก",
+    "canvasEdgeTo": "ไปยัง",
+    "canvasApplyEdgeReroute": "ใช้การเปลี่ยนเส้นทาง",
+    "canvasCancelEdgeReroute": "ยกเลิกการเปลี่ยนเส้นทาง"
   },
   "quickLinks": {
     "title": "ลิงก์ด่วน",

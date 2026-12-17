@@ -1476,7 +1476,8 @@
       "videoFilters": "Scagairí físeáin (ceann amháin sa líne)",
       "map": "Mapáil sruthanna (ceann amháin sa líne)",
       "chaptersFile": "Comhad chaibidlí",
-      "copyChapters": "Cóipeáil caibidlí"
+      "copyChapters": "Cóipeáil caibidlí",
+      "additionalInputs": "Ionchuir bhreise"
     },
     "node": {
       "input": "Ionchur",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Leabharlann nóid sreafa oibre",
     "nodeMissingPath": "Níl aon cosán socraithe",
     "nodeMissingBackend": "Níl aon inneall socraithe",
-    "nodeProgressLabel": "Tuairscéal na hoibri"
+    "nodeProgressLabel": "Tuairscéal na hoibri",
+    "canvasDeleteEdge": "Scrios an nasc",
+    "canvasRerouteEdge": "Athródaigh an nasc",
+    "canvasEdgeFrom": "Ó",
+    "canvasEdgeTo": "Chuig",
+    "canvasApplyEdgeReroute": "Cuir an t-athródú i bhfeidhm",
+    "canvasCancelEdgeReroute": "Cealaigh an t-athródú"
   },
   "quickLinks": {
     "title": "Naisc thapa",

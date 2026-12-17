@@ -1476,7 +1476,8 @@
       "videoFilters": "Видео шүүлтүүрүүд (мөр бүр нэг)",
       "map": "Стримийн зураглал (мөр бүр нэг)",
       "chaptersFile": "Бүлгийн файл",
-      "copyChapters": "Бүлгүүдийг хуулах"
+      "copyChapters": "Бүлгүүдийг хуулах",
+      "additionalInputs": "Нэмэлт оролтууд"
     },
     "node": {
       "input": "Оролт",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Ажлын урсгалын зангилааны сан",
     "nodeMissingPath": "Өргөл тохируулаагүй",
     "nodeMissingBackend": "Арын дээр бүрэлдэхүүн тохируулаагүй",
-    "nodeProgressLabel": "Үйлдлийн ахиц"
+    "nodeProgressLabel": "Үйлдлийн ахиц",
+    "canvasDeleteEdge": "Холболтыг устгах",
+    "canvasRerouteEdge": "Холболтыг дахин чиглүүлэх",
+    "canvasEdgeFrom": "Хаанаас",
+    "canvasEdgeTo": "Хаашаа",
+    "canvasApplyEdgeReroute": "Дахин чиглүүлэлтийг хэрэглэх",
+    "canvasCancelEdgeReroute": "Дахин чиглүүлэлтийг цуцлах"
   },
   "quickLinks": {
     "title": "Түргэн холбоос",

@@ -1476,7 +1476,8 @@
       "videoFilters": "Videofilter (ett per rad)",
       "map": "Strömmappning (ett per rad)",
       "chaptersFile": "Kapitelfil",
-      "copyChapters": "Kopiera kapitel"
+      "copyChapters": "Kopiera kapitel",
+      "additionalInputs": "Ytterligare indata"
     },
     "node": {
       "input": "Indata",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Bibliotek för arbetsflödesnoder",
     "nodeMissingPath": "Ingen sökväg har angetts",
     "nodeMissingBackend": "Ingen motor har angetts",
-    "nodeProgressLabel": "Åtgärdens förlopp"
+    "nodeProgressLabel": "Åtgärdens förlopp",
+    "canvasDeleteEdge": "Ta bort anslutning",
+    "canvasRerouteEdge": "Koppla om anslutning",
+    "canvasEdgeFrom": "Från",
+    "canvasEdgeTo": "Till",
+    "canvasApplyEdgeReroute": "Tillämpa omkoppling",
+    "canvasCancelEdgeReroute": "Avbryt omkoppling"
   },
   "quickLinks": {
     "title": "Snabblänkar",

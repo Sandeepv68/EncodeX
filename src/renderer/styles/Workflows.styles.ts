@@ -6,7 +6,7 @@
  */
 
 import { alpha, styled } from '@mui/material/styles';
-import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Stack, Tabs, Typography } from '@mui/material';
+import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Select, Stack, Tabs, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import type { ElementType } from 'react';
 import type { WorkflowRunStatus } from '../../shared/workflows/types';
@@ -241,6 +241,42 @@ export const CanvasSurface = styled(Box)(({ theme }) => ({
     width: 'auto',
     fontSize: 'inherit',
     textAlign: 'initial',
+  },
+}));
+
+export const WorkflowEdgeToolbar = styled(Stack)(({ theme }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(0.25),
+  padding: theme.spacing(0.25),
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  borderRadius: theme.spacing(1),
+  backgroundColor: theme.palette.background.paper,
+  boxShadow: theme.shadows[4],
+  pointerEvents: 'all',
+}));
+
+export const WorkflowEdgeReroutePanel = styled(WorkflowEdgeToolbar)(({ theme }) => ({
+  flexWrap: 'wrap',
+  gap: theme.spacing(0.5),
+  padding: 0,
+  maxWidth: theme.spacing(48),
+  border: 'none',
+  backgroundColor: 'transparent',
+  boxShadow: 'none',
+}));
+
+export const WorkflowEdgeSelectLabel = styled(Typography)(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  fontSize: theme.typography.pxToRem(11),
+}));
+
+export const WorkflowEdgeSelect = styled(Select)(({ theme }) => ({
+  minWidth: theme.spacing(16),
+  maxWidth: theme.spacing(22),
+  '& .MuiSelect-select': {
+    padding: theme.spacing(0.5, 1),
+    fontSize: theme.typography.pxToRem(12),
   },
 }));
 
@@ -790,14 +826,42 @@ export const NodeLabel = styled(Typography)(({ theme }) => ({
   whiteSpace: 'nowrap',
 }));
 
-/** Muted detail line describing what a node does. */
-export const NodeDetail = styled(Typography)(({ theme }) => ({
-  fontSize: theme.typography.pxToRem(11),
+/** Column of configured property chips on a canvas node. */
+export const NodeDetailList = styled(Stack)(({ theme }) => ({
+  gap: theme.spacing(0.5),
+  alignItems: 'flex-start',
+  minWidth: 0,
+}));
+
+/** Single configured property shown on a canvas node. */
+export const NodePropertyChip = styled('span')(({ theme }) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: theme.spacing(0.5),
+  maxWidth: '100%',
+  padding: theme.spacing(0.25, 0.75),
+  borderRadius: theme.spacing(0.75),
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  backgroundColor: alpha(theme.palette.text.primary, 0.04),
   color: theme.palette.text.secondary,
+  fontSize: theme.typography.pxToRem(11),
+  lineHeight: 1.4,
+}));
+
+/** Icon inside a node property chip. */
+export const NodePropertyIcon = styled('span')({
+  display: 'inline-flex',
+  alignItems: 'center',
+  flexShrink: 0,
+});
+
+/** Truncating label inside a node property chip. */
+export const NodePropertyLabel = styled('span')({
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-}));
+  minWidth: 0,
+});
 
 /** Progress bar of a node that is doing work. */
 export const NodeProgress = styled(LinearProgress)(({ theme }) => ({

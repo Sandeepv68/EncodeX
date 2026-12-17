@@ -1476,7 +1476,8 @@
       "videoFilters": "Filtry wideo (jeden w wierszu)",
       "map": "Mapowanie strumieni (jeden w wierszu)",
       "chaptersFile": "Plik rozdziałów",
-      "copyChapters": "Kopiuj rozdziały"
+      "copyChapters": "Kopiuj rozdziały",
+      "additionalInputs": "Dodatkowe wejścia"
     },
     "node": {
       "input": "Wejście",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Biblioteka węzłów przepływu pracy",
     "nodeMissingPath": "Nie ustawiono ścieżki",
     "nodeMissingBackend": "Nie ustawiono silnika",
-    "nodeProgressLabel": "Postęp operacji"
+    "nodeProgressLabel": "Postęp operacji",
+    "canvasDeleteEdge": "Usuń połączenie",
+    "canvasRerouteEdge": "Przekieruj połączenie",
+    "canvasEdgeFrom": "Z",
+    "canvasEdgeTo": "Do",
+    "canvasApplyEdgeReroute": "Zastosuj przekierowanie",
+    "canvasCancelEdgeReroute": "Anuluj przekierowanie"
   },
   "quickLinks": {
     "title": "Szybkie linki",

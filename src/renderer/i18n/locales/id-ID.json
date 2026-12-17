@@ -1476,7 +1476,8 @@
       "videoFilters": "Filter video (satu per baris)",
       "map": "Peta aliran (satu per baris)",
       "chaptersFile": "Berkas bab",
-      "copyChapters": "Salin bab"
+      "copyChapters": "Salin bab",
+      "additionalInputs": "Input tambahan"
     },
     "node": {
       "input": "Masukan",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Pustaka node alur kerja",
     "nodeMissingPath": "Jalur belum diatur",
     "nodeMissingBackend": "Mesin belum diatur",
-    "nodeProgressLabel": "Kemajuan operasi"
+    "nodeProgressLabel": "Kemajuan operasi",
+    "canvasDeleteEdge": "Hapus koneksi",
+    "canvasRerouteEdge": "Alihkan rute koneksi",
+    "canvasEdgeFrom": "Dari",
+    "canvasEdgeTo": "Ke",
+    "canvasApplyEdgeReroute": "Terapkan pengalihan rute",
+    "canvasCancelEdgeReroute": "Batalkan pengalihan rute"
   },
   "quickLinks": {
     "title": "Tautan cepat",

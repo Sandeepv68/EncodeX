@@ -1476,7 +1476,8 @@
       "videoFilters": "តម្រងវីដេអូ (មួយក្នុងមួយបន្ទាត់)",
       "map": "សម្គាល់ស្ទ្រីម (មួយក្នុងមួយបន្ទាត់)",
       "chaptersFile": "ឯកសារជំពូក",
-      "copyChapters": "ចម្លងជំពូក"
+      "copyChapters": "ចម្លងជំពូក",
+      "additionalInputs": "ធាតុបញ្ចូលបន្ថែម"
     },
     "node": {
       "input": "បញ្ចូល",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "បណ្ណាល័យថ្នាំងលំហូរការងារ",
     "nodeMissingPath": "មិនទាន់កំណត់ផ្លូវ",
     "nodeMissingBackend": "មិនទាន់កំណត់ម៉ាស៊ីនខាងក្រោយ",
-    "nodeProgressLabel": "វឌ្ឍនភាពប្រតិបត្តិការ"
+    "nodeProgressLabel": "វឌ្ឍនភាពប្រតិបត្តិការ",
+    "canvasDeleteEdge": "លុបការតភ្ជាប់",
+    "canvasRerouteEdge": "ប្ដូរផ្លូវការតភ្ជាប់",
+    "canvasEdgeFrom": "ពី",
+    "canvasEdgeTo": "ទៅ",
+    "canvasApplyEdgeReroute": "អនុវត្តការប្ដូរផ្លូវ",
+    "canvasCancelEdgeReroute": "បោះបង់ការប្ដូរផ្លូវ"
   },
   "quickLinks": {
     "title": "តំណភ្ជាប់រហ័ស",

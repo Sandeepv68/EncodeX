@@ -1476,7 +1476,8 @@
       "videoFilters": "Відеофільтри (по одному в рядку)",
       "map": "Карта потоків (по одному в рядку)",
       "chaptersFile": "Файл розділів",
-      "copyChapters": "Копіювати розділи"
+      "copyChapters": "Копіювати розділи",
+      "additionalInputs": "Додаткові входи"
     },
     "node": {
       "input": "Вхід",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Бібліотека вузлів робочого процесу",
     "nodeMissingPath": "Шлях не вказано",
     "nodeMissingBackend": "Рушій не вибрано",
-    "nodeProgressLabel": "Хід операції"
+    "nodeProgressLabel": "Хід операції",
+    "canvasDeleteEdge": "Видалити з'єднання",
+    "canvasRerouteEdge": "Перенаправити з'єднання",
+    "canvasEdgeFrom": "Звідки",
+    "canvasEdgeTo": "Куди",
+    "canvasApplyEdgeReroute": "Застосувати перенаправлення",
+    "canvasCancelEdgeReroute": "Скасувати перенаправлення"
   },
   "quickLinks": {
     "title": "Швидкі посилання",

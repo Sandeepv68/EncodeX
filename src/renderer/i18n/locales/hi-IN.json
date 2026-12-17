@@ -1476,7 +1476,8 @@
       "videoFilters": "वीडियो फ़िल्टर (प्रति पंक्ति एक)",
       "map": "स्ट्रीम मैप (प्रति पंक्ति एक)",
       "chaptersFile": "अध्याय फ़ाइल",
-      "copyChapters": "अध्याय कॉपी करें"
+      "copyChapters": "अध्याय कॉपी करें",
+      "additionalInputs": "अतिरिक्त इनपुट"
     },
     "node": {
       "input": "इनपुट",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "वर्कफ़्लो नोड लाइब्रेरी",
     "nodeMissingPath": "कोई पथ सेट नहीं है",
     "nodeMissingBackend": "कोई बैकएंड सेट नहीं है",
-    "nodeProgressLabel": "ऑपरेशन की प्रगति"
+    "nodeProgressLabel": "ऑपरेशन की प्रगति",
+    "canvasDeleteEdge": "कनेक्शन हटाएँ",
+    "canvasRerouteEdge": "कनेक्शन का मार्ग बदलें",
+    "canvasEdgeFrom": "से",
+    "canvasEdgeTo": "तक",
+    "canvasApplyEdgeReroute": "मार्ग परिवर्तन लागू करें",
+    "canvasCancelEdgeReroute": "मार्ग परिवर्तन रद्द करें"
   },
   "quickLinks": {
     "title": "त्वरित लिंक",

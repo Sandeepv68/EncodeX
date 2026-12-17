@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
 import { Background, Controls, MarkerType, MiniMap, ReactFlow, useReactFlow } from '@xyflow/react';
-import type { Edge, NodeChange, NodeTypes, OnConnect, OnEdgesChange, OnNodesChange } from '@xyflow/react';
+import type { Edge, EdgeTypes, NodeChange, NodeTypes, OnConnect, OnEdgesChange, OnNodesChange, OnReconnect } from '@xyflow/react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/material/styles';
 import { CanvasPanel, CanvasSurface, pendingEdgeColor } from '../../styles/Workflows.styles';
@@ -14,6 +14,7 @@ import { newWorkflowNodeId } from '../../../shared/workflows/defaults';
 import { workflowNodeStatuses } from '../../../shared/workflows/node-status';
 import type { WorkflowFlowNode } from './WorkflowNode.types';
 import { WORKFLOW_DND_MIME } from './WorkflowNode.types';
+import WorkflowEdge from './WorkflowEdge';
 import InputNode from './nodes/InputNode';
 import OperationNode from './nodes/OperationNode';
 import OutputNode from './nodes/OutputNode';
@@ -28,6 +29,10 @@ const nodeTypes: NodeTypes = {
   demux: OperationNode,
   compressImage: OperationNode,
   output: OutputNode,
+};
+
+const edgeTypes: EdgeTypes = {
+  workflow: WorkflowEdge,
 };
 
 /**
@@ -62,8 +67,10 @@ export default function WorkflowCanvas() {
   const removeNode = useWorkflowStore((state) => state.removeNode);
   const selectNode = useWorkflowStore((state) => state.selectNode);
   const addEdge = useWorkflowStore((state) => state.addEdge);
+  const replaceEdge = useWorkflowStore((state) => state.replaceEdge);
   const removeEdge = useWorkflowStore((state) => state.removeEdge);
   const addNode = useWorkflowStore((state) => state.addNode);
+  const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
 
   const storeNodes = useMemo<WorkflowFlowNode[]>(() => {
     if (!activeDefinition) return [];
@@ -103,17 +110,22 @@ export default function WorkflowCanvas() {
     return activeDefinition.graph.edges.map((edge) => {
       const sourceStatus = statuses.get(edge.source);
       const complete = sourceStatus === WORKFLOW_RUN_STATUS.SUCCEEDED;
+      const selected = edge.id === selectedEdgeId;
+      const color = selected ? theme.palette.primary.main : complete ? done : pending;
       return {
         ...edge,
-        animated: !complete,
-        ...(complete ? { style: { stroke: done } } : {}),
+        type: 'workflow',
+        selected,
+        animated: !complete && !selected,
+        interactionWidth: 24,
+        style: { stroke: color, strokeWidth: selected ? 2.5 : 1.5 },
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: complete ? done : pending,
+          color,
         },
       };
     });
-  }, [activeDefinition, currentRun, theme]);
+  }, [activeDefinition, currentRun, selectedEdgeId, theme]);
 
   const onNodesChange = useCallback<OnNodesChange<WorkflowFlowNode>>(
     (changes) => {
@@ -134,7 +146,12 @@ export default function WorkflowCanvas() {
   const onEdgesChange = useCallback<OnEdgesChange>(
     (changes) => {
       for (const change of changes) {
-        if (change.type === 'remove') removeEdge(change.id);
+        if (change.type === 'remove') {
+          removeEdge(change.id);
+          setSelectedEdgeId((prev) => (prev === change.id ? null : prev));
+        } else if (change.type === 'select') {
+          setSelectedEdgeId(change.selected ? change.id : null);
+        }
       }
     },
     [removeEdge],
@@ -152,6 +169,33 @@ export default function WorkflowCanvas() {
       });
     },
     [addEdge],
+  );
+
+  const onReconnect = useCallback<OnReconnect>(
+    (oldEdge, newConnection) => {
+      if (!newConnection.source || !newConnection.target) return;
+      if (
+        oldEdge.source === newConnection.source &&
+        oldEdge.target === newConnection.target &&
+        (oldEdge.sourceHandle ?? null) === (newConnection.sourceHandle ?? null) &&
+        (oldEdge.targetHandle ?? null) === (newConnection.targetHandle ?? null)
+      ) {
+        return;
+      }
+      const edges = useWorkflowStore.getState().activeDefinition?.graph.edges ?? [];
+      const duplicate = edges.some(
+        (edge) => edge.id !== oldEdge.id && edge.source === newConnection.source && edge.target === newConnection.target,
+      );
+      if (duplicate) return;
+      replaceEdge(oldEdge.id, {
+        source: newConnection.source,
+        target: newConnection.target,
+        sourceHandle: newConnection.sourceHandle ?? undefined,
+        targetHandle: newConnection.targetHandle ?? undefined,
+      });
+      setSelectedEdgeId(oldEdge.id);
+    },
+    [replaceEdge],
   );
 
   const onDragOver = useCallback((event: DragEvent<HTMLDivElement>) => {
@@ -177,11 +221,25 @@ export default function WorkflowCanvas() {
           nodes={flowNodes}
           edges={edges}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
-          onNodeClick={(_, node) => selectNode(node.id)}
-          onPaneClick={() => selectNode(null)}
+          onReconnect={onReconnect}
+          edgesReconnectable
+          reconnectRadius={20}
+          onEdgeClick={(_, edge) => {
+            selectNode(null);
+            setSelectedEdgeId(edge.id);
+          }}
+          onNodeClick={(_, node) => {
+            setSelectedEdgeId(null);
+            selectNode(node.id);
+          }}
+          onPaneClick={() => {
+            setSelectedEdgeId(null);
+            selectNode(null);
+          }}
           onNodeDragStart={() => {
             draggingRef.current = true;
           }}
@@ -194,7 +252,7 @@ export default function WorkflowCanvas() {
           forceColorMode={theme.palette.mode}
           defaultMarkerColor={null}
           fitView
-          deleteKeyCode="Delete"
+          deleteKeyCode={['Delete', 'Backspace']}
           proOptions={{ hideAttribution: true }}
           aria-label={t('workflows.canvasLabel')}
           ariaLabelConfig={{

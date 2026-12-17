@@ -1476,7 +1476,8 @@
       "videoFilters": "Penapis video (satu setiap baris)",
       "map": "Peta strim (satu setiap baris)",
       "chaptersFile": "Fail bab",
-      "copyChapters": "Salin bab"
+      "copyChapters": "Salin bab",
+      "additionalInputs": "Input tambahan"
     },
     "node": {
       "input": "Input",
@@ -1579,7 +1580,13 @@
     "libraryPanelLabel": "Pustaka nod aliran kerja",
     "nodeMissingPath": "Tiada laluan ditetapkan",
     "nodeMissingBackend": "Tiada enjin ditetapkan",
-    "nodeProgressLabel": "Kemajuan operasi"
+    "nodeProgressLabel": "Kemajuan operasi",
+    "canvasDeleteEdge": "Padam sambungan",
+    "canvasRerouteEdge": "Ubah laluan sambungan",
+    "canvasEdgeFrom": "Dari",
+    "canvasEdgeTo": "Ke",
+    "canvasApplyEdgeReroute": "Gunakan pengubahan laluan",
+    "canvasCancelEdgeReroute": "Batal pengubahan laluan"
   },
   "quickLinks": {
     "title": "Pautan Pantas",
