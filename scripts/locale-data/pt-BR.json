@@ -35,7 +35,6 @@
   "workflows.delete": "Excluir",
   "workflows.deleteFailed": "Não foi possível excluir a automação",
   "workflows.deleteSuccess": "Automação excluída",
-  "workflows.detectedMediaKind": "Tipo de mídia detectado: {{mediaKind}}",
   "workflows.duplicate": "Duplicar",
   "workflows.duplicateFailed": "Não foi possível duplicar a automação",
   "workflows.duplicateSuccess": "Duplicada como {{name}}",

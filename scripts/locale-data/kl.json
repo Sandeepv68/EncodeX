@@ -35,7 +35,6 @@
   "workflows.delete": "Peeruk",
   "workflows.deleteFailed": "Nammineersinnaasoq peersinnaanngilaq",
   "workflows.deleteSuccess": "Nammineersinnaasoq peerneqarpoq",
-  "workflows.detectedMediaKind": "Media-it suussusaa paasineqarpoq: {{mediaKind}}",
   "workflows.duplicate": "Assilimik sanajuk",
   "workflows.duplicateFailed": "Nammineersinnaasoq assilimik sanajorsinnaanngilaq",
   "workflows.duplicateSuccess": "Assilimik sanajorneqarpoq {{name}}-itut",

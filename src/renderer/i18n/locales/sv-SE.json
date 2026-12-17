@@ -1476,7 +1476,8 @@
       "videoFilters": "Videofilter (ett per rad)",
       "map": "Strömmappning (ett per rad)",
       "chaptersFile": "Kapitelfil",
-      "copyChapters": "Kopiera kapitel"
+      "copyChapters": "Kopiera kapitel",
+      "additionalInputs": "Ytterligare indata"
     },
     "node": {
       "input": "Indata",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Inga körningshändelser ännu",
     "outputPath": "Utdatasökväg",
     "error": "Fel",
-    "detectedMediaKind": "Identifierad medietyp: {{mediaKind}}",
     "paletteFilteredHint": "Visar åtgärder som är kompatibla med {{mediaKind}}.",
     "runStatusAnnouncement": "Körningsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller för automatiseringsarbetsytan",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Bibliotek för arbetsflödesnoder",
     "nodeMissingPath": "Ingen sökväg har angetts",
     "nodeMissingBackend": "Ingen motor har angetts",
-    "nodeProgressLabel": "Åtgärdens förlopp"
+    "nodeProgressLabel": "Åtgärdens förlopp",
+    "canvasDeleteEdge": "Ta bort anslutning",
+    "canvasRerouteEdge": "Koppla om anslutning",
+    "canvasEdgeFrom": "Från",
+    "canvasEdgeTo": "Till",
+    "canvasApplyEdgeReroute": "Tillämpa omkoppling",
+    "canvasCancelEdgeReroute": "Avbryt omkoppling"
   },
   "quickLinks": {
     "title": "Snabblänkar",

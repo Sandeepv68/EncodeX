@@ -35,7 +35,6 @@
   "workflows.delete": "Hapus",
   "workflows.deleteFailed": "Tidak dapat menghapus otomatisasi",
   "workflows.deleteSuccess": "Otomatisasi dihapus",
-  "workflows.detectedMediaKind": "Jenis media terdeteksi: {{mediaKind}}",
   "workflows.duplicate": "Duplikat",
   "workflows.duplicateFailed": "Tidak dapat menduplikat otomatisasi",
   "workflows.duplicateSuccess": "Diduplikat sebagai {{name}}",

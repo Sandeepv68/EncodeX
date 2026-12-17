@@ -35,7 +35,6 @@
   "workflows.delete": "Scrios",
   "workflows.deleteFailed": "Níorbh fhéidir an uathoibríocht a scriosadh",
   "workflows.deleteSuccess": "Uathoibríocht scriosta",
-  "workflows.detectedMediaKind": "Cineál meáin a braitheadh: {{mediaKind}}",
   "workflows.duplicate": "Dúblaigh",
   "workflows.duplicateFailed": "Níorbh fhéidir an uathoibríocht a dhúbláil",
   "workflows.duplicateSuccess": "Dúblaithe mar {{name}}",

@@ -1476,7 +1476,8 @@
       "videoFilters": "भिडियो फिल्टरहरू (प्रति पंक्ति एक)",
       "map": "स्ट्रिम म्याप (प्रति पंक्ति एक)",
       "chaptersFile": "अध्याय फाइल",
-      "copyChapters": "अध्यायहरू प्रतिलिपि गर्नुहोस्"
+      "copyChapters": "अध्यायहरू प्रतिलिपि गर्नुहोस्",
+      "additionalInputs": "अतिरिक्त इनपुटहरू"
     },
     "node": {
       "input": "इनपुट",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "अहिलेसम्म कुनै रन घटना छैन",
     "outputPath": "आउटपुट पथ",
     "error": "त्रुटि",
-    "detectedMediaKind": "पत्ता लागेको मिडिया प्रकार: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}} सँग मिल्दो सञ्चालनहरू देखाइँदैछ।",
     "runStatusAnnouncement": "रन स्थिति: {{status}}",
     "canvasControlsLabel": "अटोमेशन क्यानभास नियन्त्रणहरू",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "वर्कफ्लो नोड लाइब्रेरी",
     "nodeMissingPath": "कुनै पथ सेट छैन",
     "nodeMissingBackend": "कुनै ब्याकएन्ड सेट छैन",
-    "nodeProgressLabel": "अपरेसन प्रगति"
+    "nodeProgressLabel": "अपरेसन प्रगति",
+    "canvasDeleteEdge": "जडान मेटाउनुहोस्",
+    "canvasRerouteEdge": "जडान पुनःमार्गण गर्नुहोस्",
+    "canvasEdgeFrom": "बाट",
+    "canvasEdgeTo": "मा",
+    "canvasApplyEdgeReroute": "पुनःमार्गण लागू गर्नुहोस्",
+    "canvasCancelEdgeReroute": "पुनःमार्गण रद्द गर्नुहोस्"
   },
   "quickLinks": {
     "title": "द्रुत लिङ्कहरू",

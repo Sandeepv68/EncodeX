@@ -1476,7 +1476,8 @@
       "videoFilters": "视频滤镜（每行一个）",
       "map": "流映射（每行一个）",
       "chaptersFile": "章节文件",
-      "copyChapters": "复制章节"
+      "copyChapters": "复制章节",
+      "additionalInputs": "附加输入"
     },
     "node": {
       "input": "输入",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "暂无运行事件",
     "outputPath": "输出路径",
     "error": "错误",
-    "detectedMediaKind": "检测到的媒体类型：{{mediaKind}}",
     "paletteFilteredHint": "仅显示与 {{mediaKind}} 兼容的操作。",
     "runStatusAnnouncement": "运行状态：{{status}}",
     "canvasControlsLabel": "自动化画布控制",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "工作流节点库",
     "nodeMissingPath": "未设置路径",
     "nodeMissingBackend": "未设置后端",
-    "nodeProgressLabel": "操作进度"
+    "nodeProgressLabel": "操作进度",
+    "canvasDeleteEdge": "删除连接",
+    "canvasRerouteEdge": "重新连接",
+    "canvasEdgeFrom": "从",
+    "canvasEdgeTo": "到",
+    "canvasApplyEdgeReroute": "应用重新连接",
+    "canvasCancelEdgeReroute": "取消重新连接"
   },
   "quickLinks": {
     "title": "快捷链接",

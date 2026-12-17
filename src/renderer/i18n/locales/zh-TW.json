@@ -1476,7 +1476,8 @@
       "videoFilters": "影片篩選器（每行一個）",
       "map": "串流對應（每行一個）",
       "chaptersFile": "章節檔案",
-      "copyChapters": "複製章節"
+      "copyChapters": "複製章節",
+      "additionalInputs": "額外輸入"
     },
     "node": {
       "input": "輸入",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "尚無執行事件",
     "outputPath": "輸出路徑",
     "error": "錯誤",
-    "detectedMediaKind": "偵測到的媒體類型：{{mediaKind}}",
     "paletteFilteredHint": "只顯示與 {{mediaKind}} 相容的操作。",
     "runStatusAnnouncement": "執行狀態：{{status}}",
     "canvasControlsLabel": "自動化畫布控制項",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "工作流程節點庫",
     "nodeMissingPath": "未設定路徑",
     "nodeMissingBackend": "未設定後端",
-    "nodeProgressLabel": "操作進度"
+    "nodeProgressLabel": "操作進度",
+    "canvasDeleteEdge": "刪除連線",
+    "canvasRerouteEdge": "重新接線",
+    "canvasEdgeFrom": "從",
+    "canvasEdgeTo": "到",
+    "canvasApplyEdgeReroute": "套用重新接線",
+    "canvasCancelEdgeReroute": "取消重新接線"
   },
   "quickLinks": {
     "title": "快速連結",

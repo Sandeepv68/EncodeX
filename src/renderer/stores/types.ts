@@ -353,6 +353,7 @@ export interface WorkflowState {
   removeNode: (id: string) => void;
   updateNode: (id: string, patch: Partial<WorkflowNode>) => void;
   addEdge: (edge: WorkflowEdge) => void;
+  replaceEdge: (id: string, patch: Partial<WorkflowEdge>) => void;
   removeEdge: (id: string) => void;
   validate: () => WorkflowIssue[];
   setBackendStatus: (backend: WorkflowBackend, available: boolean) => void;

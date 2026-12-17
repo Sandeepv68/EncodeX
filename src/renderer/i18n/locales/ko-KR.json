@@ -1476,7 +1476,8 @@
       "videoFilters": "비디오 필터 (한 줄에 하나)",
       "map": "스트림 맵 (한 줄에 하나)",
       "chaptersFile": "챕터 파일",
-      "copyChapters": "챕터 복사"
+      "copyChapters": "챕터 복사",
+      "additionalInputs": "추가 입력"
     },
     "node": {
       "input": "입력",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "실행 이벤트가 없습니다",
     "outputPath": "출력 경로",
     "error": "오류",
-    "detectedMediaKind": "감지된 미디어 종류: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}}과(와) 호환되는 작업을 표시하고 있습니다.",
     "runStatusAnnouncement": "실행 상태: {{status}}",
     "canvasControlsLabel": "자동화 캔버스 컨트롤",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "워크플로 노드 라이브러리",
     "nodeMissingPath": "경로가 설정되지 않았습니다",
     "nodeMissingBackend": "백엔드가 설정되지 않았습니다",
-    "nodeProgressLabel": "작업 진행률"
+    "nodeProgressLabel": "작업 진행률",
+    "canvasDeleteEdge": "연결 삭제",
+    "canvasRerouteEdge": "연결 경로 변경",
+    "canvasEdgeFrom": "시작",
+    "canvasEdgeTo": "대상",
+    "canvasApplyEdgeReroute": "경로 변경 적용",
+    "canvasCancelEdgeReroute": "경로 변경 취소"
   },
   "quickLinks": {
     "title": "빠른 링크",

@@ -35,7 +35,6 @@
   "workflows.delete": "ลบ",
   "workflows.deleteFailed": "ไม่สามารถลบระบบอัตโนมัติได้",
   "workflows.deleteSuccess": "ลบระบบอัตโนมัติแล้ว",
-  "workflows.detectedMediaKind": "ชนิดสื่อที่ตรวจพบ: {{mediaKind}}",
   "workflows.duplicate": "ทำสำเนา",
   "workflows.duplicateFailed": "ไม่สามารถทำสำเนาระบบอัตโนมัติได้",
   "workflows.duplicateSuccess": "ทำสำเนาเป็น {{name}} แล้ว",

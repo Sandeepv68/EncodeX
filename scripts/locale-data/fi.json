@@ -35,7 +35,6 @@
   "workflows.delete": "Poista",
   "workflows.deleteFailed": "Automaation poistaminen epäonnistui",
   "workflows.deleteSuccess": "Automaatio poistettu",
-  "workflows.detectedMediaKind": "Havaittu mediatyyppi: {{mediaKind}}",
   "workflows.duplicate": "Monista",
   "workflows.duplicateFailed": "Automaation monistaminen epäonnistui",
   "workflows.duplicateSuccess": "Monistettu nimellä {{name}}",

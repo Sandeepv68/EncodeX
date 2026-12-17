@@ -35,7 +35,6 @@
   "workflows.delete": "Eliminar",
   "workflows.deleteFailed": "Não foi possível eliminar a automação",
   "workflows.deleteSuccess": "Automação eliminada",
-  "workflows.detectedMediaKind": "Tipo de multimédia detetado: {{mediaKind}}",
   "workflows.duplicate": "Duplicar",
   "workflows.duplicateFailed": "Não foi possível duplicar a automação",
   "workflows.duplicateSuccess": "Duplicada como {{name}}",

@@ -35,7 +35,6 @@
   "workflows.delete": "Muku",
   "workflows.deleteFailed": "K?ore i taea te muku i te aunoatanga",
   "workflows.deleteSuccess": "Kua mukua te aunoatanga",
-  "workflows.detectedMediaKind": "Momo p?p?ho kua kitea: {{mediaKind}}",
   "workflows.duplicate": "T?rua",
   "workflows.duplicateFailed": "K?ore i taea te t?rua i te aunoatanga",
   "workflows.duplicateSuccess": "Kua t?ruatia hei {{name}}",

@@ -1476,7 +1476,8 @@
       "videoFilters": "مرشّحات الفيديو (واحد في كل سطر)",
       "map": "خريطة التدفقات (واحد في كل سطر)",
       "chaptersFile": "ملف الفصول",
-      "copyChapters": "نسخ الفصول"
+      "copyChapters": "نسخ الفصول",
+      "additionalInputs": "مدخلات إضافية"
     },
     "node": {
       "input": "إدخال",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "لا توجد أحداث تشغيل",
     "outputPath": "مسار الإخراج",
     "error": "خطأ",
-    "detectedMediaKind": "نوع الوسائط المكتشف: {{mediaKind}}",
     "paletteFilteredHint": "عرض العمليات المتوافقة مع {{mediaKind}}.",
     "runStatusAnnouncement": "حالة التشغيل: {{status}}",
     "canvasControlsLabel": "عناصر التحكم باللوحة",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "مكتبة عقد سير العمل",
     "nodeMissingPath": "لم يتم تعيين المسار",
     "nodeMissingBackend": "لم يتم تعيين محرك المعالجة",
-    "nodeProgressLabel": "تقدم العملية"
+    "nodeProgressLabel": "تقدم العملية",
+    "canvasDeleteEdge": "حذف الاتصال",
+    "canvasRerouteEdge": "إعادة توجيه الاتصال",
+    "canvasEdgeFrom": "من",
+    "canvasEdgeTo": "إلى",
+    "canvasApplyEdgeReroute": "تطبيق إعادة التوجيه",
+    "canvasCancelEdgeReroute": "إلغاء إعادة التوجيه"
   },
   "quickLinks": {
     "title": "روابط سريعة",

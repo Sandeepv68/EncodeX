@@ -1476,7 +1476,8 @@
       "videoFilters": "Mga video filter (isang linya bawat isa)",
       "map": "Map ng stream (isang linya bawat isa)",
       "chaptersFile": "File ng kabanata",
-      "copyChapters": "Kopyahin ang mga kabanata"
+      "copyChapters": "Kopyahin ang mga kabanata",
+      "additionalInputs": "Mga karagdagang input"
     },
     "node": {
       "input": "Input",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Wala pang event ng pagpapatakbo",
     "outputPath": "Path ng output",
     "error": "Mali",
-    "detectedMediaKind": "Natukoy na uri ng media: {{mediaKind}}",
     "paletteFilteredHint": "Ipinapakita ang mga operasyong compatible sa {{mediaKind}}.",
     "runStatusAnnouncement": "Status ng pagpapatakbo: {{status}}",
     "canvasControlsLabel": "Mga kontrol ng canvas ng awtomasyon",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Library ng workflow node",
     "nodeMissingPath": "Walang nakatakdang landas",
     "nodeMissingBackend": "Walang nakatakdang backend",
-    "nodeProgressLabel": "Usad ng operasyon"
+    "nodeProgressLabel": "Usad ng operasyon",
+    "canvasDeleteEdge": "I-delete ang koneksyon",
+    "canvasRerouteEdge": "I-reroute ang koneksyon",
+    "canvasEdgeFrom": "Mula",
+    "canvasEdgeTo": "Papunta sa",
+    "canvasApplyEdgeReroute": "Ilapat ang reroute",
+    "canvasCancelEdgeReroute": "Kanselahin ang reroute"
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

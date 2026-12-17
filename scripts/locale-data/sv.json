@@ -35,7 +35,6 @@
   "workflows.delete": "Ta bort",
   "workflows.deleteFailed": "Kunde inte ta bort automatiseringen",
   "workflows.deleteSuccess": "Automatisering borttagen",
-  "workflows.detectedMediaKind": "Identifierad medietyp: {{mediaKind}}",
   "workflows.duplicate": "Duplicera",
   "workflows.duplicateFailed": "Kunde inte duplicera automatiseringen",
   "workflows.duplicateSuccess": "Duplicerad som {{name}}",

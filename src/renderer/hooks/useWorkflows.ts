@@ -19,6 +19,7 @@ import { WORKFLOW_BACKENDS } from '../../shared/workflows/defaults';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
 import type { WorkflowProgressEvent, WorkflowRuntime, WorkflowStartRequest } from '../../shared/workflows/types';
 import { validateWorkflow } from '../../shared/workflows/validate';
+import { outputNodeData } from '../../shared/workflows/output';
 import type { UseWorkflowsResult } from './useWorkflows.types';
 
 const MAX_PENDING_RUN_EVENTS = 64;
@@ -216,6 +217,30 @@ export function useWorkflows(): UseWorkflowsResult {
     [applyInputPath],
   );
 
+  /**
+   * Points an output node at the destination picked in the native save dialog
+   * and fills in the extension of that file.
+   */
+  const browseOutput = useCallback(
+    async (nodeId: string) => {
+      const invoke = window.electronAPI?.selectOutput;
+      if (!invoke) return null;
+      let path: string | null = null;
+      try {
+        path = await bridgePromise(() => invoke());
+      } catch (err) {
+        recordError(err);
+        return null;
+      }
+      if (!path) return null;
+      const node = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((item) => item.id === nodeId);
+      const extension = node?.data.kind === WORKFLOW_KIND.OUTPUT ? node.data.extension : undefined;
+      useWorkflowStore.getState().updateNode(nodeId, { data: outputNodeData(path, extension) });
+      return path;
+    },
+    [recordError],
+  );
+
   const selectInput = useCallback(async () => {
     const path = await openFileDialog();
     if (!path) return;
@@ -332,6 +357,7 @@ export function useWorkflows(): UseWorkflowsResult {
     exportWorkflow: exportDefinition,
     selectInput,
     browseInput,
+    browseOutput,
     selectRuntimeInput,
     probeInput,
     startRun,

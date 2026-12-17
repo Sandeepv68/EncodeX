@@ -1476,7 +1476,8 @@
       "videoFilters": "Video-filter (araqmatigik aallatigiinnartoq)",
       "map": "Stream map (araqmatigik aallatigiinnartoq)",
       "chaptersFile": "Kapitalit fil",
-      "copyChapters": "Kapitalit kopiiguk"
+      "copyChapters": "Kapitalit kopiiguk",
+      "additionalInputs": "Ilanerit ilanngukkit"
     },
     "node": {
       "input": "Isissutissaq",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Suli ingerlatitsinermi pisunik soqanngilaq",
     "outputPath": "Anisussaq aqussaa",
     "error": "Ajutoorneq",
-    "detectedMediaKind": "Media-it suussusaa paasineqarpoq: {{mediaKind}}",
     "paletteFilteredHint": "{{mediaKind}}-imut naleqqussartut isumaqatigiissutit takutinneqarput.",
     "runStatusAnnouncement": "Ingerlatitsinermut killiffik: {{status}}",
     "canvasControlsLabel": "Nammineersinnaasup takussutissiata aqutsinera",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Suliffeqarfimmit ingerlatsinermut node-t bibliotek",
     "nodeMissingPath": "Ingen sulami asetat",
     "nodeMissingBackend": "Ingen backend asetat",
-    "nodeProgressLabel": "Suunniissamut nungqussus"
+    "nodeProgressLabel": "Suunniissamut nungqussus",
+    "canvasDeleteEdge": "Atasunut attaveqarneq peeruk",
+    "canvasRerouteEdge": "Atasunut attaveqarneq allanngortiguk",
+    "canvasEdgeFrom": "Uannga",
+    "canvasEdgeTo": "Uunga",
+    "canvasApplyEdgeReroute": "Allanngortitsineq atuutileruk",
+    "canvasCancelEdgeReroute": "Allanngortitsineq unitsiguk"
   },
   "quickLinks": {
     "title": "Attaveqaat akikkaartut",

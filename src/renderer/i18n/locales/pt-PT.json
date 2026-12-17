@@ -1476,7 +1476,8 @@
       "videoFilters": "Filtros de vídeo (um por linha)",
       "map": "Mapa de fluxos (um por linha)",
       "chaptersFile": "Ficheiro de capítulos",
-      "copyChapters": "Copiar capítulos"
+      "copyChapters": "Copiar capítulos",
+      "additionalInputs": "Entradas adicionais"
     },
     "node": {
       "input": "Entrada",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Ainda não há eventos de execução",
     "outputPath": "Caminho de saída",
     "error": "Erro",
-    "detectedMediaKind": "Tipo de multimédia detetado: {{mediaKind}}",
     "paletteFilteredHint": "A mostrar operações compatíveis com {{mediaKind}}.",
     "runStatusAnnouncement": "Estado de execução: {{status}}",
     "canvasControlsLabel": "Controles do canvas de automação",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Biblioteca de nós do fluxo de trabalho",
     "nodeMissingPath": "Nenhum caminho definido",
     "nodeMissingBackend": "Nenhum motor definido",
-    "nodeProgressLabel": "Progresso da operação"
+    "nodeProgressLabel": "Progresso da operação",
+    "canvasDeleteEdge": "Eliminar ligação",
+    "canvasRerouteEdge": "Reencaminhar ligação",
+    "canvasEdgeFrom": "De",
+    "canvasEdgeTo": "Para",
+    "canvasApplyEdgeReroute": "Aplicar reencaminhamento",
+    "canvasCancelEdgeReroute": "Cancelar reencaminhamento"
   },
   "quickLinks": {
     "title": "Ligações rápidas",

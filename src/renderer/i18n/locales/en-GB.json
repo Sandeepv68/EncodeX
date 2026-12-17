@@ -1476,7 +1476,8 @@
       "videoFilters": "Video filters (one per line)",
       "map": "Stream map (one per line)",
       "chaptersFile": "Chapters file",
-      "copyChapters": "Copy chapters"
+      "copyChapters": "Copy chapters",
+      "additionalInputs": "Additional inputs"
     },
     "node": {
       "input": "Input",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "No run events yet",
     "outputPath": "Output path",
     "error": "Error",
-    "detectedMediaKind": "Detected media kind: {{mediaKind}}",
     "paletteFilteredHint": "Showing operations compatible with {{mediaKind}}.",
     "runStatusAnnouncement": "Run status: {{status}}",
     "canvasControlsLabel": "Workflow canvas controls",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Workflow node library",
     "nodeMissingPath": "No path set",
     "nodeMissingBackend": "No backend set",
-    "nodeProgressLabel": "Operation progress"
+    "nodeProgressLabel": "Operation progress",
+    "canvasDeleteEdge": "Delete connection",
+    "canvasRerouteEdge": "Reroute connection",
+    "canvasEdgeFrom": "From",
+    "canvasEdgeTo": "To",
+    "canvasApplyEdgeReroute": "Apply reroute",
+    "canvasCancelEdgeReroute": "Cancel reroute"
   },
   "quickLinks": {
     "title": "Quick Links",

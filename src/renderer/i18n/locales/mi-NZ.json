@@ -1476,7 +1476,8 @@
       "videoFilters": "Ngā tātari ataata (kotahi i ia rārangi)",
       "map": "Mapi awa (kotahi i ia rārangi)",
       "chaptersFile": "Kōpaki upoko",
-      "copyChapters": "Tārua ngā upoko"
+      "copyChapters": "Tārua ngā upoko",
+      "additionalInputs": "Ngā tāuru tāpiri"
     },
     "node": {
       "input": "Tāuru",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Kāore anō he huihuinga whakahaere",
     "outputPath": "Ara putanga",
     "error": "Hapa",
-    "detectedMediaKind": "Momo pāpāho i kitea: {{mediaKind}}",
     "paletteFilteredHint": "E whakaatu ana i ngā mahi e rite ki te {{mediaKind}}.",
     "runStatusAnnouncement": "Tūnga whakahaere: {{status}}",
     "canvasControlsLabel": "Ngā whakawhereo kēhi",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Pātaka kōpuku rerenga mahi",
     "nodeMissingPath": "Kāore anō he ara",
     "nodeMissingBackend": "Kāore anō he pūmuri",
-    "nodeProgressLabel": "Ka rere te mahi"
+    "nodeProgressLabel": "Ka rere te mahi",
+    "canvasDeleteEdge": "Mukua te hononga",
+    "canvasRerouteEdge": "Tīaho anō i te hononga",
+    "canvasEdgeFrom": "Mai i",
+    "canvasEdgeTo": "Ki",
+    "canvasApplyEdgeReroute": "Hoatu te tīahotanga anō",
+    "canvasCancelEdgeReroute": "Whakakore te tīahotanga anō"
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",

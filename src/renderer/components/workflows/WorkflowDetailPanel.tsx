@@ -19,6 +19,7 @@ export default function WorkflowDetailPanel({
   onProbeInput,
   onSelectRuntimeInput,
   onBrowseInput,
+  onBrowseOutput,
 }: WorkflowDetailPanelProps) {
   const { t } = useTranslation();
   const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
@@ -87,7 +88,7 @@ export default function WorkflowDetailPanel({
         data-testid="workflow-tabpanel-inspector"
         tabIndex={0}
       >
-        <WorkflowInspector embedded onBrowseInput={onBrowseInput} />
+        <WorkflowInspector embedded onBrowseInput={onBrowseInput} onBrowseOutput={onBrowseOutput} />
       </DetailTabPanel>
     </DetailPanel>
   );

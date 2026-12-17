@@ -35,7 +35,6 @@
   "workflows.delete": "刪除",
   "workflows.deleteFailed": "無法刪除自動化",
   "workflows.deleteSuccess": "自動化已刪除",
-  "workflows.detectedMediaKind": "偵測到的媒體類型：{{mediaKind}}",
   "workflows.duplicate": "複製",
   "workflows.duplicateFailed": "無法複製自動化",
   "workflows.duplicateSuccess": "已複製為 {{name}}",

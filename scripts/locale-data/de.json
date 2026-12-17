@@ -35,7 +35,6 @@
   "workflows.delete": "Löschen",
   "workflows.deleteFailed": "Automatisierung konnte nicht gelöscht werden",
   "workflows.deleteSuccess": "Automatisierung gelöscht",
-  "workflows.detectedMediaKind": "Erkannte Medienart: {{mediaKind}}",
   "workflows.duplicate": "Duplizieren",
   "workflows.duplicateFailed": "Automatisierung konnte nicht dupliziert werden",
   "workflows.duplicateSuccess": "Dupliziert als {{name}}",

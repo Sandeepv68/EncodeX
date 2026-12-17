@@ -159,12 +159,25 @@ describe('workflow node properties', () => {
     expect(output?.data).toMatchObject({ kind: 'output', path: '/final.mkv', extension: 'mkv' });
   });
 
-  it('shows the detected media kind of the selected input node', () => {
+  it('fills in the output extension from the path and browses for a destination', () => {
+    const definition = definitionWith(WORKFLOW_KIND.TRANSCODE);
+    selectNode('output-1', definition);
+    const onBrowseOutput = vi.fn();
+    render(<WorkflowInspector onBrowseOutput={onBrowseOutput} />);
+
+    fireEvent.change(inputFor('workflow-output-path'), { target: { value: '/final.mkv' } });
+    const output = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === 'output-1');
+    expect(output?.data).toMatchObject({ kind: 'output', path: '/final.mkv', extension: 'mkv' });
+
+    fireEvent.click(screen.getByTestId('workflow-browse-output'));
+    expect(onBrowseOutput).toHaveBeenCalledWith('output-1');
+  });
+
+  it('shows the media kind of the selected input node', () => {
     const definition = definitionWith(WORKFLOW_KIND.TRANSCODE);
     selectNode('input-1', definition);
     useWorkflowStore.setState({ detectedMediaKind: 'video' });
     render(<WorkflowInspector />);
-    expect(screen.getByText('workflows.detectedMediaKind')).toBeTruthy();
     expect(screen.getAllByText('workflows.mediaKind.video').length).toBeGreaterThan(0);
   });
 

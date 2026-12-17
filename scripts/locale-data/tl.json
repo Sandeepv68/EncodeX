@@ -35,7 +35,6 @@
   "workflows.delete": "Tanggalin",
   "workflows.deleteFailed": "Hindi matanggal ang awtomasyon",
   "workflows.deleteSuccess": "Natanggal ang awtomasyon",
-  "workflows.detectedMediaKind": "Natukoy na uri ng media: {{mediaKind}}",
   "workflows.duplicate": "Kopyahin",
   "workflows.duplicateFailed": "Hindi makopya ang awtomasyon",
   "workflows.duplicateSuccess": "Nakopya bilang {{name}}",

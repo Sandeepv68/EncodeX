@@ -8,6 +8,7 @@ import type { WorkflowBackend, WorkflowDefinition } from '../../../../shared/wor
 import { createAppTheme } from '../../../../shared/theme/theme';
 import { useWorkflowStore } from '../../../stores/workflowStore';
 import WorkflowCanvas from '../WorkflowCanvas';
+import WorkflowEdge from '../WorkflowEdge';
 import WorkflowDetailPanel from '../WorkflowDetailPanel';
 import WorkflowInspector from '../WorkflowInspector';
 import WorkflowLibraryDrawer from '../WorkflowLibraryDrawer';
@@ -31,6 +32,9 @@ vi.mock('@xyflow/react', async () => {
     Background: passthrough,
     Controls: passthrough,
     MiniMap: passthrough,
+    BaseEdge: () => React.createElement('div', { 'data-testid': 'base-edge' }),
+    EdgeToolbar: ({ children }: { children?: React.ReactNode }) => React.createElement('div', { 'data-testid': 'edge-toolbar' }, children),
+    getBezierPath: () => ['M 0 0', 1, 2],
     useReactFlow: () => ({ screenToFlowPosition: (point: { x: number; y: number }) => ({ x: point.x + 10, y: point.y + 20 }) }),
     Handle: () => React.createElement('div'),
     Position: { Left: 'left', Right: 'right' },
@@ -42,8 +46,10 @@ interface CanvasProps {
   onNodesChange?: (changes: Array<Record<string, unknown>>) => void;
   onEdgesChange?: (changes: Array<Record<string, unknown>>) => void;
   onConnect?: (connection: Record<string, unknown>) => void;
+  onReconnect?: (oldEdge: Record<string, unknown>, connection: Record<string, unknown>) => void;
   onDragOver?: (event: Record<string, unknown>) => void;
   onDrop?: (event: Record<string, unknown>) => void;
+  onEdgeClick?: (event: unknown, edge: { id: string }) => void;
   onNodeClick?: (event: unknown, node: { id: string }) => void;
   onPaneClick?: () => void;
   onNodeDragStart?: () => void;
@@ -51,12 +57,17 @@ interface CanvasProps {
   nodes?: Array<{ id: string; position: { x: number; y: number }; data?: { progress?: number } }>;
   edges?: Array<{
     id?: string;
+    type?: string;
+    selected?: boolean;
     animated?: boolean;
     style?: { stroke?: string };
     markerEnd?: { type?: string; color?: string };
   }>;
   ariaLabelConfig?: Record<string, unknown>;
   deleteKeyCode?: unknown;
+  edgeTypes?: Record<string, unknown>;
+  edgesReconnectable?: boolean;
+  reconnectRadius?: number;
 }
 
 function backendStatus(): Record<WorkflowBackend, boolean> {
@@ -206,7 +217,7 @@ describe('workflow component branches', () => {
   it('commits canvas node, edge, connect, drop, click, and accessibility callbacks', () => {
     render(<WorkflowCanvas />);
     const props = flow.props as CanvasProps;
-    expect(props.deleteKeyCode).toBe('Delete');
+    expect(props.deleteKeyCode).toEqual(['Delete', 'Backspace']);
 
     act(() => {
       props.onNodesChange?.([{ id: 'op-1', type: 'remove' }]);
@@ -273,6 +284,72 @@ describe('workflow component branches', () => {
         y: 2,
       }),
     ).toBe('workflows.canvasNodeMove');
+  });
+
+  it('selects and reconnects canvas edges without changing their ids', () => {
+    render(<WorkflowCanvas />);
+    const props = flow.props as CanvasProps;
+    expect(props.edgeTypes?.workflow).toBe(WorkflowEdge);
+    expect(props.edgesReconnectable).toBe(true);
+    expect(props.reconnectRadius).toBe(20);
+
+    act(() => {
+      props.onEdgeClick?.(null, { id: 'edge-1' });
+    });
+    expect(((flow.props as CanvasProps).edges ?? []).find((edge) => edge.id === 'edge-1')?.selected).toBe(true);
+    expect(useWorkflowStore.getState().selectedNodeId).toBeNull();
+
+    act(() => {
+      props.onReconnect?.({ id: 'edge-1', source: 'input-1', target: 'op-1' }, { source: 'input-1', target: 'output-1' });
+    });
+    const edges = useWorkflowStore.getState().activeDefinition?.graph.edges ?? [];
+    expect(edges).toHaveLength(1);
+    expect(edges[0]).toMatchObject({ id: 'edge-1', source: 'input-1', target: 'output-1' });
+
+    act(() => {
+      props.onReconnect?.(edges[0] as unknown as Record<string, unknown>, { source: 'input-1', target: 'output-1' });
+    });
+    expect(useWorkflowStore.getState().activeDefinition?.graph.edges).toHaveLength(1);
+  });
+
+  function workflowEdgeProps(overrides: Partial<ComponentProps<typeof WorkflowEdge>> = {}): ComponentProps<typeof WorkflowEdge> {
+    return {
+      id: 'edge-1',
+      type: 'workflow',
+      source: 'input-1',
+      target: 'op-1',
+      selected: true,
+      sourceX: 0,
+      sourceY: 0,
+      targetX: 10,
+      targetY: 10,
+      sourcePosition: 'right',
+      targetPosition: 'left',
+      ...overrides,
+    } as ComponentProps<typeof WorkflowEdge>;
+  }
+
+  it('deletes an edge from the visible edge toolbar', () => {
+    render(<WorkflowEdge {...workflowEdgeProps()} />);
+    expect(screen.getByTestId('base-edge')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('workflow-delete-edge'));
+    expect(useWorkflowStore.getState().activeDefinition?.graph.edges).toHaveLength(0);
+  });
+
+  it('reroutes an edge from the visible edge toolbar', () => {
+    render(<WorkflowEdge {...workflowEdgeProps()} />);
+
+    fireEvent.click(screen.getByTestId('workflow-reroute-edge'));
+    expect(screen.getByTestId('workflow-edge-reroute-panel')).toBeInTheDocument();
+    fireEvent.change(within(screen.getByTestId('workflow-edge-target')).getByRole('combobox'), {
+      target: { value: 'output-1' },
+    });
+    fireEvent.click(screen.getByTestId('workflow-apply-edge-reroute'));
+
+    const edge = useWorkflowStore.getState().activeDefinition?.graph.edges[0];
+    expect(edge).toMatchObject({ id: 'edge-1', source: 'input-1', target: 'output-1' });
+    expect(screen.queryByTestId('workflow-edge-reroute-panel')).not.toBeInTheDocument();
   });
 
   it('offers a browse button on the input path field of an input node', () => {
@@ -588,7 +665,9 @@ describe('workflow component branches', () => {
   });
 
   it('arrows every edge and animates it until the source node completed', () => {
-    resetStore();
+    const definition = graphDefinition();
+    definition.graph.nodes[0].data = { kind: WORKFLOW_KIND.INPUT };
+    resetStore(definition);
     const run = {
       runId: 'run-1',
       status: WORKFLOW_RUN_STATUS.RUNNING,
@@ -607,7 +686,8 @@ describe('workflow component branches', () => {
     const pending = (flow.props as CanvasProps).edges?.[0];
     expect(pending?.markerEnd?.type).toBe('arrowclosed');
     expect(pending?.animated).toBe(true);
-    expect(pending?.style?.stroke).toBeUndefined();
+    expect(pending?.style?.stroke).toBe('rgba(0, 0, 0, 0.4)');
+    expect(pending?.markerEnd?.color).toBe('rgba(0, 0, 0, 0.4)');
 
     act(() => {
       useWorkflowStore.setState({
@@ -619,5 +699,35 @@ describe('workflow component branches', () => {
     expect(completed?.animated).toBe(false);
     expect(completed?.style?.stroke).toBe('#2e7d32');
     expect(completed?.markerEnd?.color).toBe('#2e7d32');
+  });
+
+  it('marks the input node complete once it has a file and the output node once every node is complete', () => {
+    resetStore();
+    render(<WorkflowCanvas />);
+    const statusOf = (id: string) => {
+      const nodes = ((flow.props as CanvasProps).nodes ?? []) as Array<{ id: string; data?: { status?: string } }>;
+      return nodes.find((node) => node.id === id)?.data?.status;
+    };
+
+    expect(statusOf('input-1')).toBe(WORKFLOW_RUN_STATUS.SUCCEEDED);
+    expect(statusOf('op-1')).toBeUndefined();
+    expect(statusOf('output-1')).toBeUndefined();
+
+    const run = {
+      runId: 'run-1',
+      status: WORKFLOW_RUN_STATUS.SUCCEEDED,
+      progress: 100,
+      workflowId: 'auto-1',
+      workflowName: 'Pipeline',
+      startedAt: 1,
+      updatedAt: 2,
+      nodeStatuses: { 'op-1': WORKFLOW_RUN_STATUS.SUCCEEDED },
+      events: [],
+    };
+    act(() => {
+      useWorkflowStore.setState({ runs: { 'run-1': run }, selectedRunId: 'run-1' });
+    });
+
+    expect(statusOf('output-1')).toBe(WORKFLOW_RUN_STATUS.SUCCEEDED);
   });
 });

@@ -1476,7 +1476,8 @@
       "videoFilters": "ຟິດເຕີວິດີໂອ (ໜຶ່ງຕໍ່ໜຶ່ງແຖວ)",
       "map": "ແຜນທີ່ສະຣີມ (ໜຶ່ງຕໍ່ໜຶ່ງແຖວ)",
       "chaptersFile": "ໄຟລ໌ພາດບົດ",
-      "copyChapters": "ສຳເນົາພາດບົດ"
+      "copyChapters": "ສຳເນົາພາດບົດ",
+      "additionalInputs": "ອິນພຸດເພີ່ມເຕີມ"
     },
     "node": {
       "input": "ອິນພຸດ",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "ຍັງບໍ່ມີເຫດຸການເປີນ",
     "outputPath": "ພາດຜົນລັບ",
     "error": "ຂໍ້ຜິດພາດ",
-    "detectedMediaKind": "ປະເພດມີດີແມທີ່ກວດພົບ: {{mediaKind}}",
     "paletteFilteredHint": "ກຳລັງສະແດງງານທີ່ເຂົາກັບ {{mediaKind}}.",
     "runStatusAnnouncement": "ສະຖານະການເປີນ: {{status}}",
     "canvasControlsLabel": "ຕົວຄວບຄຸມຜ້າຂະບົນຕົນນຳ",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "ຫໍສະໝຸດໂນດເວີກໂຟລ",
     "nodeMissingPath": "ຍັງບໍ່ໄດ້ຕັ້ງພາດ",
     "nodeMissingBackend": "ຍັງບໍ່ໄດ້ຕັ້ງຕົນຫຼັງບ້າງ",
-    "nodeProgressLabel": "ຄວາມຄື້ນຫນາຂອງງານ"
+    "nodeProgressLabel": "ຄວາມຄື້ນຫນາຂອງງານ",
+    "canvasDeleteEdge": "ລຶບການເຊື່ອມຕໍ່",
+    "canvasRerouteEdge": "ປ່ຽນເສັ້ນທາງການເຊື່ອມຕໍ່",
+    "canvasEdgeFrom": "ຈາກ",
+    "canvasEdgeTo": "ໄປຫາ",
+    "canvasApplyEdgeReroute": "ນຳໃຊ້ການປ່ຽນເສັ້ນທາງ",
+    "canvasCancelEdgeReroute": "ຍົກເລີກການປ່ຽນເສັ້ນທາງ"
   },
   "quickLinks": {
     "title": "ລິ້ງດ່ວນ",

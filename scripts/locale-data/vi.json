@@ -35,7 +35,6 @@
   "workflows.delete": "Xóa",
   "workflows.deleteFailed": "Không thể xóa tự động hóa",
   "workflows.deleteSuccess": "Đã xóa tự động hóa",
-  "workflows.detectedMediaKind": "Loại phương tiện đã phát hiện: {{mediaKind}}",
   "workflows.duplicate": "Nhân bản",
   "workflows.duplicateFailed": "Không thể nhân bản tự động hóa",
   "workflows.duplicateSuccess": "Đã nhân bản thành {{name}}",

@@ -1476,7 +1476,8 @@
       "videoFilters": "Videofiltre (én per linje)",
       "map": "Strømmapping (én per linje)",
       "chaptersFile": "Kapittelfil",
-      "copyChapters": "Kopier kapitler"
+      "copyChapters": "Kopier kapitler",
+      "additionalInputs": "Ekstra inndata"
     },
     "node": {
       "input": "Inndata",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Ingen kjøringshendelser ennå",
     "outputPath": "Utdatasti",
     "error": "Feil",
-    "detectedMediaKind": "Oppdaget medietype: {{mediaKind}}",
     "paletteFilteredHint": "Viser operasjoner som er kompatible med {{mediaKind}}.",
     "runStatusAnnouncement": "Kjøringsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller for automatiseringslerretet",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Bibliotek for arbeidsflytnoder",
     "nodeMissingPath": "Ingen sti er satt",
     "nodeMissingBackend": "Ingen motor er satt",
-    "nodeProgressLabel": "Framdrift for operasjonen"
+    "nodeProgressLabel": "Framdrift for operasjonen",
+    "canvasDeleteEdge": "Slett tilkobling",
+    "canvasRerouteEdge": "Koble om tilkobling",
+    "canvasEdgeFrom": "Fra",
+    "canvasEdgeTo": "Til",
+    "canvasApplyEdgeReroute": "Bruk omkobling",
+    "canvasCancelEdgeReroute": "Avbryt omkobling"
   },
   "quickLinks": {
     "title": "Hurtiglenker",

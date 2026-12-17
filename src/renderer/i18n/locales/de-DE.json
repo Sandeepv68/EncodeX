@@ -1476,7 +1476,8 @@
       "videoFilters": "Videofilter (einer pro Zeile)",
       "map": "Stream-Zuordnung (eine pro Zeile)",
       "chaptersFile": "Kapiteldatei",
-      "copyChapters": "Kapitel kopieren"
+      "copyChapters": "Kapitel kopieren",
+      "additionalInputs": "Zusätzliche Eingaben"
     },
     "node": {
       "input": "Eingabe",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Noch keine Laufereignisse",
     "outputPath": "Ausgabepfad",
     "error": "Fehler",
-    "detectedMediaKind": "Erkannte Medienart: {{mediaKind}}",
     "paletteFilteredHint": "Zeige Operationen, die mit {{mediaKind}} kompatibel sind.",
     "runStatusAnnouncement": "Laufstatus: {{status}}",
     "canvasControlsLabel": "Steuerelemente der Automatisierungs-Arbeitsfläche",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Workflow-Knotenbibliothek",
     "nodeMissingPath": "Kein Pfad festgelegt",
     "nodeMissingBackend": "Keine Engine festgelegt",
-    "nodeProgressLabel": "Fortschritt des Vorgangs"
+    "nodeProgressLabel": "Fortschritt des Vorgangs",
+    "canvasDeleteEdge": "Verbindung löschen",
+    "canvasRerouteEdge": "Verbindung umleiten",
+    "canvasEdgeFrom": "Von",
+    "canvasEdgeTo": "Nach",
+    "canvasApplyEdgeReroute": "Umleitung anwenden",
+    "canvasCancelEdgeReroute": "Umleitung abbrechen"
   },
   "quickLinks": {
     "title": "Schnellzugriff",

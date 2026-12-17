@@ -35,7 +35,6 @@
   "workflows.delete": "Eyða",
   "workflows.deleteFailed": "Ekki tókst að eyða sjálfvirkninni",
   "workflows.deleteSuccess": "Sjálfvirkni eytt",
-  "workflows.detectedMediaKind": "Greind miðiltegund: {{mediaKind}}",
   "workflows.duplicate": "Afrita",
   "workflows.duplicateFailed": "Ekki tókst að afrita sjálfvirknina",
   "workflows.duplicateSuccess": "Afritað sem {{name}}",

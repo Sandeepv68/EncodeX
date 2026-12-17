@@ -286,6 +286,34 @@ describe('useWorkflows runtime bridge', () => {
     expect(hasToast('workflows.probeFailed')).toBe(true);
   });
 
+  it('points the output node at the picked destination and fills in its extension', async () => {
+    const selectOutputMock = vi.mocked(window.electronAPI.selectOutput);
+    selectOutputMock.mockResolvedValue('/movies/final.mkv');
+    useWorkflowStore.setState({ activeDefinition: validDefinition() });
+    const { result } = renderHook(() => useWorkflows());
+
+    await act(async () => {
+      expect(await result.current.browseOutput('n2')).toBe('/movies/final.mkv');
+    });
+
+    const output = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === 'n2');
+    expect(output?.data).toEqual({ kind: WORKFLOW_KIND.OUTPUT, path: '/movies/final.mkv', extension: 'mkv' });
+  });
+
+  it('keeps the output node untouched when the destination dialog is cancelled', async () => {
+    const selectOutputMock = vi.mocked(window.electronAPI.selectOutput);
+    selectOutputMock.mockResolvedValue(null);
+    useWorkflowStore.setState({ activeDefinition: validDefinition() });
+    const { result } = renderHook(() => useWorkflows());
+
+    await act(async () => {
+      expect(await result.current.browseOutput('n2')).toBeNull();
+    });
+
+    const output = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((node) => node.id === 'n2');
+    expect(output?.data).toEqual({ kind: WORKFLOW_KIND.OUTPUT, path: '/out.mp4' });
+  });
+
   it('applies backend availability during initialization', async () => {
     getBmfStatusMock.mockResolvedValue({ available: false, missing: ['bmf'] });
     const { result } = renderHook(() => useWorkflows());

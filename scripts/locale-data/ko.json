@@ -35,7 +35,6 @@
   "workflows.delete": "삭제",
   "workflows.deleteFailed": "자동화를 삭제할 수 없습니다",
   "workflows.deleteSuccess": "자동화를 삭제했습니다",
-  "workflows.detectedMediaKind": "감지된 미디어 종류: {{mediaKind}}",
   "workflows.duplicate": "복제",
   "workflows.duplicateFailed": "자동화를 복제할 수 없습니다",
   "workflows.duplicateSuccess": "{{name}}(으)로 복제했습니다",

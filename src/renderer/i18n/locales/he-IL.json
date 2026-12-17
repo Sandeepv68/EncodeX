@@ -1476,7 +1476,8 @@
       "videoFilters": "מסנני וידאו (אחד בכל שורה)",
       "map": "מפת זרמים (אחד בכל שורה)",
       "chaptersFile": "קובץ פרקים",
-      "copyChapters": "העתק פרקים"
+      "copyChapters": "העתק פרקים",
+      "additionalInputs": "קלטים נוספים"
     },
     "node": {
       "input": "קלט",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "אין אירועי הרצה",
     "outputPath": "נתיב פלט",
     "error": "שגיאה",
-    "detectedMediaKind": "סוג מדיה שזוהה: {{mediaKind}}",
     "paletteFilteredHint": "מציג פעולות תואמות ל-{{mediaKind}}.",
     "runStatusAnnouncement": "מצב הרצה: {{status}}",
     "canvasControlsLabel": "פקדי קנבס",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "ספריית צמתי זרימת עבודה",
     "nodeMissingPath": "לא הוגדר נתיב",
     "nodeMissingBackend": "לא הוגדר מנוע",
-    "nodeProgressLabel": "התקדמות הפעולה"
+    "nodeProgressLabel": "התקדמות הפעולה",
+    "canvasDeleteEdge": "מחק חיבור",
+    "canvasRerouteEdge": "נתב מחדש חיבור",
+    "canvasEdgeFrom": "מ",
+    "canvasEdgeTo": "אל",
+    "canvasApplyEdgeReroute": "החל ניתוב מחדש",
+    "canvasCancelEdgeReroute": "בטל ניתוב מחדש"
   },
   "quickLinks": {
     "title": "קישורים מהירים",

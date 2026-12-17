@@ -35,7 +35,6 @@
   "workflows.delete": "Удалить",
   "workflows.deleteFailed": "Не удалось удалить автоматизацию",
   "workflows.deleteSuccess": "Автоматизация удалена",
-  "workflows.detectedMediaKind": "Определённый тип носителя: {{mediaKind}}",
   "workflows.duplicate": "Дублировать",
   "workflows.duplicateFailed": "Не удалось дублировать автоматизацию",
   "workflows.duplicateSuccess": "Дублировано как {{name}}",

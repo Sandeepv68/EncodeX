@@ -1476,7 +1476,8 @@
       "videoFilters": "Videofiltre (én pr. linje)",
       "map": "Streamkort (én pr. linje)",
       "chaptersFile": "Kapitelfil",
-      "copyChapters": "Kopiér kapitler"
+      "copyChapters": "Kopiér kapitler",
+      "additionalInputs": "Yderligere input"
     },
     "node": {
       "input": "Input",
@@ -1546,7 +1547,6 @@
     "noRunEvents": "Ingen hændelser ved kørsel endnu",
     "outputPath": "Outputsti",
     "error": "Fejl",
-    "detectedMediaKind": "Registreret medietype: {{mediaKind}}",
     "paletteFilteredHint": "Viser operationer, der er kompatible med {{mediaKind}}.",
     "runStatusAnnouncement": "Kørselsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller til automatiseringslærred",
@@ -1580,7 +1580,13 @@
     "libraryPanelLabel": "Bibliotek til arbejdsgangsnoder",
     "nodeMissingPath": "Ingen sti angivet",
     "nodeMissingBackend": "Ingen motor angivet",
-    "nodeProgressLabel": "Fremskridt for handling"
+    "nodeProgressLabel": "Fremskridt for handling",
+    "canvasDeleteEdge": "Slet forbindelse",
+    "canvasRerouteEdge": "Omdiriger forbindelse",
+    "canvasEdgeFrom": "Fra",
+    "canvasEdgeTo": "Til",
+    "canvasApplyEdgeReroute": "Anvend omdirigering",
+    "canvasCancelEdgeReroute": "Annuller omdirigering"
   },
   "quickLinks": {
     "title": "Hurtige links",
