@@ -6,13 +6,17 @@
  * pixel format, rotation/mirror, and the shared video-filter chain.
  */
 
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FormControl, FormControlLabel, MenuItem, Select, Switch, TextField } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { BITRATE_OPTIONS, SCALE_OPTIONS, VIDEO_BITRATE_OPTIONS } from '../../../../shared/media-options';
 import { ROTATION_VALUES } from '../../../../shared/transcoder-constants';
+import type { ConversionProfile } from '../../../../shared/types';
 import CodecSelect from '../../CodecSelect';
 import GroupedSelect from '../../GroupedSelect';
+import ProfileSelector from '../../ProfileSelector';
+import ProfileEditorDialog from '../../ProfileEditorDialog';
 import { VideoFiltersSection } from '../../VideoFiltersSection';
 import { pixelFormatOptions, pixelGroupIcons } from '../../../utils/encoding-option-utils';
 import { InspectorField, InspectorFieldFull } from '../../../styles/Workflows.styles';
@@ -22,10 +26,30 @@ import type { WorkflowNodeOptionFieldsProps } from '../Workflow.types';
 /** Renders the Transcode node properties. */
 export default function WorkflowTranscodeFields({ options, updateOption }: WorkflowNodeOptionFieldsProps) {
   const { t } = useTranslation();
+  const [profileEditorOpen, setProfileEditorOpen] = useState(false);
   const copyEnabled = options.copy ?? false;
+
+  const applyProfile = (profile: ConversionProfile) => {
+    if (profile.videoCodec) updateOption('videoCodec', profile.videoCodec);
+    if (profile.audioCodec) updateOption('audioCodec', profile.audioCodec);
+    if (profile.videoBitrate) updateOption('videoBitrate', profile.videoBitrate);
+    if (profile.audioBitrate) updateOption('audioBitrate', profile.audioBitrate);
+    if (profile.crf !== undefined) updateOption('qscale', profile.crf);
+    if (profile.scale) updateOption('scale', profile.scale);
+    if (profile.pixelFormat) updateOption('pixelFormat', profile.pixelFormat);
+  };
 
   return (
     <>
+      <InspectorField>
+        <FieldLabel>{t('profiles.label')}</FieldLabel>
+        <ProfileSelector
+          onCreateNew={() => setProfileEditorOpen(true)}
+          onApplyProfile={applyProfile}
+          testId="workflow-profile-selector"
+        />
+        <ProfileEditorDialog open={profileEditorOpen} onClose={() => setProfileEditorOpen(false)} />
+      </InspectorField>
       <InspectorField>
         <FormControlLabel
           control={<Switch checked={copyEnabled} onChange={(event) => updateOption('copy', event.target.checked)} />}
