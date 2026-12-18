@@ -162,6 +162,7 @@ export default function WorkflowInspector({ embedded = false, onBrowseInput, onB
         )}
 
         <InspectorField>
+          <FieldLabel>{'\u00a0'}</FieldLabel>
           <Button
             data-testid="workflow-delete-node"
             size="small"
