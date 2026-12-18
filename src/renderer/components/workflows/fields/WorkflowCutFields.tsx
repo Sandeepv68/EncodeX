@@ -50,7 +50,7 @@ export default function WorkflowCutFields({ options, updateOption }: WorkflowNod
           }
           label={t('videoCut.useDuration')}
         />
-        <FormHelperText> </FormHelperText>
+        <FormHelperText>{'\u00a0'}</FormHelperText>
       </InspectorField>
       {useDuration ? (
         <InspectorField>
@@ -83,7 +83,7 @@ export default function WorkflowCutFields({ options, updateOption }: WorkflowNod
           control={<Switch checked={options.audio !== false} onChange={(event) => updateOption('audio', event.target.checked)} />}
           label={t('workflows.fields.includeAudio')}
         />
-        <FormHelperText> </FormHelperText>
+        <FormHelperText>{'\u00a0'}</FormHelperText>
       </InspectorField>
     </>
   );
