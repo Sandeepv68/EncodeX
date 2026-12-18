@@ -43,11 +43,7 @@ export default function WorkflowTranscodeFields({ options, updateOption }: Workf
     <>
       <InspectorField>
         <FieldLabel>{t('profiles.label')}</FieldLabel>
-        <ProfileSelector
-          onCreateNew={() => setProfileEditorOpen(true)}
-          onApplyProfile={applyProfile}
-          testId="workflow-profile-selector"
-        />
+        <ProfileSelector onCreateNew={() => setProfileEditorOpen(true)} onApplyProfile={applyProfile} testId="workflow-profile-selector" />
         <ProfileEditorDialog open={profileEditorOpen} onClose={() => setProfileEditorOpen(false)} />
       </InspectorField>
       <InspectorField>

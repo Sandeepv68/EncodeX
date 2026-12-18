@@ -6,16 +6,23 @@ import { EventEmitter } from 'events';
 import { createTranscoder } from '../transcoders/factory';
 import { isConversionOptionsLike } from '../../shared/mux-queue-guards';
 import { createError, ErrorCode, ERROR_MESSAGES } from '../../shared/errors';
+import { getExtension } from '../../shared/codec-containers';
 import type { ConversionOptions, ConversionProgress } from '../../shared/types';
 import type { WorkflowStep } from '../../shared/workflows/types';
+import { demuxNodeOptions, remuxNodeOptions } from '../../shared/workflows/mux-options';
 import type { WorkflowStepExecution, WorkflowTranscoderFactory } from './types';
 
 function defaultAudioCodec(options: ConversionOptions): string | undefined {
   return options.audioCodec ?? 'mp3';
 }
 
-/** Converts an workflow step into safe ConversionOptions for the backend. */
-export function conversionOptionsForStep(step: WorkflowStep): ConversionOptions {
+/**
+ * Converts an workflow step into safe ConversionOptions for the backend.
+ * @param {WorkflowStep} step - The step to convert.
+ * @param {string} [inputPath] - Absolute path of the step's input file, used by the remux audio-sync shift.
+ * @returns {ConversionOptions} The options to run the step with.
+ */
+export function conversionOptionsForStep(step: WorkflowStep, inputPath = ''): ConversionOptions {
   if (!isConversionOptionsLike(step.options)) {
     throw createError(ErrorCode.INVALID_FORMAT, ERROR_MESSAGES.INVALID_FORMAT, `Step ${step.nodeId} has invalid options`);
   }
@@ -34,11 +41,9 @@ export function conversionOptionsForStep(step: WorkflowStep): ConversionOptions 
         audioCodec: defaultAudioCodec(options),
       };
     case 'remux':
+      return remuxNodeOptions(options, { inputPath, container: getExtension(step.outputPath) });
     case 'demux':
-      return {
-        ...options,
-        copy: true,
-      };
+      return demuxNodeOptions(options);
     case 'compressImage':
       return {
         ...options,
@@ -59,7 +64,7 @@ export function executeWorkflowStep(
 ): WorkflowStepExecution {
   const backend = step.backend ?? 'FFMPEG';
   const transcoder = transcoderFactory(backend);
-  const options = conversionOptionsForStep(step);
+  const options = conversionOptionsForStep(step, inputPath);
   let emitter: EventEmitter;
 
   try {

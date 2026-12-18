@@ -186,32 +186,51 @@ describe('workflow node property forms', () => {
     changeInput('workflow-map', '0:v:0\n0:a:1');
     expect(update).toHaveBeenCalledWith('map', ['0:v:0', '0:a:1']);
 
+    fireEvent.click(screen.getByRole('button', { name: 'remux.addSubtitle' }));
+    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '', map: [], codec: 'subrip' }]);
+
+    changeInput('workflow-subtitle-path-0', '/subs.srt');
+    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: [], codec: 'subrip' }]);
+
+    await chooseSelect('workflow-subtitle-codec-0', 'ass');
+    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: [], codec: 'ass' }]);
+
     fireEvent.click(screen.getByRole('button', { name: 'remux.addAudioTrack' }));
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '', map: [], codec: 'copy' }]);
+    expect(update).toHaveBeenCalledWith('additionalInputs', [
+      { path: '/subs.srt', map: [], codec: 'ass' },
+      { path: '', map: [], codec: 'copy' },
+    ]);
 
-    changeInput('workflow-track-path-0', '/extra.m4a');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/extra.m4a', map: [], codec: 'copy' }]);
+    changeInput('workflow-audio-path-1', '/extra.m4a');
+    expect(update).toHaveBeenCalledWith('additionalInputs', [
+      { path: '/subs.srt', map: [], codec: 'ass' },
+      { path: '/extra.m4a', map: [], codec: 'copy' },
+    ]);
 
-    await chooseSelect('workflow-track-codec-0', 'aac');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/extra.m4a', map: [], codec: 'aac' }]);
-
-    changeInput('workflow-track-sync-0', '0.25');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/extra.m4a', map: [], codec: 'aac', syncOffsetSeconds: 0.25 }]);
+    changeInput('workflow-audio-sync-1', '0.25');
+    expect(update).toHaveBeenCalledWith('additionalInputs', [
+      { path: '/subs.srt', map: [], codec: 'ass' },
+      { path: '/extra.m4a', map: [], codec: 'copy', syncOffsetSeconds: 0.25 },
+    ]);
 
     changeInput('workflow-cover-art', '/art.png');
     expect(update).toHaveBeenCalledWith('additionalInputs', [
-      { path: '/extra.m4a', map: [], codec: 'aac', syncOffsetSeconds: 0.25 },
+      { path: '/subs.srt', map: [], codec: 'ass' },
+      { path: '/extra.m4a', map: [], codec: 'copy', syncOffsetSeconds: 0.25 },
       { path: '/art.png', map: [], attachment: true },
     ]);
 
-    fireEvent.click(screen.getByTestId('workflow-track-remove-0'));
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], attachment: true }]);
+    fireEvent.click(screen.getByTestId('workflow-audio-remove-1'));
+    expect(update).toHaveBeenCalledWith('additionalInputs', [
+      { path: '/subs.srt', map: [], codec: 'ass' },
+      { path: '/art.png', map: [], attachment: true },
+    ]);
 
     changeInput('workflow-cover-art', '');
-    expect(update).toHaveBeenCalledWith('additionalInputs', undefined);
+    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: [], codec: 'ass' }]);
 
-    fireEvent.click(screen.getByLabelText('workflows.fields.copyChapters'));
-    expect(update).toHaveBeenCalledWith('copyChapters', true);
+    fireEvent.click(screen.getByLabelText('remux.copyChapters'));
+    expect(update).toHaveBeenCalledWith('copyChapters', false);
 
     changeInput('workflow-chapters-file', '/chapters.ffmeta');
     expect(update).toHaveBeenCalledWith('chaptersFile', '/chapters.ffmeta');
@@ -231,6 +250,14 @@ describe('workflow node property forms', () => {
 
     changeInput('workflow-cover-art', '/art.png');
     expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], disposition: 'attached_pic' }]);
+  });
+
+  it('spans the add-track buttons across the full inspector width', () => {
+    renderForm(WorkflowRemuxFields);
+
+    for (const testId of ['workflow-add-subtitle', 'workflow-add-audio']) {
+      expect(screen.getByTestId(testId).className).toContain('MuiButton-fullWidth');
+    }
   });
 
   it('edits the demux targets and channel splitting', async () => {

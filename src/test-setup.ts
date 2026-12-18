@@ -89,6 +89,7 @@ vi.mock('react-i18next', () => ({
         'errorBoundary.tryAgain': 'Try Again',
         'imageCompress.selectedImage': 'Selected image: {{file}}',
         'audioExtract.selectedVideo': 'Selected video: {{file}}',
+        'remux.selectStream': 'Select {{kind}} stream #{{index}}',
         'remux.thumbnailMode': 'Embedded as {{mode}}',
         'remux.thumbnailAttached': 'attached picture',
         'remux.thumbnailDisposition': 'attached_pic cover stream',
