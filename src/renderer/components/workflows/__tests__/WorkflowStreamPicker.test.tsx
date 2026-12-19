@@ -208,4 +208,21 @@ describe('workflow stream picker', () => {
     expect(screen.getByText('Default')).toBeTruthy();
     expect(screen.getByText('Forced')).toBeTruthy();
   });
+
+  it('shows a dash for undetermined stream language', async () => {
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in.mkv',
+      format: 'matroska',
+      size: 0,
+      duration: 0,
+      bitrate: '',
+      streams: [{ index: 0, type: 'audio', codec: 'aac', language: 'und' }],
+    });
+
+    renderPicker();
+
+    await waitFor(() => expect(screen.getAllByTestId('workflow-stream-row')).toHaveLength(1));
+    expect(screen.queryByText('und')).toBeNull();
+    expect(screen.getAllByText('—').length).toBeGreaterThan(0);
+  });
 });
