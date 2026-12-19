@@ -441,6 +441,11 @@ export const InspectorPathBrowseButton = styled(Button)({
   flexShrink: 0,
 });
 
+export const InspectorAddTrackButton = styled(Button)({
+  minWidth: 0,
+  whiteSpace: 'nowrap',
+});
+
 /** Wraps inspector fields in a 4-column layout. */
 export const InspectorFieldsRow = styled(Box)(({ theme }) => ({
   display: 'grid',

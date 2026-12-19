@@ -245,7 +245,7 @@ export default function RemuxPage() {
   };
 
   /**
-   * Opens a multi-file subtitle picker (.srt/.ass/.vtt) and adds every chosen
+   * Opens a multi-file subtitle picker (.srt/.ass/.ssa/.vtt/.sub/.idx/.smi) and adds every chosen
    * file as an extra-input subtitle track. Each entry's `map` targets its own
    * input index (`N:0`, 1-based) and its codec defaults to the container's
    * first allowed subtitle codec (stream copy is offered but not the default).

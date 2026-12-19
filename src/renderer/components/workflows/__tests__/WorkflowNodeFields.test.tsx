@@ -7,9 +7,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createWorkflowDefinition, createWorkflowNode } from '../../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../../shared/workflows/types';
+import { AUDIO_EXTENSIONS, SUBTITLE_EXTENSIONS } from '../../../../shared/file-extensions';
 import type { WorkflowDefinition } from '../../../../shared/workflows/types';
 import type { ConversionOptions } from '../../../../shared/types';
 import { useWorkflowStore } from '../../../stores/workflowStore';
@@ -134,6 +135,7 @@ describe('workflow node property forms', () => {
     options = {};
     updateOption = vi.fn();
     setOutputExtension('mkv');
+    vi.mocked(window.electronAPI.selectFiles).mockReset().mockResolvedValue([]);
   });
 
   it('edits every transcode setting', async () => {
@@ -231,48 +233,49 @@ describe('workflow node property forms', () => {
   });
 
   it('edits the remux settings', async () => {
+    vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce(['/subs.srt']);
     const update = renderForm(WorkflowRemuxFields);
 
     changeInput('workflow-map', '0:v:0\n0:a:1');
     expect(update).toHaveBeenCalledWith('map', ['0:v:0', '0:a:1']);
 
     fireEvent.click(screen.getByRole('button', { name: 'remux.addSubtitle' }));
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '', map: [], codec: 'subrip' }]);
-
-    changeInput('workflow-subtitle-path-0', '/subs.srt');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: [], codec: 'subrip' }]);
+    await waitFor(() =>
+      expect(window.electronAPI.selectFiles).toHaveBeenCalledWith([{ name: 'Subtitle Files', extensions: [...SUBTITLE_EXTENSIONS] }]),
+    );
+    await waitFor(() => expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: ['1:0'], codec: 'subrip' }]));
 
     await chooseSelect('workflow-subtitle-codec-0', 'ass');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: [], codec: 'ass' }]);
+    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: ['1:0'], codec: 'ass' }]);
 
+    vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce(['/extra.m4a']);
     fireEvent.click(screen.getByRole('button', { name: 'remux.addAudioTrack' }));
-    expect(update).toHaveBeenCalledWith('additionalInputs', [
-      { path: '/subs.srt', map: [], codec: 'ass' },
-      { path: '', map: [], codec: 'copy' },
-    ]);
-
-    changeInput('workflow-audio-path-1', '/extra.m4a');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [
-      { path: '/subs.srt', map: [], codec: 'ass' },
-      { path: '/extra.m4a', map: [], codec: 'copy' },
-    ]);
+    await waitFor(() =>
+      expect(window.electronAPI.selectFiles).toHaveBeenCalledWith([{ name: 'Audio Files', extensions: [...AUDIO_EXTENSIONS] }]),
+    );
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('additionalInputs', [
+        { path: '/subs.srt', map: ['1:0'], codec: 'ass' },
+        { path: '/extra.m4a', map: ['2:0'], codec: 'copy' },
+      ]),
+    );
 
     changeInput('workflow-audio-sync-1', '0.25');
     expect(update).toHaveBeenCalledWith('additionalInputs', [
-      { path: '/subs.srt', map: [], codec: 'ass' },
-      { path: '/extra.m4a', map: [], codec: 'copy', syncOffsetSeconds: 0.25 },
+      { path: '/subs.srt', map: ['1:0'], codec: 'ass' },
+      { path: '/extra.m4a', map: ['2:0'], codec: 'copy', syncOffsetSeconds: 0.25 },
     ]);
 
     changeInput('workflow-cover-art', '/art.png');
     expect(update).toHaveBeenCalledWith('additionalInputs', [
-      { path: '/subs.srt', map: [], codec: 'ass' },
-      { path: '/extra.m4a', map: [], codec: 'copy', syncOffsetSeconds: 0.25 },
+      { path: '/subs.srt', map: ['1:0'], codec: 'ass' },
+      { path: '/extra.m4a', map: ['2:0'], codec: 'copy', syncOffsetSeconds: 0.25 },
       { path: '/art.png', map: [], attachment: true },
     ]);
 
     fireEvent.click(screen.getByTestId('workflow-subtitle-remove-0'));
     expect(update).toHaveBeenCalledWith('additionalInputs', [
-      { path: '/extra.m4a', map: [], codec: 'copy', syncOffsetSeconds: 0.25 },
+      { path: '/extra.m4a', map: ['1:0'], codec: 'copy', syncOffsetSeconds: 0.25 },
       { path: '/art.png', map: [], attachment: true },
     ]);
 
@@ -280,7 +283,7 @@ describe('workflow node property forms', () => {
     expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], attachment: true }]);
 
     changeInput('workflow-cover-art', '');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: [], codec: 'ass' }]);
+    expect(update).toHaveBeenCalledWith('additionalInputs', undefined);
 
     fireEvent.click(screen.getByLabelText('remux.copyChapters'));
     expect(update).toHaveBeenCalledWith('copyChapters', false);
@@ -297,6 +300,38 @@ describe('workflow node property forms', () => {
     expect(update).toHaveBeenCalledWith('videoFilters', ['fps=30']);
   });
 
+  it('adds every picked file with sequential input maps, like the Remux page', async () => {
+    vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce(['/one.srt', '/two.ass']).mockResolvedValueOnce(['/commentary.m4a']);
+    const update = renderForm(WorkflowRemuxFields);
+
+    fireEvent.click(screen.getByTestId('workflow-add-subtitle'));
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('additionalInputs', [
+        { path: '/one.srt', map: ['1:0'], codec: 'subrip' },
+        { path: '/two.ass', map: ['2:0'], codec: 'subrip' },
+      ]),
+    );
+
+    fireEvent.click(screen.getByTestId('workflow-add-audio'));
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('additionalInputs', [
+        { path: '/one.srt', map: ['1:0'], codec: 'subrip' },
+        { path: '/two.ass', map: ['2:0'], codec: 'subrip' },
+        { path: '/commentary.m4a', map: ['3:0'], codec: 'copy' },
+      ]),
+    );
+  });
+
+  it('does not add a track when the file picker is cancelled', async () => {
+    vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce([]);
+    const update = renderForm(WorkflowRemuxFields);
+
+    fireEvent.click(screen.getByTestId('workflow-add-subtitle'));
+    await waitFor(() => expect(window.electronAPI.selectFiles).toHaveBeenCalledTimes(1));
+
+    expect(update).not.toHaveBeenCalledWith('additionalInputs', expect.anything());
+  });
+
   it('stores cover art as a disposition for containers without attachment support', () => {
     setOutputExtension('mp4');
     const update = renderForm(WorkflowRemuxFields);
@@ -305,11 +340,22 @@ describe('workflow node property forms', () => {
     expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], disposition: 'attached_pic' }]);
   });
 
-  it('spans the add-track buttons across the full inspector width', () => {
+  it('gives each add-track button its own full-width row, like the Remux page', () => {
     renderForm(WorkflowRemuxFields);
 
-    for (const testId of ['workflow-add-subtitle', 'workflow-add-audio']) {
-      expect(screen.getByTestId(testId).className).toContain('MuiButton-fullWidth');
+    const sections = [
+      ['workflow-subtitles-field', 'workflow-add-subtitle'],
+      ['workflow-audio-tracks-field', 'workflow-add-audio'],
+    ] as const;
+
+    for (const [sectionId, buttonId] of sections) {
+      const section = screen.getByTestId(sectionId);
+      const button = screen.getByTestId(buttonId);
+      expect(section).toHaveStyle('grid-column: 1/-1');
+      expect(button.parentElement).toBe(section);
+      expect(button.previousElementSibling?.tagName).toBe('LABEL');
+      expect(button.className).not.toContain('MuiButton-fullWidth');
+      expect(button).toHaveStyle('white-space: nowrap');
     }
   });
 
