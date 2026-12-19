@@ -20,6 +20,42 @@ import WorkflowRemuxFields from '../fields/WorkflowRemuxFields';
 import WorkflowDemuxFields from '../fields/WorkflowDemuxFields';
 import WorkflowCompressImageFields from '../fields/WorkflowCompressImageFields';
 
+vi.mock('../../ProfileSelector', () => ({
+  default: ({ onApplyProfile, onCreateNew }: { onApplyProfile: (profile: Record<string, unknown>) => void; onCreateNew: () => void }) => (
+    <div>
+      <button
+        type="button"
+        data-testid="mock-apply-profile"
+        onClick={() =>
+          onApplyProfile({
+            videoCodec: 'libx264',
+            audioCodec: 'aac',
+            videoBitrate: '2000k',
+            audioBitrate: '128k',
+            crf: 23,
+            scale: '1280x720',
+            pixelFormat: 'yuv420p',
+          })
+        }
+      >
+        apply
+      </button>
+      <button type="button" data-testid="mock-create-profile" onClick={onCreateNew}>
+        create
+      </button>
+    </div>
+  ),
+}));
+
+vi.mock('../../ProfileEditorDialog', () => ({
+  default: ({ open, onClose }: { open: boolean; onClose: () => void }) =>
+    open ? (
+      <button type="button" data-testid="mock-profile-editor-close" onClick={onClose}>
+        close
+      </button>
+    ) : null,
+}));
+
 /** Options rendered by the form under test. */
 let options: ConversionOptions = {};
 
@@ -106,6 +142,20 @@ describe('workflow node property forms', () => {
     // Filters need a re-encode, so they are added before lossless copy is on.
     addCustomFilter('fps=30');
     expect(update).toHaveBeenCalledWith('videoFilters', ['fps=30']);
+
+    fireEvent.click(screen.getByTestId('mock-apply-profile'));
+    expect(update).toHaveBeenCalledWith('videoCodec', 'libx264');
+    expect(update).toHaveBeenCalledWith('audioCodec', 'aac');
+    expect(update).toHaveBeenCalledWith('videoBitrate', '2000k');
+    expect(update).toHaveBeenCalledWith('audioBitrate', '128k');
+    expect(update).toHaveBeenCalledWith('qscale', 23);
+    expect(update).toHaveBeenCalledWith('scale', '1280x720');
+    expect(update).toHaveBeenCalledWith('pixelFormat', 'yuv420p');
+
+    fireEvent.click(screen.getByTestId('mock-create-profile'));
+    expect(screen.getByTestId('mock-profile-editor-close')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('mock-profile-editor-close'));
+    expect(screen.queryByTestId('mock-profile-editor-close')).toBeNull();
 
     fireEvent.click(screen.getByLabelText('workflows.fields.copy'));
     expect(update).toHaveBeenCalledWith('copy', true);
@@ -220,11 +270,14 @@ describe('workflow node property forms', () => {
       { path: '/art.png', map: [], attachment: true },
     ]);
 
-    fireEvent.click(screen.getByTestId('workflow-audio-remove-1'));
+    fireEvent.click(screen.getByTestId('workflow-subtitle-remove-0'));
     expect(update).toHaveBeenCalledWith('additionalInputs', [
-      { path: '/subs.srt', map: [], codec: 'ass' },
+      { path: '/extra.m4a', map: [], codec: 'copy', syncOffsetSeconds: 0.25 },
       { path: '/art.png', map: [], attachment: true },
     ]);
+
+    fireEvent.click(screen.getByTestId('workflow-audio-remove-0'));
+    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], attachment: true }]);
 
     changeInput('workflow-cover-art', '');
     expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/subs.srt', map: [], codec: 'ass' }]);

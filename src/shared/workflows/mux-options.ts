@@ -14,16 +14,13 @@ import { buildRemuxPlan } from '../remux-utils';
 import { DEFAULT_VIDEO_ENCODERS, getExtension } from '../codec-containers';
 import type { ConversionOptions, RemuxInput } from '../types';
 
-/** Stream kinds a `-map` spec can select. */
-type MuxStreamKind = 'video' | 'audio' | 'subtitle';
-
 /**
  * Extracts the stream kind of a `-map` spec (`0:v:0` -> video, `0:a:1` ->
  * audio, `0:s:0` -> subtitle). An untyped spec selects every stream.
  * @param {string} spec - The `-map` spec.
- * @returns {MuxStreamKind | undefined} The selected kind, or undefined for an untyped spec.
+ * @returns {'video' | 'audio' | 'subtitle' | undefined} The selected kind, or undefined for an untyped spec.
  */
-function kindOfMapSpec(spec: string): MuxStreamKind | undefined {
+function kindOfMapSpec(spec: string): 'video' | 'audio' | 'subtitle' | undefined {
   const kind = /^\d+:([vas])/.exec(spec.trim())?.[1];
   if (kind === 'v') return 'video';
   if (kind === 'a') return 'audio';

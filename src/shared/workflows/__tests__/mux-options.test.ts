@@ -87,4 +87,19 @@ describe('workflow mux option mapping', () => {
     expect(options.audioCodec).toBe('flac');
     expect(options.audioFilters).toEqual(['pan=mono|c0=c0']);
   });
+
+  it('treats an untyped demux map spec as selecting every stream kind', () => {
+    const options = demuxNodeOptions({ map: ['0'] });
+
+    expect(options.copy).toBe(true);
+    expect(options.videoCodec).toBeUndefined();
+    expect(options.audioCodec).toBeUndefined();
+    expect(options.subtitleCodec).toBeUndefined();
+  });
+
+  it('ignores unknown demux map spec kinds without selecting them', () => {
+    const options = demuxNodeOptions({ map: ['0:d:0'] });
+
+    expect(options.copy).toBe(true);
+  });
 });

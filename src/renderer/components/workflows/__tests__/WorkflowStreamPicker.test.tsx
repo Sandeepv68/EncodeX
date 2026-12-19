@@ -178,4 +178,34 @@ describe('workflow stream picker', () => {
     await waitFor(() => expect(screen.getByTestId('workflow-map')).toBeTruthy());
     expect(getMediaInfoMock).not.toHaveBeenCalled();
   });
+
+  it('falls back to the raw spec field when the media probe is unavailable', async () => {
+    const api = window.electronAPI as unknown as { getMediaInfo?: unknown };
+    const original = api.getMediaInfo;
+    api.getMediaInfo = undefined;
+    try {
+      renderPicker();
+      await waitFor(() => expect(screen.getByTestId('workflow-map')).toBeTruthy());
+      expect(getMediaInfoMock).not.toHaveBeenCalled();
+    } finally {
+      api.getMediaInfo = original;
+    }
+  });
+
+  it('renders stream disposition badges', async () => {
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in.mkv',
+      format: 'matroska',
+      size: 0,
+      duration: 0,
+      bitrate: '',
+      streams: [{ index: 0, type: 'audio', codec: 'aac', disposition: ['default', 'forced'] }],
+    });
+
+    renderPicker();
+
+    await waitFor(() => expect(screen.getAllByTestId('workflow-stream-row')).toHaveLength(1));
+    expect(screen.getByText('Default')).toBeTruthy();
+    expect(screen.getByText('Forced')).toBeTruthy();
+  });
 });
