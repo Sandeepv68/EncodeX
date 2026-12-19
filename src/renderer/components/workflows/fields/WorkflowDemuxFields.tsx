@@ -7,11 +7,12 @@
  */
 
 import { useTranslation } from 'react-i18next';
-import { FormControl, FormControlLabel, MenuItem, Select, Switch, TextField } from '@mui/material';
+import { FormControl, FormControlLabel, MenuItem, Select, Switch, Typography } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { VideoFiltersSection } from '../../VideoFiltersSection';
 import { InspectorField, InspectorFieldFull } from '../../../styles/Workflows.styles';
 import { FieldLabel } from '../../../styles/form.styles';
+import WorkflowStreamPicker from './WorkflowStreamPicker';
 import type { WorkflowNodeOptionFieldsProps } from '../Workflow.types';
 
 /** Target-encoder options for the video kind. */
@@ -33,11 +34,9 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
   const audioTarget = options.audioCodec ?? 'copy';
   const subtitleTarget = options.subtitleCodec ?? 'copy';
   const splitChannels = (options.audioFilters ?? []).length > 0;
+  const reencodesVideo = videoTarget !== 'copy';
 
   const applyTarget = (target: 'video' | 'audio' | 'subtitle', value: string) => {
-    const nextVideo = target === 'video' ? value : videoTarget;
-    const nextAudio = target === 'audio' ? value : audioTarget;
-    const nextSubtitle = target === 'subtitle' ? value : subtitleTarget;
     if (target === 'video') {
       updateOption('videoCodec', value === 'copy' ? undefined : value);
     } else if (target === 'audio') {
@@ -45,32 +44,17 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
     } else {
       updateOption('subtitleCodec', value === 'copy' ? undefined : value);
     }
-    updateOption('copy', nextVideo === 'copy' && nextAudio === 'copy' && nextSubtitle === 'copy');
   };
 
   return (
     <>
-      <InspectorFieldFull>
-        <FieldLabel htmlFor="workflow-map">{t('workflows.fields.map')}</FieldLabel>
-        <TextField
-          id="workflow-map"
-          data-testid="workflow-map"
-          size="small"
-          fullWidth
-          multiline
-          minRows={2}
-          value={(options.map ?? []).join('\n')}
-          onChange={(event) =>
-            updateOption(
-              'map',
-              event.target.value
-                .split('\n')
-                .map((entry) => entry.trim())
-                .filter((entry) => entry.length > 0),
-            )
-          }
-        />
-      </InspectorFieldFull>
+      <WorkflowStreamPicker
+        value={options.map}
+        onChange={(specs) => updateOption('map', specs)}
+        label={t('demux.streams')}
+        hint={t('demux.streamsHint')}
+        fieldId="workflow-map"
+      />
       <InspectorField>
         <FieldLabel htmlFor="workflow-video-target">{t('demux.videoContainer')}</FieldLabel>
         <FormControl size="small" fullWidth>
@@ -87,6 +71,9 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
             ))}
           </Select>
         </FormControl>
+        <Typography variant="caption" color="text.secondary">
+          {t('demux.videoContainerHint')}
+        </Typography>
       </InspectorField>
       <InspectorField>
         <FieldLabel htmlFor="workflow-audio-target">{t('demux.audioCodec')}</FieldLabel>
@@ -104,9 +91,12 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
             ))}
           </Select>
         </FormControl>
+        <Typography variant="caption" color="text.secondary">
+          {t('demux.audioCodecHint')}
+        </Typography>
       </InspectorField>
       <InspectorField>
-        <FieldLabel htmlFor="workflow-subtitle-target">{t('workflows.fields.subtitleCodec')}</FieldLabel>
+        <FieldLabel htmlFor="workflow-subtitle-target">{t('demux.subtitleFormat')}</FieldLabel>
         <FormControl size="small" fullWidth>
           <Select
             id="workflow-subtitle-target"
@@ -121,8 +111,12 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
             ))}
           </Select>
         </FormControl>
+        <Typography variant="caption" color="text.secondary">
+          {t('demux.subtitleFormatHint')}
+        </Typography>
       </InspectorField>
       <InspectorField>
+        <FieldLabel>{'\u00a0'}</FieldLabel>
         <FormControlLabel
           control={
             <Switch
@@ -132,15 +126,23 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
           }
           label={t('demux.splitChannels')}
         />
+        <Typography variant="caption" color="text.secondary">
+          {t('demux.splitChannelsHint')}
+        </Typography>
       </InspectorField>
-      <InspectorFieldFull>
-        <FieldLabel>{t('workflows.fields.videoFilters')}</FieldLabel>
-        <VideoFiltersSection
-          filterEntries={options.videoFilters ?? []}
-          disabled={videoTarget === 'copy'}
-          onChange={(entries) => updateOption('videoFilters', entries)}
-        />
-      </InspectorFieldFull>
+      {reencodesVideo && (
+        <InspectorFieldFull>
+          <FieldLabel>{t('demux.filtersTitle')}</FieldLabel>
+          <VideoFiltersSection
+            filterEntries={options.videoFilters ?? []}
+            disabled={false}
+            onChange={(entries) => updateOption('videoFilters', entries)}
+          />
+          <Typography variant="caption" color="text.secondary">
+            {t('demux.filtersHint')}
+          </Typography>
+        </InspectorFieldFull>
+      )}
     </>
   );
 }

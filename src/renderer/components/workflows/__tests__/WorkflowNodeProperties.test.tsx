@@ -93,8 +93,8 @@ describe('workflow node properties', () => {
     ['transcode', 'workflows.fields.videoCodec'],
     ['extractAudio', 'workflows.fields.audioCodec'],
     ['cut', 'workflows.fields.startTime'],
-    ['remux', 'workflows.fields.map'],
-    ['demux', 'workflows.fields.map'],
+    ['remux', 'remux.streams'],
+    ['demux', 'demux.streams'],
     ['compressImage', 'workflows.fields.keepAspectRatio'],
   ])('renders the %s property form', async (kind, expectedLabel) => {
     const definition = definitionWith(kind as WorkflowNodeKind);

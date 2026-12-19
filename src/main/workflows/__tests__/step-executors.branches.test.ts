@@ -50,9 +50,36 @@ describe('workflow step executors', () => {
       video: false,
       copy: false,
     });
-    expect(conversionOptionsForStep(step('remux', {}))).toEqual({ copy: true });
+    expect(conversionOptionsForStep(step('remux', {}))).toMatchObject({ copy: true });
     expect(conversionOptionsForStep(step('demux', {}))).toEqual({ copy: true });
     expect(conversionOptionsForStep(step('compressImage', {}))).toEqual({ video: false, audio: false });
+  });
+
+  it('maps remux node settings onto the remux page plan', () => {
+    const options = conversionOptionsForStep(
+      step('remux', {
+        map: ['0:v:0', '0:a:0'],
+        additionalInputs: [{ path: '/subs.srt', map: [], codec: 'subrip' }],
+        copyChapters: false,
+        videoFilters: ['fps=30'],
+      }),
+      '/in.mkv',
+    );
+
+    // A video-filter chain forces the re-encode the Remux page performs.
+    expect(options.copy).toBe(false);
+    expect(options.videoFilters).toEqual(['fps=30']);
+    expect(options.copyChapters).toBe(false);
+    // The added subtitle is mapped into the output as the first extra input.
+    expect(options.additionalInputs).toEqual([{ path: '/subs.srt', map: ['1:0'], codec: 'subrip' }]);
+  });
+
+  it('maps demux node settings onto the demux page targets', () => {
+    const options = conversionOptionsForStep(step('demux', { map: ['0:v:0', '0:a:0'], videoCodec: 'mkv', audioCodec: 'mp3' }));
+
+    expect(options.copy).toBe(false);
+    expect(options.videoCodec).toBe('libx264');
+    expect(options.audioCodec).toBe('mp3');
   });
 
   it('converts synchronous and emitted non-Error failures into Error instances', async () => {

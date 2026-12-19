@@ -124,6 +124,13 @@ export const FFMPEG_FLAGS = {
 export const MAP_SPEC_SYNTAX = '0[:v|a|s|d|t][:index] — input 0 = primary file; additional inputs are 1..N; chapters file is N+1.';
 
 /**
+ * Example `-map` specs shown as the placeholder of a free-text stream-map
+ * field (one spec per line). Pure FFmpeg syntax, so it is not localized.
+ * @const {string} MAP_SPEC_PLACEHOLDER
+ */
+export const MAP_SPEC_PLACEHOLDER = '0:v:0\n0:a:0';
+
+/**
  * Disposition flag marking a stream as cover art. Streams carrying it are
  * re-added through a thumbnail input (MKV/WebM `-attach`, MP4/MOV
  * `-disposition:v:<n> attached_pic`) instead of the primary `-map` selection.

@@ -13,7 +13,7 @@ import type {
   WorkflowPosition,
   WorkflowSettings,
 } from './types';
-import { TRANSCODER_TYPES } from '../transcoder-constants';
+import { TRANSCODER_TYPES, CONVERSION_DEFAULTS } from '../transcoder-constants';
 
 /** Default name for a newly created workflow. */
 export const DEFAULT_WORKFLOW_NAME = 'New Workflow';
@@ -75,6 +75,29 @@ export function createWorkflowNodeData(kind: WorkflowNodeKind): WorkflowNodeData
       return { kind: 'input' };
     case 'output':
       return { kind: 'output', path: '' };
+    case 'transcode':
+      return {
+        kind,
+        options: {
+          videoCodec: CONVERSION_DEFAULTS.VIDEO_CODEC,
+          audioCodec: CONVERSION_DEFAULTS.AUDIO_CODEC,
+          videoBitrate: CONVERSION_DEFAULTS.VIDEO_BITRATE,
+          audioBitrate: CONVERSION_DEFAULTS.AUDIO_BITRATE,
+          qscale: CONVERSION_DEFAULTS.QSCALE,
+          scale: CONVERSION_DEFAULTS.SCALE,
+          pixelFormat: CONVERSION_DEFAULTS.PIXEL_FORMAT,
+        },
+      };
+    case 'extractAudio':
+      return { kind, options: { audioCodec: 'libmp3lame', audioBitrate: '192k' } };
+    case 'cut':
+      return { kind, options: { startTime: '00:00:00', audio: true } };
+    case 'remux':
+      return { kind, options: { copyChapters: true } };
+    case 'demux':
+      return { kind, options: { copy: true } };
+    case 'compressImage':
+      return { kind, options: { videoCodec: 'mjpeg', qscale: CONVERSION_DEFAULTS.QSCALE, keepAspectRatio: true } };
     default:
       return { kind, options: {} };
   }

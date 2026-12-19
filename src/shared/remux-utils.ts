@@ -38,14 +38,33 @@ const PRIMARY_AUDIO_MAP = /^0:a(?::|-)/;
  * @returns {string[]} Ordered `-map` specs for the primary input.
  */
 export function buildPrimaryStreamMaps(streams: MediaStreamInfo[], includeSubtitles = true): string[] {
+  return buildPrimaryStreamMapEntries(streams, includeSubtitles).map((entry) => entry.spec);
+}
+
+/**
+ * Pairs every probed source stream with the `-map` spec that selects it.
+ *
+ * The spec is `[input_index][:stream_type][:stream_index]`, and the stream
+ * index counts the streams of that type in the SOURCE file, so the spec stays
+ * valid whichever subset of the streams is kept. Cover-art streams are skipped
+ * because they are re-added through a thumbnail input instead.
+ *
+ * @param {MediaStreamInfo[]} streams - Probed source streams.
+ * @param {boolean} [includeSubtitles] - Set false to drop subtitle streams.
+ * @returns {Array<{ stream: MediaStreamInfo; spec: string }>} The stream/spec pairs, in stream order.
+ */
+export function buildPrimaryStreamMapEntries(
+  streams: MediaStreamInfo[],
+  includeSubtitles = true,
+): Array<{ stream: MediaStreamInfo; spec: string }> {
   const ordinals: Record<string, number> = { video: 0, audio: 0, subtitle: 0 };
-  const maps: string[] = [];
+  const entries: Array<{ stream: MediaStreamInfo; spec: string }> = [];
   for (const stream of streams) {
     if (stream.disposition?.includes(ATTACHED_PIC_DISPOSITION)) continue;
     if (stream.type === 'subtitle' && !includeSubtitles) continue;
-    maps.push(`0:${stream.type[0]}:${ordinals[stream.type]++}`);
+    entries.push({ stream, spec: `0:${stream.type[0]}:${ordinals[stream.type]++}` });
   }
-  return maps;
+  return entries;
 }
 
 /**

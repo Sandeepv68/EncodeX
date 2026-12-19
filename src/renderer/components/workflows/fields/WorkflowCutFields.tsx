@@ -8,9 +8,10 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FormControlLabel, Switch } from '@mui/material';
+import { FormControlLabel, FormHelperText, Switch } from '@mui/material';
 import TimeField from '../../TimeField';
 import { InspectorField } from '../../../styles/Workflows.styles';
+import { FieldLabel } from '../../../styles/form.styles';
 import type { WorkflowNodeOptionFieldsProps } from '../Workflow.types';
 
 /** Renders the Cut node properties. */
@@ -32,6 +33,7 @@ export default function WorkflowCutFields({ options, updateOption }: WorkflowNod
         />
       </InspectorField>
       <InspectorField>
+        <FieldLabel>&nbsp;</FieldLabel>
         <FormControlLabel
           control={
             <Switch
@@ -48,6 +50,7 @@ export default function WorkflowCutFields({ options, updateOption }: WorkflowNod
           }
           label={t('videoCut.useDuration')}
         />
+        <FormHelperText>{'\u00a0'}</FormHelperText>
       </InspectorField>
       {useDuration ? (
         <InspectorField>
@@ -75,10 +78,12 @@ export default function WorkflowCutFields({ options, updateOption }: WorkflowNod
         </InspectorField>
       )}
       <InspectorField>
+        <FieldLabel>&nbsp;</FieldLabel>
         <FormControlLabel
           control={<Switch checked={options.audio !== false} onChange={(event) => updateOption('audio', event.target.checked)} />}
           label={t('workflows.fields.includeAudio')}
         />
+        <FormHelperText>{'\u00a0'}</FormHelperText>
       </InspectorField>
     </>
   );

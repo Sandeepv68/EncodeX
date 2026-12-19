@@ -59,7 +59,7 @@ export default function TimeField({
   onBlur,
 }: TimeFieldProps) {
   return (
-    <FormField label={label} hint={hint} required={required} error={error} helperText={formatHint ?? ' '} testId={testId}>
+    <FormField label={label} hint={hint} required={required} error={error} helperText={formatHint ?? '\u00a0'} testId={testId}>
       {(id) => (
         <TimeInputField
           id={id}
