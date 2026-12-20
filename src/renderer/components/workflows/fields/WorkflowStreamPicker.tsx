@@ -176,7 +176,7 @@ export default function WorkflowStreamPicker({ value, onChange, label, hint, fie
                 <TableCell>{stream.width && stream.height ? `${stream.width}×${stream.height}` : EMPTY_CELL}</TableCell>
                 <TableCell>{stream.frameRate ? `${stream.frameRate} fps` : EMPTY_CELL}</TableCell>
                 <TableCell>{stream.bitrate ? formatBitrate(stream.bitrate) : EMPTY_CELL}</TableCell>
-                <TableCell>{stream.language ?? EMPTY_CELL}</TableCell>
+                <TableCell>{stream.language && stream.language.trim().toLowerCase() !== 'und' ? stream.language : EMPTY_CELL}</TableCell>
                 <TableCell>{formatSampleRate(stream.sampleRate) || EMPTY_CELL}</TableCell>
                 <TableCell>{channelCell(stream)}</TableCell>
                 <TableCell>{stream.title ?? EMPTY_CELL}</TableCell>

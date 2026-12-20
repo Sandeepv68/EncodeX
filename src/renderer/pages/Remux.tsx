@@ -245,7 +245,7 @@ export default function RemuxPage() {
   };
 
   /**
-   * Opens a multi-file subtitle picker (.srt/.ass/.vtt) and adds every chosen
+   * Opens a multi-file subtitle picker (.srt/.ass/.ssa/.vtt/.sub/.idx/.smi) and adds every chosen
    * file as an extra-input subtitle track. Each entry's `map` targets its own
    * input index (`N:0`, 1-based) and its codec defaults to the container's
    * first allowed subtitle codec (stream copy is offered but not the default).
@@ -611,7 +611,9 @@ export default function RemuxPage() {
                           <TableCell>{stream.width && stream.height ? `${stream.width}×${stream.height}` : EMPTY_CELL}</TableCell>
                           <TableCell>{stream.frameRate ? `${stream.frameRate} fps` : EMPTY_CELL}</TableCell>
                           <TableCell>{stream.bitrate ? formatBitrate(stream.bitrate) : EMPTY_CELL}</TableCell>
-                          <TableCell>{stream.language ?? EMPTY_CELL}</TableCell>
+                          <TableCell>
+                            {stream.language && stream.language.trim().toLowerCase() !== 'und' ? stream.language : EMPTY_CELL}
+                          </TableCell>
                           <TableCell>{formatSampleRate(stream.sampleRate) || EMPTY_CELL}</TableCell>
                           <TableCell>{channelCell(stream)}</TableCell>
                           <TableCell>{stream.title ?? EMPTY_CELL}</TableCell>

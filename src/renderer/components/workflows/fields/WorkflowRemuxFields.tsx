@@ -17,7 +17,13 @@ import { SUBTITLE_CODEC_CONTAINERS } from '../../../../shared/transcoder-constan
 import { AUDIO_EXTENSIONS, SUBTITLE_EXTENSIONS } from '../../../../shared/file-extensions';
 import { useWorkflowStore } from '../../../stores/workflowStore';
 import { VideoFiltersSection } from '../../VideoFiltersSection';
-import { InspectorField, InspectorFieldFull, InspectorFlexColumn, InspectorFlexRow } from '../../../styles/Workflows.styles';
+import {
+  InspectorAddTrackButton,
+  InspectorField,
+  InspectorFieldFull,
+  InspectorFlexColumn,
+  InspectorFlexRow,
+} from '../../../styles/Workflows.styles';
 import { FieldLabel } from '../../../styles/form.styles';
 import WorkflowStreamPicker from './WorkflowStreamPicker';
 import type { WorkflowNodeOptionFieldsProps } from '../Workflow.types';
@@ -62,7 +68,11 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
   const chaptersSupported = !outputExtension || isContainerCompatibleWithChapters(outputExtension);
 
   const setAdditionalInputs = (nextTracks: RemuxInput[], nextCoverArt?: RemuxInput) => {
-    const all = nextCoverArt ? [...nextTracks, nextCoverArt] : nextTracks;
+    const mappedTracks = nextTracks.map((entry, index) => ({
+      ...entry,
+      map: entry.attachment ? [] : [`${index + 1}:0`],
+    }));
+    const all = nextCoverArt ? [...mappedTracks, nextCoverArt] : mappedTracks;
     updateOption('additionalInputs', all.length > 0 ? all : undefined);
   };
 
@@ -80,13 +90,19 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
     );
   };
 
-  const addSubtitleTrack = () => {
+  const addSubtitleTracks = async () => {
+    if (!window.electronAPI?.selectFiles) return;
+    const files = await window.electronAPI.selectFiles([{ name: 'Subtitle Files', extensions: [...SUBTITLE_EXTENSIONS] }]);
+    if (!files || files.length === 0) return;
     const defaultCodec = SUBTITLE_CODEC_CONTAINERS[outputExtension]?.[0] ?? DEFAULT_SUBTITLE_CODEC;
-    setAdditionalInputs([...tracks, { path: '', map: [], codec: defaultCodec }], coverArt);
+    setAdditionalInputs([...tracks, ...files.map((path) => ({ path, map: [], codec: defaultCodec }))], coverArt);
   };
 
-  const addAudioTrack = () => {
-    setAdditionalInputs([...tracks, { path: '', map: [], codec: 'copy' }], coverArt);
+  const addAudioTracks = async () => {
+    if (!window.electronAPI?.selectFiles) return;
+    const files = await window.electronAPI.selectFiles([{ name: 'Audio Files', extensions: [...AUDIO_EXTENSIONS] }]);
+    if (!files || files.length === 0) return;
+    setAdditionalInputs([...tracks, ...files.map((path) => ({ path, map: [], codec: 'copy' }))], coverArt);
   };
 
   const setCoverArt = (path: string) => {
@@ -110,8 +126,17 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
         fieldId="workflow-map"
       />
 
-      <InspectorFieldFull>
+      <InspectorFieldFull data-testid="workflow-subtitles-field">
         <FieldLabel>{t('remux.subtitles')}</FieldLabel>
+        <InspectorAddTrackButton
+          size="small"
+          variant="outlined"
+          startIcon={<FontAwesomeIcon icon={faPlus} />}
+          onClick={addSubtitleTracks}
+          data-testid="workflow-add-subtitle"
+        >
+          {t('remux.addSubtitle')}
+        </InspectorAddTrackButton>
         <InspectorFlexColumn>
           {subtitleTracks.map(({ entry, index }) => (
             <InspectorFlexRow key={`sub-${index}-${entry.path}`}>
@@ -141,21 +166,20 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
               </Button>
             </InspectorFlexRow>
           ))}
-          <Button
-            size="small"
-            variant="outlined"
-            fullWidth
-            startIcon={<FontAwesomeIcon icon={faPlus} />}
-            onClick={addSubtitleTrack}
-            data-testid="workflow-add-subtitle"
-          >
-            {t('remux.addSubtitle')}
-          </Button>
         </InspectorFlexColumn>
       </InspectorFieldFull>
 
-      <InspectorFieldFull>
+      <InspectorFieldFull data-testid="workflow-audio-tracks-field">
         <FieldLabel>{t('remux.audioTracks')}</FieldLabel>
+        <InspectorAddTrackButton
+          size="small"
+          variant="outlined"
+          startIcon={<FontAwesomeIcon icon={faPlus} />}
+          onClick={addAudioTracks}
+          data-testid="workflow-add-audio"
+        >
+          {t('remux.addAudioTrack')}
+        </InspectorAddTrackButton>
         <InspectorFlexColumn>
           {audioTracks.map(({ entry, index }) => (
             <InspectorFlexRow key={`audio-${index}-${entry.path}`}>
@@ -184,16 +208,6 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
               </Button>
             </InspectorFlexRow>
           ))}
-          <Button
-            size="small"
-            variant="outlined"
-            fullWidth
-            startIcon={<FontAwesomeIcon icon={faPlus} />}
-            onClick={addAudioTrack}
-            data-testid="workflow-add-audio"
-          >
-            {t('remux.addAudioTrack')}
-          </Button>
         </InspectorFlexColumn>
       </InspectorFieldFull>
 
