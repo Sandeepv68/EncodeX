@@ -340,15 +340,43 @@ describe('workflow component branches', () => {
   it('reroutes an edge from the visible edge toolbar', () => {
     render(<WorkflowEdge {...workflowEdgeProps()} />);
 
+    fireEvent.mouseDown(screen.getByTestId('workflow-edge-toolbar'));
+    fireEvent.click(screen.getByTestId('workflow-edge-toolbar'));
     fireEvent.click(screen.getByTestId('workflow-reroute-edge'));
     expect(screen.getByTestId('workflow-edge-reroute-panel')).toBeInTheDocument();
+    fireEvent.change(within(screen.getByTestId('workflow-edge-source')).getByRole('combobox'), {
+      target: { value: 'op-1' },
+    });
     fireEvent.change(within(screen.getByTestId('workflow-edge-target')).getByRole('combobox'), {
       target: { value: 'output-1' },
     });
     fireEvent.click(screen.getByTestId('workflow-apply-edge-reroute'));
 
     const edge = useWorkflowStore.getState().activeDefinition?.graph.edges[0];
-    expect(edge).toMatchObject({ id: 'edge-1', source: 'input-1', target: 'output-1' });
+    expect(edge).toMatchObject({ id: 'edge-1', source: 'op-1', target: 'output-1' });
+    expect(screen.queryByTestId('workflow-edge-reroute-panel')).not.toBeInTheDocument();
+  });
+
+  it('cancels edge reroute from the toolbar', () => {
+    render(<WorkflowEdge {...workflowEdgeProps()} />);
+
+    fireEvent.click(screen.getByTestId('workflow-reroute-edge'));
+    fireEvent.change(within(screen.getByTestId('workflow-edge-target')).getByRole('combobox'), {
+      target: { value: 'output-1' },
+    });
+    fireEvent.click(screen.getByTestId('workflow-cancel-edge-reroute'));
+
+    const edge = useWorkflowStore.getState().activeDefinition?.graph.edges[0];
+    expect(edge).toMatchObject({ id: 'edge-1', source: 'input-1', target: 'op-1' });
+    expect(screen.queryByTestId('workflow-edge-reroute-panel')).not.toBeInTheDocument();
+  });
+
+  it('toggles edge reroute panel closed', () => {
+    useWorkflowStore.setState({ activeDefinition: null });
+    render(<WorkflowEdge {...workflowEdgeProps({ selected: false })} />);
+    fireEvent.click(screen.getByTestId('workflow-reroute-edge'));
+    expect(screen.getByTestId('workflow-edge-reroute-panel')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('workflow-reroute-edge'));
     expect(screen.queryByTestId('workflow-edge-reroute-panel')).not.toBeInTheDocument();
   });
 
