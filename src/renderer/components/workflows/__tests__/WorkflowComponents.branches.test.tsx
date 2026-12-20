@@ -764,22 +764,204 @@ describe('workflow component branches', () => {
     vi.mocked(window.electronAPI.getImagePreview).mockResolvedValue('data:image/png;base64,img');
 
     const base = (id: string, node: ReturnType<typeof createWorkflowNode>, extra: Record<string, unknown> = {}) =>
-      ({ id, selected: false, data: { workflowNode: node, label: id, status: WORKFLOW_RUN_STATUS.QUEUED, issueCodes: [], ...extra } }) as unknown as ComponentProps<typeof OperationNode>;
+      ({
+        id,
+        selected: false,
+        data: { workflowNode: node, label: id, status: WORKFLOW_RUN_STATUS.QUEUED, issueCodes: [], ...extra },
+      }) as unknown as ComponentProps<typeof OperationNode>;
 
     render(
       <>
-        <InputNode {...base('in-missing', createWorkflowNode('in-missing', WORKFLOW_KIND.INPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.INPUT, path: '', mediaKind: 'unknown' } }))} />
-        <InputNode {...base('in-video', createWorkflowNode('in-video', WORKFLOW_KIND.INPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'video' } }))} />
-        <InputNode {...base('in-image', createWorkflowNode('in-image', WORKFLOW_KIND.INPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.png', mediaKind: 'image' } }))} />
-        <InputNode {...base('in-audio', createWorkflowNode('in-audio', WORKFLOW_KIND.INPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp3', mediaKind: 'audio' } }))} />
-        <OperationNode {...base('out-1', createWorkflowNode('out-1', WORKFLOW_KIND.OUTPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '', extension: 'mkv' } }))} />
-        <OperationNode {...base('tx-1', createWorkflowNode('tx-1', WORKFLOW_KIND.TRANSCODE, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.TRANSCODE, backend: 'FFMPEG', options: { copy: true, videoCodec: 'libx264', audioCodec: 'aac', videoBitrate: '1000k', audioBitrate: '128k', scale: '1280:-2', qscale: 2, pixelFormat: 'yuv420p', rotate: 90, flipH: true, flipV: true, videoFilters: ['hqdn3d'] } } }), { backend: 'FFMPEG' })} />
-        <OperationNode {...base('cut-1', createWorkflowNode('cut-1', WORKFLOW_KIND.CUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.CUT, backend: 'FFMPEG', options: { startTime: '00:01', endTime: '00:02', duration: '5', audio: false } } }))} />
-        <OperationNode {...base('remux-1', createWorkflowNode('remux-1', WORKFLOW_KIND.REMUX, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.REMUX, backend: 'FFMPEG', options: { map: ['0:v:0'], additionalInputs: [{ path: '/s.srt' }], copyChapters: true, chaptersFile: '/c.txt', audioSyncSeconds: 1, videoFilters: ['scale=2'] } } }))} />
-        <OperationNode {...base('demux-1', createWorkflowNode('demux-1', WORKFLOW_KIND.DEMUX, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.DEMUX, backend: 'FFMPEG', options: { map: ['0:a:0'], videoCodec: 'copy', audioCodec: 'copy', subtitleCodec: 'copy', audioFilters: ['pan=mono|c0=c0'], videoFilters: ['fps=30'] } } }))} />
-        <OperationNode {...base('img-1', createWorkflowNode('img-1', WORKFLOW_KIND.COMPRESS_IMAGE, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.COMPRESS_IMAGE, backend: 'FFMPEG', options: { videoCodec: 'mjpeg', qscale: 3, scale: '800:-1', keepAspectRatio: true } } }))} />
-        <OperationNode {...base('ea-1', createWorkflowNode('ea-1', WORKFLOW_KIND.EXTRACT_AUDIO, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.EXTRACT_AUDIO, backend: 'FFMPEG', options: { audioCodec: 'aac', audioBitrate: '128k' } } }))} />
-        <OperationNode {...base('empty-1', createWorkflowNode('empty-1', WORKFLOW_KIND.TRANSCODE, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.TRANSCODE, backend: 'FFMPEG', options: {} } }))} />
+        <InputNode
+          {...base(
+            'in-missing',
+            createWorkflowNode(
+              'in-missing',
+              WORKFLOW_KIND.INPUT,
+              { x: 0, y: 0 },
+              { data: { kind: WORKFLOW_KIND.INPUT, path: '', mediaKind: 'unknown' } },
+            ),
+          )}
+        />
+        <InputNode
+          {...base(
+            'in-video',
+            createWorkflowNode(
+              'in-video',
+              WORKFLOW_KIND.INPUT,
+              { x: 0, y: 0 },
+              { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'video' } },
+            ),
+          )}
+        />
+        <InputNode
+          {...base(
+            'in-image',
+            createWorkflowNode(
+              'in-image',
+              WORKFLOW_KIND.INPUT,
+              { x: 0, y: 0 },
+              { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.png', mediaKind: 'image' } },
+            ),
+          )}
+        />
+        <InputNode
+          {...base(
+            'in-audio',
+            createWorkflowNode(
+              'in-audio',
+              WORKFLOW_KIND.INPUT,
+              { x: 0, y: 0 },
+              { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp3', mediaKind: 'audio' } },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
+            'out-1',
+            createWorkflowNode(
+              'out-1',
+              WORKFLOW_KIND.OUTPUT,
+              { x: 0, y: 0 },
+              { data: { kind: WORKFLOW_KIND.OUTPUT, path: '', extension: 'mkv' } },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
+            'tx-1',
+            createWorkflowNode(
+              'tx-1',
+              WORKFLOW_KIND.TRANSCODE,
+              { x: 0, y: 0 },
+              {
+                data: {
+                  kind: WORKFLOW_KIND.TRANSCODE,
+                  backend: 'FFMPEG',
+                  options: {
+                    copy: true,
+                    videoCodec: 'libx264',
+                    audioCodec: 'aac',
+                    videoBitrate: '1000k',
+                    audioBitrate: '128k',
+                    scale: '1280:-2',
+                    qscale: 2,
+                    pixelFormat: 'yuv420p',
+                    rotate: '90',
+                    flipH: true,
+                    flipV: true,
+                    videoFilters: ['hqdn3d'],
+                  },
+                },
+              },
+            ),
+            { backend: 'FFMPEG' },
+          )}
+        />
+        <OperationNode
+          {...base(
+            'cut-1',
+            createWorkflowNode(
+              'cut-1',
+              WORKFLOW_KIND.CUT,
+              { x: 0, y: 0 },
+              {
+                data: {
+                  kind: WORKFLOW_KIND.CUT,
+                  backend: 'FFMPEG',
+                  options: { startTime: '00:01', endTime: '00:02', duration: '5', audio: false },
+                },
+              },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
+            'remux-1',
+            createWorkflowNode(
+              'remux-1',
+              WORKFLOW_KIND.REMUX,
+              { x: 0, y: 0 },
+              {
+                data: {
+                  kind: WORKFLOW_KIND.REMUX,
+                  backend: 'FFMPEG',
+                  options: {
+                    map: ['0:v:0'],
+                    additionalInputs: [{ path: '/s.srt', map: [] }],
+                    copyChapters: true,
+                    chaptersFile: '/c.txt',
+                    audioSyncSeconds: 1,
+                    videoFilters: ['scale=2'],
+                  },
+                },
+              },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
+            'demux-1',
+            createWorkflowNode(
+              'demux-1',
+              WORKFLOW_KIND.DEMUX,
+              { x: 0, y: 0 },
+              {
+                data: {
+                  kind: WORKFLOW_KIND.DEMUX,
+                  backend: 'FFMPEG',
+                  options: {
+                    map: ['0:a:0'],
+                    videoCodec: 'copy',
+                    audioCodec: 'copy',
+                    subtitleCodec: 'copy',
+                    audioFilters: ['pan=mono|c0=c0'],
+                    videoFilters: ['fps=30'],
+                  },
+                },
+              },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
+            'img-1',
+            createWorkflowNode(
+              'img-1',
+              WORKFLOW_KIND.COMPRESS_IMAGE,
+              { x: 0, y: 0 },
+              {
+                data: {
+                  kind: WORKFLOW_KIND.COMPRESS_IMAGE,
+                  backend: 'FFMPEG',
+                  options: { videoCodec: 'mjpeg', qscale: 3, scale: '800:-1', keepAspectRatio: true },
+                },
+              },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
+            'ea-1',
+            createWorkflowNode(
+              'ea-1',
+              WORKFLOW_KIND.EXTRACT_AUDIO,
+              { x: 0, y: 0 },
+              { data: { kind: WORKFLOW_KIND.EXTRACT_AUDIO, backend: 'FFMPEG', options: { audioCodec: 'aac', audioBitrate: '128k' } } },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
+            'empty-1',
+            createWorkflowNode(
+              'empty-1',
+              WORKFLOW_KIND.TRANSCODE,
+              { x: 0, y: 0 },
+              { data: { kind: WORKFLOW_KIND.TRANSCODE, backend: 'FFMPEG', options: {} } },
+            ),
+          )}
+        />
       </>,
     );
 
