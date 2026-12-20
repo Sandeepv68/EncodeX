@@ -24,3 +24,23 @@ export const FlexibleText = styled(Typography)({
 export const FolderFieldsStack = styled(Stack)(({ theme }) => ({
   marginTop: theme.spacing(1),
 }));
+
+/**
+ * Wrapper of one stream-kind group (title + scrollable stream table).
+ *
+ * `minWidth: 0` lets the group shrink inside the resizable workspace panel so
+ * the table scrolls inside the card instead of flowing out of it.
+ * @const StreamGroupBox
+ */
+export const StreamGroupBox = styled(Box)({
+  minWidth: 0,
+});
+
+/**
+ * Stack of the stream-kind groups. `minWidth: 0` keeps the stack shrinkable
+ * inside the resizable workspace panel.
+ * @const StreamGroupsStack
+ */
+export const StreamGroupsStack = styled(Stack)({
+  minWidth: 0,
+});
