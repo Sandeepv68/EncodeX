@@ -9,6 +9,7 @@
 import { useTranslation } from 'react-i18next';
 import { FormControl, FormControlLabel, MenuItem, Select, Switch, Typography } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
+import { DEMUX_CHANNEL_SPLIT_FILTER } from '../../../../shared/transcoder-constants';
 import { VideoFiltersSection } from '../../VideoFiltersSection';
 import { InspectorField, InspectorFieldFull } from '../../../styles/Workflows.styles';
 import { FieldLabel } from '../../../styles/form.styles';
@@ -24,17 +25,46 @@ const AUDIO_TARGETS = ['copy', 'mp3', 'm4a', 'flac', 'wav'] as const;
 /** Target-format options for the subtitle kind. */
 const SUBTITLE_TARGETS = ['copy', 'srt', 'ass'] as const;
 
-/** Channel-split filter applied when "split channels" is enabled. */
-const CHANNEL_SPLIT_FILTER = 'pan=mono|c0=c0';
-
 /** Renders the Demux node properties. */
 export default function WorkflowDemuxFields({ options, updateOption }: WorkflowNodeOptionFieldsProps) {
   const { t } = useTranslation();
   const videoTarget = options.videoCodec ?? 'copy';
   const audioTarget = options.audioCodec ?? 'copy';
   const subtitleTarget = options.subtitleCodec ?? 'copy';
-  const splitChannels = (options.audioFilters ?? []).length > 0;
+  const splitChannels = (options.audioFilters ?? []).length > 0 || (options.demuxSplitChannels ?? []).length > 0;
   const reencodesVideo = videoTarget !== 'copy';
+
+  /** Writes the streams whose channels are split, keeping the split filter in sync. */
+  const writeSplitStreams = (specs: string[]) => {
+    updateOption('demuxSplitChannels', specs.length > 0 ? specs : undefined);
+    updateOption('audioFilters', specs.length > 0 ? [DEMUX_CHANNEL_SPLIT_FILTER] : undefined);
+  };
+
+  /**
+   * Split control shown when the source file cannot be probed and the streams
+   * table (with its per-stream split column) is not available.
+   */
+  const splitFallback = (
+    <>
+      <FormControlLabel
+        control={
+          <Switch
+            checked={splitChannels}
+            onChange={(event) => {
+              const enabled = event.target.checked;
+              const audioSpecs = (options.map ?? []).filter((spec) => spec.includes(':a'));
+              updateOption('demuxSplitChannels', enabled && audioSpecs.length > 0 ? audioSpecs : undefined);
+              updateOption('audioFilters', enabled ? [DEMUX_CHANNEL_SPLIT_FILTER] : undefined);
+            }}
+          />
+        }
+        label={t('demux.splitChannels')}
+      />
+      <Typography variant="caption" color="text.secondary">
+        {t('demux.splitChannelsHint')}
+      </Typography>
+    </>
+  );
 
   const applyTarget = (target: 'video' | 'audio' | 'subtitle', value: string) => {
     if (target === 'video') {
@@ -54,6 +84,9 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
         label={t('demux.streams')}
         hint={t('demux.streamsHint')}
         fieldId="workflow-map"
+        splitValues={options.demuxSplitChannels ?? []}
+        onSplitChange={writeSplitStreams}
+        fallbackContent={splitFallback}
       />
       <InspectorField>
         <FieldLabel htmlFor="workflow-video-target">{t('demux.videoContainer')}</FieldLabel>
@@ -113,21 +146,6 @@ export default function WorkflowDemuxFields({ options, updateOption }: WorkflowN
         </FormControl>
         <Typography variant="caption" color="text.secondary">
           {t('demux.subtitleFormatHint')}
-        </Typography>
-      </InspectorField>
-      <InspectorField>
-        <FieldLabel>{'\u00a0'}</FieldLabel>
-        <FormControlLabel
-          control={
-            <Switch
-              checked={splitChannels}
-              onChange={(event) => updateOption('audioFilters', event.target.checked ? [CHANNEL_SPLIT_FILTER] : undefined)}
-            />
-          }
-          label={t('demux.splitChannels')}
-        />
-        <Typography variant="caption" color="text.secondary">
-          {t('demux.splitChannelsHint')}
         </Typography>
       </InspectorField>
       {reencodesVideo && (

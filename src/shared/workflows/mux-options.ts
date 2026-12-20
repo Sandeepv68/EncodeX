@@ -12,6 +12,7 @@
 
 import { buildRemuxPlan } from '../remux-utils';
 import { DEFAULT_VIDEO_ENCODERS, getExtension } from '../codec-containers';
+import { DEMUX_CHANNEL_SPLIT_FILTER } from '../transcoder-constants';
 import type { ConversionOptions, RemuxInput } from '../types';
 
 /**
@@ -120,7 +121,7 @@ export function demuxNodeOptions(options: ConversionOptions): ConversionOptions 
   const videoTarget = options.videoCodec?.toLowerCase().replace(/^\./, '');
   const audioTarget = options.audioCodec?.toLowerCase();
   const subtitleTarget = options.subtitleCodec?.toLowerCase();
-  const splitChannels = (options.audioFilters ?? []).length > 0;
+  const splitChannels = (options.audioFilters ?? []).length > 0 || (options.demuxSplitChannels ?? []).length > 0;
   const videoFilters = options.videoFilters ?? [];
 
   const convertsVideo = kinds.video && Boolean(videoTarget);
@@ -147,5 +148,10 @@ export function demuxNodeOptions(options: ConversionOptions): ConversionOptions 
   next.audioCodec = convertsAudio ? (audioTarget ?? 'flac') : kinds.audio ? 'copy' : undefined;
   next.subtitleCodec = convertsSubtitle ? subtitleTarget : kinds.subtitle ? 'copy' : undefined;
   next.videoFilters = convertsVideo ? videoFilters : undefined;
+  if (splitChannels && !next.audioFilters?.length) {
+    // The "Split Channels" column marks the streams to split; the mono filter
+    // is what turns the selected channels into their own outputs.
+    next.audioFilters = [DEMUX_CHANNEL_SPLIT_FILTER];
+  }
   return next;
 }

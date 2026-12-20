@@ -116,7 +116,7 @@ export default function WorkflowNodeCard({ id, data, selected, children }: Workf
       if (opts.videoCodec) add(faFilm, `${t('workflows.fields.videoCodec')}: ${opts.videoCodec}`);
       if (opts.audioCodec) add(faMusic, `${t('workflows.fields.audioCodec')}: ${opts.audioCodec}`);
       if (opts.subtitleCodec) add(faClosedCaptioning, `${t('workflows.fields.subtitleCodec')}: ${opts.subtitleCodec}`);
-      if (opts.audioFilters?.length) add(faScissors, t('demux.splitChannels'));
+      if (opts.audioFilters?.length || opts.demuxSplitChannels?.length) add(faScissors, t('demux.splitChannels'));
       if (opts.videoFilters?.length) add(faFilter, `${t('workflows.fields.videoFilters')}: ${opts.videoFilters.length}`);
     } else if (node.data.kind === WORKFLOW_KIND.COMPRESS_IMAGE) {
       if (opts.videoCodec) add(faImage, opts.videoCodec);

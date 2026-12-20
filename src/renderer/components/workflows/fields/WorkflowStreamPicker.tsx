@@ -44,7 +44,16 @@ function channelCell(stream: MediaStreamInfo): string {
 }
 
 /** Renders the source-stream picker of a Remux/Demux node. */
-export default function WorkflowStreamPicker({ value, onChange, label, hint, fieldId }: WorkflowStreamPickerProps) {
+export default function WorkflowStreamPicker({
+  value,
+  onChange,
+  label,
+  hint,
+  fieldId,
+  splitValues,
+  onSplitChange,
+  fallbackContent,
+}: WorkflowStreamPickerProps) {
   const { t } = useTranslation();
   const definition = useWorkflowStore((state) => state.activeDefinition);
   const runtimeInputPath = useWorkflowStore((state) => state.runtimeInputPath);
@@ -95,6 +104,15 @@ export default function WorkflowStreamPicker({ value, onChange, label, hint, fie
     [onChange, rows],
   );
 
+  const toggleSplit = useCallback(
+    (spec: string) => {
+      if (!onSplitChange) return;
+      const current = splitValues ?? [];
+      onSplitChange(current.includes(spec) ? current.filter((entry) => entry !== spec) : [...current, spec]);
+    },
+    [onSplitChange, splitValues],
+  );
+
   if (!rows) {
     return (
       <InspectorFieldFull>
@@ -118,6 +136,7 @@ export default function WorkflowStreamPicker({ value, onChange, label, hint, fie
             )
           }
         />
+        {fallbackContent}
       </InspectorFieldFull>
     );
   }
@@ -145,6 +164,12 @@ export default function WorkflowStreamPicker({ value, onChange, label, hint, fie
               <TableCell padding="checkbox">
                 <VisuallyHidden>{t('remux.selectAll')}</VisuallyHidden>
               </TableCell>
+              {onSplitChange && (
+                <TableCell>
+                  {t('demux.splitChannels')}
+                  <InfoTooltip title={t('demux.splitChannelsHint')} />
+                </TableCell>
+              )}
               <TableCell>{t('remux.streamIndex')}</TableCell>
               <TableCell>{t('remux.kind')}</TableCell>
               <TableCell>{t('mediaInfo.codec')}</TableCell>
@@ -170,6 +195,20 @@ export default function WorkflowStreamPicker({ value, onChange, label, hint, fie
                     aria-label={t('remux.selectStream', { kind: t(`mediaInfo.${stream.type}`), index: stream.index })}
                   />
                 </TableCell>
+                {onSplitChange && (
+                  <TableCell padding="checkbox">
+                    {stream.type === 'audio' && (
+                      <Checkbox
+                        size="small"
+                        checked={(splitValues ?? []).includes(spec)}
+                        onChange={() => toggleSplit(spec)}
+                        disabled={(stream.channels ?? 0) < 2}
+                        slotProps={{ input: { 'data-testid': `workflow-split-${spec}` } }}
+                        aria-label={t('demux.splitChannelsStream', { index: stream.index })}
+                      />
+                    )}
+                  </TableCell>
+                )}
                 <TableCell>{stream.index}</TableCell>
                 <TableCell>{t(`mediaInfo.${stream.type}`)}</TableCell>
                 <TableCell>{stream.codec}</TableCell>

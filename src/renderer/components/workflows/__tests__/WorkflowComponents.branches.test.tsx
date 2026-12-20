@@ -925,6 +925,23 @@ describe('workflow component branches', () => {
         />
         <OperationNode
           {...base(
+            'demux-2',
+            createWorkflowNode(
+              'demux-2',
+              WORKFLOW_KIND.DEMUX,
+              { x: 0, y: 0 },
+              {
+                data: {
+                  kind: WORKFLOW_KIND.DEMUX,
+                  backend: 'FFMPEG',
+                  options: { map: ['0:a:0'], demuxSplitChannels: ['0:a:0'] },
+                },
+              },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
             'img-1',
             createWorkflowNode(
               'img-1',
@@ -970,6 +987,7 @@ describe('workflow component branches', () => {
     expect(screen.getByTestId('workflow-canvas-node-tx-1').textContent).toContain('libx264');
     expect(screen.getByTestId('workflow-canvas-node-remux-1').textContent).toContain('workflows.fields.copyChapters');
     expect(screen.getByTestId('workflow-canvas-node-demux-1').textContent).toContain('demux.splitChannels');
+    expect(screen.getByTestId('workflow-canvas-node-demux-2').textContent).toContain('demux.splitChannels');
     expect(screen.getByTestId('workflow-canvas-node-img-1').textContent).toContain('mjpeg');
     expect(screen.getByTestId('workflow-canvas-node-empty-1').textContent).toContain('workflows.nodeMissingBackend');
     await screen.findByTestId('workflow-canvas-node-in-video');

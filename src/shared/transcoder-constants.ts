@@ -139,6 +139,14 @@ export const MAP_SPEC_PLACEHOLDER = '0:v:0\n0:a:0';
 export const ATTACHED_PIC_DISPOSITION = 'attached_pic';
 
 /**
+ * Audio filter that turns a source stream into a mono stream carrying a single
+ * channel. Used by the Demux node's "Split Channels" column, which splits the
+ * channels of a source audio stream into per-channel outputs.
+ * @const {string} DEMUX_CHANNEL_SPLIT_FILTER
+ */
+export const DEMUX_CHANNEL_SPLIT_FILTER = 'pan=mono|c0=c0';
+
+/**
  * Subtitle formats accepted by each container for STREAM COPY embedding.
  * Guidance for the compatibility guard: remux must warn (or hard-error) when a
  * selected/added subtitle codec is not muxable into the target container.

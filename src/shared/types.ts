@@ -101,6 +101,9 @@ export interface CodecContainerInfo {
  *   (e.g. 'pan=mono|c0=c0', 'volume=0.5') emitted as a single `-af` chain.
  *   Only honored in re-encode mode; used by channel-split demux targets that
  *   turn each source channel into its own mono output.
+ * @property {string[]} [demuxSplitChannels] - `-map` specs of the source audio
+ *   streams whose channels a Demux node splits into per-channel streams (e.g.
+ *   ['0:a:0']). Set from the Demux node's "Split Channels" column.
  * @property {string} [pixelFormat] - Output pixel format (e.g. 'yuv420p').
  * @property {string} [startTime] - Trim start time (seconds or HH:MM:SS).
  * @property {string} [endTime] - Trim end time (seconds or HH:MM:SS).
@@ -151,6 +154,7 @@ export interface ConversionOptions {
   flipV?: boolean;
   videoFilters?: string[];
   audioFilters?: string[];
+  demuxSplitChannels?: string[];
   pixelFormat?: string;
   startTime?: string;
   endTime?: string;

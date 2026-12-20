@@ -2,6 +2,7 @@
  * @fileoverview Types for the workflow stream picker.
  */
 
+import type { ReactNode } from 'react';
 import type { MediaStreamInfo } from '../../../../shared/types';
 
 /**
@@ -28,4 +29,10 @@ export interface WorkflowStreamPickerProps {
   hint: string;
   /** Id of the raw `-map` text field, used when no file can be probed. */
   fieldId: string;
+  /** The `-map` specs whose channels are split into per-channel streams. */
+  splitValues?: string[];
+  /** Called with the new split specs when a split checkbox changes. */
+  onSplitChange?: (specs: string[]) => void;
+  /** Extra controls rendered under the raw `-map` field when no file can be probed. */
+  fallbackContent?: ReactNode;
 }

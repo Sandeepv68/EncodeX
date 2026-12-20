@@ -63,6 +63,33 @@ function renderPicker(): ReturnType<typeof vi.fn<(key: string, value: unknown) =
   return updateOption;
 }
 
+/** Renders the picker with the split-channels column enabled. */
+function renderSplitPicker(splitValues: string[]): ReturnType<typeof vi.fn<(key: string, value: unknown) => void>> {
+  updateOption = vi.fn();
+  const Harness = () => {
+    const [state, setState] = useState<ConversionOptions>({ ...options, demuxSplitChannels: splitValues });
+    return (
+      <WorkflowStreamPicker
+        value={state.map}
+        onChange={(specs) => {
+          updateOption('map', specs);
+          setState((previous) => ({ ...previous, map: specs }));
+        }}
+        splitValues={state.demuxSplitChannels}
+        onSplitChange={(specs) => {
+          updateOption('demuxSplitChannels', specs);
+          setState((previous) => ({ ...previous, demuxSplitChannels: specs }));
+        }}
+        label="demux.streams"
+        hint="demux.streamsHint"
+        fieldId="workflow-map"
+      />
+    );
+  };
+  render(<Harness />);
+  return updateOption;
+}
+
 describe('workflow stream picker', () => {
   beforeEach(() => {
     options = {};
@@ -136,6 +163,33 @@ describe('workflow stream picker', () => {
 
     fireEvent.click(screen.getByTestId('workflow-streams-none'));
     expect(updateOption).toHaveBeenCalledWith('map', []);
+  });
+
+  it('shows a split channels column for the demux node', async () => {
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in.mkv',
+      format: 'matroska',
+      size: 0,
+      duration: 0,
+      bitrate: '',
+      streams: [
+        { index: 0, type: 'video', codec: 'h264' },
+        { index: 1, type: 'audio', codec: 'aac', channels: 2 },
+        { index: 2, type: 'audio', codec: 'aac', channels: 1 },
+      ],
+    });
+
+    renderSplitPicker([]);
+
+    await waitFor(() => expect(screen.getAllByTestId('workflow-stream-row')).toHaveLength(3));
+    expect(screen.getByText('demux.splitChannels')).toBeTruthy();
+    expect(screen.queryByTestId('workflow-split-0:v:0')).toBeNull();
+    expect(screen.getByTestId('workflow-split-0:a:0')).not.toBeDisabled();
+    // A mono stream cannot be split into channels.
+    expect(screen.getByTestId('workflow-split-0:a:1')).toBeDisabled();
+
+    fireEvent.click(screen.getByTestId('workflow-split-0:a:0'));
+    expect(updateOption).toHaveBeenCalledWith('demuxSplitChannels', ['0:a:0']);
   });
 
   it('falls back to the raw spec field when no file can be probed', async () => {

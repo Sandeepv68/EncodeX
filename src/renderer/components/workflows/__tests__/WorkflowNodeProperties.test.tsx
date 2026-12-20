@@ -10,6 +10,7 @@ import type { ComponentProps } from 'react';
 import { createWorkflowDefinition, createWorkflowNode } from '../../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../../shared/workflows/types';
 import type { WorkflowDefinition, WorkflowNodeKind } from '../../../../shared/workflows/types';
+import type { OperationNodeData } from '../../../../shared/workflows/types';
 import { useWorkflowStore } from '../../../stores/workflowStore';
 import WorkflowOperationFields from '../WorkflowOperationFields';
 import WorkflowInspector from '../WorkflowInspector';
@@ -105,6 +106,32 @@ describe('workflow node properties', () => {
     await act(async () => {
       await Promise.resolve();
     });
+  });
+
+  it('stores the demux split channels selection on the node', async () => {
+    vi.mocked(window.electronAPI.getMediaInfo).mockResolvedValue({
+      file: '/in.mp4',
+      format: 'mp4',
+      size: 0,
+      duration: 0,
+      bitrate: '',
+      streams: [
+        { index: 0, type: 'video', codec: 'h264' },
+        { index: 1, type: 'audio', codec: 'aac', channels: 2 },
+      ],
+    });
+    const definition = definitionWith(WORKFLOW_KIND.DEMUX);
+    selectNode('op-1', definition);
+    render(<WorkflowInspector />);
+
+    const split = await screen.findByTestId('workflow-split-0:a:0');
+    fireEvent.click(split);
+
+    const node = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((entry) => entry.id === 'op-1');
+    const options = (node?.data as OperationNodeData | undefined)?.options;
+    expect(options?.demuxSplitChannels).toEqual(['0:a:0']);
+    expect(options?.audioFilters).toEqual(['pan=mono|c0=c0']);
+    expect((split as HTMLInputElement).checked).toBe(true);
   });
 
   it('renames the selected node', () => {

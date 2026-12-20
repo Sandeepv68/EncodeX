@@ -88,6 +88,14 @@ describe('workflow mux option mapping', () => {
     expect(options.audioFilters).toEqual(['pan=mono|c0=c0']);
   });
 
+  it('re-encodes demux audio for a stream selected in the split channels column', () => {
+    const options = demuxNodeOptions({ map: ['0:a:0'], demuxSplitChannels: ['0:a:0'] });
+
+    expect(options.copy).toBe(false);
+    expect(options.audioCodec).toBe('flac');
+    expect(options.audioFilters).toEqual(['pan=mono|c0=c0']);
+  });
+
   it('treats an untyped demux map spec as selecting every stream kind', () => {
     const options = demuxNodeOptions({ map: ['0'] });
 

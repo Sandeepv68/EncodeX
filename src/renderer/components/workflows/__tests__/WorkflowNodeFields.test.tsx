@@ -131,6 +131,25 @@ function setOutputExtension(extension: string): void {
   useWorkflowStore.setState({ activeDefinition: definition });
 }
 
+/** Points the workflow store at an input file the stream picker can probe. */
+function setSourcePath(path: string): void {
+  const definition: WorkflowDefinition = createWorkflowDefinition('auto-1', 'Pipeline', 1, {
+    graph: {
+      nodes: [
+        createWorkflowNode('input-1', WORKFLOW_KIND.INPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.INPUT, path } }),
+        createWorkflowNode(
+          'output-1',
+          WORKFLOW_KIND.OUTPUT,
+          { x: 3, y: 0 },
+          { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.mkv', extension: 'mkv' } },
+        ),
+      ],
+      edges: [],
+    },
+  });
+  useWorkflowStore.setState({ activeDefinition: definition });
+}
+
 describe('workflow node property forms', () => {
   beforeEach(() => {
     options = {};
@@ -449,6 +468,30 @@ describe('workflow node property forms', () => {
 
     addCustomFilter('fps=30');
     expect(update).toHaveBeenCalledWith('videoFilters', ['fps=30']);
+  });
+
+  it('splits the channels of a demux source stream from the streams table', async () => {
+    setSourcePath('/in.mkv');
+    vi.mocked(window.electronAPI.getMediaInfo).mockResolvedValue({
+      file: '/in.mkv',
+      format: 'matroska',
+      size: 0,
+      duration: 0,
+      bitrate: '',
+      streams: [
+        { index: 0, type: 'video', codec: 'h264' },
+        { index: 1, type: 'audio', codec: 'aac', channels: 2 },
+      ],
+    });
+    const update = renderForm(WorkflowDemuxFields);
+
+    await waitFor(() => expect(screen.getAllByTestId('workflow-stream-row')).toHaveLength(2));
+    expect(screen.getByText('demux.splitChannels')).toBeTruthy();
+    expect(screen.queryByTestId('workflow-split-0:v:0')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('workflow-split-0:a:0'));
+    expect(update).toHaveBeenCalledWith('demuxSplitChannels', ['0:a:0']);
+    expect(update).toHaveBeenCalledWith('audioFilters', ['pan=mono|c0=c0']);
   });
 
   it('edits the image compression settings', async () => {
