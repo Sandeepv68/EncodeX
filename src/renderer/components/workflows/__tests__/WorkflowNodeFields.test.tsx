@@ -395,6 +395,20 @@ describe('workflow node property forms', () => {
     expect(screen.queryByTestId('workflow-audio-info-1')).not.toBeInTheDocument();
   });
 
+  it('keeps a track whose media info cannot be probed', async () => {
+    vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce(['/music/broken.m4a']);
+    vi.mocked(window.electronAPI.getMediaInfo).mockRejectedValueOnce(new Error('probe failed'));
+    const update = renderForm(WorkflowRemuxFields);
+
+    fireEvent.click(screen.getByTestId('workflow-add-audio'));
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/music/broken.m4a', map: ['1:0'], codec: 'copy' }]),
+    );
+    // The track is added, but it carries no probed details.
+    expect(screen.getByTestId('workflow-audio-path-0')).toHaveTextContent('broken.m4a');
+    expect(screen.queryByTestId('workflow-audio-info-0')).not.toBeInTheDocument();
+  });
+
   it('does not add a track when the file picker is cancelled', async () => {
     vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce([]);
     const update = renderForm(WorkflowRemuxFields);

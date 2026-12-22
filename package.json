@@ -217,6 +217,9 @@
     "dompurify": "^3.5.1",
     "tar": "^8.0.5",
     "qs": "^6.17.1",
+    "jsdom": {
+      "parse5": "^8.1.1"
+    },
     "@stryker-mutator/core": {
       "minimatch": "^11.0.10"
     },
