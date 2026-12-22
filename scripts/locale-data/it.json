@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplica",
   "workflows.duplicateFailed": "Impossibile duplicare l'automazione",
   "workflows.duplicateSuccess": "Duplicata come {{name}}",
-  "workflows.error": "Errore",
   "workflows.export": "Esporta",
   "workflows.exportDefinition": "Esporta {{name}}",
   "workflows.exportFailed": "Impossibile esportare l'automazione",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Ancora nessuna esecuzione",
   "workflows.noStages": "Ancora nessuna fase.",
   "workflows.openLibrary": "Apri libreria",
-  "workflows.outputPath": "Percorso di output",
   "workflows.paletteFilteredHint": "Visualizzazione delle operazioni compatibili con {{mediaKind}}.",
   "workflows.paletteHint": "Trascina un nodo sul canvas o fai clic per aggiungerlo.",
   "workflows.paletteLabel": "Palette dei nodi",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Seleziona un'automazione da eseguire",
   "workflows.runPanelLabel": "Validazione e stato di esecuzione",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "Avanzamento dell'esecuzione dell'automazione",
   "workflows.runQueued": "Esecuzione dell'automazione in coda",
   "workflows.runQueuedHint": "L'esecuzione dell'automazione è in avvio.",
-  "workflows.runStatusAnnouncement": "Stato di esecuzione: {{status}}",
   "workflows.runtimeInputPath": "Percorso di input in esecuzione",
   "workflows.runUnavailable": "L'esecuzione delle automazioni non è disponibile in questa build",
   "workflows.save": "Salva",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Filtri video (uno per riga)",
   "workflows.fields.map": "Mappa dei flussi (uno per riga)",
   "workflows.fields.chaptersFile": "File dei capitoli",
-  "workflows.fields.copyChapters": "Copia i capitoli"
+  "workflows.fields.copyChapters": "Copia i capitoli",
+  "workflows.switchToHorizontalLayout": "Passa al layout orizzontale",
+  "workflows.switchToVerticalLayout": "Passa al layout verticale",
+  "workflows.minimizeDetails": "Comprimi i dettagli",
+  "workflows.restoreDetails": "Espandi i dettagli"
 }

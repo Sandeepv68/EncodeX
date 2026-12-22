@@ -171,8 +171,8 @@ describe('Workflows user flow', () => {
 
     await waitFor(() => expect(useWorkflowStore.getState().runs['run-flow']?.status).toBe(WORKFLOW_RUN_STATUS.SUCCEEDED));
     await waitFor(() => expect(screen.getByTestId('workflow-canvas-node-op1').textContent).toContain('workflows.status.succeeded'));
-    await waitFor(() => expect(screen.getByTestId('workflow-run-status-live').textContent).toContain('workflows.status.succeeded'));
-    expect(screen.getByTestId('workflow-run-output-path').textContent).toContain('/out.mp4');
+    await waitFor(() => expect(screen.getByTestId('workflow-run-events').textContent).toContain('workflows.status.succeeded'));
+    expect(screen.queryByTestId('workflow-run-progress')).toBeNull();
   });
 
   it('shows an inline node validation issue and blocks the run', async () => {

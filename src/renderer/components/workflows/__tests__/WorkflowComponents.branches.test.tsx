@@ -23,7 +23,7 @@ const flow = vi.hoisted(() => ({ props: {} as Record<string, unknown> }));
 
 vi.mock('@xyflow/react', async () => {
   const React = await import('react');
-  const passthrough = ({ children }: { children?: React.ReactNode }) => React.createElement('div', null, children);
+  const passthrough = ({ children, ...props }: { children?: React.ReactNode }) => React.createElement('div', props, children);
   return {
     ReactFlow: (props: Record<string, unknown>) => {
       flow.props = props;
@@ -31,6 +31,7 @@ vi.mock('@xyflow/react', async () => {
     },
     Background: passthrough,
     Controls: passthrough,
+    ControlButton: ({ children, ...props }: { children?: React.ReactNode }) => React.createElement('button', props, children),
     MiniMap: passthrough,
     BaseEdge: () => React.createElement('div', { 'data-testid': 'base-edge' }),
     EdgeToolbar: ({ children }: { children?: React.ReactNode }) => React.createElement('div', { 'data-testid': 'edge-toolbar' }, children),
@@ -538,6 +539,7 @@ describe('workflow component branches', () => {
     render(<WorkflowRunPanel onCancel={onCancel} onRerun={vi.fn()} onProbeInput={vi.fn()} onSelectRuntimeInput={vi.fn()} />);
 
     await chooseSelect('workflow-run-history', undefined, 1);
+    expect(screen.getByTestId('workflow-run-history')).toHaveTextContent('run-2');
     fireEvent.click(screen.getByTestId('workflow-cancel-run-panel'));
     fireEvent.change(inputFor('workflow-runtime-input'), { target: { value: '/runtime.mp4' } });
 
@@ -579,6 +581,35 @@ describe('workflow component branches', () => {
       }),
     );
     expect(screen.getByTestId('workflow-tabpanel-console')).not.toHaveAttribute('hidden');
+  });
+
+  it('minimizes and restores the whole detail card', () => {
+    render(<WorkflowDetailPanel onCancel={vi.fn()} onRerun={vi.fn()} onProbeInput={vi.fn()} onSelectRuntimeInput={vi.fn()} />);
+
+    const minimize = screen.getByTestId('workflow-detail-minimize');
+    expect(minimize).toHaveAttribute('aria-label', 'workflows.minimizeDetails');
+    expect(minimize).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.click(minimize);
+
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-label', 'workflows.restoreDetails');
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-expanded', 'false');
+    // The card collapses as a whole: the tall tab strip gives way to two
+    // compact icon-and-text buttons, and the panels stay closed.
+    expect(screen.queryByTestId('workflow-detail-tabs')).not.toBeInTheDocument();
+    expect(screen.getByRole('tablist', { name: 'workflows.detailTabsLabel' })).toBeInTheDocument();
+    expect(screen.getByTestId('workflow-tab-console')).toHaveTextContent('workflows.runPanelTitle');
+    expect(screen.getByTestId('workflow-tab-inspector')).toHaveTextContent('workflows.inspectorTitle');
+
+    // The compact buttons still switch the panel underneath.
+    fireEvent.click(screen.getByTestId('workflow-tab-inspector'));
+    expect(screen.getByTestId('workflow-tab-inspector')).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByTestId('workflow-tabpanel-inspector')).not.toHaveAttribute('hidden');
+
+    fireEvent.click(screen.getByTestId('workflow-detail-minimize'));
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-label', 'workflows.minimizeDetails');
+    expect(screen.getByTestId('workflow-detail-tabs')).toBeInTheDocument();
   });
 
   it('opens settings from the toolbar', () => {

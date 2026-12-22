@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Wybierz węzeł, aby edytować jego właściwości.",
     "runPanelLabel": "Walidacja i stan uruchomienia",
     "runPanelTitle": "Konsola",
-    "runProgress": "Postęp uruchomienia automatyzacji",
     "noIssues": "Brak problemów z walidacją.",
     "libraryTitle": "Zapisane automatyzacje",
     "libraryVersion": "Wersja {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Wyczyść historię",
     "runEvents": "Zdarzenia uruchomienia",
     "noRunEvents": "Brak zdarzeń uruchomienia",
-    "outputPath": "Ścieżka wyjściowa",
-    "error": "Błąd",
     "paletteFilteredHint": "Wyświetlanie operacji zgodnych z {{mediaKind}}.",
-    "runStatusAnnouncement": "Stan uruchomienia: {{status}}",
     "canvasControlsLabel": "Sterowanie obszarem roboczym automatyzacji",
     "canvasZoomIn": "Powiększ",
     "canvasZoomOut": "Pomniejsz",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Z",
     "canvasEdgeTo": "Do",
     "canvasApplyEdgeReroute": "Zastosuj przekierowanie",
-    "canvasCancelEdgeReroute": "Anuluj przekierowanie"
+    "canvasCancelEdgeReroute": "Anuluj przekierowanie",
+    "switchToHorizontalLayout": "Przełącz na układ poziomy",
+    "switchToVerticalLayout": "Przełącz na układ pionowy",
+    "minimizeDetails": "Minimalizuj szczegóły",
+    "restoreDetails": "Przywróć szczegóły"
   },
   "quickLinks": {
     "title": "Szybkie linki",

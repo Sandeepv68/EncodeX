@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, FormControl, InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material';
+import { Button, FormControl, MenuItem, Select, Typography } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass, faRotateRight, faTrashCan, faXmark } from '@fortawesome/free-solid-svg-icons';
@@ -11,7 +11,6 @@ import type { WorkflowRunLogEntry } from '../../../shared/workflows/types';
 import { currentWorkflowRun, latestWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
 import {
   ConsoleSection,
-  DetailRow,
   EditorPanel,
   EventRow,
   EventTime,
@@ -20,10 +19,12 @@ import {
   PanelHint,
   PanelTitle,
   RunControlRow,
-  RunProgress,
-  RuntimeInputRow,
+  RunHistoryField,
+  RunRuntimeField,
+  RunRuntimeInput,
   StatusChip,
 } from '../../styles/Workflows.styles';
+import { FieldLabel } from '../../styles/form.styles';
 import type { WorkflowRunPanelProps } from './Workflow.types';
 
 /** Formats a run-log timestamp for the event console. */
@@ -31,7 +32,7 @@ function eventTime(entry: WorkflowRunLogEntry): string {
   return Number.isFinite(entry.timestamp) ? new Date(entry.timestamp).toLocaleTimeString() : '';
 }
 
-/** Displays validation issues, run history, and the selected run's progress. */
+/** Displays validation issues, run history, and the selected run's event log. */
 export default function WorkflowRunPanel({
   embedded = false,
   onCancel,
@@ -73,23 +74,27 @@ export default function WorkflowRunPanel({
     <>
       <ConsoleSection>
         <RunControlRow>
-          <FormControl size="small">
-            <InputLabel id="workflow-run-history-label">{t('workflows.runHistory')}</InputLabel>
-            <Select
-              data-testid="workflow-run-history"
-              labelId="workflow-run-history-label"
-              label={t('workflows.runHistory')}
-              value={currentRun?.runId ?? ''}
-              onChange={handleSelectRun}
-            >
-              {!currentRun && <MenuItem value="">{t('workflows.noRunHistory')}</MenuItem>}
-              {runHistory.map((run) => (
-                <MenuItem key={run.runId} value={run.runId}>
-                  {run.workflowName || t('workflows.run')}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
+          <RunHistoryField>
+            <FieldLabel id="workflow-run-history-label">{t('workflows.runHistory')}</FieldLabel>
+            <FormControl size="small" fullWidth>
+              <Select
+                data-testid="workflow-run-history"
+                labelId="workflow-run-history-label"
+                value={currentRun?.runId ?? ''}
+                onChange={handleSelectRun}
+              >
+                {!currentRun && <MenuItem value="">{t('workflows.noRunHistory')}</MenuItem>}
+                {runHistory.map((run) => {
+                  const timestamp = Number.isFinite(run.startedAt) ? new Date(run.startedAt).toLocaleString() : run.runId;
+                  return (
+                    <MenuItem key={run.runId} value={run.runId}>
+                      {run.workflowName || t('workflows.run')} · {timestamp} · {run.runId}
+                    </MenuItem>
+                  );
+                })}
+              </Select>
+            </FormControl>
+          </RunHistoryField>
           <Button
             data-testid="workflow-cancel-run-panel"
             size="small"
@@ -121,16 +126,16 @@ export default function WorkflowRunPanel({
           >
             {t('workflows.clearHistory')}
           </Button>
-        </RunControlRow>
-        <RuntimeInputRow>
-          <TextField
-            data-testid="workflow-runtime-input"
-            size="small"
-            fullWidth
-            label={t('workflows.runtimeInputPath')}
-            value={runtimeInputPath ?? ''}
-            onChange={(event) => setRuntimeInputPath(event.target.value || null)}
-          />
+          <RunRuntimeField>
+            <FieldLabel htmlFor="workflow-runtime-input">{t('workflows.runtimeInputPath')}</FieldLabel>
+            <RunRuntimeInput
+              id="workflow-runtime-input"
+              data-testid="workflow-runtime-input"
+              size="small"
+              value={runtimeInputPath ?? ''}
+              onChange={(event) => setRuntimeInputPath(event.target.value || null)}
+            />
+          </RunRuntimeField>
           <Button data-testid="workflow-browse-runtime-input" size="small" variant="outlined" onClick={onSelectRuntimeInput}>
             {t('workflows.browse')}
           </Button>
@@ -144,58 +149,12 @@ export default function WorkflowRunPanel({
           >
             {t('workflows.probeInput')}
           </Button>
-        </RuntimeInputRow>
+        </RunControlRow>
         <PanelHint>{t('workflows.probeHint')}</PanelHint>
       </ConsoleSection>
 
       {currentRun && (
-        <ConsoleSection>
-          <StatusChip label={t(`workflows.status.${currentRun.status}`)} $status={currentRun.status} variant="outlined" />
-          <Typography data-testid="workflow-run-status-live" role="status" aria-live="polite" variant="body2">
-            {t('workflows.runStatusAnnouncement', { status: t(`workflows.status.${currentRun.status}`) })}
-          </Typography>
-          <RunProgress
-            data-testid="workflow-run-progress"
-            variant="determinate"
-            value={currentRun.progress}
-            aria-label={t('workflows.runProgress')}
-          />
-          {currentRun.message && <PanelHint data-testid="workflow-run-message">{currentRun.message}</PanelHint>}
-          {currentRun.runtimeInputPath && (
-            <DetailRow data-testid="workflow-run-input-path">
-              <Typography variant="body2" component="span">
-                {t('workflows.runtimeInputPath')}:
-              </Typography>
-              <Typography variant="body2" component="span">
-                {currentRun.runtimeInputPath}
-              </Typography>
-            </DetailRow>
-          )}
-          {currentRun.outputPath && (
-            <DetailRow data-testid="workflow-run-output-path">
-              <Typography variant="body2" component="span">
-                {t('workflows.outputPath')}:
-              </Typography>
-              <Typography variant="body2" component="span">
-                {currentRun.outputPath}
-              </Typography>
-            </DetailRow>
-          )}
-          {currentRun.error && (
-            <DetailRow data-testid="workflow-run-error" $error>
-              <Typography variant="body2" component="span">
-                {t('workflows.error')}:
-              </Typography>
-              <Typography variant="body2" component="span">
-                {currentRun.error}
-              </Typography>
-            </DetailRow>
-          )}
-        </ConsoleSection>
-      )}
-
-      {currentRun && (
-        <ConsoleSection>
+        <ConsoleSection data-testid="workflow-run-events">
           <PanelTitle variant="body2">{t('workflows.runEvents')}</PanelTitle>
           {runEvents.length === 0 && <PanelHint>{t('workflows.noRunEvents')}</PanelHint>}
           {runEvents.map((event, index) => (

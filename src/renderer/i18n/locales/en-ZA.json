@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Select a node to edit its properties.",
     "runPanelLabel": "Validation and run status",
     "runPanelTitle": "Console",
-    "runProgress": "Workflow run progress",
     "noIssues": "No validation issues.",
     "libraryTitle": "Saved workflows",
     "libraryVersion": "Version {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Clear history",
     "runEvents": "Run events",
     "noRunEvents": "No run events yet",
-    "outputPath": "Output path",
-    "error": "Error",
     "paletteFilteredHint": "Showing operations compatible with {{mediaKind}}.",
-    "runStatusAnnouncement": "Run status: {{status}}",
     "canvasControlsLabel": "Workflow canvas controls",
     "canvasZoomIn": "Zoom in",
     "canvasZoomOut": "Zoom out",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "From",
     "canvasEdgeTo": "To",
     "canvasApplyEdgeReroute": "Apply reroute",
-    "canvasCancelEdgeReroute": "Cancel reroute"
+    "canvasCancelEdgeReroute": "Cancel reroute",
+    "switchToHorizontalLayout": "Switch to horizontal layout",
+    "switchToVerticalLayout": "Switch to vertical layout",
+    "minimizeDetails": "Minimize details",
+    "restoreDetails": "Restore details"
   },
   "quickLinks": {
     "title": "Quick Links",

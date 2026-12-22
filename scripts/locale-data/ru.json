@@ -38,7 +38,6 @@
   "workflows.duplicate": "Дублировать",
   "workflows.duplicateFailed": "Не удалось дублировать автоматизацию",
   "workflows.duplicateSuccess": "Дублировано как {{name}}",
-  "workflows.error": "Ошибка",
   "workflows.export": "Экспорт",
   "workflows.exportDefinition": "Экспорт {{name}}",
   "workflows.exportFailed": "Не удалось экспортировать автоматизацию",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Запусков пока нет",
   "workflows.noStages": "Этапов пока нет.",
   "workflows.openLibrary": "Открыть библиотеку",
-  "workflows.outputPath": "Путь выходного файла",
   "workflows.paletteFilteredHint": "Показаны операции, совместимые с {{mediaKind}}.",
   "workflows.paletteHint": "Перетащите узел на холст или нажмите, чтобы добавить его.",
   "workflows.paletteLabel": "Палитра узлов",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Выберите автоматизацию для запуска",
   "workflows.runPanelLabel": "Проверка и состояние запуска",
   "workflows.runPanelTitle": "Консоль",
-  "workflows.runProgress": "Ход выполнения автоматизации",
   "workflows.runQueued": "Запуск автоматизации поставлен в очередь",
   "workflows.runQueuedHint": "Запуск автоматизации начинается.",
-  "workflows.runStatusAnnouncement": "Состояние запуска: {{status}}",
   "workflows.runtimeInputPath": "Путь входного файла во время выполнения",
   "workflows.runUnavailable": "Выполнение автоматизаций недоступно в этой сборке",
   "workflows.save": "Сохранить",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Видеофильтры (по одному в строке)",
   "workflows.fields.map": "Карта потоков (по одному в строке)",
   "workflows.fields.chaptersFile": "Файл глав",
-  "workflows.fields.copyChapters": "Копировать главы"
+  "workflows.fields.copyChapters": "Копировать главы",
+  "workflows.switchToHorizontalLayout": "Переключить на горизонтальную компоновку",
+  "workflows.switchToVerticalLayout": "Переключить на вертикальную компоновку",
+  "workflows.minimizeDetails": "Свернуть подробности",
+  "workflows.restoreDetails": "Развернуть подробности"
 }

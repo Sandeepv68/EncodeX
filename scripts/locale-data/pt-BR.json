@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplicar",
   "workflows.duplicateFailed": "Não foi possível duplicar a automação",
   "workflows.duplicateSuccess": "Duplicada como {{name}}",
-  "workflows.error": "Erro",
   "workflows.export": "Exportar",
   "workflows.exportDefinition": "Exportar {{name}}",
   "workflows.exportFailed": "Não foi possível exportar a automação",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Ainda não há execuções",
   "workflows.noStages": "Ainda não há etapas.",
   "workflows.openLibrary": "Abrir biblioteca",
-  "workflows.outputPath": "Caminho de saída",
   "workflows.paletteFilteredHint": "Mostrando operações compatíveis com {{mediaKind}}.",
   "workflows.paletteHint": "Arraste um nó para o canvas ou clique para adicioná-lo.",
   "workflows.paletteLabel": "Paleta de nós",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Selecione uma automação para executar",
   "workflows.runPanelLabel": "Validação e status de execução",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "Progresso da execução da automação",
   "workflows.runQueued": "Execução da automação na fila",
   "workflows.runQueuedHint": "A execução da automação está iniciando.",
-  "workflows.runStatusAnnouncement": "Status de execução: {{status}}",
   "workflows.runtimeInputPath": "Caminho de entrada em tempo de execução",
   "workflows.runUnavailable": "A execução de automações não está disponível nesta build",
   "workflows.save": "Salvar",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Filtros de vídeo (um por linha)",
   "workflows.fields.map": "Mapa de fluxos (um por linha)",
   "workflows.fields.chaptersFile": "Arquivo de capítulos",
-  "workflows.fields.copyChapters": "Copiar capítulos"
+  "workflows.fields.copyChapters": "Copiar capítulos",
+  "workflows.switchToHorizontalLayout": "Mudar para o layout horizontal",
+  "workflows.switchToVerticalLayout": "Mudar para o layout vertical",
+  "workflows.minimizeDetails": "Minimizar detalhes",
+  "workflows.restoreDetails": "Restaurar detalhes"
 }

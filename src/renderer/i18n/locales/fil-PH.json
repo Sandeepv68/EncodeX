@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Pumili ng node para i-edit ang mga property nito.",
     "runPanelLabel": "Status ng validation at pagpapatakbo",
     "runPanelTitle": "Konsol",
-    "runProgress": "Progreso ng pagpapatakbo ng awtomasyon",
     "noIssues": "Walang isyu sa validation.",
     "libraryTitle": "Mga naka-save na awtomasyon",
     "libraryVersion": "Bersyon {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "I-clear ang kasaysayan",
     "runEvents": "Mga event ng pagpapatakbo",
     "noRunEvents": "Wala pang event ng pagpapatakbo",
-    "outputPath": "Path ng output",
-    "error": "Mali",
     "paletteFilteredHint": "Ipinapakita ang mga operasyong compatible sa {{mediaKind}}.",
-    "runStatusAnnouncement": "Status ng pagpapatakbo: {{status}}",
     "canvasControlsLabel": "Mga kontrol ng canvas ng awtomasyon",
     "canvasZoomIn": "Mag-zoom in",
     "canvasZoomOut": "Mag-zoom out",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Mula",
     "canvasEdgeTo": "Papunta sa",
     "canvasApplyEdgeReroute": "Ilapat ang reroute",
-    "canvasCancelEdgeReroute": "Kanselahin ang reroute"
+    "canvasCancelEdgeReroute": "Kanselahin ang reroute",
+    "switchToHorizontalLayout": "Lumipat sa pahalang na layout",
+    "switchToVerticalLayout": "Lumipat sa patayong layout",
+    "minimizeDetails": "I-minimize ang detalye",
+    "restoreDetails": "I-restore ang detalye"
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

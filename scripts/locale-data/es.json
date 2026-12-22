@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplicar",
   "workflows.duplicateFailed": "No se pudo duplicar la automatización",
   "workflows.duplicateSuccess": "Duplicada como {{name}}",
-  "workflows.error": "Error",
   "workflows.export": "Exportar",
   "workflows.exportDefinition": "Exportar {{name}}",
   "workflows.exportFailed": "No se pudo exportar la automatización",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Aún no hay ejecuciones",
   "workflows.noStages": "Aún no hay etapas.",
   "workflows.openLibrary": "Abrir biblioteca",
-  "workflows.outputPath": "Ruta de salida",
   "workflows.paletteFilteredHint": "Mostrando operaciones compatibles con {{mediaKind}}.",
   "workflows.paletteHint": "Arrastra un nodo al lienzo o haz clic para añadirlo.",
   "workflows.paletteLabel": "Paleta de nodos",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Selecciona una automatización para ejecutar",
   "workflows.runPanelLabel": "Validación y estado de ejecución",
   "workflows.runPanelTitle": "Consola",
-  "workflows.runProgress": "Progreso de ejecución de la automatización",
   "workflows.runQueued": "Ejecución de la automatización en cola",
   "workflows.runQueuedHint": "La ejecución de la automatización se está iniciando.",
-  "workflows.runStatusAnnouncement": "Estado de ejecución: {{status}}",
   "workflows.runtimeInputPath": "Ruta de entrada en tiempo de ejecución",
   "workflows.runUnavailable": "La ejecución de automatizaciones no está disponible en esta compilación",
   "workflows.save": "Guardar",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Filtros de vídeo (uno por línea)",
   "workflows.fields.map": "Mapa de flujos (uno por línea)",
   "workflows.fields.chaptersFile": "Archivo de capítulos",
-  "workflows.fields.copyChapters": "Copiar los capítulos"
+  "workflows.fields.copyChapters": "Copiar los capítulos",
+  "workflows.switchToHorizontalLayout": "Cambiar al diseño horizontal",
+  "workflows.switchToVerticalLayout": "Cambiar al diseño vertical",
+  "workflows.minimizeDetails": "Minimizar los detalles",
+  "workflows.restoreDetails": "Restaurar los detalles"
 }

@@ -39,11 +39,16 @@ export interface WorkflowInspectorProps {
 export interface WorkflowNodePaletteProps {
   embedded?: boolean;
   collapsed?: boolean;
+  layout?: 'vertical' | 'horizontal';
 }
 
 export interface WorkflowNodeLibraryProps {
+  /** Orientation of the library: a side column or a strip above the canvas. */
+  layout: 'vertical' | 'horizontal';
+  /** Condensed (icon only) mode, applied to the current layout. */
   collapsed: boolean;
   onToggleCollapsed: () => void;
+  onToggleLayout: () => void;
 }
 
 export type WorkflowDetailTab = 'inspector' | 'console';

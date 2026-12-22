@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "ເລືອກຄຸນຕົນເພື່ອແກ້ໄຂຄຸນສະພາບຂອງມັນ.",
     "runPanelLabel": "ສະຖານະການຢືນຢັນ ແລະການເປີນ",
     "runPanelTitle": "ຄອນໂສໂນນ",
-    "runProgress": "ຄວາມຄື້ນຫນາຂອງການເປີນ",
     "noIssues": "ບໍ່ມີບົນບາດການຢືນຢັນ.",
     "libraryTitle": "ຂະບົນຕົນນຳທີ່ບັນທຶກແລ້ວ",
     "libraryVersion": "ເວີເຊັນ {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "ລ້າງປະຫວັດ",
     "runEvents": "ເຫດຸການເປີນ",
     "noRunEvents": "ຍັງບໍ່ມີເຫດຸການເປີນ",
-    "outputPath": "ພາດຜົນລັບ",
-    "error": "ຂໍ້ຜິດພາດ",
     "paletteFilteredHint": "ກຳລັງສະແດງງານທີ່ເຂົາກັບ {{mediaKind}}.",
-    "runStatusAnnouncement": "ສະຖານະການເປີນ: {{status}}",
     "canvasControlsLabel": "ຕົວຄວບຄຸມຜ້າຂະບົນຕົນນຳ",
     "canvasZoomIn": "ຂະສູງ",
     "canvasZoomOut": "ຍ່າງ",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "ຈາກ",
     "canvasEdgeTo": "ໄປຫາ",
     "canvasApplyEdgeReroute": "ນຳໃຊ້ການປ່ຽນເສັ້ນທາງ",
-    "canvasCancelEdgeReroute": "ຍົກເລີກການປ່ຽນເສັ້ນທາງ"
+    "canvasCancelEdgeReroute": "ຍົກເລີກການປ່ຽນເສັ້ນທາງ",
+    "switchToHorizontalLayout": "ປ່ຽນໄປຫູ່ການຈັດວາງແນວນຕັ້ງ",
+    "switchToVerticalLayout": "ປ່ຽນໄປຫູ່ການຈັດວາງແນວຕັ້ງ",
+    "minimizeDetails": "ຫຼຸກຄູນລາຍລະອຽດ",
+    "restoreDetails": "ຄືນຄູນລາຍລະອຽດ"
   },
   "quickLinks": {
     "title": "ລິ້ງດ່ວນ",

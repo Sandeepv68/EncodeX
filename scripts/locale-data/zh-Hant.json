@@ -38,7 +38,6 @@
   "workflows.duplicate": "複製",
   "workflows.duplicateFailed": "無法複製自動化",
   "workflows.duplicateSuccess": "已複製為 {{name}}",
-  "workflows.error": "錯誤",
   "workflows.export": "匯出",
   "workflows.exportDefinition": "匯出 {{name}}",
   "workflows.exportFailed": "無法匯出自動化",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "尚無執行記錄",
   "workflows.noStages": "尚無階段。",
   "workflows.openLibrary": "開啟資料庫",
-  "workflows.outputPath": "輸出路徑",
   "workflows.paletteFilteredHint": "只顯示與 {{mediaKind}} 相容的操作。",
   "workflows.paletteHint": "將節點拖曳到畫布上，或按一下新增。",
   "workflows.paletteLabel": "節點面板",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "請選擇要執行的自動化",
   "workflows.runPanelLabel": "驗證與執行狀態",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "自動化執行進度",
   "workflows.runQueued": "自動化執行已加入佇列",
   "workflows.runQueuedHint": "自動化正在啟動。",
-  "workflows.runStatusAnnouncement": "執行狀態：{{status}}",
   "workflows.runtimeInputPath": "執行階段輸入路徑",
   "workflows.runUnavailable": "此版本不支援自動化執行",
   "workflows.save": "儲存",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "影片篩選器（每行一個）",
   "workflows.fields.map": "串流對應（每行一個）",
   "workflows.fields.chaptersFile": "章節檔案",
-  "workflows.fields.copyChapters": "複製章節"
+  "workflows.fields.copyChapters": "複製章節",
+  "workflows.switchToHorizontalLayout": "切換至水平版面配置",
+  "workflows.switchToVerticalLayout": "切換至垂直版面配置",
+  "workflows.minimizeDetails": "最小化詳細資訊",
+  "workflows.restoreDetails": "還原詳細資訊"
 }

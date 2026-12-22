@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "حدد عقدة لتعديل خصائصها.",
     "runPanelLabel": "حالة التحقق والتشغيل",
     "runPanelTitle": "التشغيل",
-    "runProgress": "تقدم التشغيل",
     "noIssues": "لم يتم العثور على مشكلات.",
     "libraryTitle": "المكتبة",
     "libraryVersion": "الإصدار {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "مسح السجل",
     "runEvents": "أحداث التشغيل",
     "noRunEvents": "لا توجد أحداث تشغيل",
-    "outputPath": "مسار الإخراج",
-    "error": "خطأ",
     "paletteFilteredHint": "عرض العمليات المتوافقة مع {{mediaKind}}.",
-    "runStatusAnnouncement": "حالة التشغيل: {{status}}",
     "canvasControlsLabel": "عناصر التحكم باللوحة",
     "canvasZoomIn": "تكبير",
     "canvasZoomOut": "تصغير",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "من",
     "canvasEdgeTo": "إلى",
     "canvasApplyEdgeReroute": "تطبيق إعادة التوجيه",
-    "canvasCancelEdgeReroute": "إلغاء إعادة التوجيه"
+    "canvasCancelEdgeReroute": "إلغاء إعادة التوجيه",
+    "switchToHorizontalLayout": "التبديل إلى التخطيط الأفقي",
+    "switchToVerticalLayout": "التبديل إلى التخطيط العمودي",
+    "minimizeDetails": "تصغير التفاصيل",
+    "restoreDetails": "استعادة التفاصيل"
   },
   "quickLinks": {
     "title": "روابط سريعة",

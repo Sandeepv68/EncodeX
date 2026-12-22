@@ -38,7 +38,6 @@
   "workflows.duplicate": "Дублювати",
   "workflows.duplicateFailed": "Не вдалося дублювати автоматизацію",
   "workflows.duplicateSuccess": "Дубльовано як {{name}}",
-  "workflows.error": "Помилка",
   "workflows.export": "Експорт",
   "workflows.exportDefinition": "Експорт {{name}}",
   "workflows.exportFailed": "Не вдалося експортувати автоматизацію",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Запусків поки немає",
   "workflows.noStages": "Етапів поки немає.",
   "workflows.openLibrary": "Відкрити бібліотеку",
-  "workflows.outputPath": "Шлях вихідного файлу",
   "workflows.paletteFilteredHint": "Показано операції, сумісні з {{mediaKind}}.",
   "workflows.paletteHint": "Перетягніть вузол на полотно або натисніть, щоб додати його.",
   "workflows.paletteLabel": "Палитра вузлів",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Виберіть автоматизацію для запуску",
   "workflows.runPanelLabel": "Перевірка та стан запуску",
   "workflows.runPanelTitle": "Консоль",
-  "workflows.runProgress": "Хід виконання автоматизації",
   "workflows.runQueued": "Запуск автоматизації додано до черги",
   "workflows.runQueuedHint": "Запуск автоматизації розпочинається.",
-  "workflows.runStatusAnnouncement": "Стан запуску: {{status}}",
   "workflows.runtimeInputPath": "Шлях вхідного файлу під час виконання",
   "workflows.runUnavailable": "Виконання автоматизацій недоступне у цій збірці",
   "workflows.save": "Зберегти",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Відеофільтри (по одному в рядку)",
   "workflows.fields.map": "Карта потоків (по одному в рядку)",
   "workflows.fields.chaptersFile": "Файл розділів",
-  "workflows.fields.copyChapters": "Копіювати розділи"
+  "workflows.fields.copyChapters": "Копіювати розділи",
+  "workflows.switchToHorizontalLayout": "Перемкнути на горизонтальне розташування",
+  "workflows.switchToVerticalLayout": "Перемкнути на вертикальне розташування",
+  "workflows.minimizeDetails": "Згорнути подробиці",
+  "workflows.restoreDetails": "Розгорнути подробиці"
 }

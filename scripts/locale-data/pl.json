@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplikuj",
   "workflows.duplicateFailed": "Nie udało się zduplikować automatyzacji",
   "workflows.duplicateSuccess": "Zduplikowano jako {{name}}",
-  "workflows.error": "Błąd",
   "workflows.export": "Eksportuj",
   "workflows.exportDefinition": "Eksportuj {{name}}",
   "workflows.exportFailed": "Nie udało się wyeksportować automatyzacji",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Brak uruchomień",
   "workflows.noStages": "Brak etapów.",
   "workflows.openLibrary": "Otwórz bibliotekę",
-  "workflows.outputPath": "Ścieżka wyjściowa",
   "workflows.paletteFilteredHint": "Wyświetlanie operacji zgodnych z {{mediaKind}}.",
   "workflows.paletteHint": "Przeciągnij węzeł na obszar roboczy lub kliknij, aby go dodać.",
   "workflows.paletteLabel": "Paleta węzłów",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Wybierz automatyzację do uruchomienia",
   "workflows.runPanelLabel": "Walidacja i stan uruchomienia",
   "workflows.runPanelTitle": "Konsola",
-  "workflows.runProgress": "Postęp uruchomienia automatyzacji",
   "workflows.runQueued": "Uruchomienie automatyzacji dodane do kolejki",
   "workflows.runQueuedHint": "Uruchomienie automatyzacji rozpoczyna się.",
-  "workflows.runStatusAnnouncement": "Stan uruchomienia: {{status}}",
   "workflows.runtimeInputPath": "Ścieżka wejściowa w czasie wykonywania",
   "workflows.runUnavailable": "Wykonywanie automatyzacji nie jest dostępne w tej wersji",
   "workflows.save": "Zapisz",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Filtry wideo (jeden w wierszu)",
   "workflows.fields.map": "Mapowanie strumieni (jeden w wierszu)",
   "workflows.fields.chaptersFile": "Plik rozdziałów",
-  "workflows.fields.copyChapters": "Kopiuj rozdziały"
+  "workflows.fields.copyChapters": "Kopiuj rozdziały",
+  "workflows.switchToHorizontalLayout": "Przełącz na układ poziomy",
+  "workflows.switchToVerticalLayout": "Przełącz na układ pionowy",
+  "workflows.minimizeDetails": "Minimalizuj szczegóły",
+  "workflows.restoreDetails": "Przywróć szczegóły"
 }

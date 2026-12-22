@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "選取節點以編輯其屬性。",
     "runPanelLabel": "驗證與執行狀態",
     "runPanelTitle": "主控台",
-    "runProgress": "自動化執行進度",
     "noIssues": "沒有驗證問題。",
     "libraryTitle": "已儲存的自動化",
     "libraryVersion": "版本 {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "清除記錄",
     "runEvents": "執行事件",
     "noRunEvents": "尚無執行事件",
-    "outputPath": "輸出路徑",
-    "error": "錯誤",
     "paletteFilteredHint": "只顯示與 {{mediaKind}} 相容的操作。",
-    "runStatusAnnouncement": "執行狀態：{{status}}",
     "canvasControlsLabel": "自動化畫布控制項",
     "canvasZoomIn": "放大",
     "canvasZoomOut": "縮小",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "從",
     "canvasEdgeTo": "到",
     "canvasApplyEdgeReroute": "套用重新接線",
-    "canvasCancelEdgeReroute": "取消重新接線"
+    "canvasCancelEdgeReroute": "取消重新接線",
+    "switchToHorizontalLayout": "切換至水平版面配置",
+    "switchToVerticalLayout": "切換至垂直版面配置",
+    "minimizeDetails": "最小化詳細資訊",
+    "restoreDetails": "還原詳細資訊"
   },
   "quickLinks": {
     "title": "快速連結",

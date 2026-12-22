@@ -38,7 +38,6 @@
   "workflows.duplicate": "Dupliceren",
   "workflows.duplicateFailed": "Kon de automatisering niet dupliceren",
   "workflows.duplicateSuccess": "Gedupliceerd als {{name}}",
-  "workflows.error": "Fout",
   "workflows.export": "Exporteren",
   "workflows.exportDefinition": "{{name}} exporteren",
   "workflows.exportFailed": "Kon de automatisering niet exporteren",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Nog geen uitvoeringen",
   "workflows.noStages": "Nog geen fasen.",
   "workflows.openLibrary": "Bibliotheek openen",
-  "workflows.outputPath": "Uitvoerpad",
   "workflows.paletteFilteredHint": "Bewerkingen weergeven die compatibel zijn met {{mediaKind}}.",
   "workflows.paletteHint": "Sleep een knoop naar het canvas of klik om hem toe te voegen.",
   "workflows.paletteLabel": "Knooppalet",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Selecteer een automatisering om uit te voeren",
   "workflows.runPanelLabel": "Validatie en uitvoerstatus",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "Voortgang van de automatiseringsrun",
   "workflows.runQueued": "Automatiseringsrun in wachtrij geplaatst",
   "workflows.runQueuedHint": "De automatiseringsrun wordt gestart.",
-  "workflows.runStatusAnnouncement": "Status van de uitvoering: {{status}}",
   "workflows.runtimeInputPath": "Invoerpad tijdens uitvoering",
   "workflows.runUnavailable": "Uitvoeren van automatiseringen is in deze versie niet beschikbaar",
   "workflows.save": "Opslaan",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Videofilters (één per regel)",
   "workflows.fields.map": "Streamtoewijzing (één per regel)",
   "workflows.fields.chaptersFile": "Hoofdstukkenbestand",
-  "workflows.fields.copyChapters": "Hoofdstukken kopiëren"
+  "workflows.fields.copyChapters": "Hoofdstukken kopiëren",
+  "workflows.switchToHorizontalLayout": "Overschakelen naar horizontale indeling",
+  "workflows.switchToVerticalLayout": "Overschakelen naar verticale indeling",
+  "workflows.minimizeDetails": "Details minimaliseren",
+  "workflows.restoreDetails": "Details herstellen"
 }

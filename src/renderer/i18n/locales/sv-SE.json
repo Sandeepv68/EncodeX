@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Välj en nod för att redigera dess egenskaper.",
     "runPanelLabel": "Validering och körningsstatus",
     "runPanelTitle": "Konsol",
-    "runProgress": "Framdrift för automatiseringskörningen",
     "noIssues": "Inga valideringsproblem.",
     "libraryTitle": "Sparade automatiseringar",
     "libraryVersion": "Version {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Rensa historik",
     "runEvents": "Körningshändelser",
     "noRunEvents": "Inga körningshändelser ännu",
-    "outputPath": "Utdatasökväg",
-    "error": "Fel",
     "paletteFilteredHint": "Visar åtgärder som är kompatibla med {{mediaKind}}.",
-    "runStatusAnnouncement": "Körningsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller för automatiseringsarbetsytan",
     "canvasZoomIn": "Zooma in",
     "canvasZoomOut": "Zooma ut",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Från",
     "canvasEdgeTo": "Till",
     "canvasApplyEdgeReroute": "Tillämpa omkoppling",
-    "canvasCancelEdgeReroute": "Avbryt omkoppling"
+    "canvasCancelEdgeReroute": "Avbryt omkoppling",
+    "switchToHorizontalLayout": "Byt till horisontell layout",
+    "switchToVerticalLayout": "Byt till vertikal layout",
+    "minimizeDetails": "Minimera detaljer",
+    "restoreDetails": "Återställ detaljer"
   },
   "quickLinks": {
     "title": "Snabblänkar",

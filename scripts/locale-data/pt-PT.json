@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplicar",
   "workflows.duplicateFailed": "Não foi possível duplicar a automação",
   "workflows.duplicateSuccess": "Duplicada como {{name}}",
-  "workflows.error": "Erro",
   "workflows.export": "Exportar",
   "workflows.exportDefinition": "Exportar {{name}}",
   "workflows.exportFailed": "Não foi possível exportar a automação",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Ainda não há execuções",
   "workflows.noStages": "Ainda não há etapas.",
   "workflows.openLibrary": "Abrir biblioteca",
-  "workflows.outputPath": "Caminho de saída",
   "workflows.paletteFilteredHint": "A mostrar operações compatíveis com {{mediaKind}}.",
   "workflows.paletteHint": "Arraste um nó para o canvas ou clique para o adicionar.",
   "workflows.paletteLabel": "Paleta de nós",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Selecione uma automação para executar",
   "workflows.runPanelLabel": "Validação e estado de execução",
   "workflows.runPanelTitle": "Consola",
-  "workflows.runProgress": "Progresso da execução da automação",
   "workflows.runQueued": "Execução da automação em fila",
   "workflows.runQueuedHint": "A execução da automação está a iniciar.",
-  "workflows.runStatusAnnouncement": "Estado de execução: {{status}}",
   "workflows.runtimeInputPath": "Caminho de entrada em tempo de execução",
   "workflows.runUnavailable": "A execução de automações não está disponível nesta compilação",
   "workflows.save": "Guardar",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Filtros de vídeo (um por linha)",
   "workflows.fields.map": "Mapa de fluxos (um por linha)",
   "workflows.fields.chaptersFile": "Ficheiro de capítulos",
-  "workflows.fields.copyChapters": "Copiar capítulos"
+  "workflows.fields.copyChapters": "Copiar capítulos",
+  "workflows.switchToHorizontalLayout": "Mudar para a disposição horizontal",
+  "workflows.switchToVerticalLayout": "Mudar para a disposição vertical",
+  "workflows.minimizeDetails": "Minimizar detalhes",
+  "workflows.restoreDetails": "Restaurar detalhes"
 }

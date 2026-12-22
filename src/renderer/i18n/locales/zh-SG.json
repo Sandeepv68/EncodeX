@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "选择一个节点以编辑其属性。",
     "runPanelLabel": "验证与运行状态",
     "runPanelTitle": "控制台",
-    "runProgress": "自动化运行进度",
     "noIssues": "没有验证问题。",
     "libraryTitle": "已保存的自动化",
     "libraryVersion": "版本 {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "清除历史记录",
     "runEvents": "运行事件",
     "noRunEvents": "暂无运行事件",
-    "outputPath": "输出路径",
-    "error": "错误",
     "paletteFilteredHint": "仅显示与 {{mediaKind}} 兼容的操作。",
-    "runStatusAnnouncement": "运行状态：{{status}}",
     "canvasControlsLabel": "自动化画布控制",
     "canvasZoomIn": "放大",
     "canvasZoomOut": "缩小",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "从",
     "canvasEdgeTo": "到",
     "canvasApplyEdgeReroute": "应用重新连接",
-    "canvasCancelEdgeReroute": "取消重新连接"
+    "canvasCancelEdgeReroute": "取消重新连接",
+    "switchToHorizontalLayout": "切换到水平布局",
+    "switchToVerticalLayout": "切换到垂直布局",
+    "minimizeDetails": "最小化详情",
+    "restoreDetails": "还原详情"
   },
   "quickLinks": {
     "title": "快捷链接",

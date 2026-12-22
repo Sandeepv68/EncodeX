@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Kies 'n knooppunt om die eienskappe daarvan te wysig.",
     "runPanelLabel": "Validasie- en uitvoeringsstatus",
     "runPanelTitle": "Konsole",
-    "runProgress": "Vordering van outomatiseringuitvoering",
     "noIssues": "Geen validasieprobleme nie.",
     "libraryTitle": "Gestoorde outomatiserings",
     "libraryVersion": "Weergawe {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Wis geskiedenis",
     "runEvents": "Uitvoeringsgebeure",
     "noRunEvents": "Nog geen uitvoeringsgebeure nie",
-    "outputPath": "Uitvoerpad",
-    "error": "Fout",
     "paletteFilteredHint": "Wys bewerkings wat versoenbaar is met {{mediaKind}}.",
-    "runStatusAnnouncement": "Uitvoeringsstatus: {{status}}",
     "canvasControlsLabel": "Outomatiseringsdoek-kontroles",
     "canvasZoomIn": "Zoem in",
     "canvasZoomOut": "Zoem uit",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Van",
     "canvasEdgeTo": "Na",
     "canvasApplyEdgeReroute": "Pas herleiding toe",
-    "canvasCancelEdgeReroute": "Kanselleer herleiding"
+    "canvasCancelEdgeReroute": "Kanselleer herleiding",
+    "switchToHorizontalLayout": "Wissel na horisontale uitleg",
+    "switchToVerticalLayout": "Wissel na vertikale uitleg",
+    "minimizeDetails": "Minimeer besonderhede",
+    "restoreDetails": "Herstel besonderhede"
   },
   "quickLinks": {
     "title": "Vinnige skakels",

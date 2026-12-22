@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplizieren",
   "workflows.duplicateFailed": "Automatisierung konnte nicht dupliziert werden",
   "workflows.duplicateSuccess": "Dupliziert als {{name}}",
-  "workflows.error": "Fehler",
   "workflows.export": "Exportieren",
   "workflows.exportDefinition": "{{name}} exportieren",
   "workflows.exportFailed": "Automatisierung konnte nicht exportiert werden",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Noch keine Läufe",
   "workflows.noStages": "Noch keine Stufen.",
   "workflows.openLibrary": "Bibliothek öffnen",
-  "workflows.outputPath": "Ausgabepfad",
   "workflows.paletteFilteredHint": "Zeige Operationen, die mit {{mediaKind}} kompatibel sind.",
   "workflows.paletteHint": "Ziehe einen Knoten auf die Arbeitsfläche, oder klicke, um ihn hinzuzufügen.",
   "workflows.paletteLabel": "Knoten-Palette",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Wähle eine Automatisierung zum Ausführen aus",
   "workflows.runPanelLabel": "Validierung und Laufstatus",
   "workflows.runPanelTitle": "Konsole",
-  "workflows.runProgress": "Fortschritt des Automatisierungslaufs",
   "workflows.runQueued": "Automatisierungslauf in Warteschlange gestellt",
   "workflows.runQueuedHint": "Der Automatisierungslauf wird gestartet.",
-  "workflows.runStatusAnnouncement": "Laufstatus: {{status}}",
   "workflows.runtimeInputPath": "Eingabepfad zur Laufzeit",
   "workflows.runUnavailable": "Automatisierungsausführung ist in dieser Version nicht verfügbar",
   "workflows.save": "Speichern",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Videofilter (einer pro Zeile)",
   "workflows.fields.map": "Stream-Zuordnung (eine pro Zeile)",
   "workflows.fields.chaptersFile": "Kapiteldatei",
-  "workflows.fields.copyChapters": "Kapitel kopieren"
+  "workflows.fields.copyChapters": "Kapitel kopieren",
+  "workflows.switchToHorizontalLayout": "Zu horizontalem Layout wechseln",
+  "workflows.switchToVerticalLayout": "Zu vertikalem Layout wechseln",
+  "workflows.minimizeDetails": "Details minimieren",
+  "workflows.restoreDetails": "Details wiederherstellen"
 }

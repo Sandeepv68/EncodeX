@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Виберіть вузол, щоб змінити його властивості.",
     "runPanelLabel": "Перевірка та стан запуску",
     "runPanelTitle": "Консоль",
-    "runProgress": "Хід виконання автоматизації",
     "noIssues": "Проблем перевірки немає.",
     "libraryTitle": "Збережені автоматизації",
     "libraryVersion": "Версія {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Очистити історію",
     "runEvents": "Події запуску",
     "noRunEvents": "Подій запуску поки немає",
-    "outputPath": "Шлях вихідного файлу",
-    "error": "Помилка",
     "paletteFilteredHint": "Показано операції, сумісні з {{mediaKind}}.",
-    "runStatusAnnouncement": "Стан запуску: {{status}}",
     "canvasControlsLabel": "Керування полотном автоматизації",
     "canvasZoomIn": "Збільшити масштаб",
     "canvasZoomOut": "Зменшити масштаб",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Звідки",
     "canvasEdgeTo": "Куди",
     "canvasApplyEdgeReroute": "Застосувати перенаправлення",
-    "canvasCancelEdgeReroute": "Скасувати перенаправлення"
+    "canvasCancelEdgeReroute": "Скасувати перенаправлення",
+    "switchToHorizontalLayout": "Перемкнути на горизонтальне розташування",
+    "switchToVerticalLayout": "Перемкнути на вертикальне розташування",
+    "minimizeDetails": "Згорнути подробиці",
+    "restoreDetails": "Розгорнути подробиці"
   },
   "quickLinks": {
     "title": "Швидкі посилання",

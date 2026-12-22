@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "ノードを選択してプロパティを編集してください。",
     "runPanelLabel": "検証と実行ステータス",
     "runPanelTitle": "コンソール",
-    "runProgress": "オートメーションの実行進行状況",
     "noIssues": "検証エラーはありません。",
     "libraryTitle": "保存済みのオートメーション",
     "libraryVersion": "バージョン {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "履歴をクリア",
     "runEvents": "実行イベント",
     "noRunEvents": "実行イベントはありません",
-    "outputPath": "出力パス",
-    "error": "エラー",
     "paletteFilteredHint": "{{mediaKind}} と互換性のある操作を表示しています。",
-    "runStatusAnnouncement": "実行ステータス: {{status}}",
     "canvasControlsLabel": "オートメーションキャンバスの操作",
     "canvasZoomIn": "拡大",
     "canvasZoomOut": "縮小",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "接続元",
     "canvasEdgeTo": "接続先",
     "canvasApplyEdgeReroute": "付け替えを適用",
-    "canvasCancelEdgeReroute": "付け替えをキャンセル"
+    "canvasCancelEdgeReroute": "付け替えをキャンセル",
+    "switchToHorizontalLayout": "水平レイアウトに切り替え",
+    "switchToVerticalLayout": "垂直レイアウトに切り替え",
+    "minimizeDetails": "詳細を最小化",
+    "restoreDetails": "詳細を復元"
   },
   "quickLinks": {
     "title": "クイックリンク",

@@ -38,7 +38,6 @@
   "workflows.duplicate": "අනුපිටපත් කරන්න",
   "workflows.duplicateFailed": "ස්වයංක්‍රීයකරණය අනුපිටපත් කිරීමට නොහැකි විය",
   "workflows.duplicateSuccess": "{{name}} ලෙස අනුපිටපත් කරන ලදී",
-  "workflows.error": "දෝෂය",
   "workflows.export": "අපනයනය කරන්න",
   "workflows.exportDefinition": "{{name}} අපනයනය කරන්න",
   "workflows.exportFailed": "ස්වයංක්‍රීයකරණය අපනයනය කිරීමට නොහැකි විය",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "තවම ධාවනයන් නැත",
   "workflows.noStages": "තවම අදියර නැත.",
   "workflows.openLibrary": "පුස්තකාලය විවෘත කරන්න",
-  "workflows.outputPath": "ප්‍රතිදාන මාර්ගය",
   "workflows.paletteFilteredHint": "{{mediaKind}} සමඟ අනුකූල මෙහෙයුම් පෙන්වමින්.",
   "workflows.paletteHint": "නෝඩයක් කැන්වසය මතට ඇදගෙන යන්න හෝ එක් කිරීමට ක්ලික් කරන්න.",
   "workflows.paletteLabel": "නෝඩ පුවරුව",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "ධාවනය කිරීමට ස්වයංක්‍රීයකරණයක් තෝරන්න",
   "workflows.runPanelLabel": "වලංගුකරණය සහ ධාවන තත්ත්වය",
   "workflows.runPanelTitle": "කොන්සෝලය",
-  "workflows.runProgress": "ස්වයංක්‍රීයකරණ ධාවන ප්‍රගතිය",
   "workflows.runQueued": "ස්වයංක්‍රීයකරණ ධාවනය පෝලිම්ගත කරන ලදී",
   "workflows.runQueuedHint": "ස්වයංක්‍රීයකරණ ධාවනය ආරම්භ වෙමින් පවතී.",
-  "workflows.runStatusAnnouncement": "ධාවන තත්ත්වය: {{status}}",
   "workflows.runtimeInputPath": "ධාවන කාලීන ආදාන මාර්ගය",
   "workflows.runUnavailable": "මෙම අනුවාදයේ ස්වයංක්‍රීයකරණ ධාවනය ලබා ගත නොහැක",
   "workflows.save": "සුරකින්න",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "වීඩියෝ පෙරහන් (පේළියකට එකක්)",
   "workflows.fields.map": "ස්ට්‍රීම් සටහන (පේළියකට එකක්)",
   "workflows.fields.chaptersFile": "පරිච්ඡේද ගොනු",
-  "workflows.fields.copyChapters": "පරිච්ඡේද පිටපත් කරන්න"
+  "workflows.fields.copyChapters": "පරිච්ඡේද පිටපත් කරන්න",
+  "workflows.switchToHorizontalLayout": "තිරස් පිරිසැලසුමට මාරු වන්න",
+  "workflows.switchToVerticalLayout": "සිරස් පිරිසැලසුමට මාරු වන්න",
+  "workflows.minimizeDetails": "විස්තර කුඩා කරන්න",
+  "workflows.restoreDetails": "විස්තර නැවත ස්ථාපනය කරන්න"
 }

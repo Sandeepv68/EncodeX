@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplikat",
   "workflows.duplicateFailed": "Tidak dapat menduplikat otomatisasi",
   "workflows.duplicateSuccess": "Diduplikat sebagai {{name}}",
-  "workflows.error": "Kesalahan",
   "workflows.export": "Ekspor",
   "workflows.exportDefinition": "Ekspor {{name}}",
   "workflows.exportFailed": "Tidak dapat mengekspor otomatisasi",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Belum ada eksekusi",
   "workflows.noStages": "Belum ada tahap.",
   "workflows.openLibrary": "Buka pustaka",
-  "workflows.outputPath": "Jalur output",
   "workflows.paletteFilteredHint": "Menampilkan operasi yang kompatibel dengan {{mediaKind}}.",
   "workflows.paletteHint": "Seret node ke kanvas atau klik untuk menambahkannya.",
   "workflows.paletteLabel": "Palet node",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Pilih otomatisasi untuk dijalankan",
   "workflows.runPanelLabel": "Status validasi dan eksekusi",
   "workflows.runPanelTitle": "Konsol",
-  "workflows.runProgress": "Kemajuan eksekusi otomatisasi",
   "workflows.runQueued": "Eksekusi otomatisasi masuk antrean",
   "workflows.runQueuedHint": "Eksekusi otomatisasi sedang dimulai.",
-  "workflows.runStatusAnnouncement": "Status eksekusi: {{status}}",
   "workflows.runtimeInputPath": "Jalur input runtime",
   "workflows.runUnavailable": "Eksekusi otomatisasi tidak tersedia di build ini",
   "workflows.save": "Simpan",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Filter video (satu per baris)",
   "workflows.fields.map": "Peta aliran (satu per baris)",
   "workflows.fields.chaptersFile": "Berkas bab",
-  "workflows.fields.copyChapters": "Salin bab"
+  "workflows.fields.copyChapters": "Salin bab",
+  "workflows.switchToHorizontalLayout": "Beralih ke tata letak horizontal",
+  "workflows.switchToVerticalLayout": "Beralih ke tata letak vertikal",
+  "workflows.minimizeDetails": "Minimalkan detail",
+  "workflows.restoreDetails": "Pulihkan detail"
 }

@@ -38,7 +38,6 @@
   "workflows.duplicate": "Assilimik sanajuk",
   "workflows.duplicateFailed": "Nammineersinnaasoq assilimik sanajorsinnaanngilaq",
   "workflows.duplicateSuccess": "Assilimik sanajorneqarpoq {{name}}-itut",
-  "workflows.error": "Ajutoorneq",
   "workflows.export": "Anisiguk",
   "workflows.exportDefinition": "Anisiguk {{name}}",
   "workflows.exportFailed": "Nammineersinnaasoq anisisinnaanngilaq",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Suli ingerlatitsinineqanngilaq",
   "workflows.noStages": "Suli killiffeqanngilaq.",
   "workflows.openLibrary": "Atuaagaqaatit ammaruk",
-  "workflows.outputPath": "Anisussaq aqussaa",
   "workflows.paletteFilteredHint": "{{mediaKind}}-imut naleqqussartut isumaqatigiissutit takutinneqarput.",
   "workflows.paletteHint": "Node takussutissiamut nusuguk imaluunniit tooruk ilanngullugu.",
   "workflows.paletteLabel": "Nodit toqqagassaat",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Nammineersinnaasoq ingerlatinniarlugu toqqaruk",
   "workflows.runPanelLabel": "Uppernarsaanermik ingerlatitsinerullu killiffia",
   "workflows.runPanelTitle": "Aqutsisoq",
-  "workflows.runProgress": "Nammineersinnaasup ingerlatinneqarnera siuariartorneq",
   "workflows.runQueued": "Nammineersinnaasup ingerlatinneqarnera tulluussimavoq",
   "workflows.runQueuedHint": "Nammineersinnaasup ingerlatinneqarnera aallartilerpoq.",
-  "workflows.runStatusAnnouncement": "Ingerlatitsinermut killiffik: {{status}}",
   "workflows.runtimeInputPath": "Ingerlatitserinermi isissutissaq aqussaa",
   "workflows.runUnavailable": "Nammineersinnaasup ingerlatinneqarnera saqqummersitsisumi matumani atorsinnaanngilaq",
   "workflows.save": "Toqqoruk",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Video-filter (araqmatigik aallatigiinnartoq)",
   "workflows.fields.map": "Stream map (araqmatigik aallatigiinnartoq)",
   "workflows.fields.chaptersFile": "Kapitalit fil",
-  "workflows.fields.copyChapters": "Kapitalit kopiiguk"
+  "workflows.fields.copyChapters": "Kapitalit kopiiguk",
+  "workflows.switchToHorizontalLayout": "Horizontal-mik leaganamut nuunneq",
+  "workflows.switchToVerticalLayout": "Vertical-imik leaganamut nuunneq",
+  "workflows.minimizeDetails": "Oonerpoq kiisitsortigut",
+  "workflows.restoreDetails": "Oonerpoq utsusartigut"
 }

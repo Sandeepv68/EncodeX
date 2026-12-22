@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "गुण संपादित करने के लिए एक नोड चुनें।",
     "runPanelLabel": "सत्यापन और रन स्थिति",
     "runPanelTitle": "कंसोल",
-    "runProgress": "ऑटोमेशन रन प्रगति",
     "noIssues": "कोई सत्यापन समस्या नहीं।",
     "libraryTitle": "सहेजे गए ऑटोमेशन",
     "libraryVersion": "संस्करण {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "इतिहास साफ़ करें",
     "runEvents": "रन ईवेंट",
     "noRunEvents": "अभी तक कोई रन ईवेंट नहीं",
-    "outputPath": "आउटपुट पथ",
-    "error": "त्रुटि",
     "paletteFilteredHint": "{{mediaKind}} के साथ संगत ऑपरेशन दिखाए जा रहे हैं।",
-    "runStatusAnnouncement": "रन स्थिति: {{status}}",
     "canvasControlsLabel": "ऑटोमेशन कैनवास नियंत्रण",
     "canvasZoomIn": "ज़ूम इन करें",
     "canvasZoomOut": "ज़ूम आउट करें",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "से",
     "canvasEdgeTo": "तक",
     "canvasApplyEdgeReroute": "मार्ग परिवर्तन लागू करें",
-    "canvasCancelEdgeReroute": "मार्ग परिवर्तन रद्द करें"
+    "canvasCancelEdgeReroute": "मार्ग परिवर्तन रद्द करें",
+    "switchToHorizontalLayout": "क्षैतिज लेआउट पर जाएँ",
+    "switchToVerticalLayout": "लंबवत लेआउट पर जाएँ",
+    "minimizeDetails": "विवरण संक्षिप्त करें",
+    "restoreDetails": "विवरण पुनर्स्थापित करें"
   },
   "quickLinks": {
     "title": "त्वरित लिंक",

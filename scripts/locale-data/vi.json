@@ -38,7 +38,6 @@
   "workflows.duplicate": "Nhân bản",
   "workflows.duplicateFailed": "Không thể nhân bản tự động hóa",
   "workflows.duplicateSuccess": "Đã nhân bản thành {{name}}",
-  "workflows.error": "Lỗi",
   "workflows.export": "Xuất",
   "workflows.exportDefinition": "Xuất {{name}}",
   "workflows.exportFailed": "Không thể xuất tự động hóa",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Chưa có lần chạy nào",
   "workflows.noStages": "Chưa có giai đoạn nào.",
   "workflows.openLibrary": "Mở thư viện",
-  "workflows.outputPath": "Đường dẫn đầu ra",
   "workflows.paletteFilteredHint": "Hiển thị các thao tác tương thích với {{mediaKind}}.",
   "workflows.paletteHint": "Kéo một node vào canvas hoặc nhấp để thêm.",
   "workflows.paletteLabel": "Bảng node",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Chọn một tự động hóa để chạy",
   "workflows.runPanelLabel": "Trạng thái xác thực và chạy",
   "workflows.runPanelTitle": "Bảng điều khiển",
-  "workflows.runProgress": "Tiến trình chạy tự động hóa",
   "workflows.runQueued": "Đã xếp hàng chạy tự động hóa",
   "workflows.runQueuedHint": "Quá trình chạy tự động hóa đang bắt đầu.",
-  "workflows.runStatusAnnouncement": "Trạng thái chạy: {{status}}",
   "workflows.runtimeInputPath": "Đường dẫn đầu vào lúc chạy",
   "workflows.runUnavailable": "Tính năng thực thi tự động hóa không khả dụng trong bản dựng này",
   "workflows.save": "Lưu",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Bộ lọc video (mỗi dòng một bộ lọc)",
   "workflows.fields.map": "Bản đồ luồng (mỗi dòng một mục)",
   "workflows.fields.chaptersFile": "Tệp chương",
-  "workflows.fields.copyChapters": "Sao chép chương"
+  "workflows.fields.copyChapters": "Sao chép chương",
+  "workflows.switchToHorizontalLayout": "Chuyển sang bố cục ngang",
+  "workflows.switchToVerticalLayout": "Chuyển sang bố cục dọc",
+  "workflows.minimizeDetails": "Thu gọn chi tiết",
+  "workflows.restoreDetails": "Khôi phục chi tiết"
 }

@@ -38,7 +38,6 @@
   "workflows.duplicate": "Dúblaigh",
   "workflows.duplicateFailed": "Níorbh fhéidir an uathoibríocht a dhúbláil",
   "workflows.duplicateSuccess": "Dúblaithe mar {{name}}",
-  "workflows.error": "Earráid",
   "workflows.export": "Easpórtáil",
   "workflows.exportDefinition": "Easpórtáil {{name}}",
   "workflows.exportFailed": "Níorbh fhéidir an uathoibríocht a easpórtáil",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Gan rith fós",
   "workflows.noStages": "Gan céimeanna fós.",
   "workflows.openLibrary": "Oscail an leabharlann",
-  "workflows.outputPath": "Conair aschuir",
   "workflows.paletteFilteredHint": "Ag taispeáint oibríochtaí atá comhoiriúnach le {{mediaKind}}.",
   "workflows.paletteHint": "Tarraing nód ar an gcanbhás nó cliceáil chun é a chur leis.",
   "workflows.paletteLabel": "Pailéad nóid",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Roghnaigh uathoibríocht le rith",
   "workflows.runPanelLabel": "Bailíochtú agus stádas an rith",
   "workflows.runPanelTitle": "Consól",
-  "workflows.runProgress": "Dul chun cinn rith na huathoibríochta",
   "workflows.runQueued": "Rith uathoibríochta curtha sa scuaine",
   "workflows.runQueuedHint": "Tá an rith uathoibríochta ag tosú.",
-  "workflows.runStatusAnnouncement": "Stádas an rith: {{status}}",
   "workflows.runtimeInputPath": "Conair ionchuir ag am an rith",
   "workflows.runUnavailable": "Níl forghníomhú uathoibríochtaí ar fáil sa leagan seo",
   "workflows.save": "Sábháil",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Scagairí físeáin (ceann amháin sa líne)",
   "workflows.fields.map": "Mapáil sruthanna (ceann amháin sa líne)",
   "workflows.fields.chaptersFile": "Comhad chaibidlí",
-  "workflows.fields.copyChapters": "Cóipeáil caibidlí"
+  "workflows.fields.copyChapters": "Cóipeáil caibidlí",
+  "workflows.switchToHorizontalLayout": "Tearg go leagan cothrománach",
+  "workflows.switchToVerticalLayout": "Tearg go leagan hingearach",
+  "workflows.minimizeDetails": "Lag aige na sonraí",
+  "workflows.restoreDetails": "Athshocraigh na sonraí"
 }

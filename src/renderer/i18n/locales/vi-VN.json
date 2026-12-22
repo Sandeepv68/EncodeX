@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Chọn một node để chỉnh sửa thuộc tính của nó.",
     "runPanelLabel": "Trạng thái xác thực và chạy",
     "runPanelTitle": "Bảng điều khiển",
-    "runProgress": "Tiến trình chạy tự động hóa",
     "noIssues": "Không có vấn đề xác thực nào.",
     "libraryTitle": "Tự động hóa đã lưu",
     "libraryVersion": "Phiên bản {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Xóa lịch sử",
     "runEvents": "Sự kiện chạy",
     "noRunEvents": "Chưa có sự kiện chạy nào",
-    "outputPath": "Đường dẫn đầu ra",
-    "error": "Lỗi",
     "paletteFilteredHint": "Hiển thị các thao tác tương thích với {{mediaKind}}.",
-    "runStatusAnnouncement": "Trạng thái chạy: {{status}}",
     "canvasControlsLabel": "Điều khiển canvas tự động hóa",
     "canvasZoomIn": "Phóng to",
     "canvasZoomOut": "Thu nhỏ",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Từ",
     "canvasEdgeTo": "Đến",
     "canvasApplyEdgeReroute": "Áp dụng đổi tuyến",
-    "canvasCancelEdgeReroute": "Hủy đổi tuyến"
+    "canvasCancelEdgeReroute": "Hủy đổi tuyến",
+    "switchToHorizontalLayout": "Chuyển sang bố cục ngang",
+    "switchToVerticalLayout": "Chuyển sang bố cục dọc",
+    "minimizeDetails": "Thu gọn chi tiết",
+    "restoreDetails": "Khôi phục chi tiết"
   },
   "quickLinks": {
     "title": "Liên kết nhanh",

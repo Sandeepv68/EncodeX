@@ -38,7 +38,6 @@
   "workflows.duplicate": "复制",
   "workflows.duplicateFailed": "无法复制自动化",
   "workflows.duplicateSuccess": "已复制为 {{name}}",
-  "workflows.error": "错误",
   "workflows.export": "导出",
   "workflows.exportDefinition": "导出 {{name}}",
   "workflows.exportFailed": "无法导出自动化",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "暂无运行记录",
   "workflows.noStages": "暂无阶段。",
   "workflows.openLibrary": "打开库",
-  "workflows.outputPath": "输出路径",
   "workflows.paletteFilteredHint": "仅显示与 {{mediaKind}} 兼容的操作。",
   "workflows.paletteHint": "将节点拖到画布上，或点击添加。",
   "workflows.paletteLabel": "节点面板",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "请选择要运行的自动化",
   "workflows.runPanelLabel": "验证与运行状态",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "自动化运行进度",
   "workflows.runQueued": "自动化运行已加入队列",
   "workflows.runQueuedHint": "自动化正在启动。",
-  "workflows.runStatusAnnouncement": "运行状态：{{status}}",
   "workflows.runtimeInputPath": "运行时输入路径",
   "workflows.runUnavailable": "此版本不支持自动化运行",
   "workflows.save": "保存",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "视频滤镜（每行一个）",
   "workflows.fields.map": "流映射（每行一个）",
   "workflows.fields.chaptersFile": "章节文件",
-  "workflows.fields.copyChapters": "复制章节"
+  "workflows.fields.copyChapters": "复制章节",
+  "workflows.switchToHorizontalLayout": "切换到水平布局",
+  "workflows.switchToVerticalLayout": "切换到垂直布局",
+  "workflows.minimizeDetails": "最小化详情",
+  "workflows.restoreDetails": "还原详情"
 }

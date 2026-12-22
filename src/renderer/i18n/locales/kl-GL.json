@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Node toqqaruk pissusaa allanngortinniarlugu.",
     "runPanelLabel": "Uppernarsaanermik ingerlatitsinerullu killiffia",
     "runPanelTitle": "Aqutsisoq",
-    "runProgress": "Nammineersinnaasup ingerlatinneqarnera siuariartorneq",
     "noIssues": "Uppernarsaanermut ajornartorsiuteqanngilaq.",
     "libraryTitle": "Nammineersinnaasut toqqorneqarsimasut",
     "libraryVersion": "Sanngussuseq {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Oqaluttuarisaanerit piikkit",
     "runEvents": "Ingerlatitsinermi pisut",
     "noRunEvents": "Suli ingerlatitsinermi pisunik soqanngilaq",
-    "outputPath": "Anisussaq aqussaa",
-    "error": "Ajutoorneq",
     "paletteFilteredHint": "{{mediaKind}}-imut naleqqussartut isumaqatigiissutit takutinneqarput.",
-    "runStatusAnnouncement": "Ingerlatitsinermut killiffik: {{status}}",
     "canvasControlsLabel": "Nammineersinnaasup takussutissiata aqutsinera",
     "canvasZoomIn": "Qanillisaruk",
     "canvasZoomOut": "Ungasillisaruk",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Uannga",
     "canvasEdgeTo": "Uunga",
     "canvasApplyEdgeReroute": "Allanngortitsineq atuutileruk",
-    "canvasCancelEdgeReroute": "Allanngortitsineq unitsiguk"
+    "canvasCancelEdgeReroute": "Allanngortitsineq unitsiguk",
+    "switchToHorizontalLayout": "Horizontal-mik leaganamut nuunneq",
+    "switchToVerticalLayout": "Vertical-imik leaganamut nuunneq",
+    "minimizeDetails": "Oonerpoq kiisitsortigut",
+    "restoreDetails": "Oonerpoq utsusartigut"
   },
   "quickLinks": {
     "title": "Attaveqaat akikkaartut",
