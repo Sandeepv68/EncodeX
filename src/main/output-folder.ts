@@ -60,13 +60,6 @@ export function readStoredOutputFolder(userDataDir: string): string {
 }
 
 /**
- * Persists the global output folder. Failures are logged and swallowed; the
- * caller still receives the sanitized folder so the UI can update optimistically.
- * @param {string} userDataDir - Electron `app.getPath('userData')` value.
- * @param {unknown} folder - The folder to store ('' restores the OS default).
- * @returns {string} The sanitized folder that was stored.
- */
-/**
  * Creates an output directory on demand. Folder resolution and startup
  * hydration stay read-only; this is called only when a folder is saved or a job
  * is about to run.
@@ -82,6 +75,13 @@ export function ensureOutputFolder(folder: string): void {
   }
 }
 
+/**
+ * Persists the global output folder. Failures are logged and swallowed; the
+ * caller still receives the sanitized folder so the UI can update optimistically.
+ * @param {string} userDataDir - Electron `app.getPath('userData')` value.
+ * @param {unknown} folder - The folder to store ('' restores the OS default).
+ * @returns {string} The sanitized folder that was stored.
+ */
 export function writeStoredOutputFolder(userDataDir: string, folder: unknown): string {
   const sanitized = sanitizeOutputFolder(folder);
   try {

@@ -228,6 +228,12 @@ function JobPreview({ content, showTitle = true }: { content: NavJobPopoverConte
   );
 }
 
+/**
+ * Renders a hover/focus popover for active navigation jobs.
+ *
+ * Displays a single job preview or tabbed previews (e.g. general/mux) anchored to a nav blip/row.
+ * The host controls open state and close deferral via the forwarded mouse handlers.
+ */
 export default function NavJobPopover({
   active,
   anchorEl,

@@ -72,6 +72,13 @@ export class PostHogRendererProvider implements AnalyticsProvider {
     }
   }
 
+  /**
+   * Relays an exception to the main process, where the active provider
+   * records it. Fire-and-forget; failures are logged, never thrown.
+   * @param {unknown} error - The thrown value to record.
+   * @param {AnalyticsExceptionContext} [context] - Extra context for the report.
+   * @returns {void}
+   */
   captureException(error: unknown, context?: AnalyticsExceptionContext): void {
     if (!this.active) return;
     if (typeof window === 'undefined') return;

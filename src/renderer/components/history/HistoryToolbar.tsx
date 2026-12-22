@@ -28,6 +28,11 @@ import {
   isHistoryStatus,
 } from '../../utils/history';
 
+/**
+ * Renders history search, filter, sort, and action controls.
+ *
+ * Emits query updates and refresh/clear actions to the parent history page.
+ */
 export default function HistoryToolbar({ query, resultCount, totalCount, onQueryChange, onRefresh, onClear }: HistoryToolbarProps) {
   const { t } = useTranslation();
   const [clearing, setClearing] = useState(false);

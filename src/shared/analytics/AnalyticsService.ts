@@ -337,6 +337,14 @@ export function captureAiGeneration(generation: AiGeneration): void {
   }
 }
 
+/**
+ * Records one AI span through the active backend when it supports AI Observability.
+ *
+ * Spans complement generations for trace-level timing and are ignored when analytics
+ * is not bootstrapped/enabled or the backend lacks span support. Never throws.
+ * @param {AiSpan} span - Span payload to forward to the backend.
+ * @returns {void}
+ */
 export function captureAiSpan(span: AiSpan): void {
   try {
     if (!bootstrapped || !activeProvider.isEnabled()) return;
@@ -346,6 +354,16 @@ export function captureAiSpan(span: AiSpan): void {
   }
 }
 
+/**
+ * Captures an exception through the active analytics backend when supported.
+ *
+ * Pre-bootstrap exceptions are buffered up to a fixed limit and replayed after a
+ * successful init; when consent is off or no capture backend exists, the call is a no-op.
+ * Never throws.
+ * @param {unknown} error - Error value to report.
+ * @param {AnalyticsExceptionContext} [context] - Optional sanitized tags/extra metadata.
+ * @returns {void}
+ */
 export function captureAnalyticsException(error: unknown, context?: AnalyticsExceptionContext): void {
   try {
     if (!bootstrapped) {

@@ -218,6 +218,11 @@ function normalizeOutputFolder(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+/**
+ * Reads the persisted desktop-notifications preference from localStorage.
+ *
+ * @returns `true` when desktop notifications are enabled, otherwise `false`.
+ */
 export function readStoredDesktopNotifications(): boolean {
   return loadString(DESKTOP_NOTIFICATIONS_STORAGE_KEY, 'false', (err) => log.warn(LOG_DESKTOP_NOTIFICATIONS_READ_FAILED, err)) === 'true';
 }

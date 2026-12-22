@@ -28,6 +28,15 @@ function decodeDataUrl(dataUrl: string): HistoryThumbnailData | null {
   return { data, mimeType };
 }
 
+/**
+ * Produces a bounded history thumbnail for a supported source file.
+ *
+ * Image sources are read directly when they are small PNG/JPEG files; video sources
+ * are delegated to the video preview generator and decoded from a data URL. Unsupported
+ * files, oversized inputs, and generation failures return null.
+ * @param {string} sourcePath - Absolute path to the source media file.
+ * @returns {Promise<HistoryThumbnailData | null>} Thumbnail bytes and MIME type, or null when unavailable.
+ */
 export async function generateHistoryThumbnail(sourcePath: string): Promise<HistoryThumbnailData | null> {
   try {
     if (isImageFile(sourcePath)) {

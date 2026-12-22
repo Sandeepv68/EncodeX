@@ -4,6 +4,11 @@ import type { HistoryListProps } from '../types';
 import { HistoryEmptyText, HistoryErrorText, HistoryList as HistoryListBox, HistoryRoot } from '../../styles/History.styles';
 import HistoryRow from './HistoryRow';
 
+/**
+ * Renders the history entry list with loading, error, and empty states.
+ *
+ * Delegates row rendering and interactions to `HistoryRow`.
+ */
 export default function HistoryList({
   entries,
   selectedId,

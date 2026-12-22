@@ -179,12 +179,14 @@ export type ToastType = 'success' | 'error' | 'warning' | 'info';
 /** Interpolation values for a translated toast message or detail line. */
 export type ToastValues = Record<string, string | number>;
 
+/** Action button metadata that can be attached to a toast notification. */
 export interface ToastAction {
   label: string;
   labelKey?: string;
   onClick: () => void;
 }
 
+/** Toast notification payload stored and rendered by the toast store/UI. */
 export interface Toast {
   id: string;
   type: ToastType;
@@ -301,6 +303,7 @@ export interface QueueState {
   clearJobs: () => void;
 }
 
+/** Preload bridge contract used by the workflow store to access workflow IPC operations. */
 export interface WorkflowBridge {
   workflowList?: () => Promise<WorkflowDefinition[]>;
   workflowGet?: (id: string) => Promise<WorkflowDefinition | null>;
@@ -1131,6 +1134,7 @@ export interface DashboardLayoutState extends DashboardLayoutSnapshot {
   resetLayout: () => void;
 }
 
+/** Supported icon identifiers for configurable dashboard quick links. */
 export type QuickLinkIconKey =
   | 'about'
   | 'ai'
@@ -1180,6 +1184,7 @@ export type QuickLinkIconKey =
   | 'version'
   | 'video';
 
+/** User-configurable quick link shown on the dashboard. */
 export interface QuickLink {
   id: string;
   to: string;
@@ -1189,10 +1194,13 @@ export interface QuickLink {
   featureFlag?: string;
 }
 
+/** Load lifecycle state for the history view data. */
 export type HistoryLoadState = 'idle' | 'loading' | 'ready' | 'error';
 
+/** Sort options supported by the history list. */
 export type HistorySortKey = 'newest' | 'oldest' | 'longest' | 'shortest' | 'name';
 
+/** Filter and sort criteria applied to history entries. */
 export interface HistoryQuery {
   search: string;
   status: HistoryStatus | 'all';
@@ -1201,6 +1209,7 @@ export interface HistoryQuery {
   sort: HistorySortKey;
 }
 
+/** Zustand state and actions for loading, filtering, and selecting history entries. */
 export interface HistoryState {
   entries: HistoryEntry[];
   loadState: HistoryLoadState;
@@ -1218,16 +1227,20 @@ export interface HistoryState {
   reset: () => void;
 }
 
+/** Identifiers for the resizable panels on the Convert page. */
 export type ConvertPanelId = 'form' | 'preview';
 
+/** Width map for each Convert page panel. */
 export type ConvertPanelWidths = Record<ConvertPanelId, number>;
 
+/** Persisted snapshot of Convert panel widths. */
 export interface ConvertLayoutSnapshot {
   widths: ConvertPanelWidths;
   order: ConvertPanelId[];
   activePanel: ConvertPanelId | null;
 }
 
+/** Zustand state and actions for persisting and updating Convert panel layout widths. */
 export interface ConvertLayoutState extends ConvertLayoutSnapshot {
   setPanelWidths: (widths: ConvertPanelWidths) => void;
   reorderPanels: (id: ConvertPanelId, overId: ConvertPanelId) => void;

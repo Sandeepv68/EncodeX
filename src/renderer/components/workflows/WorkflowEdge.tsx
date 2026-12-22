@@ -9,6 +9,12 @@ import { useTranslation } from 'react-i18next';
 import { useWorkflowStore } from '../../stores/workflowStore';
 import { WorkflowEdgeReroutePanel, WorkflowEdgeSelect, WorkflowEdgeSelectLabel, WorkflowEdgeToolbar } from '../../styles/Workflows.styles';
 
+/**
+ * Renders a workflow graph edge with selection toolbar actions for rerouting or deletion.
+ *
+ * @param props - React Flow edge props for position, selection, and endpoint metadata.
+ * @returns The rendered edge path and optional edge action toolbar.
+ */
 export default function WorkflowEdge({
   id,
   source,

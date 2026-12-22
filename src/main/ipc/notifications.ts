@@ -7,6 +7,15 @@ import type { DesktopNotificationsSettings } from '../../shared/types';
 
 const log = new Logger('main/ipc/notifications');
 
+/**
+ * Registers IPC handlers for desktop notification settings.
+ *
+ * The handlers expose the current notifier state and apply enable/disable requests,
+ * returning a renderer-safe settings snapshot. A missing notifier is treated as
+ * unsupported and disabled.
+ * @param {BrowserWindow} _win - Main window associated with the handlers (unused).
+ * @returns {void}
+ */
 export function registerNotificationHandlers(_win: BrowserWindow): void {
   ipcMain.handle(IPC.NOTIFICATIONS_GET_SETTINGS, async (): Promise<DesktopNotificationsSettings> => {
     log.debug(LOG_IPC_NOTIFICATIONS_GET_SETTINGS);

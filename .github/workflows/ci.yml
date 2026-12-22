@@ -162,6 +162,29 @@ jobs:
       - run: npm ci
       - run: npm run lint:regex
 
+  lint-jsdoc:
+    name: Check - JSDoc on newly added code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The gate looks at the lines a change adds, so it needs the full history
+    # to diff against the base branch.
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:jsdoc:test
+      - name: Require JSDoc on newly added declarations
+        env:
+          # Pin the base instead of relying on auto-detection: a mis-resolved
+          # base produces an empty diff, which this gate treats as a pass.
+          JSDOC_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: npm run lint:jsdoc
+
   typecheck:
     name: Check - TypeScript typecheck
     runs-on: ubuntu-latest

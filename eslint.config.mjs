@@ -25,6 +25,7 @@ import noInlineStyles from './eslint-rules/no-inline-styles.mjs';
 import noLocalTypes from './eslint-rules/no-local-types.mjs';
 import noHardcodedStrings from './eslint-rules/no-hardcoded-strings.mjs';
 import noUnused from './eslint-rules/no-unused.mjs';
+import requireJsDoc from './eslint-rules/require-jsdoc.mjs';
 
 /**
  * The `jsx-a11y` recommended rule set, enforced as an error.
@@ -57,6 +58,7 @@ export default [
           'no-local-types': noLocalTypes,
           'no-hardcoded-strings': noHardcodedStrings,
           'no-unused': noUnused,
+          'require-jsdoc': requireJsDoc,
         },
       },
     },
@@ -82,6 +84,7 @@ export default [
         },
       ],
       'encodex/no-unused': 'error',
+      'encodex/require-jsdoc': 'error',
     },
   },
   {
@@ -103,6 +106,7 @@ export default [
       'encodex/no-inline-styles': 'off',
       'encodex/no-local-types': 'off',
       'encodex/no-hardcoded-strings': 'off',
+      'encodex/require-jsdoc': 'off',
     },
   },
 ];

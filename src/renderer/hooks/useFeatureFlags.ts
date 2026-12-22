@@ -35,6 +35,11 @@ async function loadFeatureFlags(): Promise<Record<string, boolean | string | num
   return inflight;
 }
 
+/**
+ * Returns the current feature-flag map, loading it from the main process once and caching it.
+ *
+ * @returns A map of feature flag names to their resolved values.
+ */
 export function useFeatureFlags(): Record<string, boolean | string | number> {
   const [flags, setFlags] = useState<Record<string, boolean | string | number>>(cachedFlags ?? DEFAULT_FLAGS);
 
@@ -76,12 +81,22 @@ export function useFeatureFlagsResolved(): boolean {
   return isResolved;
 }
 
+/**
+ * Reads a single boolean feature flag with a local fallback when the flag is missing or not boolean.
+ *
+ * @param name - Feature flag key to look up.
+ * @param fallback - Value returned when the flag is unavailable or not a boolean.
+ * @returns The resolved boolean flag value.
+ */
 export function useFeatureFlag(name: string, fallback = false): boolean {
   const flags = useFeatureFlags();
   const value = flags[name];
   return typeof value === 'boolean' ? value : fallback;
 }
 
+/**
+ * Clears cached feature-flag state so tests can exercise loading behavior from a clean slate.
+ */
 export function resetFeatureFlagsForTests(): void {
   cachedFlags = null;
   inflight = null;

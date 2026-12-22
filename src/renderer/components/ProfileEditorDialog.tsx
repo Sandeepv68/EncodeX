@@ -55,6 +55,11 @@ function withUnknownValue(options: readonly string[], value: string): string[] {
   return [...options, value];
 }
 
+/**
+ * Renders the dialog for creating or editing a custom conversion profile.
+ *
+ * Provides form fields for codecs, container, quality, and advanced options, then saves via the profile store.
+ */
 export default function ProfileEditorDialog({ open, onClose, editProfile }: ProfileEditorDialogProps) {
   const { t } = useTranslation();
   const saveCustomProfile = useProfileStore((s) => s.saveCustomProfile);

@@ -31,6 +31,12 @@ import PlanTargetSummary from './PlanTargetSummary';
 
 export type { AssistantMessageProps };
 
+/**
+ * Renders a Copilot assistant response, including plan actions, results, skips,
+ * rationale, MCP views, and the "add to queue" action when applicable.
+ *
+ * Shows error/notice alerts when provided and falls back to nothing when no plan exists.
+ */
 export default function AssistantMessage({
   plan,
   onAddToQueue,

@@ -113,6 +113,11 @@ function qualityBandFor(quality: number): string {
   return 'low';
 }
 
+/**
+ * Renders the Image Compress page for selecting an image, configuring compression options, and running conversion.
+ *
+ * @returns The image compression page UI.
+ */
 export default function ImageCompress() {
   const { t } = useTranslation();
   const qualityId = useFieldId();

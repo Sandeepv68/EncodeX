@@ -12,6 +12,11 @@ import { filterHistoryEntries } from '../utils/history';
 import { pageIcons } from '../pageIcons';
 import type { HistoryEntry } from '../../shared/history/types';
 
+/**
+ * Renders the History page with filtering, entry selection, thumbnail loading, and clear/remove actions.
+ *
+ * @returns The history page UI.
+ */
 export default function History() {
   const { t } = useTranslation();
   const entries = useHistoryStore((state) => state.entries);

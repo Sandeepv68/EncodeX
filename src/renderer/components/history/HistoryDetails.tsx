@@ -15,6 +15,11 @@ import {
 import { formatHistoryDuration, historyFamilyLabelKey, historySourceLabelKey, historyStatusLabelKey } from '../../utils/history';
 import HistoryThumbnail from './HistoryThumbnail';
 
+/**
+ * Renders a modal dialog with full details for a selected history entry.
+ *
+ * Shows status, timing, paths, metadata, error details, and actions to close or remove the entry.
+ */
 export default function HistoryDetails({ entry, thumbnail, onClose, onRemove }: HistoryDetailsProps) {
   const { t } = useTranslation();
 

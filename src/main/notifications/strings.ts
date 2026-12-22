@@ -74,6 +74,15 @@ const fallbacks: Record<string, string> = {
   'notifications.muxQueueCompletedBody': '{{succeeded}} succeeded, {{failed}} failed',
 };
 
+/**
+ * Resolves a localized OS-notification string with fallback handling.
+ *
+ * Lookup prefers the active locale, then `en-US`, then the built-in fallback map.
+ * Template variables in `{{name}}` form are interpolated when provided.
+ * @param {string} key - Dot-path notification string key.
+ * @param {NotificationStringVars} [vars] - Optional interpolation values.
+ * @returns {string} The localized, interpolated notification string.
+ */
 export function tNotification(key: string, vars?: NotificationStringVars): string {
   try {
     const locale = getLocale();

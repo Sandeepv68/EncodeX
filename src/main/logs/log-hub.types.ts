@@ -29,4 +29,11 @@ export interface LogSubscriber {
   send: (entry: LogEntry) => void;
 }
 
+/**
+ * Observes log entries published by the main-process log hub.
+ *
+ * Observers are passive callbacks; they should not throw or assume ownership of the entry.
+ * @param {LogEntry} entry - The log entry that was published.
+ * @returns {void}
+ */
 export type LogObserver = (entry: LogEntry) => void;

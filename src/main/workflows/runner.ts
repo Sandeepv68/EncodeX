@@ -77,6 +77,13 @@ function historyErrorCode(err: unknown): string | undefined {
   return typeof code === 'string' ? code : undefined;
 }
 
+/**
+ * Executes compiled workflow plans in the main process and publishes run lifecycle events.
+ *
+ * A runner validates/compiles definitions, tracks active runs, coordinates cancellation,
+ * emits status/progress updates through the event bus, and records terminal outcomes to history
+ * when a recorder is configured.
+ */
 export class WorkflowRunner {
   private readonly eventBus: WorkflowEventBus;
   private readonly historyRecorder?: WorkflowRunnerOptions['historyRecorder'];
@@ -335,6 +342,10 @@ export class WorkflowRunner {
   }
 }
 
+/**
+ * Cancels every active workflow run across all runner instances.
+ * @returns {number} Total number of runs that were signaled for cancellation.
+ */
 export function cancelAllWorkflowRuns(): number {
   let count = 0;
   for (const runner of [...activeRunners]) {

@@ -19,6 +19,12 @@
 import type { Page } from 'playwright';
 import axe from 'axe-core';
 
+/**
+ * A single axe violation node with the selector, HTML snippet, and check details.
+ *
+ * Captures the failing element's target selectors and flattened check messages so
+ * test failures can point to the exact DOM node and rule checks that triggered them.
+ */
 export interface AxeV1ImpactNode {
   target: string[];
   html: string;
@@ -28,6 +34,12 @@ export interface AxeV1ImpactNode {
   checks: string[];
 }
 
+/**
+ * A compact axe rule violation with its impacted nodes.
+ *
+ * Represents one failing accessibility rule as reported by axe-core, preserving the
+ * rule id, impact, help text, and the specific nodes that violated it.
+ */
 export interface AxeV1Violation {
   id: string;
   impact: string;
@@ -35,6 +47,12 @@ export interface AxeV1Violation {
   nodes: AxeV1ImpactNode[];
 }
 
+/**
+ * Serializable axe scan result for a page.
+ *
+ * Contains the violations that definitively failed and the ids of incomplete checks
+ * that axe could not fully evaluate and may need manual review.
+ */
 export interface AxePageResult {
   violations: AxeV1Violation[];
   incomplete: string[];

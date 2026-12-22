@@ -8,6 +8,11 @@
 
 import { useEffect, useState } from 'react';
 
+/**
+ * Tracks the browser's online connectivity and updates when network status changes.
+ *
+ * @returns `true` when the environment reports an online connection, otherwise `false`.
+ */
 export function useOnlineStatus(): boolean {
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
   useEffect(() => {

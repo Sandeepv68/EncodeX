@@ -12,6 +12,11 @@ import { ProfileChipIcon } from './ProfileIcon';
 import type { ProfileBadgeProps } from './types';
 import { BadgeName, BadgeDescription, ProfileChip } from '../styles/ProfileBadge.styles';
 
+/**
+ * Renders the active conversion profile as a dismissible chip.
+ *
+ * Shows the profile icon, name, optional description, and a tooltip with codec/container details.
+ */
 export default function ProfileBadge({ profile, onClear, testId }: ProfileBadgeProps) {
   return (
     <Tooltip title={`${profile.container.toUpperCase()} / ${profile.videoCodec} / ${profile.audioCodec}`} arrow>

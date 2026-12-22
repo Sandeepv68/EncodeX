@@ -405,6 +405,15 @@ const ARCH_ALIASES: Record<string, string[]> = {
   arm: ['arm', 'armv7l', 'armv7'],
 };
 
+/**
+ * Selects the best-matching release asset for the current platform and architecture.
+ *
+ * Only plain installer file names for the active platform are considered. The
+ * function prefers an asset whose name matches the current CPU architecture and
+ * falls back to the first platform-compatible asset when no arch-specific match exists.
+ * @param {UpdateAsset[]} assets - Available release assets.
+ * @returns {UpdateAsset | null} The matched asset, or null if none match.
+ */
 export function selectAsset(assets: UpdateAsset[]): UpdateAsset | null {
   const platformAssets = assets.filter((a) => typeof a?.name === 'string' && isInstallerFileName(a.name));
   if (platformAssets.length === 0) return null;

@@ -1270,6 +1270,7 @@ export interface CopilotResult {
   content?: unknown;
 }
 
+/** i18n keys for non-fatal routing warnings surfaced in Copilot planning. */
 export type CopilotRoutingWarningKey = 'copilot.routingWarning.aiFallback' | 'copilot.routingWarning.uncertainGoal';
 
 /**

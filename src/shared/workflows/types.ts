@@ -209,28 +209,47 @@ export interface WorkflowPlan {
   summary: string;
 }
 
+/** A timestamped status/message event recorded during a workflow run. */
 export interface WorkflowRunLogEntry {
+  /** Unix timestamp (ms) when the event was recorded. */
   timestamp: number;
+  /** Run or node status associated with the event. */
   status: WorkflowRunStatus;
+  /** Optional human-readable message describing the event. */
   message?: string;
+  /** Node identifier the event relates to, when node-specific. */
   nodeId?: string;
 }
 
+/** Snapshot of a workflow run's current status, progress, and event history. */
 export interface WorkflowRunState {
+  /** Unique identifier for this run. */
   runId: string;
+  /** Aggregate status of the run. */
   status: WorkflowRunStatus;
+  /** Overall run progress as a percentage (0-100). */
   progress: number;
+  /** Identifier of the workflow definition being executed. */
   workflowId: string;
+  /** Display name of the workflow at the time the run started. */
   workflowName: string;
+  /** Unix timestamp (ms) when the run started. */
   startedAt: number;
+  /** Unix timestamp (ms) of the latest run state update. */
   updatedAt: number;
+  /** Optional current status message. */
   message?: string;
+  /** Resolved runtime input path used for this run, when applicable. */
   runtimeInputPath?: string;
+  /** Final or current output path produced by the run, when known. */
   outputPath?: string;
+  /** Top-level error message when the run failed. */
   error?: string;
+  /** Per-node status map keyed by workflow node id. */
   nodeStatuses: Record<string, WorkflowRunStatus>;
   /** Progress of each node in the run, as a percentage of that node's own work. */
   nodeProgress?: Record<string, number>;
+  /** Chronological log of run/node events. */
   events: WorkflowRunLogEntry[];
 }
 

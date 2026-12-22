@@ -194,9 +194,16 @@ function executeDemuxWorkflowStep(
       const target = targets[index];
       ensureOutputDirectory(target.output);
       const options = optionsForDemuxTarget(target);
-      const execution = runOne(step.backend, inputPath, target.output, options, (progress) => {
-        onProgress({ ...progress, percent: aggregateProgress(index, targets.length, progress.percent ?? 0) });
-      }, transcoderFactory);
+      const execution = runOne(
+        step.backend,
+        inputPath,
+        target.output,
+        options,
+        (progress) => {
+          onProgress({ ...progress, percent: aggregateProgress(index, targets.length, progress.percent ?? 0) });
+        },
+        transcoderFactory,
+      );
       currentCancel = execution.cancel;
       try {
         await execution.promise;

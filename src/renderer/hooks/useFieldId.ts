@@ -14,6 +14,12 @@
 
 import { useId } from 'react';
 
+/**
+ * Returns a stable id for linking a form label to its control.
+ *
+ * @param explicitId - Optional id to use instead of generating one.
+ * @returns The explicit id when provided, otherwise a generated React id.
+ */
 export function useFieldId(explicitId?: string): string {
   return explicitId ?? useId();
 }

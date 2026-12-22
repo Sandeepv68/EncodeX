@@ -31,6 +31,7 @@ npm run lint:strings        # no hardcoded UI strings
 npm run lint:unused         # no unused declarations
 npm run lint:aptabase       # no direct @aptabase imports
 npm run lint:regex          # no super-linear backtracking regexes
+npm run lint:jsdoc          # JSDoc on newly added declarations (diff-aware)
 
 # Types
 npm run typecheck           # renderer + main + preload + test + e2e + perf (6 tsconfigs)

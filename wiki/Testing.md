@@ -175,6 +175,8 @@ npm run lint:unused:test     # unit test for the above rule
 npm run lint:aptabase       # no direct @aptabase imports
 npm run lint:aptabase:test  # unit test for the above rule
 npm run lint:regex          # no super-linear backtracking regexes
+npm run lint:jsdoc          # JSDoc on newly added declarations (diff-aware)
+npm run lint:jsdoc:test     # unit test for the above rule
 npm run validate:locales    # locale keys/values consistency
 npm run typecheck           # renderer + main + preload + test + e2e + perf
 npm run format:check        # prettier --check

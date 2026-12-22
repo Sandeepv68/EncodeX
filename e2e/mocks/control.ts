@@ -26,6 +26,12 @@ import type { McpSettings } from '../../src/shared/mcp-settings';
 import type { CopilotPlan } from '../../src/shared/copilot';
 import type { AiConnectTestResult, AiModelsListResult, AiSettingsUpdate, AiSettingsView } from '../../src/shared/ai/settings';
 
+/**
+ * Snapshot of mock main-process state exposed to e2e specs.
+ *
+ * Captures recorded IPC-driven calls and current mock queue/workflow/AI state so
+ * tests can assert side effects without reaching into implementation details.
+ */
 export interface TestSnapshot {
   windowCalls: string[];
   loginCalls: boolean[];
@@ -174,6 +180,14 @@ export function emitMuxQueueProgress(page: Page, job: MuxQueueJob, progress: Par
  */
 let logSeq = 0;
 
+/**
+ * Emits a workflow progress event through the mock electron API bridge.
+ *
+ * Forwards the event to the renderer's workflow progress subscription channel.
+ * @param {Page} page - Renderer page hosting the mock preload.
+ * @param {WorkflowProgressEvent} event - Workflow progress payload to emit.
+ * @returns {Promise<unknown>} Result of the mock bridge invocation.
+ */
 export function emitWorkflowProgress(page: Page, event: WorkflowProgressEvent) {
   return mockApi.emit(page, 'workflow-progress', event);
 }

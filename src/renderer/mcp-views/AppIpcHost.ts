@@ -10,6 +10,7 @@
 
 import type { McpViewHost, McpViewHostContext, McpViewToolResult } from './host';
 
+/** MCP view host adapter that proxies tool calls through the app's Electron IPC bridge. */
 export class AppIpcHost implements McpViewHost {
   /** The host context; the app always allows tool calls. */
   readonly context: McpViewHostContext = { variables: {}, supportsServerTools: true };

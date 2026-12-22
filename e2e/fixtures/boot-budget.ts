@@ -41,6 +41,12 @@ export function platformKey(platform: string = process.platform, arch: string = 
   return `${platform}-${arch}`;
 }
 
+/**
+ * Outcome of comparing a measured cold-boot duration against a platform budget.
+ *
+ * Distinguishes missing-budget report-only runs from passing and failing checks,
+ * and carries the measured timing and budget details needed for diagnostics.
+ */
 export type BootBudgetVerdict =
   | { status: 'no-budget'; actualMs: number; platform: string }
   | { status: 'ok'; actualMs: number; platform: string; budgetMs: number; limitMs: number }

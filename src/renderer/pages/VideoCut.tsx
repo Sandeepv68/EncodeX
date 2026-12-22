@@ -137,6 +137,11 @@ function cutSecondsBucket(seconds: number): string {
   return '1800+';
 }
 
+/**
+ * Renders the Video Cut page for trimming a video, previewing the cut range, and controlling cut jobs.
+ *
+ * @returns The video cut page UI.
+ */
 export default function VideoCut() {
   const { t } = useTranslation();
   const settingsHardwareAcceleration = useSettingsStore((s) => s.hardwareAcceleration);

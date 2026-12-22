@@ -54,6 +54,10 @@ export function resolveRendererEntryPath(): string {
   return path.join(__dirname, '..', 'renderer', 'index.html');
 }
 
+/**
+ * Resolves the platform-appropriate application icon path for native windows.
+ * @returns {string} Absolute path to the icon asset bundled with the app.
+ */
 export function resolveWindowIconPath(): string {
   const icon = process.platform === 'win32' ? APP_ICON_WINDOWS : APP_ICON;
   return path.join(app.getAppPath(), icon);

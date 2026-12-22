@@ -15,6 +15,7 @@ import type { McpViewHost, McpViewHostContext, McpViewToolResult } from '../host
 /** Application identity announced during the `ui/initialize` handshake. */
 const APP_INFO = { name: 'EncodeX MCP App view', version: '1.0.0' };
 
+/** MCP view host adapter for standalone MCP Apps that communicates via the ext-apps protocol. */
 export class AppExtAppsHost implements McpViewHost {
   /** The underlying `ext-apps` application. */
   private readonly app: App;

@@ -10,6 +10,7 @@
  */
 
 declare module 'simple-icons' {
+  /** Minimal shape of a simple-icons brand icon used by the renderer. */
   export interface SimpleIcon {
     title: string;
     slug: string;
