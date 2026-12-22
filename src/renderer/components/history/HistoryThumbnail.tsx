@@ -4,6 +4,11 @@ import { faImage } from '@fortawesome/free-solid-svg-icons';
 import type { HistoryThumbnailProps } from '../types';
 import { HistoryThumbnailFrame, HistoryThumbnailImage } from '../../styles/History.styles';
 
+/**
+ * Renders a history entry thumbnail, lazily requesting it when missing.
+ *
+ * Shows a placeholder icon when no thumbnail is available.
+ */
 export default function HistoryThumbnail({ entry, thumbnail, onLoadThumbnail }: HistoryThumbnailProps) {
   useEffect(() => {
     if (entry.thumbnail && thumbnail === undefined) onLoadThumbnail(entry);

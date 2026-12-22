@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
-import { Background, Controls, MarkerType, MiniMap, ReactFlow, useReactFlow } from '@xyflow/react';
+import { Background, ControlButton, Controls, MarkerType, MiniMap, ReactFlow, useReactFlow } from '@xyflow/react';
 import type { Edge, EdgeTypes, NodeChange, NodeTypes, OnConnect, OnEdgesChange, OnNodesChange, OnReconnect } from '@xyflow/react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/material/styles';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMap } from '@fortawesome/free-solid-svg-icons';
 import { CanvasPanel, CanvasSurface, pendingEdgeColor } from '../../styles/Workflows.styles';
 import { currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
@@ -71,6 +73,8 @@ export default function WorkflowCanvas() {
   const removeEdge = useWorkflowStore((state) => state.removeEdge);
   const addNode = useWorkflowStore((state) => state.addNode);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
+  const [showMiniMap, setShowMiniMap] = useState(true);
+  const toggleMiniMap = useCallback(() => setShowMiniMap((visible) => !visible), []);
 
   const storeNodes = useMemo<WorkflowFlowNode[]>(() => {
     if (!activeDefinition) return [];
@@ -270,8 +274,19 @@ export default function WorkflowCanvas() {
           }}
         >
           <Background />
-          <Controls />
-          <MiniMap ariaLabel={t('workflows.canvasMiniMapLabel')} />
+          <Controls>
+            <ControlButton
+              data-testid="workflow-minimap-toggle"
+              aria-label={t('workflows.canvasMiniMapLabel')}
+              aria-pressed={showMiniMap}
+              onClick={toggleMiniMap}
+              title={t('workflows.canvasMiniMapLabel')}
+              className="nodrag nopan"
+            >
+              <FontAwesomeIcon icon={faMap} />
+            </ControlButton>
+          </Controls>
+          {showMiniMap && <MiniMap ariaLabel={t('workflows.canvasMiniMapLabel')} />}
         </ReactFlow>
       </CanvasSurface>
     </CanvasPanel>

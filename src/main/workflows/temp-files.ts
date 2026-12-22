@@ -33,6 +33,13 @@ export function ensureWorkflowTempRoot(context: WorkflowTempContext): string {
   return root;
 }
 
+/**
+ * Resolves the per-run workflow temp directory within the validated temp root.
+ * @param {WorkflowTempContext} context - Temp-root resolution context.
+ * @param {string} runId - Workflow run identifier; must be a single safe path segment.
+ * @returns {string} Absolute path to the run-specific temp directory.
+ * @throws {Error} When the run id is unsafe for path composition.
+ */
 export function resolveWorkflowRunDirectory(context: WorkflowTempContext, runId: string): string {
   if (!runId || runId === '.' || runId === '..' || /[\\/]/.test(runId)) {
     throw new Error('Workflow run id must be a single path segment');
@@ -40,12 +47,24 @@ export function resolveWorkflowRunDirectory(context: WorkflowTempContext, runId:
   return path.join(resolveWorkflowTempRoot(context), runId);
 }
 
+/**
+ * Ensures the per-run workflow temp directory exists.
+ * @param {WorkflowTempContext} context - Temp-root resolution context.
+ * @param {string} runId - Workflow run identifier.
+ * @returns {string} Absolute path to the created/existing run directory.
+ */
 export function ensureWorkflowRunDirectory(context: WorkflowTempContext, runId: string): string {
   const runDirectory = resolveWorkflowRunDirectory(context, runId);
   fs.mkdirSync(runDirectory, { recursive: true });
   return runDirectory;
 }
 
+/**
+ * Removes a workflow run's temp directory unless intermediate files are being retained.
+ * @param {string} runDirectory - Absolute run temp directory path.
+ * @param {boolean} keepIntermediateFiles - Whether run artifacts should be preserved.
+ * @returns {void}
+ */
 export function cleanupWorkflowRunDirectory(runDirectory: string, keepIntermediateFiles: boolean): void {
   if (keepIntermediateFiles) return;
   try {

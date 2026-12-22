@@ -150,6 +150,30 @@ describe('Demux', () => {
     expect(screen.getByTestId('demux-output-1')).toHaveTextContent('video.audio_0.m4a');
   });
 
+  it('keeps every stream table inside a scrollable container', async () => {
+    selectFileMock.mockResolvedValue('/in/video.mkv');
+    getMediaInfoMock.mockResolvedValue({
+      file: '/in/video.mkv',
+      format: 'matroska',
+      size: 1024,
+      duration: 60,
+      bitrate: '1000k',
+      streams: [
+        { index: 0, type: 'video', codec: 'h264', width: 1920, height: 1080 },
+        { index: 1, type: 'audio', codec: 'aac', channels: 2, language: 'eng' },
+      ],
+    });
+    renderPage();
+    fireEvent.click(screen.getByText('demux.dropLabel'));
+    await waitFor(() => expect(getMediaInfoMock).toHaveBeenCalled());
+
+    for (const kind of ['video', 'audio']) {
+      const group = screen.getByTestId(`demux-stream-group-${kind}`);
+      const table = within(group).getByRole('table');
+      expect(table.parentElement?.className).toContain('MuiTableContainer-root');
+    }
+  });
+
   it('shows a dash when the stream language is undetermined', async () => {
     selectFileMock.mockResolvedValue('/in/video.mkv');
     getMediaInfoMock.mockResolvedValue({

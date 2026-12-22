@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplikat",
   "workflows.duplicateFailed": "Tidak dapat menduplikat automasi",
   "workflows.duplicateSuccess": "Diduplikat sebagai {{name}}",
-  "workflows.error": "Ralat",
   "workflows.export": "Eksport",
   "workflows.exportDefinition": "Eksport {{name}}",
   "workflows.exportFailed": "Tidak dapat mengeksport automasi",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Belum ada larian",
   "workflows.noStages": "Belum ada peringkat.",
   "workflows.openLibrary": "Buka pustaka",
-  "workflows.outputPath": "Laluan output",
   "workflows.paletteFilteredHint": "Menunjukkan operasi yang serasi dengan {{mediaKind}}.",
   "workflows.paletteHint": "Seret nod ke kanvas atau klik untuk menambahnya.",
   "workflows.paletteLabel": "Palet nod",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Pilih automasi untuk dijalankan",
   "workflows.runPanelLabel": "Status pengesahan dan larian",
   "workflows.runPanelTitle": "Konsol",
-  "workflows.runProgress": "Kemajuan larian automasi",
   "workflows.runQueued": "Larian automasi dimasukkan ke baris gilir",
   "workflows.runQueuedHint": "Larian automasi sedang dimulakan.",
-  "workflows.runStatusAnnouncement": "Status larian: {{status}}",
   "workflows.runtimeInputPath": "Laluan input masa jalan",
   "workflows.runUnavailable": "Pelaksanaan automasi tidak tersedia dalam binaan ini",
   "workflows.save": "Simpan",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Penapis video (satu setiap baris)",
   "workflows.fields.map": "Peta strim (satu setiap baris)",
   "workflows.fields.chaptersFile": "Fail bab",
-  "workflows.fields.copyChapters": "Salin bab"
+  "workflows.fields.copyChapters": "Salin bab",
+  "workflows.switchToHorizontalLayout": "Tukar ke susun atur mendatar",
+  "workflows.switchToVerticalLayout": "Tukar ke susun atur menegak",
+  "workflows.minimizeDetails": "Kecilkan butiran",
+  "workflows.restoreDetails": "Pulihkan butiran"
 }

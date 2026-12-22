@@ -109,8 +109,8 @@ describe.runIf(IS_E2E)('Workflows', () => {
 
     await mockApi.setWorkflowStartRunId(session.page, 'run-e2e');
     await session.page.getByTestId('workflow-run').click();
-    const live = session.page.getByTestId('workflow-run-status-live');
-    await expect.poll(() => live.textContent()).toContain('Queued');
+    // The run shows up in the console's run history as soon as it is queued.
+    await expect.poll(() => session.page.getByTestId('workflow-run-history').textContent()).toContain('run-e2e');
 
     await emitWorkflowProgress(session.page, {
       runId: 'run-e2e',
@@ -120,9 +120,9 @@ describe.runIf(IS_E2E)('Workflows', () => {
       progress: 50,
       message: 'halfway',
     });
-    await expect.poll(() => live.textContent()).toContain('Running');
-    await expect.poll(() => session.page.getByTestId('workflow-run-progress').getAttribute('aria-valuenow')).toBe('50');
-    await expect.poll(() => session.page.getByTestId('workflow-run-message').textContent()).toBe('halfway');
+    // The console records the event, and the canvas marks the node as running.
+    await expect.poll(() => session.page.getByTestId('workflow-event-0').textContent()).toContain('halfway');
+    await expect.poll(() => session.page.getByTestId('workflow-canvas-node-transcode-1').textContent()).toContain('Running');
 
     await session.page.getByTestId('workflow-rerun').click();
     await expect.poll(async () => (await mockApi.getWorkflowStartCalls(session.page)).length).toBe(2);

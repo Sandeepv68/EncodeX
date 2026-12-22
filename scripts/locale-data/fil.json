@@ -38,7 +38,6 @@
   "workflows.duplicate": "I-duplicate",
   "workflows.duplicateFailed": "Hindi ma-duplicate ang awtomasyon",
   "workflows.duplicateSuccess": "Na-duplicate bilang {{name}}",
-  "workflows.error": "Error",
   "workflows.export": "I-export",
   "workflows.exportDefinition": "I-export ang {{name}}",
   "workflows.exportFailed": "Hindi ma-export ang awtomasyon",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Wala pang pagpapatakbo",
   "workflows.noStages": "Wala pang stage.",
   "workflows.openLibrary": "Buksan ang library",
-  "workflows.outputPath": "Path ng output",
   "workflows.paletteFilteredHint": "Ipinapakita ang mga operasyong compatible sa {{mediaKind}}.",
   "workflows.paletteHint": "I-drag ang node sa canvas o i-click para idagdag ito.",
   "workflows.paletteLabel": "Palette ng mga node",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Pumili ng awtomasyong patakbuhin",
   "workflows.runPanelLabel": "Status ng validation at pagpapatakbo",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "Progreso ng pagpapatakbo ng awtomasyon",
   "workflows.runQueued": "Naka-queue ang pagpapatakbo ng awtomasyon",
   "workflows.runQueuedHint": "Nagsisimula ang pagpapatakbo ng awtomasyon.",
-  "workflows.runStatusAnnouncement": "Status ng pagpapatakbo: {{status}}",
   "workflows.runtimeInputPath": "Path ng input sa runtime",
   "workflows.runUnavailable": "Hindi available ang pag-execute ng awtomasyon sa build na ito",
   "workflows.save": "I-save",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Mga video filter (isang linya bawat isa)",
   "workflows.fields.map": "Map ng stream (isang linya bawat isa)",
   "workflows.fields.chaptersFile": "File ng kabanata",
-  "workflows.fields.copyChapters": "Kopyahin ang mga kabanata"
+  "workflows.fields.copyChapters": "Kopyahin ang mga kabanata",
+  "workflows.switchToHorizontalLayout": "Lumipat sa pahalang na layout",
+  "workflows.switchToVerticalLayout": "Lumipat sa patayong layout",
+  "workflows.minimizeDetails": "I-minimize ang detalye",
+  "workflows.restoreDetails": "I-restore ang detalye"
 }

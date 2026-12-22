@@ -10,6 +10,11 @@ import { TargetRow } from '../../styles/copilot/AssistantMessage.styles';
 import { codecDisplayName, containerDisplayName, formatTargetBitrate, formatTargetResolution } from '../../utils/plan-target';
 import type { PlanTargetSummaryProps } from './types';
 
+/**
+ * Renders a compact, localized summary of a planned Copilot action's target encoding settings.
+ *
+ * Includes profile (when resolved), resolution, video/audio settings, and output container.
+ */
 export default function PlanTargetSummary({ action }: PlanTargetSummaryProps) {
   const { t } = useTranslation();
   const getProfileById = useProfileStore((state) => state.getProfileById);

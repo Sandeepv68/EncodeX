@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Veldu hnút til að breyta eiginleikum hans.",
     "runPanelLabel": "Gildiskönnun og keyrslustaða",
     "runPanelTitle": "Stjórnborð",
-    "runProgress": "Framvinda keyrslu sjálfvirkninnar",
     "noIssues": "Engin gildisvandamál.",
     "libraryTitle": "Vistaðar sjálfvirknir",
     "libraryVersion": "Útgáfa {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Hreinsa sögu",
     "runEvents": "Keyrsluatburðir",
     "noRunEvents": "Engir keyrsluatburðir enn",
-    "outputPath": "Úttaksslóð",
-    "error": "Villa",
     "paletteFilteredHint": "Sýnir aðgerðir sem eru samhæfar {{mediaKind}}.",
-    "runStatusAnnouncement": "Keyrslustaða: {{status}}",
     "canvasControlsLabel": "Stýringar vinnusvæðis sjálfvirkni",
     "canvasZoomIn": "Auka aðdrátt",
     "canvasZoomOut": "Minnka aðdrátt",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Frá",
     "canvasEdgeTo": "Til",
     "canvasApplyEdgeReroute": "Nota endurbeiningu",
-    "canvasCancelEdgeReroute": "Hætta við endurbeiningu"
+    "canvasCancelEdgeReroute": "Hætta við endurbeiningu",
+    "switchToHorizontalLayout": "Skiptu yfir í lárétt skipulagi",
+    "switchToVerticalLayout": "Skiptu yfir í lóðrétt skipulagi",
+    "minimizeDetails": "Mínka nánari upplýsingar",
+    "restoreDetails": "Endurheimta nánari upplýsingar"
   },
   "quickLinks": {
     "title": "Flýtileiðir",

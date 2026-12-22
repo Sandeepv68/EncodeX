@@ -26,6 +26,11 @@ function handleBlockedClose(_event: object, _reason: 'backdropClick' | 'escapeKe
   return undefined;
 }
 
+/**
+ * Renders the Terms & Conditions dialog in blocking accept mode or read-only view mode.
+ *
+ * In accept mode it requires an explicit accept/reject action; in view mode it can be dismissed normally.
+ */
 export default function TermsDialog() {
   const { t } = useTranslation();
   const { dialogOpen, mode, accept, rejectTerms, closeDialog } = useTermsStore();

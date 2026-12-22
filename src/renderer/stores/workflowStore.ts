@@ -154,6 +154,12 @@ function isActiveWorkflowRun(run: WorkflowRunState): boolean {
   return run.status === WORKFLOW_RUN_STATUS.QUEUED || run.status === WORKFLOW_RUN_STATUS.RUNNING;
 }
 
+/**
+ * Returns the most recently updated workflow run from store state.
+ *
+ * @param state - Current workflow store state.
+ * @returns The latest run, or `undefined` when no runs exist.
+ */
 export function latestWorkflowRun(state: WorkflowState): WorkflowRunState | undefined {
   const ids = Object.keys(state.runs);
   let latest: WorkflowRunState | undefined;
@@ -170,6 +176,12 @@ export function latestWorkflowRun(state: WorkflowState): WorkflowRunState | unde
   return latest;
 }
 
+/**
+ * Resolves the run currently selected in the UI, falling back to the latest run.
+ *
+ * @param state - Current workflow store state.
+ * @returns The selected or latest run, or `undefined` when none is available.
+ */
 export function currentWorkflowRun(state: WorkflowState): WorkflowRunState | undefined {
   if (state.selectedRunId) {
     const selected = state.runs[state.selectedRunId];

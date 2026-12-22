@@ -1,3 +1,9 @@
+/**
+ * Normalized download asset metadata exposed to the site.
+ *
+ * Represents one platform artifact from a GitHub release with stable keying,
+ * download URL, size, checksum, and download count for UI rendering.
+ */
 export interface ReleaseAsset {
   key: string;
   name: string;
@@ -7,6 +13,12 @@ export interface ReleaseAsset {
   downloads: number;
 }
 
+/**
+ * Normalized release snapshot used by the site download and release views.
+ *
+ * Contains release identity, publish metadata, and a keyed asset map so callers
+ * can look up platform-specific downloads without re-parsing GitHub responses.
+ */
 export interface ReleaseData {
   tag: string;
   version: string;
@@ -144,6 +156,15 @@ function compareReleasesDescending(a: ReleaseData, b: ReleaseData): number {
   return b.publishedAt.localeCompare(a.publishedAt);
 }
 
+/**
+ * Converts a GitHub release API payload into the site's normalized release shape.
+ *
+ * Filters assets to known EncodeX artifacts, extracts checksums and download counts,
+ * and returns a stable structure used by download components and polling.
+ * @param {GitHubRelease} release - Raw GitHub release payload.
+ * @param {string} fetchedAt - ISO timestamp when the payload was fetched.
+ * @returns {ReleaseData} Normalized release data.
+ */
 export function normalizeRelease(release: GitHubRelease, fetchedAt: string): ReleaseData {
   const assets: Record<string, ReleaseAsset> = {};
   for (const asset of release.assets) {
@@ -170,10 +191,22 @@ export function normalizeRelease(release: GitHubRelease, fetchedAt: string): Rel
   };
 }
 
+/**
+ * Sums download counts across all assets in a normalized release.
+ *
+ * @param {ReleaseData} release - Release whose asset downloads should be totaled.
+ * @returns {number} Total download count.
+ */
 export function totalDownloads(release: ReleaseData): number {
   return Object.values(release.assets).reduce((sum, asset) => sum + asset.downloads, 0);
 }
 
+/**
+ * Snapshot of repository popularity metrics shown on the site.
+ *
+ * Stores star, fork, and clone counts together with the fetch timestamp so UI
+ * components can render cached stats consistently.
+ */
 export interface RepoStats {
   stars: number;
   forks: number;
@@ -181,6 +214,13 @@ export interface RepoStats {
   fetchedAt: string;
 }
 
+/**
+ * Fetches repository stats from GitHub and returns a normalized stats snapshot.
+ *
+ * Reads stars and forks from the repo endpoint and augments them with clone counts
+ * when traffic stats are available. Throws on non-OK repo responses.
+ * @returns {Promise<RepoStats>} Normalized repository statistics.
+ */
 export async function fetchRepoStats(): Promise<RepoStats> {
   const res = await fetch(`https://api.github.com/repos/${REPO}`, {
     headers: apiHeaders(),
@@ -229,6 +269,13 @@ function apiHeaders(): Record<string, string> {
   return headers;
 }
 
+/**
+ * Fetches the newest published release from GitHub.
+ *
+ * Uses the releases list (not `/releases/latest`) so prerelease-only repositories
+ * still resolve correctly, then returns the highest-priority normalized release.
+ * @returns {Promise<ReleaseData>} The latest published release.
+ */
 export async function fetchLatestRelease(): Promise<ReleaseData> {
   // Uses the releases list instead of `/releases/latest`, which returns 404
   // when every release is marked prerelease (common for beta products).
@@ -240,6 +287,14 @@ export async function fetchLatestRelease(): Promise<ReleaseData> {
   return first;
 }
 
+/**
+ * Fetches published GitHub releases and returns them normalized and sorted.
+ *
+ * Paginates through the releases API, excludes drafts, normalizes assets, and sorts
+ * newest-first by version/date for site consumption.
+ * @param {number} [perPage] - Page size to request from the GitHub API.
+ * @returns {Promise<ReleaseData[]>} Sorted normalized releases.
+ */
 export async function fetchReleases(perPage = 100): Promise<ReleaseData[]> {
   const all: GitHubRelease[] = [];
   const maxPages = 10;
@@ -262,6 +317,13 @@ export async function fetchReleases(perPage = 100): Promise<ReleaseData[]> {
 // Memoized so every caller shares one set of API requests
 let releasesPromise: Promise<ReleaseData[]> | null = null;
 
+/**
+ * Returns a memoized releases fetch promise shared by all callers.
+ *
+ * Deduplicates concurrent GitHub requests and clears the cached promise on failure
+ * so a later call can retry.
+ * @returns {Promise<ReleaseData[]>} Shared promise for normalized releases.
+ */
 export function getReleases(): Promise<ReleaseData[]> {
   if (!releasesPromise) {
     releasesPromise = fetchReleases().catch((error) => {
@@ -275,6 +337,12 @@ export function getReleases(): Promise<ReleaseData[]> {
 // Memoized repo stats so every caller shares one API request
 let statsPromise: Promise<RepoStats> | null = null;
 
+/**
+ * Returns a memoized repository-stats fetch promise shared by all callers.
+ *
+ * Deduplicates concurrent stat requests and clears the cache on failure to allow retries.
+ * @returns {Promise<RepoStats>} Shared promise for repository stats.
+ */
 export function getRepoStats(): Promise<RepoStats> {
   if (!statsPromise) {
     statsPromise = fetchRepoStats().catch((error) => {
@@ -289,6 +357,14 @@ export function getRepoStats(): Promise<RepoStats> {
 type ReleaseCallback = (releases: ReleaseData[]) => void;
 const listeners = new Set<ReleaseCallback>();
 
+/**
+ * Subscribes to release refresh notifications.
+ *
+ * Registers a callback invoked after polling refreshes releases and returns an
+ * unsubscribe function for cleanup.
+ * @param {ReleaseCallback} cb - Callback receiving refreshed releases.
+ * @returns {() => void} Unsubscribe function.
+ */
 export function onReleasesUpdated(cb: ReleaseCallback): () => void {
   listeners.add(cb);
   return () => {
@@ -299,6 +375,14 @@ export function onReleasesUpdated(cb: ReleaseCallback): () => void {
 type StatsCallback = (stats: RepoStats) => void;
 const statsListeners = new Set<StatsCallback>();
 
+/**
+ * Subscribes to repository-stats refresh notifications.
+ *
+ * Registers a callback invoked after polling refreshes stats and returns an
+ * unsubscribe function for cleanup.
+ * @param {StatsCallback} cb - Callback receiving refreshed stats.
+ * @returns {() => void} Unsubscribe function.
+ */
 export function onStatsUpdated(cb: StatsCallback): () => void {
   statsListeners.add(cb);
   return () => {
@@ -311,6 +395,13 @@ const POLL_MS = 60_000;
 let pollTimer: ReturnType<typeof setInterval> | null = null;
 let polling = false;
 
+/**
+ * Starts the singleton release/stats polling loop.
+ *
+ * Schedules periodic refreshes that notify subscribers when new data arrives.
+ * Polling is idempotent and avoids overlapping refresh requests.
+ * @returns {void}
+ */
 export function startReleasePolling() {
   if (pollTimer) return;
   pollTimer = setInterval(async () => {
@@ -333,6 +424,12 @@ export function startReleasePolling() {
   }, POLL_MS);
 }
 
+/**
+ * Stops the singleton release/stats polling loop if it is running.
+ *
+ * Clears the active interval so no further background refreshes occur.
+ * @returns {void}
+ */
 export function stopReleasePolling() {
   if (pollTimer) {
     clearInterval(pollTimer);

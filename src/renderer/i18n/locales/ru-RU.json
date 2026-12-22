@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Выберите узел, чтобы изменить его свойства.",
     "runPanelLabel": "Проверка и состояние запуска",
     "runPanelTitle": "Консоль",
-    "runProgress": "Ход выполнения автоматизации",
     "noIssues": "Проблем проверки нет.",
     "libraryTitle": "Сохранённые автоматизации",
     "libraryVersion": "Версия {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Очистить историю",
     "runEvents": "События запуска",
     "noRunEvents": "Событий запуска пока нет",
-    "outputPath": "Путь выходного файла",
-    "error": "Ошибка",
     "paletteFilteredHint": "Показаны операции, совместимые с {{mediaKind}}.",
-    "runStatusAnnouncement": "Состояние запуска: {{status}}",
     "canvasControlsLabel": "Элементы управления холстом автоматизации",
     "canvasZoomIn": "Увеличить масштаб",
     "canvasZoomOut": "Уменьшить масштаб",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "От",
     "canvasEdgeTo": "К",
     "canvasApplyEdgeReroute": "Применить перенаправление",
-    "canvasCancelEdgeReroute": "Отменить перенаправление"
+    "canvasCancelEdgeReroute": "Отменить перенаправление",
+    "switchToHorizontalLayout": "Переключить на горизонтальную компоновку",
+    "switchToVerticalLayout": "Переключить на вертикальную компоновку",
+    "minimizeDetails": "Свернуть подробности",
+    "restoreDetails": "Развернуть подробности"
   },
   "quickLinks": {
     "title": "Быстрые ссылки",

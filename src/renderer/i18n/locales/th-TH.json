@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "เลือกโหนดเพื่อแก้ไขคุณสมบัติ",
     "runPanelLabel": "สถานะการตรวจสอบและการเรียกใช้",
     "runPanelTitle": "คอนโซล",
-    "runProgress": "ความคืบหน้าการเรียกใช้ระบบอัตโนมัติ",
     "noIssues": "ไม่มีปัญหาการตรวจสอบ",
     "libraryTitle": "ระบบอัตโนมัติที่บันทึกไว้",
     "libraryVersion": "เวอร์ชัน {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "ล้างประวัติ",
     "runEvents": "เหตุการณ์การเรียกใช้",
     "noRunEvents": "ยังไม่มีเหตุการณ์การเรียกใช้",
-    "outputPath": "พาธเอาต์พุต",
-    "error": "ข้อผิดพลาด",
     "paletteFilteredHint": "แสดงการดำเนินการที่เข้ากันได้กับ {{mediaKind}}",
-    "runStatusAnnouncement": "สถานะการเรียกใช้: {{status}}",
     "canvasControlsLabel": "ตัวควบคุมแคนวาสระบบอัตโนมัติ",
     "canvasZoomIn": "ซูมเข้า",
     "canvasZoomOut": "ซูมออก",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "จาก",
     "canvasEdgeTo": "ไปยัง",
     "canvasApplyEdgeReroute": "ใช้การเปลี่ยนเส้นทาง",
-    "canvasCancelEdgeReroute": "ยกเลิกการเปลี่ยนเส้นทาง"
+    "canvasCancelEdgeReroute": "ยกเลิกการเปลี่ยนเส้นทาง",
+    "switchToHorizontalLayout": "สลับเป็นเค้าโครงแนวนอน",
+    "switchToVerticalLayout": "สลับเป็นเค้าโครงแนวตั้ง",
+    "minimizeDetails": "ย่อรายละเอียด",
+    "restoreDetails": "คืนรายละเอียด"
   },
   "quickLinks": {
     "title": "ลิงก์ด่วน",

@@ -56,6 +56,12 @@ import {
  */
 const STORE_MANAGED_NOTICE_MS = 20_000;
 
+/**
+ * Renders the app footer with version info and update status/actions.
+ *
+ * Shows Store-managed build notices when applicable and surfaces update check, download,
+ * install, and restart-scheduled controls based on the update store state.
+ */
 export default function Footer() {
   const { t } = useTranslation();
   const isStoreManagedBuild =

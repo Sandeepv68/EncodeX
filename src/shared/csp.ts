@@ -49,6 +49,15 @@ function posthogAssetOrigin(host?: string): string | null {
   return `${url.protocol}//${region}-assets.i.posthog.com`;
 }
 
+/**
+ * Builds the renderer Content-Security-Policy string.
+ *
+ * The policy is strict by default and only permits PostHog origins when a safe host is supplied.
+ * Development mode additionally allows inline scripts for Vite's React refresh preamble.
+ * @param {string} [posthogHost] - Optional PostHog ingest host used to allow analytics endpoints.
+ * @param {boolean} [dev=false] - Whether to emit the development-only script policy.
+ * @returns {string} The complete CSP header value.
+ */
 export function buildContentSecurityPolicy(posthogHost?: string, dev = false): string {
   const origin = safeHttpOrigin(posthogHost);
   const assetOrigin = posthogAssetOrigin(posthogHost);

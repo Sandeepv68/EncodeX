@@ -38,7 +38,12 @@ export default function WorkflowOperationFields({ node, defaultBackend }: Workfl
   const visibleBackends = WORKFLOW_BACKENDS.filter((backend) => backendStatus[backend] || backend === currentBackend);
 
   const updateOption = <K extends keyof ConversionOptions>(key: K, value: ConversionOptions[K]) => {
-    updateNode(node.id, { data: { ...data, options: { ...data.options, [key]: value } } });
+    // The latest node data is read from the store instead of the render-time
+    // props, so a handler that writes two options does not let the second
+    // write drop the first one.
+    const current = useWorkflowStore.getState().activeDefinition?.graph.nodes.find((entry) => entry.id === node.id);
+    const currentData = (current?.data ?? data) as OperationNodeData;
+    updateNode(node.id, { data: { ...currentData, options: { ...currentData.options, [key]: value } } });
   };
 
   const renderKindFields = () => {

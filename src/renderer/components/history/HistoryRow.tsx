@@ -22,6 +22,9 @@ import {
 } from '../../utils/history';
 import HistoryThumbnail from './HistoryThumbnail';
 
+/**
+ * Renders a selectable history entry row with thumbnail, status, metadata, and a remove action.
+ */
 export default function HistoryRow({ entry, selected, thumbnail, onSelect, onRemove, onLoadThumbnail }: HistoryRowProps) {
   const { t } = useTranslation();
   const source = entry.inputs[0] ?? entry.outputs[0] ?? '';

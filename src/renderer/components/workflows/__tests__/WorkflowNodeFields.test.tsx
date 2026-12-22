@@ -11,6 +11,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { createWorkflowDefinition, createWorkflowNode } from '../../../../shared/workflows/defaults';
 import { WORKFLOW_KIND } from '../../../../shared/workflows/types';
 import { AUDIO_EXTENSIONS, SUBTITLE_EXTENSIONS } from '../../../../shared/file-extensions';
+import { clearPreviewCache } from '../../../utils/preview-cache';
 import type { WorkflowDefinition } from '../../../../shared/workflows/types';
 import type { ConversionOptions } from '../../../../shared/types';
 import { useWorkflowStore } from '../../../stores/workflowStore';
@@ -130,12 +131,42 @@ function setOutputExtension(extension: string): void {
   useWorkflowStore.setState({ activeDefinition: definition });
 }
 
+/** Points the workflow store at an input file the stream picker can probe. */
+function setSourcePath(path: string): void {
+  const definition: WorkflowDefinition = createWorkflowDefinition('auto-1', 'Pipeline', 1, {
+    graph: {
+      nodes: [
+        createWorkflowNode('input-1', WORKFLOW_KIND.INPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.INPUT, path } }),
+        createWorkflowNode(
+          'output-1',
+          WORKFLOW_KIND.OUTPUT,
+          { x: 3, y: 0 },
+          { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.mkv', extension: 'mkv' } },
+        ),
+      ],
+      edges: [],
+    },
+  });
+  useWorkflowStore.setState({ activeDefinition: definition });
+}
+
 describe('workflow node property forms', () => {
   beforeEach(() => {
     options = {};
     updateOption = vi.fn();
     setOutputExtension('mkv');
+    clearPreviewCache();
     vi.mocked(window.electronAPI.selectFiles).mockReset().mockResolvedValue([]);
+    vi.mocked(window.electronAPI.selectFile).mockReset().mockResolvedValue(null);
+    vi.mocked(window.electronAPI.getMediaInfo).mockReset().mockResolvedValue({
+      file: '',
+      format: '',
+      size: 0,
+      duration: 0,
+      bitrate: '',
+      streams: [],
+    });
+    vi.mocked(window.electronAPI.getImagePreview).mockReset().mockResolvedValue(null);
   });
 
   it('edits every transcode setting', async () => {
@@ -253,6 +284,7 @@ describe('workflow node property forms', () => {
     await waitFor(() =>
       expect(window.electronAPI.selectFiles).toHaveBeenCalledWith([{ name: 'Audio Files', extensions: [...AUDIO_EXTENSIONS] }]),
     );
+    await waitFor(() => expect(window.electronAPI.getMediaInfo).toHaveBeenCalledWith('/extra.m4a', 'FFMPEG'));
     await waitFor(() =>
       expect(update).toHaveBeenCalledWith('additionalInputs', [
         { path: '/subs.srt', map: ['1:0'], codec: 'ass' },
@@ -260,13 +292,23 @@ describe('workflow node property forms', () => {
       ]),
     );
 
-    changeInput('workflow-audio-sync-1', '0.25');
+    expect(screen.getByLabelText('remux.addedTrackDelay')).toHaveAttribute('step', '0.1');
+    expect(screen.getByTestId('workflow-audio-sync-0')).toHaveAttribute('aria-label', 'remux.addedTrackDelay');
+    expect(screen.queryByPlaceholderText('0.0')).not.toBeInTheDocument();
+    expect(screen.getByTestId('workflow-subtitle-remove-0')).toHaveAttribute('aria-label', 'remux.removeSubtitle');
+    expect(screen.getByTestId('workflow-audio-remove-0')).toHaveClass('MuiIconButton-root');
+    expect(screen.getByTestId('workflow-audio-remove-0')).toHaveAttribute('aria-label', 'remux.removeAudioTrack');
+    changeInput('workflow-audio-sync-0', '0.25');
     expect(update).toHaveBeenCalledWith('additionalInputs', [
       { path: '/subs.srt', map: ['1:0'], codec: 'ass' },
       { path: '/extra.m4a', map: ['2:0'], codec: 'copy', syncOffsetSeconds: 0.25 },
     ]);
 
-    changeInput('workflow-cover-art', '/art.png');
+    vi.mocked(window.electronAPI.selectFile).mockResolvedValueOnce('/art.png');
+    fireEvent.click(screen.getByTestId('workflow-cover-art'));
+    await waitFor(() =>
+      expect(window.electronAPI.selectFile).toHaveBeenCalledWith([{ name: 'remux.thumbnail', extensions: ['jpg', 'jpeg', 'png'] }]),
+    );
     expect(update).toHaveBeenCalledWith('additionalInputs', [
       { path: '/subs.srt', map: ['1:0'], codec: 'ass' },
       { path: '/extra.m4a', map: ['2:0'], codec: 'copy', syncOffsetSeconds: 0.25 },
@@ -282,7 +324,7 @@ describe('workflow node property forms', () => {
     fireEvent.click(screen.getByTestId('workflow-audio-remove-0'));
     expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], attachment: true }]);
 
-    changeInput('workflow-cover-art', '');
+    fireEvent.click(screen.getByTestId('workflow-remove-cover-art'));
     expect(update).toHaveBeenCalledWith('additionalInputs', undefined);
 
     fireEvent.click(screen.getByLabelText('remux.copyChapters'));
@@ -322,6 +364,51 @@ describe('workflow node property forms', () => {
     );
   });
 
+  it('probes added audio tracks and shows the same file details as the Remux page', async () => {
+    vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce(['/music/commentary.m4a', '/music/score.flac']);
+    vi.mocked(window.electronAPI.getMediaInfo).mockImplementation(async (file) => ({
+      file,
+      format: 'm4a',
+      size: 1,
+      duration: 60,
+      bitrate: '128k',
+      streams: file === '/music/commentary.m4a' ? [{ index: 0, type: 'audio', codec: 'aac', channels: 2, language: 'eng' }] : [],
+    }));
+    const update = renderForm(WorkflowRemuxFields);
+
+    fireEvent.click(screen.getByTestId('workflow-add-audio'));
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('additionalInputs', [
+        { path: '/music/commentary.m4a', map: ['1:0'], codec: 'copy' },
+        { path: '/music/score.flac', map: ['2:0'], codec: 'copy' },
+      ]),
+    );
+    expect(window.electronAPI.getMediaInfo).toHaveBeenCalledWith('/music/commentary.m4a', 'FFMPEG');
+    expect(window.electronAPI.getMediaInfo).toHaveBeenCalledWith('/music/score.flac', 'FFMPEG');
+    const audioPath = screen.getByTestId('workflow-audio-path-0');
+    const audioInfo = screen.getByTestId('workflow-audio-info-0');
+    expect(audioPath).toHaveTextContent('commentary.m4a');
+    expect(audioPath).toHaveAttribute('title', 'commentary.m4a • aac 2ch');
+    expect(audioInfo).toHaveTextContent('aac • 2ch • eng');
+    expect(audioInfo.parentElement).toBe(audioPath.parentElement);
+    expect(audioPath.parentElement).toHaveStyle('display: flex');
+    expect(screen.queryByTestId('workflow-audio-info-1')).not.toBeInTheDocument();
+  });
+
+  it('keeps a track whose media info cannot be probed', async () => {
+    vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce(['/music/broken.m4a']);
+    vi.mocked(window.electronAPI.getMediaInfo).mockRejectedValueOnce(new Error('probe failed'));
+    const update = renderForm(WorkflowRemuxFields);
+
+    fireEvent.click(screen.getByTestId('workflow-add-audio'));
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/music/broken.m4a', map: ['1:0'], codec: 'copy' }]),
+    );
+    // The track is added, but it carries no probed details.
+    expect(screen.getByTestId('workflow-audio-path-0')).toHaveTextContent('broken.m4a');
+    expect(screen.queryByTestId('workflow-audio-info-0')).not.toBeInTheDocument();
+  });
+
   it('does not add a track when the file picker is cancelled', async () => {
     vi.mocked(window.electronAPI.selectFiles).mockResolvedValueOnce([]);
     const update = renderForm(WorkflowRemuxFields);
@@ -332,12 +419,28 @@ describe('workflow node property forms', () => {
     expect(update).not.toHaveBeenCalledWith('additionalInputs', expect.anything());
   });
 
-  it('stores cover art as a disposition for containers without attachment support', () => {
+  it('stores cover art as a disposition for containers without attachment support', async () => {
     setOutputExtension('mp4');
+    vi.mocked(window.electronAPI.selectFile).mockResolvedValueOnce('/art.png');
     const update = renderForm(WorkflowRemuxFields);
 
-    changeInput('workflow-cover-art', '/art.png');
-    expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], disposition: 'attached_pic' }]);
+    fireEvent.click(screen.getByTestId('workflow-cover-art'));
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('additionalInputs', [{ path: '/art.png', map: [], disposition: 'attached_pic' }]),
+    );
+  });
+
+  it('browses for cover art and previews the selected image', async () => {
+    vi.mocked(window.electronAPI.selectFile).mockResolvedValueOnce('/art.png');
+    vi.mocked(window.electronAPI.getImagePreview).mockResolvedValue('data:image/png;base64,IMAGE');
+    renderForm(WorkflowRemuxFields);
+
+    fireEvent.click(screen.getByTestId('workflow-cover-art'));
+    await waitFor(() => expect(window.electronAPI.getImagePreview).toHaveBeenCalledWith('/art.png'));
+    await waitFor(() => expect(screen.getByTestId('workflow-cover-art-preview')).toBeInTheDocument());
+    expect(screen.getByAltText('art.png')).toHaveAttribute('src', 'data:image/png;base64,IMAGE');
+    expect(screen.getByTestId('workflow-remove-cover-art')).toHaveClass('MuiIconButton-root');
+    expect(screen.getByTestId('workflow-remove-cover-art')).toHaveAttribute('aria-label', 'remux.removeThumbnail');
   });
 
   it('gives each add-track button its own full-width row, like the Remux page', () => {
@@ -379,6 +482,30 @@ describe('workflow node property forms', () => {
 
     addCustomFilter('fps=30');
     expect(update).toHaveBeenCalledWith('videoFilters', ['fps=30']);
+  });
+
+  it('splits the channels of a demux source stream from the streams table', async () => {
+    setSourcePath('/in.mkv');
+    vi.mocked(window.electronAPI.getMediaInfo).mockResolvedValue({
+      file: '/in.mkv',
+      format: 'matroska',
+      size: 0,
+      duration: 0,
+      bitrate: '',
+      streams: [
+        { index: 0, type: 'video', codec: 'h264' },
+        { index: 1, type: 'audio', codec: 'aac', channels: 2 },
+      ],
+    });
+    const update = renderForm(WorkflowDemuxFields);
+
+    await waitFor(() => expect(screen.getAllByTestId('workflow-stream-row')).toHaveLength(2));
+    expect(screen.getByText('demux.splitChannels')).toBeTruthy();
+    expect(screen.queryByTestId('workflow-split-0:v:0')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('workflow-split-0:a:0'));
+    expect(update).toHaveBeenCalledWith('demuxSplitChannels', ['0:a:0']);
+    expect(update).toHaveBeenCalledWith('audioFilters', ['pan=mono|c0=c0']);
   });
 
   it('edits the image compression settings', async () => {

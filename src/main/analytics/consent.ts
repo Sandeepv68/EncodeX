@@ -41,6 +41,14 @@ function consentFilePath(userDataDir: string): string {
   return path.join(userDataDir, ANALYTICS_CONSENT_FILENAME);
 }
 
+/**
+ * Reports whether an analytics consent decision has been persisted.
+ *
+ * This checks only for the presence of the consent file and treats filesystem
+ * errors as "no answer" so callers can fall back to the default behavior.
+ * @param {string} userDataDir - Electron `app.getPath('userData')` value.
+ * @returns {boolean} True when a consent file exists; otherwise false.
+ */
 export function hasAnalyticsConsentAnswer(userDataDir: string): boolean {
   try {
     return fs.existsSync(consentFilePath(userDataDir));

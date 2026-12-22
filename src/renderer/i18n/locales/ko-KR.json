@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "노드를 선택하여 속성을 편집하세요.",
     "runPanelLabel": "검증 및 실행 상태",
     "runPanelTitle": "콘솔",
-    "runProgress": "자동화 실행 진행 상황",
     "noIssues": "검증 문제가 없습니다.",
     "libraryTitle": "저장된 자동화",
     "libraryVersion": "버전 {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "기록 지우기",
     "runEvents": "실행 이벤트",
     "noRunEvents": "실행 이벤트가 없습니다",
-    "outputPath": "출력 경로",
-    "error": "오류",
     "paletteFilteredHint": "{{mediaKind}}과(와) 호환되는 작업을 표시하고 있습니다.",
-    "runStatusAnnouncement": "실행 상태: {{status}}",
     "canvasControlsLabel": "자동화 캔버스 컨트롤",
     "canvasZoomIn": "확대",
     "canvasZoomOut": "축소",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "시작",
     "canvasEdgeTo": "대상",
     "canvasApplyEdgeReroute": "경로 변경 적용",
-    "canvasCancelEdgeReroute": "경로 변경 취소"
+    "canvasCancelEdgeReroute": "경로 변경 취소",
+    "switchToHorizontalLayout": "가로 레이아웃으로 전환",
+    "switchToVerticalLayout": "세로 레이아웃으로 전환",
+    "minimizeDetails": "세부 정보 최소화",
+    "restoreDetails": "세부 정보 복원"
   },
   "quickLinks": {
     "title": "빠른 링크",

@@ -88,6 +88,13 @@ export function writeAiSettings(userDataDir: string, settings: AiServerSettings)
   }
 }
 
+/**
+ * Resets persisted AI settings to their defaults and returns the renderer-safe view.
+ *
+ * The existing settings file is overwritten with a fresh default document.
+ * @param {string} userDataDir - Electron `app.getPath('userData')` value.
+ * @returns {AiSettingsView} The default settings view after reset.
+ */
 export function resetAiSettings(userDataDir: string): AiSettingsView {
   const defaults = defaultAiSettings();
   writeAiSettings(userDataDir, defaults);

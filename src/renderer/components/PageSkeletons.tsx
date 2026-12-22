@@ -194,6 +194,7 @@ function SettingsToggleSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Convert page layout. */
 export function ConvertSkeleton() {
   return (
     <PageSkeletonFrame>
@@ -240,6 +241,7 @@ export function ConvertSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Remux page layout. */
 export function RemuxSkeleton() {
   return (
     <PageSkeletonFrame>
@@ -277,6 +279,7 @@ export function RemuxSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Demux page layout. */
 export function DemuxSkeleton() {
   return (
     <PageSkeletonFrame>
@@ -316,6 +319,7 @@ export function DemuxSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Audio Extract page layout. */
 export function AudioExtractSkeleton() {
   return (
     <PageSkeletonFrame>
@@ -347,6 +351,7 @@ export function AudioExtractSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Image Compress page layout. */
 export function ImageCompressSkeleton() {
   return (
     <PageSkeletonFrame>
@@ -375,6 +380,7 @@ export function ImageCompressSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Video Cut page layout. */
 export function VideoCutSkeleton() {
   return (
     <PageSkeletonFrame paper={false}>
@@ -413,6 +419,7 @@ export function VideoCutSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Batch Queue page layout. */
 export function BatchQueueSkeleton() {
   return (
     <SkeletonStatus>
@@ -478,6 +485,7 @@ export function BatchQueueSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Logs page layout. */
 export function LogsSkeleton() {
   return (
     <SkeletonStatus>
@@ -507,6 +515,7 @@ export function LogsSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the History page layout. */
 export function HistorySkeleton() {
   return (
     <SkeletonStatus>
@@ -553,6 +562,7 @@ export function HistorySkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Settings page layout. */
 export function SettingsSkeleton() {
   return (
     <SkeletonStatus>
@@ -612,6 +622,7 @@ export function SettingsSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the About page layout. */
 export function AboutSkeleton() {
   return (
     <PageSkeletonFrame>
@@ -671,6 +682,7 @@ export function AboutSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Media Info page layout. */
 export function MediaInfoSkeleton() {
   return (
     <SkeletonStatus>
@@ -700,6 +712,7 @@ export function MediaInfoSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Workflows editor page layout. */
 export function WorkflowsSkeleton() {
   return (
     <SkeletonStatus>
@@ -791,6 +804,7 @@ export function WorkflowsSkeleton() {
   );
 }
 
+/** Renders the loading skeleton for the Copilot page layout. */
 export function CopilotSkeleton() {
   return (
     <SkeletonStatus>

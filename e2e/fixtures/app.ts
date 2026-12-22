@@ -14,6 +14,12 @@ import { ensureBuildExists, getBuildPaths } from '../helpers';
 import { attachTripwire } from './tripwire';
 import { BOOT_POLL_CEILING_MS } from './boot-budget';
 
+/**
+ * A launched Electron test session and the metadata needed to manage its lifecycle.
+ *
+ * Holds the Playwright application handle, the main renderer page, the isolated
+ * user-data directory, and the measured cold-boot duration for budget assertions.
+ */
 export interface AppSession {
   app: ElectronApplication;
   page: Page;
@@ -27,6 +33,12 @@ export interface AppSession {
   bootMs: number;
 }
 
+/**
+ * Options controlling how an e2e Electron app instance is launched.
+ *
+ * Configures whether the mock preload is used, how the terms gate behaves,
+ * and any extra executable arguments or environment variables for the child process.
+ */
 export interface LaunchOptions {
   /** Use the mock preload (Tier A). Defaults to true. */
   mock?: boolean;

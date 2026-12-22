@@ -44,7 +44,7 @@ Coverage reports are generated in `coverage/`:
 
 ## ✅ Test Suite
 
-The suite is run by Vitest 4 across **386 test/spec files** in `src/`. <!-- drift:test-files=417 --> Coverage uses the v8 provider.
+The suite is run by Vitest 4 across **386 test/spec files** in `src/`. <!-- drift:test-files=419 --> Coverage uses the v8 provider.
 
 Output-folder coverage includes per-OS defaults, persistence and creation in `src/main/__tests__/output-folder.test.ts`, IPC handlers in `src/main/ipc/__tests__/system.test.ts`, renderer path suggestions and settings hydration, MCP planner overrides, and the Settings/Convert E2E specs.
 
@@ -175,6 +175,8 @@ npm run lint:unused:test     # unit test for the above rule
 npm run lint:aptabase       # no direct @aptabase imports
 npm run lint:aptabase:test  # unit test for the above rule
 npm run lint:regex          # no super-linear backtracking regexes
+npm run lint:jsdoc          # JSDoc on newly added declarations (diff-aware)
+npm run lint:jsdoc:test     # unit test for the above rule
 npm run validate:locales    # locale keys/values consistency
 npm run typecheck           # renderer + main + preload + test + e2e + perf
 npm run format:check        # prettier --check

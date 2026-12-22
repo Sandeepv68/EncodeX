@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Vælg en node for at redigere dens egenskaber.",
     "runPanelLabel": "Validering og kørselsstatus",
     "runPanelTitle": "Konsol",
-    "runProgress": "Fremdrift for automatiseringskørsel",
     "noIssues": "Ingen valideringsproblemer.",
     "libraryTitle": "Gemte automatiseringer",
     "libraryVersion": "Version {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Ryd historik",
     "runEvents": "Hændelser ved kørsel",
     "noRunEvents": "Ingen hændelser ved kørsel endnu",
-    "outputPath": "Outputsti",
-    "error": "Fejl",
     "paletteFilteredHint": "Viser operationer, der er kompatible med {{mediaKind}}.",
-    "runStatusAnnouncement": "Kørselsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller til automatiseringslærred",
     "canvasZoomIn": "Zoom ind",
     "canvasZoomOut": "Zoom ud",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Fra",
     "canvasEdgeTo": "Til",
     "canvasApplyEdgeReroute": "Anvend omdirigering",
-    "canvasCancelEdgeReroute": "Annuller omdirigering"
+    "canvasCancelEdgeReroute": "Annuller omdirigering",
+    "switchToHorizontalLayout": "Skift til vandret layout",
+    "switchToVerticalLayout": "Skift til lodret layout",
+    "minimizeDetails": "Minimer detaljer",
+    "restoreDetails": "Gendan detaljer"
   },
   "quickLinks": {
     "title": "Hurtige links",

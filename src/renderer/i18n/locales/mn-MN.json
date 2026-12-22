@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Шинж чанарыг засахын тулд зангилаа сонгоно уу.",
     "runPanelLabel": "Баталгаажуулалт ба ажиллуулалтын төлөв",
     "runPanelTitle": "Консол",
-    "runProgress": "Автоматжуулалтын ажиллуулалтын явц",
     "noIssues": "Баталгаажуулалтын асуудал байхгүй.",
     "libraryTitle": "Хадгалсан автоматжуулалтууд",
     "libraryVersion": "Хувилбар {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Түүх цэвэрлэх",
     "runEvents": "Ажиллуулалтын үйл явдлууд",
     "noRunEvents": "Одоогоор ажиллуулалтын үйл явдал байхгүй",
-    "outputPath": "Гаралтын зам",
-    "error": "Алдаа",
     "paletteFilteredHint": "{{mediaKind}}-д тохирох үйлдлүүдийг харуулж байна.",
-    "runStatusAnnouncement": "Ажиллуулалтын төлөв: {{status}}",
     "canvasControlsLabel": "Автоматжуулалтын канвасын удирдлага",
     "canvasZoomIn": "Томруулах",
     "canvasZoomOut": "Жижигрүүлэх",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Хаанаас",
     "canvasEdgeTo": "Хаашаа",
     "canvasApplyEdgeReroute": "Дахин чиглүүлэлтийг хэрэглэх",
-    "canvasCancelEdgeReroute": "Дахин чиглүүлэлтийг цуцлах"
+    "canvasCancelEdgeReroute": "Дахин чиглүүлэлтийг цуцлах",
+    "switchToHorizontalLayout": "Хэвтээ байрлалд шилжих",
+    "switchToVerticalLayout": "Босоо байрлалд шилжих",
+    "minimizeDetails": "Дэлгэрэнгүйдийг багасгах",
+    "restoreDetails": "Дэлгэрэнгүйдийг сэргээх"
   },
   "quickLinks": {
     "title": "Түргэн холбоос",

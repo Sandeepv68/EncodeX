@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "בחר צומת כדי לערוך את המאפיינים שלו.",
     "runPanelLabel": "מצב אימות והרצה",
     "runPanelTitle": "הרצה",
-    "runProgress": "התקדמות הרצה",
     "noIssues": "לא נמצאו בעיות.",
     "libraryTitle": "ספרייה",
     "libraryVersion": "גרסה {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "נקה היסטוריה",
     "runEvents": "אירועי הרצה",
     "noRunEvents": "אין אירועי הרצה",
-    "outputPath": "נתיב פלט",
-    "error": "שגיאה",
     "paletteFilteredHint": "מציג פעולות תואמות ל-{{mediaKind}}.",
-    "runStatusAnnouncement": "מצב הרצה: {{status}}",
     "canvasControlsLabel": "פקדי קנבס",
     "canvasZoomIn": "הגדל",
     "canvasZoomOut": "הקטן",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "מ",
     "canvasEdgeTo": "אל",
     "canvasApplyEdgeReroute": "החל ניתוב מחדש",
-    "canvasCancelEdgeReroute": "בטל ניתוב מחדש"
+    "canvasCancelEdgeReroute": "בטל ניתוב מחדש",
+    "switchToHorizontalLayout": "מעבר לפריסה אופקית",
+    "switchToVerticalLayout": "מעבר לפריסה אנכית",
+    "minimizeDetails": "מזעור הפרטים",
+    "restoreDetails": "שחזור הפרטים"
   },
   "quickLinks": {
     "title": "קישורים מהירים",

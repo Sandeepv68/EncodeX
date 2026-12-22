@@ -30,20 +30,39 @@ export interface AnalyticsState {
   consentAnswered?: boolean;
 }
 
+/**
+ * Optional metadata attached to a captured analytics exception.
+ *
+ * Context is sanitized before transport to avoid leaking sensitive values.
+ */
 export interface AnalyticsExceptionContext {
+  /** Low-cardinality categorical tags. */
   tags?: Record<string, string | number | boolean>;
+  /** Additional primitive metadata; unsafe keys/values are filtered by sanitizers. */
   extra?: Record<string, unknown>;
 }
 
+/**
+ * Normalized, JSON-safe exception payload used by analytics adapters and IPC.
+ */
 export interface AnalyticsExceptionPayload {
+  /** Error name (for example, `TypeError`). */
   name?: string;
+  /** Human-readable error message, truncated for transport. */
   message?: string;
+  /** Stack trace string, truncated for transport. */
   stack?: string;
+  /** Sanitized context associated with the exception. */
   context?: AnalyticsExceptionContext;
 }
 
+/**
+ * Pre-bootstrap exception queued for replay after analytics initialization.
+ */
 export interface BufferedException {
+  /** Original error value captured before backend readiness. */
   error: unknown;
+  /** Optional context to apply when the exception is replayed. */
   context?: AnalyticsExceptionContext;
 }
 
@@ -75,17 +94,34 @@ export interface AiGeneration {
   isError?: boolean;
 }
 
+/**
+ * Supported AI observability span names emitted by the app.
+ */
 export type AiSpanName = 'copilot.route' | 'copilot.llm';
 
+/**
+ * Timing span for an AI-related operation within a trace.
+ */
 export interface AiSpan {
+  /** Trace identifier shared across related AI operations. */
   traceId: string;
+  /** Unique identifier for this span. */
   spanId: string;
+  /** Logical span name. */
   name: AiSpanName;
+  /** Span latency in seconds. */
   latency: number;
+  /** Parent span identifier for nested spans. */
   parentSpanId?: string;
+  /** Marks the span as failed when true. */
   isError?: boolean;
 }
 
+/**
+ * Configuration accepted by {@link AnalyticsProvider.init}. Providers ignore
+ * fields they do not understand so new options can be added without breaking
+ * existing adapters.
+ */
 export interface AnalyticsConfig {
   /** Explicit provider selection ('posthog' | 'noop'). */
   provider?: 'posthog' | 'noop' | (string & {});

@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Velg en node for å redigere egenskapene.",
     "runPanelLabel": "Validering og kjøringsstatus",
     "runPanelTitle": "Konsoll",
-    "runProgress": "Fremdrift for automatiseringskjøring",
     "noIssues": "Ingen valideringsproblemer.",
     "libraryTitle": "Lagrede automatiseringer",
     "libraryVersion": "Versjon {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Tøm historikk",
     "runEvents": "Kjøringshendelser",
     "noRunEvents": "Ingen kjøringshendelser ennå",
-    "outputPath": "Utdatasti",
-    "error": "Feil",
     "paletteFilteredHint": "Viser operasjoner som er kompatible med {{mediaKind}}.",
-    "runStatusAnnouncement": "Kjøringsstatus: {{status}}",
     "canvasControlsLabel": "Kontroller for automatiseringslerretet",
     "canvasZoomIn": "Zoom inn",
     "canvasZoomOut": "Zoom ut",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Fra",
     "canvasEdgeTo": "Til",
     "canvasApplyEdgeReroute": "Bruk omkobling",
-    "canvasCancelEdgeReroute": "Avbryt omkobling"
+    "canvasCancelEdgeReroute": "Avbryt omkobling",
+    "switchToHorizontalLayout": "Bytt til vannrett oppsett",
+    "switchToVerticalLayout": "Bytt til loddrett oppsett",
+    "minimizeDetails": "Minimer detaljer",
+    "restoreDetails": "Gjenopprett detaljer"
   },
   "quickLinks": {
     "title": "Hurtiglenker",

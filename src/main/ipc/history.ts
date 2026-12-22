@@ -17,6 +17,15 @@ function describeError(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
+/**
+ * Registers IPC handlers for listing, reading, and mutating operation history.
+ *
+ * Handlers delegate to the provided {@link HistoryStore}, normalize thrown errors for IPC,
+ * and invoke `notify` after mutations so the renderer can refresh its view.
+ * @param {HistoryStore} store - Backing history store used by the handlers.
+ * @param {() => void} notify - Callback invoked after history changes.
+ * @returns {void}
+ */
 export function registerHistoryHandlers(store: HistoryStore, notify: () => void): void {
   ipcMain.handle(IPC.HISTORY_LIST, async (): Promise<HistoryEntry[]> => {
     log.info(LOG_IPC_HISTORY_LIST);

@@ -76,7 +76,7 @@ export function isConversionOptionsLike(value: unknown): value is ConversionOpti
   for (const field of ['keepAspectRatio', 'flipH', 'flipV', 'copy', 'audio', 'video', 'hardwareAcceleration', 'copyChapters']) {
     if (value[field] !== undefined && !isBoolean(value[field])) return false;
   }
-  for (const field of ['videoFilters', 'audioFilters', 'extraArgs', 'inputArgs', 'map']) {
+  for (const field of ['videoFilters', 'audioFilters', 'extraArgs', 'inputArgs', 'map', 'demuxSplitChannels']) {
     if (value[field] !== undefined && !isStringArray(value[field])) return false;
   }
   if (value.additionalInputs !== undefined) {

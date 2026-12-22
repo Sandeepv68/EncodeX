@@ -14,6 +14,15 @@ function gtag(...args: unknown[]) {
 
 // ── Basic event tracking ─────────────────────────────────────
 
+/**
+ * Sends a generic analytics event to gtag when available.
+ *
+ * No-ops when the gtag runtime is not present, making it safe to call during SSR
+ * or when analytics is not loaded.
+ * @param {string} eventName - GA4 event name.
+ * @param {Record<string, string | number | boolean>} [params] - Optional event parameters.
+ * @returns {void}
+ */
 export function trackEvent(
   eventName: string,
   params?: Record<string, string | number | boolean>,
@@ -21,6 +30,14 @@ export function trackEvent(
   gtag('event', eventName, params)
 }
 
+/**
+ * Tracks a download button click with platform and asset context.
+ *
+ * @param {string} platform - Platform/asset key selected by the user.
+ * @param {string} fileName - Downloaded file name.
+ * @param {string} version - Release version associated with the download.
+ * @returns {void}
+ */
 export function trackDownload(platform: string, fileName: string, version: string) {
   trackEvent('download_click', {
     platform,
@@ -30,6 +47,12 @@ export function trackDownload(platform: string, fileName: string, version: strin
   })
 }
 
+/**
+ * Tracks a click on a homepage feature card.
+ *
+ * @param {string} featureTitle - Visible feature title that was clicked.
+ * @returns {void}
+ */
 export function trackFeatureClick(featureTitle: string) {
   trackEvent('feature_card_click', {
     feature_title: featureTitle,
@@ -37,6 +60,12 @@ export function trackFeatureClick(featureTitle: string) {
   })
 }
 
+/**
+ * Tracks a click on a blog post entry.
+ *
+ * @param {string} postTitle - Blog post title that was clicked.
+ * @returns {void}
+ */
 export function trackBlogClick(postTitle: string) {
   trackEvent('blog_post_click', {
     post_title: postTitle,
@@ -44,6 +73,13 @@ export function trackBlogClick(postTitle: string) {
   })
 }
 
+/**
+ * Tracks an outbound link click with destination and label context.
+ *
+ * @param {string} url - Destination URL.
+ * @param {string} linkText - Visible link text.
+ * @returns {void}
+ */
 export function trackExternalLink(url: string, linkText: string) {
   trackEvent('external_link_click', {
     outbound_url: url,
@@ -52,6 +88,12 @@ export function trackExternalLink(url: string, linkText: string) {
   })
 }
 
+/**
+ * Tracks a locale/language switch on the site.
+ *
+ * @param {string} newLocale - Locale code the user switched to.
+ * @returns {void}
+ */
 export function trackLocaleSwitch(newLocale: string) {
   trackEvent('locale_switch', {
     new_locale: newLocale,
@@ -59,6 +101,12 @@ export function trackLocaleSwitch(newLocale: string) {
   })
 }
 
+/**
+ * Tracks navigation clicks within the docs.
+ *
+ * @param {string} docTitle - Doc title or label that was clicked.
+ * @returns {void}
+ */
 export function trackDocNavClick(docTitle: string) {
   trackEvent('docs_nav_click', {
     doc_title: docTitle,
@@ -68,6 +116,16 @@ export function trackDocNavClick(docTitle: string) {
 
 // ── Conversion tracking ──────────────────────────────────────
 
+/**
+ * Tracks a download as a lead/conversion event.
+ *
+ * Sends a GA4 `generate_lead` event and, when configured, also emits a Google Ads
+ * conversion event using the build-time conversion id mapping.
+ * @param {string} platform - Platform/asset key selected by the user.
+ * @param {string} fileName - Downloaded file name.
+ * @param {string} version - Release version associated with the download.
+ * @returns {void}
+ */
 export function trackDownloadConversion(platform: string, fileName: string, version: string) {
   gtag('event', 'generate_lead', {
     currency: 'USD',
@@ -94,6 +152,13 @@ export function trackDownloadConversion(platform: string, fileName: string, vers
 
 // ── Scroll depth tracking ────────────────────────────────────
 
+/**
+ * Initializes one-time scroll depth tracking for the current page lifecycle.
+ *
+ * Emits `scroll_depth` events at configured thresholds and resets fired markers on
+ * VitePress SPA navigation events.
+ * @returns {void}
+ */
 export function initScrollDepthTracking() {
   if (typeof window === 'undefined') return
 
@@ -136,6 +201,13 @@ export function initScrollDepthTracking() {
 
 // ── Site search tracking ─────────────────────────────────────
 
+/**
+ * Tracks a site search query event.
+ *
+ * @param {string} query - Search term entered by the user.
+ * @param {number} [resultsCount] - Optional number of results returned.
+ * @returns {void}
+ */
 export function trackSiteSearch(query: string, resultsCount?: number) {
   trackEvent('search', {
     search_term: query,
@@ -143,6 +215,13 @@ export function trackSiteSearch(query: string, resultsCount?: number) {
   })
 }
 
+/**
+ * Initializes listeners that capture VitePress local-search input.
+ *
+ * Observes search dialog insertion and reports non-trivial query changes as
+ * `search` analytics events.
+ * @returns {void}
+ */
 export function initSearchTracking() {
   if (typeof window === 'undefined') return
 
@@ -174,6 +253,13 @@ export function initSearchTracking() {
 
 // ── 404 error tracking ───────────────────────────────────────
 
+/**
+ * Tracks a 404 page view event.
+ *
+ * @param {string} url - Missing page path.
+ * @param {string} [referrer] - Referrer URL, if available.
+ * @returns {void}
+ */
 export function track404(url: string, referrer?: string) {
   trackEvent('page_not_found', {
     page_path: url,
@@ -181,6 +267,13 @@ export function track404(url: string, referrer?: string) {
   })
 }
 
+/**
+ * Initializes 404 detection for the VitePress not-found page.
+ *
+ * Checks on load and after SPA navigation, emitting a tracking event when the
+ * not-found view is present.
+ * @returns {void}
+ */
 export function init404Tracking() {
   if (typeof window === 'undefined') return
 
@@ -198,6 +291,12 @@ export function init404Tracking() {
 
 // ── Email (mailto) click tracking ────────────────────────────
 
+/**
+ * Tracks clicks on mailto links.
+ *
+ * @param {string} email - Email address extracted from the mailto link.
+ * @returns {void}
+ */
 export function trackMailtoClick(email: string) {
   trackEvent('email_click', {
     email_address: email,
@@ -205,6 +304,13 @@ export function trackMailtoClick(email: string) {
   })
 }
 
+/**
+ * Initializes delegated click tracking for mailto links.
+ *
+ * Listens at the document level and records the target email when a mailto anchor
+ * is activated.
+ * @returns {void}
+ */
 export function initMailtoTracking() {
   if (typeof window === 'undefined') return
 
@@ -219,6 +325,13 @@ export function initMailtoTracking() {
 
 // ── Outbound download tracking (GitHub release links) ────────
 
+/**
+ * Tracks clicks on GitHub release download URLs.
+ *
+ * @param {string} url - Full download URL.
+ * @param {string} fileName - File name derived from the URL.
+ * @returns {void}
+ */
 export function trackOutboundDownload(url: string, fileName: string) {
   trackEvent('outbound_download', {
     download_url: url,
@@ -227,6 +340,12 @@ export function trackOutboundDownload(url: string, fileName: string) {
   })
 }
 
+/**
+ * Initializes delegated tracking for outbound GitHub release download links.
+ *
+ * Captures clicks on release asset links and records the destination URL and filename.
+ * @returns {void}
+ */
 export function initOutboundDownloadTracking() {
   if (typeof window === 'undefined') return
 
@@ -243,6 +362,13 @@ export function initOutboundDownloadTracking() {
 
 // ── Engagement timing ────────────────────────────────────────
 
+/**
+ * Initializes engagement-time milestone tracking.
+ *
+ * Fires one-time events at fixed time thresholds and clears pending timers on SPA
+ * navigation to avoid stale page attribution.
+ * @returns {void}
+ */
 export function initEngagementTiming() {
   if (typeof window === 'undefined') return
 
@@ -271,16 +397,34 @@ export function initEngagementTiming() {
 
 // ── SHA copy / expand tracking ───────────────────────────────
 
+/**
+ * Tracks when a release checksum is copied.
+ *
+ * @param {string} version - Release version whose checksum was copied.
+ * @returns {void}
+ */
 export function trackShaCopy(version: string) {
   trackEvent('sha_copy', { version })
 }
 
+/**
+ * Tracks when a release checksum section is expanded.
+ *
+ * @param {string} version - Release version whose checksum was expanded.
+ * @returns {void}
+ */
 export function trackShaExpand(version: string) {
   trackEvent('sha_expand', { version })
 }
 
 // ── Feature card click tracking (homepage card grids) ────────
 
+/**
+ * Initializes delegated click tracking for homepage feature cards.
+ *
+ * Detects clicks on card links and reports the card title as a feature interaction.
+ * @returns {void}
+ */
 export function initFeatureCardTracking() {
   if (typeof window === 'undefined') return
 
@@ -296,6 +440,12 @@ export function initFeatureCardTracking() {
 
 // ── Hero CTA tracking ────────────────────────────────────────
 
+/**
+ * Initializes delegated tracking for hero call-to-action clicks.
+ *
+ * Classifies hero CTA clicks (download, GitHub, or generic) and emits a `cta_click` event.
+ * @returns {void}
+ */
 export function initHeroCtaTracking() {
   if (typeof window === 'undefined') return
 
@@ -315,6 +465,13 @@ export function initHeroCtaTracking() {
 
 // ── Custom dimensions & user properties ──────────────────────
 
+/**
+ * Sets GA4 user properties and custom dimension mappings for the current visitor.
+ *
+ * Derives locale and coarse device/OS-architecture context from the URL and user agent
+ * without collecting personal identifiers.
+ * @returns {void}
+ */
 export function initUserProperties() {
   if (typeof window === 'undefined') return
 
@@ -373,6 +530,12 @@ function detectOsArch(): string {
 
 // ── Core Web Vitals ──────────────────────────────────────────
 
+/**
+ * Initializes Core Web Vitals reporting (LCP, CLS, INP) to analytics.
+ *
+ * Uses PerformanceObserver where supported and safely no-ops in unsupported browsers.
+ * @returns {void}
+ */
 export function initCoreWebVitals() {
   if (typeof window === 'undefined') return
 

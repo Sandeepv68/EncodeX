@@ -38,7 +38,6 @@
   "workflows.duplicate": "Dupliseer",
   "workflows.duplicateFailed": "Kon nie die outomatisering dupliseer nie",
   "workflows.duplicateSuccess": "Gedupliseer as {{name}}",
-  "workflows.error": "Fout",
   "workflows.export": "Uitvoer",
   "workflows.exportDefinition": "Voer {{name}} uit",
   "workflows.exportFailed": "Kon nie die outomatisering uitvoer nie",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Nog geen uitvoerings nie",
   "workflows.noStages": "Nog geen fases nie.",
   "workflows.openLibrary": "Maak biblioteek oop",
-  "workflows.outputPath": "Uitvoerpad",
   "workflows.paletteFilteredHint": "Wys bewerkings wat versoenbaar is met {{mediaKind}}.",
   "workflows.paletteHint": "Sleep 'n knooppunt na die doek of klik om dit by te voeg.",
   "workflows.paletteLabel": "Knooppunt-palet",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Kies 'n outomatisering om uit te voer",
   "workflows.runPanelLabel": "Validasie- en uitvoeringsstatus",
   "workflows.runPanelTitle": "Konsole",
-  "workflows.runProgress": "Vordering van outomatiseringuitvoering",
   "workflows.runQueued": "Outomatiseringuitvoering in tou geplaas",
   "workflows.runQueuedHint": "Die outomatiseringuitvoering begin.",
-  "workflows.runStatusAnnouncement": "Uitvoeringsstatus: {{status}}",
   "workflows.runtimeInputPath": "Invoerpad tydens uitvoering",
   "workflows.runUnavailable": "Outomatiseringuitvoering is nie in hierdie weergawe beskikbaar nie",
   "workflows.save": "Stoor",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Videofilters (een per reël)",
   "workflows.fields.map": "Stroomkaart (een per reël)",
   "workflows.fields.chaptersFile": "Hoofstuklêer",
-  "workflows.fields.copyChapters": "Kopieer hoofstukke"
+  "workflows.fields.copyChapters": "Kopieer hoofstukke",
+  "workflows.switchToHorizontalLayout": "Wissel na horisontale uitleg",
+  "workflows.switchToVerticalLayout": "Wissel na vertikale uitleg",
+  "workflows.minimizeDetails": "Minimeer besonderhede",
+  "workflows.restoreDetails": "Herstel besonderhede"
 }

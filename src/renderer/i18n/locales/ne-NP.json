@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "गुणहरू सम्पादन गर्न नोड छान्नुहोस्।",
     "runPanelLabel": "प्रमाणीकरण र रन स्थिति",
     "runPanelTitle": "कन्सोल",
-    "runProgress": "अटोमेशन रन प्रगति",
     "noIssues": "कुनै प्रमाणीकरण समस्या छैन।",
     "libraryTitle": "सुरक्षित गरिएका अटोमेशनहरू",
     "libraryVersion": "संस्करण {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "इतिहास खाली गर्नुहोस्",
     "runEvents": "रन घटनाहरू",
     "noRunEvents": "अहिलेसम्म कुनै रन घटना छैन",
-    "outputPath": "आउटपुट पथ",
-    "error": "त्रुटि",
     "paletteFilteredHint": "{{mediaKind}} सँग मिल्दो सञ्चालनहरू देखाइँदैछ।",
-    "runStatusAnnouncement": "रन स्थिति: {{status}}",
     "canvasControlsLabel": "अटोमेशन क्यानभास नियन्त्रणहरू",
     "canvasZoomIn": "जुम इन गर्नुहोस्",
     "canvasZoomOut": "जुम आउट गर्नुहोस्",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "बाट",
     "canvasEdgeTo": "मा",
     "canvasApplyEdgeReroute": "पुनःमार्गण लागू गर्नुहोस्",
-    "canvasCancelEdgeReroute": "पुनःमार्गण रद्द गर्नुहोस्"
+    "canvasCancelEdgeReroute": "पुनःमार्गण रद्द गर्नुहोस्",
+    "switchToHorizontalLayout": "तेर्सो लेआउटमा जानुहोस्",
+    "switchToVerticalLayout": "ठाडो लेआउटमा जानुहोस्",
+    "minimizeDetails": "विवरणहरू संक्षिप्त गर्नुहोस्",
+    "restoreDetails": "विवरणहरू पुनर्स्थापना गर्नुहोस्"
   },
   "quickLinks": {
     "title": "द्रुत लिङ्कहरू",

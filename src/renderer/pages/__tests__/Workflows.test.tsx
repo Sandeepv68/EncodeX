@@ -403,7 +403,7 @@ describe('Workflows page', () => {
     expect(useWorkflowStore.getState().detectedMediaKind).toBe('video');
   });
 
-  it('shows run history details and events', async () => {
+  it('shows run history events without the status detail section', async () => {
     const definition = runnableDefinition();
     const nodeId = definition.id;
     useWorkflowStore.setState({
@@ -437,10 +437,10 @@ describe('Workflows page', () => {
     await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
 
     expect(screen.getByText('workflows.runEvents')).toBeInTheDocument();
-    // The output path is shown by the run panel and by the output node card.
-    expect(screen.getAllByText('/out.mp4').length).toBeGreaterThan(0);
-    expect(screen.getByText('boom')).toBeInTheDocument();
+    expect(screen.getByText('/out.mp4')).toBeInTheDocument();
+    expect(screen.queryByText('boom')).toBeNull();
     expect(screen.getByText('step failed')).toBeInTheDocument();
+    expect(screen.queryByTestId('workflow-run-progress')).toBeNull();
   });
 
   it('filters palette operations by the selected media kind', async () => {
@@ -489,10 +489,22 @@ describe('Workflows page', () => {
     expect(zoomOut).toHaveFocus();
     await user.tab();
     expect(fitView).toHaveFocus();
-    expect(within(canvas).getByLabelText('workflows.canvasMiniMapLabel')).toBeInTheDocument();
+
+    const miniMapLabel = 'workflows.canvasMiniMapLabel';
+    const miniMapToggle = within(canvas).getByTestId('workflow-minimap-toggle');
+    expect(miniMapToggle).toHaveAttribute('aria-pressed', 'true');
+    expect(within(canvas).getAllByLabelText(miniMapLabel)).toHaveLength(2);
+
+    await user.click(miniMapToggle);
+    expect(miniMapToggle).toHaveAttribute('aria-pressed', 'false');
+    expect(within(canvas).getAllByLabelText(miniMapLabel)).toHaveLength(1);
+
+    await user.click(miniMapToggle);
+    expect(miniMapToggle).toHaveAttribute('aria-pressed', 'true');
+    expect(within(canvas).getAllByLabelText(miniMapLabel)).toHaveLength(2);
   });
 
-  it('announces run status and progress in an aria-live region', async () => {
+  it('keeps run status in the event log without a separate status or progress section', async () => {
     const listeners: Array<(event: WorkflowProgressEvent) => void> = [];
     vi.mocked(window.electronAPI.onWorkflowProgress).mockImplementation((callback) => {
       listeners.push(callback);
@@ -504,9 +516,8 @@ describe('Workflows page', () => {
 
     fireEvent.click(screen.getByTestId('workflow-run'));
     await waitFor(() => expect(useWorkflowStore.getState().runs['run-page']?.status).toBe(WORKFLOW_RUN_STATUS.QUEUED));
-    const live = await screen.findByTestId('workflow-run-status-live');
-    expect(live).toHaveAttribute('aria-live', 'polite');
-    expect(live).toHaveTextContent('Run status: workflows.status.queued');
+    expect(screen.queryByTestId('workflow-run-status-live')).toBeNull();
+    expect(screen.queryByTestId('workflow-run-progress')).toBeNull();
 
     act(() => {
       listeners[listeners.length - 1]({
@@ -518,9 +529,9 @@ describe('Workflows page', () => {
         message: 'halfway',
       });
     });
-    await waitFor(() => expect(live).toHaveTextContent('Run status: workflows.status.running'));
-    expect(screen.getByTestId('workflow-run-progress')).toHaveAttribute('aria-valuenow', '50');
-    expect(screen.getByTestId('workflow-run-message')).toHaveTextContent('halfway');
+    const event = await screen.findByTestId('workflow-event-0');
+    expect(event).toHaveTextContent('workflows.status.running');
+    expect(event).toHaveTextContent('halfway');
   });
 
   it('disables an unavailable BMF backend during validation', async () => {
@@ -587,5 +598,58 @@ describe('Workflows page', () => {
     fireEvent.click(screen.getByTestId('workflow-library-toggle'));
     expect(screen.getByTestId('workflow-library-toggle')).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText('workflows.paletteTitle')).toBeInTheDocument();
+  });
+
+  it('switches the node library between the vertical and horizontal layouts', async () => {
+    useWorkflowStore.setState({ activeDefinition: libraryDefinition() });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    const library = screen.getByRole('complementary', { name: 'workflows.libraryPanelLabel' });
+    expect(library).toHaveAttribute('data-layout', 'vertical');
+
+    const layoutButton = screen.getByTestId('workflow-library-layout');
+    expect(layoutButton).toHaveAttribute('aria-label', 'workflows.switchToHorizontalLayout');
+
+    fireEvent.click(layoutButton);
+
+    const horizontalLibrary = screen.getByRole('complementary', { name: 'workflows.libraryPanelLabel' });
+    expect(horizontalLibrary).toHaveAttribute('data-layout', 'horizontal');
+    expect(screen.getByTestId('workflow-library-layout')).toHaveAttribute('aria-label', 'workflows.switchToVerticalLayout');
+    // The horizontal library keeps the node entries reachable.
+    expect(screen.getByRole('button', { name: 'workflows.node.input' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('workflow-library-layout'));
+    expect(screen.getByRole('complementary', { name: 'workflows.libraryPanelLabel' })).toHaveAttribute('data-layout', 'vertical');
+  });
+
+  it('condenses the horizontal library into icon-only entries', async () => {
+    useWorkflowStore.setState({ activeDefinition: libraryDefinition() });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    fireEvent.click(screen.getByTestId('workflow-library-layout'));
+    fireEvent.click(screen.getByTestId('workflow-library-toggle'));
+
+    expect(screen.getByTestId('workflow-library-toggle')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByTestId('workflow-library-toggle')).toHaveAttribute('aria-label', 'workflows.expandLibrary');
+    expect(screen.getByRole('button', { name: 'workflows.node.input' })).toBeInTheDocument();
+    expect(screen.getByTestId('workflow-palette-hint')).toHaveAttribute('aria-label', 'workflows.paletteHint');
+
+    // The vertical layout keeps its own condensed state, so switching back
+    // returns the library to the expanded column.
+    fireEvent.click(screen.getByTestId('workflow-library-layout'));
+    expect(screen.getByTestId('workflow-library-toggle')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('keeps the keyboard focus on the layout switch after a layout change', async () => {
+    useWorkflowStore.setState({ activeDefinition: libraryDefinition() });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition).not.toBeNull());
+
+    screen.getByTestId('workflow-library-layout').focus();
+    fireEvent.click(screen.getByTestId('workflow-library-layout'));
+
+    await waitFor(() => expect(screen.getByTestId('workflow-library-layout')).toHaveFocus());
   });
 });

@@ -38,7 +38,6 @@
   "workflows.duplicate": "Monista",
   "workflows.duplicateFailed": "Automaation monistaminen epäonnistui",
   "workflows.duplicateSuccess": "Monistettu nimellä {{name}}",
-  "workflows.error": "Virhe",
   "workflows.export": "Vie",
   "workflows.exportDefinition": "Vie {{name}}",
   "workflows.exportFailed": "Automaation vienti epäonnistui",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Ei suorituksia vielä",
   "workflows.noStages": "Ei vaiheita vielä.",
   "workflows.openLibrary": "Avaa kirjasto",
-  "workflows.outputPath": "Lähtöpolku",
   "workflows.paletteFilteredHint": "Näytetään mediatyypille {{mediaKind}} sopivat toiminnot.",
   "workflows.paletteHint": "Vedä solmu työtilaan tai lisää se napsauttamalla.",
   "workflows.paletteLabel": "Solmupaletti",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Valitse suoritettava automaatio",
   "workflows.runPanelLabel": "Validointi ja suorituksen tila",
   "workflows.runPanelTitle": "Konsoli",
-  "workflows.runProgress": "Automaation suorituksen edistyminen",
   "workflows.runQueued": "Automaation suoritus jonossa",
   "workflows.runQueuedHint": "Automaation suoritus on käynnistymässä.",
-  "workflows.runStatusAnnouncement": "Suorituksen tila: {{status}}",
   "workflows.runtimeInputPath": "Suorituksen syötepolku",
   "workflows.runUnavailable": "Automaation suoritus ei ole käytettävissä tässä versiossa",
   "workflows.save": "Tallenna",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Videosuodattimet (yksi riviä kohden)",
   "workflows.fields.map": "Streemin valinta (yksi riviä kohden)",
   "workflows.fields.chaptersFile": "Lukutiedosto",
-  "workflows.fields.copyChapters": "Kopioi luvut"
+  "workflows.fields.copyChapters": "Kopioi luvut",
+  "workflows.switchToHorizontalLayout": "Vaihda vaakasuuntaiseen asetteluun",
+  "workflows.switchToVerticalLayout": "Vaihda pystysuuntaiseen asetteluun",
+  "workflows.minimizeDetails": "Pienennä tiedot",
+  "workflows.restoreDetails": "Palauta tiedot"
 }

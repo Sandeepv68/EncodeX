@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Wähle einen Knoten, um seine Eigenschaften zu bearbeiten.",
     "runPanelLabel": "Validierung und Laufstatus",
     "runPanelTitle": "Konsole",
-    "runProgress": "Fortschritt des Automatisierungslaufs",
     "noIssues": "Keine Validierungsprobleme.",
     "libraryTitle": "Gespeicherte Automatisierungen",
     "libraryVersion": "Version {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Verlauf löschen",
     "runEvents": "Laufereignisse",
     "noRunEvents": "Noch keine Laufereignisse",
-    "outputPath": "Ausgabepfad",
-    "error": "Fehler",
     "paletteFilteredHint": "Zeige Operationen, die mit {{mediaKind}} kompatibel sind.",
-    "runStatusAnnouncement": "Laufstatus: {{status}}",
     "canvasControlsLabel": "Steuerelemente der Automatisierungs-Arbeitsfläche",
     "canvasZoomIn": "Vergrößern",
     "canvasZoomOut": "Verkleinern",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Von",
     "canvasEdgeTo": "Nach",
     "canvasApplyEdgeReroute": "Umleitung anwenden",
-    "canvasCancelEdgeReroute": "Umleitung abbrechen"
+    "canvasCancelEdgeReroute": "Umleitung abbrechen",
+    "switchToHorizontalLayout": "Zu horizontalem Layout wechseln",
+    "switchToVerticalLayout": "Zu vertikalem Layout wechseln",
+    "minimizeDetails": "Details minimieren",
+    "restoreDetails": "Details wiederherstellen"
   },
   "quickLinks": {
     "title": "Schnellzugriff",

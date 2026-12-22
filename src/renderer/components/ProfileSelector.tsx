@@ -83,6 +83,11 @@ function HighlightText({ text, query }: { text: string; query: string }) {
   );
 }
 
+/**
+ * Renders the conversion profile picker with search, grouped categories, and profile management actions.
+ *
+ * Supports selecting/applying a profile, clearing the active profile, creating a custom profile, and deleting custom profiles.
+ */
 export default function ProfileSelector({ onCreateNew, onApplyProfile, testId }: ProfileSelectorProps) {
   const { t } = useTranslation();
   const profiles = useProfileStore((s) => s.profiles);

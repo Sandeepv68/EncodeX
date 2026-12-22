@@ -31,6 +31,7 @@ npm run lint:strings        # no hardcoded UI strings
 npm run lint:unused         # no unused declarations
 npm run lint:aptabase       # no direct @aptabase imports
 npm run lint:regex          # no super-linear backtracking regexes
+npm run lint:jsdoc          # JSDoc on newly added declarations (diff-aware)
 
 # Types
 npm run typecheck           # renderer + main + preload + test + e2e + perf (6 tsconfigs)
@@ -44,7 +45,7 @@ npm run doc:drift:strict    # also fail on documents without markers
 npm run doc:drift:test      # unit tests for the checker
 
 # Tests
-npm test                    # unit suite (386 test files in src/) <!-- drift:test-files=417 -->
+npm test                    # unit suite (386 test files in src/) <!-- drift:test-files=419 -->
 npm run test:integration    # integration tests
 npm run test:e2e:ci         # e2e suite (needs npm run build first)
 

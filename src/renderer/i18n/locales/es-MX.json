@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Selecciona un nodo para editar sus propiedades.",
     "runPanelLabel": "Validación y estado de ejecución",
     "runPanelTitle": "Consola",
-    "runProgress": "Progreso de ejecución de la automatización",
     "noIssues": "Sin problemas de validación.",
     "libraryTitle": "Automatizaciones guardadas",
     "libraryVersion": "Versión {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Borrar historial",
     "runEvents": "Eventos de ejecución",
     "noRunEvents": "Aún no hay eventos de ejecución",
-    "outputPath": "Ruta de salida",
-    "error": "Error",
     "paletteFilteredHint": "Mostrando operaciones compatibles con {{mediaKind}}.",
-    "runStatusAnnouncement": "Estado de ejecución: {{status}}",
     "canvasControlsLabel": "Controles del lienzo de automatización",
     "canvasZoomIn": "Acercar",
     "canvasZoomOut": "Alejar",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Desde",
     "canvasEdgeTo": "Hasta",
     "canvasApplyEdgeReroute": "Aplicar redirección",
-    "canvasCancelEdgeReroute": "Cancelar redirección"
+    "canvasCancelEdgeReroute": "Cancelar redirección",
+    "switchToHorizontalLayout": "Cambiar al diseño horizontal",
+    "switchToVerticalLayout": "Cambiar al diseño vertical",
+    "minimizeDetails": "Minimizar los detalles",
+    "restoreDetails": "Restaurar los detalles"
   },
   "quickLinks": {
     "title": "Accesos rápidos",

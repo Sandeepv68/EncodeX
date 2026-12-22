@@ -38,7 +38,6 @@
   "workflows.duplicate": "複製",
   "workflows.duplicateFailed": "オートメーションを複製できませんでした",
   "workflows.duplicateSuccess": "{{name}} として複製しました",
-  "workflows.error": "エラー",
   "workflows.export": "エクスポート",
   "workflows.exportDefinition": "{{name}} をエクスポート",
   "workflows.exportFailed": "オートメーションをエクスポートできませんでした",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "実行履歴はありません",
   "workflows.noStages": "ステージはまだありません。",
   "workflows.openLibrary": "ライブラリを開く",
-  "workflows.outputPath": "出力パス",
   "workflows.paletteFilteredHint": "{{mediaKind}} と互換性のある操作を表示しています。",
   "workflows.paletteHint": "ノードをキャンバスにドラッグするか、クリックして追加してください。",
   "workflows.paletteLabel": "ノードパレット",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "実行するオートメーションを選択してください",
   "workflows.runPanelLabel": "検証と実行ステータス",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "オートメーションの実行進行状況",
   "workflows.runQueued": "オートメーションの実行をキューに追加しました",
   "workflows.runQueuedHint": "オートメーションを開始しています。",
-  "workflows.runStatusAnnouncement": "実行ステータス: {{status}}",
   "workflows.runtimeInputPath": "実行時の入力パス",
   "workflows.runUnavailable": "このビルドではオートメーションの実行は利用できません",
   "workflows.save": "保存",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "ビデオフィルター (1 行に 1 件)",
   "workflows.fields.map": "ストリームマップ (1 行に 1 件)",
   "workflows.fields.chaptersFile": "チャプターファイル",
-  "workflows.fields.copyChapters": "チャプターをコピー"
+  "workflows.fields.copyChapters": "チャプターをコピー",
+  "workflows.switchToHorizontalLayout": "水平レイアウトに切り替え",
+  "workflows.switchToVerticalLayout": "垂直レイアウトに切り替え",
+  "workflows.minimizeDetails": "詳細を最小化",
+  "workflows.restoreDetails": "詳細を復元"
 }

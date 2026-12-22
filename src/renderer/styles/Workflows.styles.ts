@@ -5,8 +5,8 @@
  * active palette and passes the renderer's strict style lint rules.
  */
 
-import { alpha, styled } from '@mui/material/styles';
-import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Select, Stack, Tabs, Typography } from '@mui/material';
+import { alpha, keyframes, styled } from '@mui/material/styles';
+import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Select, Stack, Tabs, TextField, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import type { ElementType } from 'react';
 import type { WorkflowRunStatus } from '../../shared/workflows/types';
@@ -58,18 +58,35 @@ export const EditorLayout = styled(Stack)(({ theme }) => ({
 /**
  * Top-level editor grid: node library and canvas.
  *
+ * The library and the canvas keep the same place in the tree in both layouts,
+ * so the library is never unmounted while it changes shape. The grid places
+ * them instead: the vertical layout gives the library its own column beside
+ * the canvas, the horizontal layout stacks them so the library sits above the
+ * canvas.
+ *
  * `$collapsed` narrows the library column to a slim icon rail. The rail is
  * exactly as wide as an icon entry plus the panel padding on both sides, so
  * every entry keeps the same inset from the edges of the card.
  */
 export const EditorGrid = styled(Box, {
-  shouldForwardProp: (prop) => prop !== '$collapsed',
-})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
+  shouldForwardProp: (prop) => prop !== '$collapsed' && prop !== '$layout',
+})<{ $collapsed?: boolean; $layout?: 'vertical' | 'horizontal' }>(({ theme, $collapsed, $layout }) => ({
   display: 'grid',
-  gridTemplateColumns: $collapsed ? `${theme.spacing(7.5)} minmax(0, 1fr)` : `${theme.spacing(28)} minmax(0, 1fr)`,
+  gridTemplateColumns:
+    $layout === 'horizontal'
+      ? 'minmax(0, 1fr)'
+      : $collapsed
+        ? `${theme.spacing(7.5)} minmax(0, 1fr)`
+        : `${theme.spacing(28)} minmax(0, 1fr)`,
+  // One column stacks the library above the canvas, two columns put it beside
+  // the canvas.
+  gridTemplateRows: $layout === 'horizontal' ? 'auto minmax(0, 1fr)' : 'minmax(0, 1fr)',
   gap: theme.spacing(2),
   flex: 1,
   minHeight: 0,
+  // The canvas keeps a minimum height of its own, so the grid clips it
+  // rather than letting it bleed over the panel below.
+  overflow: 'hidden',
   // Both columns are fixed lengths so the library can slide between the rail
   // and the full card instead of snapping.
   transition: `grid-template-columns ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
@@ -105,14 +122,100 @@ export const EditorPanel = styled(Paper, {
 }));
 
 /**
+ * Entrance animation for the library card when it changes layout.
+ *
+ * The vertical library slides in from the side it sits on and the horizontal
+ * one drops in from above, so the switch reads as the card moving to its new
+ * place rather than as a repaint.
+ */
+const libraryVerticalEnter = keyframes`
+  from { opacity: 0; transform: translate3d(-6%, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+`;
+
+const libraryHorizontalEnter = keyframes`
+  from { opacity: 0; transform: translate3d(0, -14%, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+`;
+
+/**
+ * Entrance animation for a single library entry.
+ *
+ * Each layout gets its own keyframes so the staggered entrance replays when
+ * the library changes layout: the browser restarts an animation when its name
+ * changes.
+ */
+const libraryItemEnterVertical = keyframes`
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+`;
+
+const libraryItemEnterHorizontal = keyframes`
+  from { opacity: 0; transform: scale(0.8) translate3d(0, -4%, 0); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+`;
+
+/** Delay added per entry so the library buttons appear one after another. */
+const LIBRARY_STAGGER_MS = 35;
+
+/** Longest delay the staggered entrance waits before the last entry shows. */
+const LIBRARY_STAGGER_MAX_MS = 400;
+
+/**
+ * Entrance delay of one library entry.
+ *
+ * The delay grows with the entry's position, but it is capped so a long
+ * palette does not keep its last entries hidden for seconds.
+ * @param {number} index - Position of the entry in the palette.
+ * @returns {number} The delay in milliseconds.
+ */
+function libraryStaggerDelay(index: number): number {
+  return Math.min(index * LIBRARY_STAGGER_MS, LIBRARY_STAGGER_MAX_MS);
+}
+
+/**
  * The node library card.
  *
- * It fills the whole height of the editor grid, so the palette always has the
- * full column to itself and never needs a scrollbar of its own.
+ * In the vertical layout it fills the whole height of the editor grid, so the
+ * palette always has the full column to itself and never needs a scrollbar of
+ * its own. In the horizontal layout it becomes a single row above the canvas.
+ *
+ * The horizontal card is a strip of actions like the toolbar above it, so it
+ * keeps the toolbar's padding: the two rows share their edges, and the first
+ * entry of the library lines up with the first button of the toolbar.
+ *
+ * The card stays mounted while the layout changes, so the grid moves it
+ * instead of remounting it. The layout decides which entrance animation runs,
+ * and the animation name is what makes the browser replay it.
  */
 export const LibraryCard = styled(EditorPanel, {
-  shouldForwardProp: (prop) => prop !== '$collapsed',
-})<{ $collapsed?: boolean }>(() => ({}));
+  shouldForwardProp: (prop) => prop !== '$collapsed' && prop !== '$layout',
+})<{ $collapsed?: boolean; $layout?: 'vertical' | 'horizontal' }>(({ theme, $collapsed, $layout }) => ({
+  ...($layout === 'horizontal'
+    ? {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: theme.spacing(1),
+        padding: theme.spacing(2),
+        overflowX: 'auto',
+        overflowY: 'hidden',
+        minHeight: 'unset',
+        flexShrink: 0,
+        animation: `${libraryHorizontalEnter} ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
+      }
+    : {
+        animation: `${libraryVerticalEnter} ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
+      }),
+  '@media (prefers-reduced-motion: reduce)': {
+    animation: 'none',
+  },
+  ...($layout === 'horizontal' && $collapsed
+    ? {
+        gap: theme.spacing(0.5),
+        padding: theme.spacing(2),
+      }
+    : {}),
+}));
 
 /**
  * Tabs for the merged inspector/console card with contrast-safe labels.
@@ -133,6 +236,7 @@ export const LibraryCard = styled(EditorPanel, {
  */
 export const DetailTabs = styled(Tabs)(({ theme }) => ({
   minWidth: 0,
+  flex: 1,
   '&&& .MuiTab-root': {
     minWidth: theme.typography.pxToRem(140),
     // MUI grows a tab that carries both an icon and a label to a 72px
@@ -151,16 +255,131 @@ export const DetailTabs = styled(Tabs)(({ theme }) => ({
     fontWeight: theme.typography.fontWeightBold,
   },
   '&&& .MuiTab-root svg': { fontSize: theme.typography.pxToRem(16) },
-  marginBottom: theme.spacing(2),
+}));
+
+/**
+ * Header row of the merged inspector/console card.
+ *
+ * The tabs take the free space of the row and the minimize button sits at its
+ * inline end, so the control that collapses the card is where the eye
+ * expects it. The minimized card drops the row's bottom margin, because its
+ * body is gone and the strip has to sit as close to the canvas as it can.
+ */
+export const DetailTabBar = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== '$minimized',
+})<{ $minimized?: boolean }>(({ theme, $minimized }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  marginBottom: $minimized ? 0 : theme.spacing(2),
   [theme.breakpoints.up('sm')]: {
-    marginBottom: theme.spacing(3),
+    marginBottom: $minimized ? 0 : theme.spacing(3),
   },
 }));
 
-/** Card that holds the detail tabs and the panel they switch between. */
-export const DetailPanel = styled(EditorPanel)(({ theme }) => ({
+/**
+ * Row of compact tab buttons shown while the card is minimized.
+ *
+ * The full tab strip is tall: a tab carries a 48px minimum height and the
+ * underline that marks the selected one. The minimized card trades that for
+ * two plain icon-and-text buttons, which keeps the strip to a single line so
+ * the canvas gets the height back.
+ */
+export const DetailTabButtons = styled(Stack)(({ theme }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(0.5),
+  minWidth: 0,
+  flex: 1,
+}));
+
+/**
+ * One compact tab button of the minimized card.
+ *
+ * It is an ordinary button with an icon and a label, so the two entries read
+ * as actions rather than as the underline tabs of the expanded card.
+ */
+export const DetailTabButton = styled(Button)(({ theme }) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: theme.spacing(0.5),
+  minHeight: 0,
+  padding: theme.spacing(0.5, 1),
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  borderRadius: theme.spacing(1),
+  color: theme.palette.text.secondary,
+  fontSize: theme.typography.body2.fontSize,
+  lineHeight: theme.typography.body2.lineHeight,
+  textTransform: 'none',
+  '&:hover': {
+    backgroundColor: theme.palette.action.hover,
+  },
+  '&[aria-selected="true"]': {
+    color: theme.palette.text.primary,
+    fontWeight: theme.typography.fontWeightBold,
+  },
+  '& svg': { fontSize: theme.typography.pxToRem(14) },
+}));
+
+/**
+ * Collapsible body of the merged inspector/console card.
+ *
+ * The body collapses through a `0fr` grid row, so the card shrinks to its
+ * header whether the panel inside it is one line tall or a full console, and
+ * the transition runs without the card having to know its height.
+ */
+export const DetailContent = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$minimized',
+})<{ $minimized?: boolean }>(({ theme, $minimized }) => ({
+  display: 'grid',
+  gridTemplateRows: $minimized ? '0fr' : '1fr',
+  transition: `grid-template-rows ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
+  minHeight: 0,
+  '& > *': {
+    overflow: 'hidden',
+    minHeight: 0,
+  },
+  '@media (prefers-reduced-motion: reduce)': {
+    transition: 'none',
+  },
+}));
+
+/** Stacks the tab panels inside the collapsible body of the detail card. */
+export const DetailContentBody = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(1.5),
+  minHeight: 0,
+}));
+
+/** Outlined icon-only button that collapses and restores the detail card. */
+export const DetailMinimizeButton = styled(IconButton)(({ theme }) => ({
+  border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  borderRadius: theme.shape.borderRadius,
+  color: theme.palette.text.secondary,
+  flexShrink: 0,
+  '&:hover': {
+    borderColor: theme.palette.mode === 'dark' ? theme.palette.grey[500] : theme.palette.grey[600],
+  },
+}));
+
+/**
+ * Card that holds the detail tabs and the panel they switch between.
+ *
+ * The minimized card drops to the padding of a single row, so the canvas
+ * gets the height the strip would otherwise take.
+ */
+export const DetailPanel = styled(EditorPanel, {
+  shouldForwardProp: (prop) => prop !== '$minimized',
+})<{ $minimized?: boolean }>(({ theme, $minimized }) => ({
   gap: 0,
   marginBottom: theme.spacing(2),
+  ...($minimized
+    ? {
+        padding: theme.spacing(0.5),
+        marginBottom: theme.spacing(1),
+      }
+    : {}),
 }));
 
 /**
@@ -335,40 +554,64 @@ export const PanelTitle = styled(Typography)<{ component?: ElementType }>(({ the
 /**
  * Header row of the node library.
  *
- * The collapse toggle sits at the inline end of this row, so the control that
- * shrinks the library is always where the eye expects it. In the collapsed
- * rail the title is dropped and the toggle centres itself in the narrow
+ * The library actions sit at the inline end of this row, so the controls that
+ * reshape the library are always where the eye expects them. In the collapsed
+ * rail the title is dropped and the actions centre themselves in the narrow
  * column.
  *
  * The bottom rule is drawn flush with the card edges: the row cancels the
  * panel padding with negative inline margins and puts that padding back on
  * its own content, so the rule spans the whole card while the title and the
- * toggle stay aligned with the content underneath them.
+ * actions stay aligned with the content underneath them. The horizontal
+ * layout has no rule of its own, because the library there is a single strip
+ * of icons rather than a stacked column.
  */
 export const LibraryHeader = styled(Stack, {
-  shouldForwardProp: (prop) => prop !== '$collapsed',
-})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
+  shouldForwardProp: (prop) => prop !== '$collapsed' && prop !== '$layout',
+})<{ $collapsed?: boolean; $layout?: 'vertical' | 'horizontal' }>(({ theme, $collapsed, $layout }) => ({
   flexDirection: 'row',
   alignItems: 'center',
   justifyContent: $collapsed ? 'center' : 'space-between',
   gap: theme.spacing(1),
   flexShrink: 0,
-  alignSelf: 'stretch',
-  marginInline: $collapsed ? theme.spacing(-1) : theme.spacing(-2),
-  paddingInline: $collapsed ? theme.spacing(1) : theme.spacing(2),
-  paddingBottom: theme.spacing(1),
-  borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  alignSelf: $layout === 'horizontal' ? 'center' : 'stretch',
+  marginInline: $layout === 'horizontal' ? 0 : $collapsed ? theme.spacing(-1) : theme.spacing(-2),
+  paddingInline: $layout === 'horizontal' ? 0 : $collapsed ? theme.spacing(1) : theme.spacing(2),
+  paddingBottom: $layout === 'horizontal' ? 0 : theme.spacing(1),
+  borderBottom: $layout === 'horizontal' ? 'none' : `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
   transition: `margin ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, padding ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
 }));
 
+/**
+ * Group of library actions (condense toggle and layout switch).
+ *
+ * The vertical rail stacks the actions so they fit the narrow column, while
+ * the wider layouts keep them side by side.
+ */
+export const LibraryHeaderActions = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== '$layout' && prop !== '$collapsed',
+})<{ $layout?: 'vertical' | 'horizontal'; $collapsed?: boolean }>(({ theme, $layout, $collapsed }) => ({
+  flexDirection: $layout === 'horizontal' || !$collapsed ? 'row' : 'column',
+  alignItems: 'center',
+  gap: theme.spacing(0.5),
+  flexShrink: 0,
+}));
+
 /** Outlined icon-only toggle that collapses and expands the library. */
-export const LibraryToggleButton = styled(IconButton)(({ theme }) => ({
+export const LibraryToggleButton = styled(IconButton, {
+  shouldForwardProp: (prop) => prop !== '$index' && prop !== '$layout',
+})<{ $index?: number; $layout?: 'vertical' | 'horizontal' }>(({ theme, $index, $layout }) => ({
   border: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
   borderRadius: theme.shape.borderRadius,
   flexShrink: 0,
   transition: `transform ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}`,
   '&:hover': {
     borderColor: theme.palette.mode === 'dark' ? theme.palette.grey[500] : theme.palette.grey[600],
+  },
+  animation: `${$layout === 'horizontal' ? libraryItemEnterHorizontal : libraryItemEnterVertical} ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut} both`,
+  animationDelay: `${libraryStaggerDelay($index ?? 0)}ms`,
+  '@media (prefers-reduced-motion: reduce)': {
+    animation: 'none',
   },
 }));
 
@@ -378,14 +621,14 @@ export const LibraryToggleButton = styled(IconButton)(({ theme }) => ({
  * `$collapsed` centres the title and its hint icon in the icon rail.
  */
 export const LibrarySectionHeader = styled(Stack, {
-  shouldForwardProp: (prop) => prop !== '$collapsed',
-})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
+  shouldForwardProp: (prop) => prop !== '$collapsed' && prop !== '$layout',
+})<{ $collapsed?: boolean; $layout?: 'vertical' | 'horizontal' }>(({ theme, $collapsed, $layout }) => ({
   flexDirection: 'row',
   alignItems: 'center',
   gap: theme.spacing(0.5),
   minWidth: 0,
-  width: '100%',
-  ...($collapsed ? { justifyContent: 'center' } : {}),
+  width: $layout === 'horizontal' ? 'auto' : '100%',
+  ...($collapsed || $layout === 'horizontal' ? { justifyContent: 'center' } : {}),
 }));
 
 /**
@@ -515,10 +758,12 @@ export const InspectorSectionHint = styled(PanelHint)(({ theme }) => ({
  *
  * `$collapsed` turns the row into an icon-only button: the grip and the label
  * are dropped, the kind glyph stays, and the label moves into a tooltip.
+ * `$index` staggers the entrance animation so the entries appear one after
+ * another instead of all at once.
  */
 export const PaletteItem = styled(Button, {
-  shouldForwardProp: (prop) => prop !== '$collapsed',
-})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
+  shouldForwardProp: (prop) => prop !== '$collapsed' && prop !== '$index' && prop !== '$layout',
+})<{ $collapsed?: boolean; $index?: number; $layout?: 'vertical' | 'horizontal' }>(({ theme, $collapsed, $index, $layout }) => ({
   justifyContent: 'flex-start',
   gap: theme.spacing(1),
   textTransform: 'none',
@@ -528,20 +773,33 @@ export const PaletteItem = styled(Button, {
   cursor: 'grab',
   '&:active': { cursor: 'grabbing' },
   transition: `padding ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, font-size ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut}, background-color ${theme.transitions.duration.short}ms ${theme.transitions.easing.easeInOut}`,
+  animation: `${$layout === 'horizontal' ? libraryItemEnterHorizontal : libraryItemEnterVertical} ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeInOut} both`,
+  animationDelay: `${libraryStaggerDelay($index ?? 0)}ms`,
+  '@media (prefers-reduced-motion: reduce)': {
+    animation: 'none',
+  },
   ...($collapsed
     ? {
-        width: '100%',
+        width: theme.typography.pxToRem(44),
         maxWidth: theme.typography.pxToRem(44),
-        minWidth: 0,
+        minWidth: theme.typography.pxToRem(44),
         aspectRatio: '1 / 1',
         padding: 0,
         justifyContent: 'center',
         fontSize: theme.typography.pxToRem(20),
+        flexShrink: 0,
       }
     : {}),
 }));
 
-/** Grip affordance inside a draggable library entry. */
+/**
+ * Grip affordance inside a draggable library entry.
+ *
+ * The grip is the affordance that tells the user an entry can be dragged onto
+ * the canvas, so it stays in every layout. Only the condensed rail drops it,
+ * where the entry is a single icon and the label already moves into a
+ * tooltip.
+ */
 export const LibraryDragHandle = styled('span', {
   shouldForwardProp: (prop) => prop !== '$collapsed',
 })<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
@@ -567,12 +825,13 @@ export const LibraryItemIcon = styled('span')(({ theme }) => ({
  *
  * The label stays mounted while the rail is collapsed so it can fade out
  * instead of vanishing, and it is hidden from the accessibility tree once the
- * rail is narrow.
+ * rail is narrow. The horizontal layout sizes the entry to its content, so
+ * the label does not stretch to fill the row.
  */
 export const LibraryItemLabel = styled('span', {
-  shouldForwardProp: (prop) => prop !== '$collapsed',
-})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
-  flex: 1,
+  shouldForwardProp: (prop) => prop !== '$collapsed' && prop !== '$layout',
+})<{ $collapsed?: boolean; $layout?: 'vertical' | 'horizontal' }>(({ theme, $collapsed, $layout }) => ({
+  flex: $layout === 'horizontal' ? '0 1 auto' : 1,
   minWidth: 0,
   textAlign: 'left',
   overflow: 'hidden',
@@ -610,17 +869,40 @@ export const LibraryDivider = styled(Divider, {
 }));
 
 /**
+ * Body of the palette: the hint and the node entries.
+ *
+ * The vertical layout stacks the hint above the entries, while the
+ * horizontal layout lays them out in a single wrapping row.
+ */
+export const LibraryBody = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$layout',
+})<{ $layout?: 'vertical' | 'horizontal' }>(({ theme, $layout }) => ({
+  display: 'flex',
+  flexDirection: $layout === 'horizontal' ? 'row' : 'column',
+  alignItems: $layout === 'horizontal' ? 'center' : 'stretch',
+  gap: theme.spacing(1),
+  minWidth: 0,
+  flex: $layout === 'horizontal' ? 1 : undefined,
+}));
+
+/**
  * Titled group of library rows inside the library card.
  *
  * `$collapsed` gives the group the full width of the rail and the same gap as
  * the panel padding, so an icon entry keeps the same inset on every side.
+ * The horizontal layout turns the group into a wrapping row of entries and
+ * spaces them like the toolbar spaces its buttons.
  */
 export const LibrarySection = styled(Stack, {
-  shouldForwardProp: (prop) => prop !== '$collapsed',
-})<{ $collapsed?: boolean }>(({ theme, $collapsed }) => ({
-  flexDirection: 'column',
-  gap: $collapsed ? theme.spacing(1) : theme.spacing(0.5),
-  ...($collapsed ? { width: '100%', alignItems: 'stretch' } : {}),
+  shouldForwardProp: (prop) => prop !== '$collapsed' && prop !== '$layout',
+})<{ $collapsed?: boolean; $layout?: 'vertical' | 'horizontal' }>(({ theme, $collapsed, $layout }) => ({
+  flexDirection: $layout === 'horizontal' ? 'row' : 'column',
+  gap: $layout === 'horizontal' ? theme.spacing(1) : $collapsed ? theme.spacing(1) : theme.spacing(0.5),
+  ...($layout === 'horizontal'
+    ? { flexWrap: 'wrap', alignItems: 'center', flex: 1, minWidth: 0 }
+    : $collapsed
+      ? { width: '100%', alignItems: 'stretch' }
+      : {}),
 }));
 
 /**
@@ -957,12 +1239,59 @@ export const ConsoleSection = styled(Stack)(({ theme }) => ({
   gap: theme.spacing(0.75),
 }));
 
-/** Horizontal run-action row. */
+/** Horizontal run-action row with evenly aligned controls. */
 export const RunControlRow = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
   flexWrap: 'wrap',
-  alignItems: 'center',
+  alignItems: 'flex-end',
   gap: theme.spacing(1),
+  '& .MuiButton-root': {
+    height: theme.spacing(5),
+    flexShrink: 0,
+  },
+  '& .MuiInputBase-root': {
+    height: theme.spacing(5),
+  },
+}));
+
+/** Run history field with its caption above the select. */
+export const RunHistoryField = styled(Stack)(({ theme }) => ({
+  minWidth: theme.spacing(30),
+  flexDirection: 'column',
+  alignItems: 'stretch',
+  gap: theme.spacing(0.5),
+  '& label': {
+    marginBottom: 0,
+    whiteSpace: 'nowrap',
+  },
+  '& .MuiFormControl-root': {
+    width: '100%',
+  },
+}));
+
+/** Runtime override field with its caption above the input. */
+export const RunRuntimeField = styled(Stack)(({ theme }) => ({
+  flexGrow: 0,
+  flexShrink: 1,
+  flexBasis: theme.spacing(36),
+  minWidth: theme.spacing(28),
+  maxWidth: theme.spacing(48),
+  flexDirection: 'column',
+  alignItems: 'stretch',
+  gap: theme.spacing(0.5),
+  '& label': {
+    marginBottom: 0,
+    whiteSpace: 'nowrap',
+  },
+}));
+
+/** Runtime override input sized to share the run-action row. */
+export const RunRuntimeInput = styled(TextField)(() => ({
+  flexGrow: 1,
+  minWidth: 0,
+  '& .MuiInputBase-root': {
+    width: '100%',
+  },
 }));
 
 /** Runtime override field with its adjacent action buttons. */

@@ -38,7 +38,6 @@
   "workflows.duplicate": "T?rua",
   "workflows.duplicateFailed": "K?ore i taea te t?rua i te aunoatanga",
   "workflows.duplicateSuccess": "Kua t?ruatia hei {{name}}",
-  "workflows.error": "Hapa",
   "workflows.export": "Kaweake",
   "workflows.exportDefinition": "Kaweake {{name}}",
   "workflows.exportFailed": "K?ore i taea te kaweake i te aunoatanga",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "K?ore an? he whakahaere",
   "workflows.noStages": "K?ore an? he w?hanga.",
   "workflows.openLibrary": "Whakatuwhera whare pukapuka",
-  "workflows.outputPath": "Ara putanga",
   "workflows.paletteFilteredHint": "E whakaatu ana i ng? mahi hototahi ki {{mediaKind}}.",
   "workflows.paletteHint": "T?ia he k?puku ki te k?nawehi, p?whiria r?nei hei t?piri.",
   "workflows.paletteLabel": "Papa k?puku",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "T?pakohia he aunoatanga hei whakahaere",
   "workflows.runPanelLabel": "Manatoko me te t?nga whakahaere",
   "workflows.runPanelTitle": "Papatohu",
-  "workflows.runProgress": "Kauneketanga whakahaere aunoatanga",
   "workflows.runQueued": "Kua whakar?rangitia te whakahaere aunoatanga",
   "workflows.runQueuedHint": "Kei te t?mata te whakahaere aunoatanga.",
-  "workflows.runStatusAnnouncement": "T?nga whakahaere: {{status}}",
   "workflows.runtimeInputPath": "Ara t?uru w? whakahaere",
   "workflows.runUnavailable": "K?ore te whakahaere aunoatanga e w?tea ana i t?nei hanga",
   "workflows.save": "Tiaki",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Ngā tātari ataata (kotahi i ia rārangi)",
   "workflows.fields.map": "Mapi awa (kotahi i ia rārangi)",
   "workflows.fields.chaptersFile": "Kōpaki upoko",
-  "workflows.fields.copyChapters": "Tārua ngā upoko"
+  "workflows.fields.copyChapters": "Tārua ngā upoko",
+  "workflows.switchToHorizontalLayout": "Huri ki te whakatakotoranga whakapae",
+  "workflows.switchToVerticalLayout": "Huri ki te whakatakotoranga poutū",
+  "workflows.minimizeDetails": "Whakaputa ngā taipara",
+  "workflows.restoreDetails": "Whakahoki ngā taipara"
 }

@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Roghnaigh nód chun a airíonna a chur in eagar.",
     "runPanelLabel": "Bailíochtú agus stádas an rith",
     "runPanelTitle": "Consól",
-    "runProgress": "Dul chun cinn rith na huathoibríochta",
     "noIssues": "Gan fhadhbanna bailíochtaithe.",
     "libraryTitle": "Uathoibríochtaí sábháilte",
     "libraryVersion": "Leagan {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Glan an stair",
     "runEvents": "Imeachtaí an rith",
     "noRunEvents": "Gan imeachtaí rith fós",
-    "outputPath": "Conair aschuir",
-    "error": "Earráid",
     "paletteFilteredHint": "Ag taispeáint oibríochtaí atá comhoiriúnach le {{mediaKind}}.",
-    "runStatusAnnouncement": "Stádas an rith: {{status}}",
     "canvasControlsLabel": "Rialuithe chanbhás na huathoibríochta",
     "canvasZoomIn": "Zúmáil isteach",
     "canvasZoomOut": "Zúmáil amach",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Ó",
     "canvasEdgeTo": "Chuig",
     "canvasApplyEdgeReroute": "Cuir an t-athródú i bhfeidhm",
-    "canvasCancelEdgeReroute": "Cealaigh an t-athródú"
+    "canvasCancelEdgeReroute": "Cealaigh an t-athródú",
+    "switchToHorizontalLayout": "Tearg go leagan cothrománach",
+    "switchToVerticalLayout": "Tearg go leagan hingearach",
+    "minimizeDetails": "Lag aige na sonraí",
+    "restoreDetails": "Athshocraigh na sonraí"
   },
   "quickLinks": {
     "title": "Naisc thapa",

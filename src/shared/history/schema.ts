@@ -57,28 +57,60 @@ function emptyStore(): HistoryStoreData {
   return { version: 1, entries: [] };
 }
 
+/**
+ * Parses and validates an unknown value as a persisted history entry.
+ *
+ * @returns The validated {@link HistoryEntry}, or `null` when the value does not
+ * satisfy the history entry schema (including timestamp/duration consistency).
+ */
 export function parseHistoryEntry(value: unknown): HistoryEntry | null {
   const result = historyEntrySchema.safeParse(value);
   return result.success ? result.data : null;
 }
 
+/**
+ * Parses an unknown value as a history error payload.
+ *
+ * @returns The validated {@link HistoryError}, or `undefined` when the input is
+ * missing or does not match the bounded error schema.
+ */
 export function parseHistoryError(value: unknown): HistoryError | undefined {
   if (!value || typeof value !== 'object') return undefined;
   const result = errorSchema.safeParse(value);
   return result.success ? result.data : undefined;
 }
 
+/**
+ * Parses an unknown value as a history thumbnail reference.
+ *
+ * @returns The validated {@link HistoryThumbnail}, or `null` when the input is
+ * missing or does not match the expected path/MIME-type shape.
+ */
 export function parseHistoryThumbnail(value: unknown): HistoryThumbnail | null {
   if (!value || typeof value !== 'object') return null;
   const result = thumbnailSchema.safeParse(value);
   return result.success ? result.data : null;
 }
 
+/**
+ * Parses an unknown value as a history recording context.
+ *
+ * @returns The validated {@link HistoryContext}, or `null` when the value is not
+ * a supported conversion family/source pair with valid optional metadata.
+ */
 export function parseHistoryContext(value: unknown): HistoryContext | null {
   const result = historyContextSchema.safeParse(value);
   return result.success ? result.data : null;
 }
 
+/**
+ * Parses persisted history store JSON into a safe, bounded store payload.
+ *
+ * Invalid JSON, non-object payloads, or unsupported versions fall back to an
+ * empty store. When the payload is structurally valid, only entries that pass
+ * {@link parseHistoryEntry} are kept and the result is capped at
+ * {@link HISTORY_LIMITS.maxEntries}.
+ */
 export function parseHistoryStoreJson(raw: string): HistoryStoreData {
   let parsed: unknown;
   try {

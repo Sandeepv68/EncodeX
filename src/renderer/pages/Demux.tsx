@@ -34,6 +34,7 @@ import {
   Tooltip,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
   TableRow,
   Checkbox,
@@ -74,7 +75,7 @@ import { FieldBox, FieldLabel } from '../styles/form.styles';
 import { PreviewPanel, ShowPreviewButton } from '../styles/Convert.styles';
 import { StreamTable } from '../styles/StreamTable.styles';
 import { SelectedFileName, ActionRow } from '../styles/AudioExtract.styles';
-import { WarningRow, TargetRow, FlexibleText, FolderFieldsStack } from '../styles/Demux.styles';
+import { WarningRow, TargetRow, FlexibleText, FolderFieldsStack, StreamGroupBox, StreamGroupsStack } from '../styles/Demux.styles';
 import { LOG_ARROW, LOG_START_CONVERSION } from '../../shared/log-constants';
 
 /**
@@ -403,75 +404,77 @@ export default function DemuxPage() {
                     <InfoTooltip title={t('demux.streamsHint')} />
                   </FieldLabel>
                   <ErrorBoundary fallback={null}>
-                    <Stack spacing={2}>
+                    <StreamGroupsStack spacing={2}>
                       {groups.map(({ kind, rows }) => (
-                        <Box key={kind} data-testid={`demux-stream-group-${kind}`}>
+                        <StreamGroupBox key={kind} data-testid={`demux-stream-group-${kind}`}>
                           <Typography variant="subtitle2" gutterBottom>
                             {t('demux.streamGroup', { kind: t(`mediaInfo.${kind}`) })}
                             {kind === 'audio' && <InfoTooltip title={t('demux.splitChannelsHint')} />}
                           </Typography>
-                          <StreamTable size="small" aria-label={t(`mediaInfo.${kind}`)}>
-                            <TableHead>
-                              <TableRow>
-                                <TableCell padding="checkbox">
-                                  <VisuallyHidden>{t('demux.extractStreams')}</VisuallyHidden>
-                                </TableCell>
-                                {kind === 'audio' && <TableCell>{t('demux.splitChannels')}</TableCell>}
-                                <TableCell>{t('remux.streamIndex')}</TableCell>
-                                <TableCell>{t('mediaInfo.codec')}</TableCell>
-                                <TableCell>{t('mediaInfo.language')}</TableCell>
-                                <TableCell>{t('mediaInfo.channels')}</TableCell>
-                                <TableCell>{t('demux.suggestedOutput')}</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              {rows.map(({ stream, outputs }) => {
-                                const selected = store.selectedIndices.includes(stream.index);
-                                const language = stream.language?.trim();
-                                return (
-                                  <TableRow key={stream.index} data-testid="demux-stream-row">
-                                    <TableCell padding="checkbox">
-                                      <Checkbox
-                                        size="small"
-                                        checked={selected}
-                                        onChange={() => store.toggleStream(stream.index)}
-                                        disabled={store.isConverting}
-                                        aria-label={t('demux.selectStream', { kind: t(`mediaInfo.${stream.type}`), index: stream.index })}
-                                      />
-                                    </TableCell>
-                                    {kind === 'audio' && (
+                          <TableContainer tabIndex={0}>
+                            <StreamTable size="small" aria-label={t(`mediaInfo.${kind}`)}>
+                              <TableHead>
+                                <TableRow>
+                                  <TableCell padding="checkbox">
+                                    <VisuallyHidden>{t('demux.extractStreams')}</VisuallyHidden>
+                                  </TableCell>
+                                  {kind === 'audio' && <TableCell>{t('demux.splitChannels')}</TableCell>}
+                                  <TableCell>{t('remux.streamIndex')}</TableCell>
+                                  <TableCell>{t('mediaInfo.codec')}</TableCell>
+                                  <TableCell>{t('mediaInfo.language')}</TableCell>
+                                  <TableCell>{t('mediaInfo.channels')}</TableCell>
+                                  <TableCell>{t('demux.suggestedOutput')}</TableCell>
+                                </TableRow>
+                              </TableHead>
+                              <TableBody>
+                                {rows.map(({ stream, outputs }) => {
+                                  const selected = store.selectedIndices.includes(stream.index);
+                                  const language = stream.language?.trim();
+                                  return (
+                                    <TableRow key={stream.index} data-testid="demux-stream-row">
                                       <TableCell padding="checkbox">
                                         <Checkbox
                                           size="small"
-                                          checked={store.splitIndices.includes(stream.index)}
-                                          onChange={() => store.toggleSplitChannel(stream.index)}
-                                          disabled={store.isConverting || (stream.channels ?? 0) < 2}
-                                          aria-label={t('demux.splitChannelsStream', { index: stream.index })}
-                                          data-testid={`demux-split-${stream.index}`}
+                                          checked={selected}
+                                          onChange={() => store.toggleStream(stream.index)}
+                                          disabled={store.isConverting}
+                                          aria-label={t('demux.selectStream', { kind: t(`mediaInfo.${stream.type}`), index: stream.index })}
                                         />
                                       </TableCell>
-                                    )}
-                                    <TableCell>{stream.index}</TableCell>
-                                    <TableCell>{stream.codec}</TableCell>
-                                    <TableCell>{language && language.toLowerCase() !== 'und' ? language : '—'}</TableCell>
-                                    <TableCell>{stream.channels != null ? stream.channels : '—'}</TableCell>
-                                    <TableCell>
-                                      <Stack spacing={0.5}>
-                                        {outputs.map((output) => (
-                                          <Typography key={output} variant="body2" data-testid={`demux-output-${stream.index}`}>
-                                            {output}
-                                          </Typography>
-                                        ))}
-                                      </Stack>
-                                    </TableCell>
-                                  </TableRow>
-                                );
-                              })}
-                            </TableBody>
-                          </StreamTable>
-                        </Box>
+                                      {kind === 'audio' && (
+                                        <TableCell padding="checkbox">
+                                          <Checkbox
+                                            size="small"
+                                            checked={store.splitIndices.includes(stream.index)}
+                                            onChange={() => store.toggleSplitChannel(stream.index)}
+                                            disabled={store.isConverting || (stream.channels ?? 0) < 2}
+                                            aria-label={t('demux.splitChannelsStream', { index: stream.index })}
+                                            data-testid={`demux-split-${stream.index}`}
+                                          />
+                                        </TableCell>
+                                      )}
+                                      <TableCell>{stream.index}</TableCell>
+                                      <TableCell>{stream.codec}</TableCell>
+                                      <TableCell>{language && language.toLowerCase() !== 'und' ? language : '—'}</TableCell>
+                                      <TableCell>{stream.channels != null ? stream.channels : '—'}</TableCell>
+                                      <TableCell>
+                                        <Stack spacing={0.5}>
+                                          {outputs.map((output) => (
+                                            <Typography key={output} variant="body2" data-testid={`demux-output-${stream.index}`}>
+                                              {output}
+                                            </Typography>
+                                          ))}
+                                        </Stack>
+                                      </TableCell>
+                                    </TableRow>
+                                  );
+                                })}
+                              </TableBody>
+                            </StreamTable>
+                          </TableContainer>
+                        </StreamGroupBox>
                       ))}
-                    </Stack>
+                    </StreamGroupsStack>
                   </ErrorBoundary>
                 </FieldBox>
 

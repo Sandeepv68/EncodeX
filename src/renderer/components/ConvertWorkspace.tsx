@@ -22,6 +22,13 @@ const PANEL_IDS: ConvertPanelId[] = ['form', 'preview'];
 const RESIZE_EDGES: ConvertResizeEdge[] = ['e', 'w'];
 const NO_DRAG_OFFSET = { x: 0, y: 0 };
 
+/**
+ * Renders the Convert page workspace as draggable, resizable panels.
+ *
+ * The form and preview panels can be reordered by dragging their headers/handles
+ * and resized from edge handles; keyboard arrow keys support the same interactions.
+ * When `showPreview` is false, the workspace renders only the form panel in single-panel mode.
+ */
 export default function ConvertWorkspace({
   formTitle,
   previewTitle,

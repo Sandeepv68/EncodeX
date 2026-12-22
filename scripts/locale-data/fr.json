@@ -38,7 +38,6 @@
   "workflows.duplicate": "Dupliquer",
   "workflows.duplicateFailed": "Impossible de dupliquer l'automatisation",
   "workflows.duplicateSuccess": "Dupliquée sous {{name}}",
-  "workflows.error": "Erreur",
   "workflows.export": "Exporter",
   "workflows.exportDefinition": "Exporter {{name}}",
   "workflows.exportFailed": "Impossible d'exporter l'automatisation",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Aucune exécution pour le moment",
   "workflows.noStages": "Aucune étape pour le moment.",
   "workflows.openLibrary": "Ouvrir la bibliothèque",
-  "workflows.outputPath": "Chemin de sortie",
   "workflows.paletteFilteredHint": "Affichage des opérations compatibles avec {{mediaKind}}.",
   "workflows.paletteHint": "Glissez un nœud sur le canevas ou cliquez pour l'ajouter.",
   "workflows.paletteLabel": "Palette de nœuds",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Sélectionnez une automatisation à exécuter",
   "workflows.runPanelLabel": "Validation et état d'exécution",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "Progression de l'exécution de l'automatisation",
   "workflows.runQueued": "Exécution de l'automatisation mise en file d'attente",
   "workflows.runQueuedHint": "L'exécution de l'automatisation démarre.",
-  "workflows.runStatusAnnouncement": "État d'exécution : {{status}}",
   "workflows.runtimeInputPath": "Chemin d'entrée à l'exécution",
   "workflows.runUnavailable": "L'exécution des automatisations n'est pas disponible dans cette version",
   "workflows.save": "Enregistrer",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Filtres vidéo (un par ligne)",
   "workflows.fields.map": "Mappage des flux (un par ligne)",
   "workflows.fields.chaptersFile": "Fichier de chapitres",
-  "workflows.fields.copyChapters": "Copier les chapitres"
+  "workflows.fields.copyChapters": "Copier les chapitres",
+  "workflows.switchToHorizontalLayout": "Passer à la disposition horizontale",
+  "workflows.switchToVerticalLayout": "Passer à la disposition verticale",
+  "workflows.minimizeDetails": "Réduire les détails",
+  "workflows.restoreDetails": "Restaurer les détails"
 }

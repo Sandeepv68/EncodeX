@@ -38,7 +38,6 @@
   "workflows.duplicate": "Dupliser",
   "workflows.duplicateFailed": "Kunne ikke duplisere automatiseringen",
   "workflows.duplicateSuccess": "Duplisert som {{name}}",
-  "workflows.error": "Feil",
   "workflows.export": "Eksporter",
   "workflows.exportDefinition": "Eksporter {{name}}",
   "workflows.exportFailed": "Kunne ikke eksportere automatiseringen",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Ingen kjøringer ennå",
   "workflows.noStages": "Ingen trinn ennå.",
   "workflows.openLibrary": "Åpne bibliotek",
-  "workflows.outputPath": "Utdatasti",
   "workflows.paletteFilteredHint": "Viser operasjoner som er kompatible med {{mediaKind}}.",
   "workflows.paletteHint": "Dra en node til lerretet, eller klikk for å legge den til.",
   "workflows.paletteLabel": "Nodepalett",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Velg en automatisering som skal kjøres",
   "workflows.runPanelLabel": "Validering og kjøringsstatus",
   "workflows.runPanelTitle": "Konsoll",
-  "workflows.runProgress": "Fremdrift for automatiseringskjøring",
   "workflows.runQueued": "Automatiseringskjøring satt i kø",
   "workflows.runQueuedHint": "Automatiseringskjøringen starter.",
-  "workflows.runStatusAnnouncement": "Kjøringsstatus: {{status}}",
   "workflows.runtimeInputPath": "Inndatasti ved kjøring",
   "workflows.runUnavailable": "Automatiseringskjøring er ikke tilgjengelig i denne versjonen",
   "workflows.save": "Lagre",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Videofiltre (én per linje)",
   "workflows.fields.map": "Strømmapping (én per linje)",
   "workflows.fields.chaptersFile": "Kapittelfil",
-  "workflows.fields.copyChapters": "Kopier kapitler"
+  "workflows.fields.copyChapters": "Kopier kapitler",
+  "workflows.switchToHorizontalLayout": "Bytt til vannrett oppsett",
+  "workflows.switchToVerticalLayout": "Bytt til loddrett oppsett",
+  "workflows.minimizeDetails": "Minimer detaljer",
+  "workflows.restoreDetails": "Gjenopprett detaljer"
 }

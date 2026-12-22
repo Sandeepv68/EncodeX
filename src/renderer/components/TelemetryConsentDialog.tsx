@@ -17,6 +17,11 @@ import { TelemetryConsentDescription } from '../styles/TelemetryConsentDialog.st
 
 const PRIVACY_URL = 'https://encodex.in/privacy';
 
+/**
+ * Renders the first-run telemetry consent dialog for Store-managed builds.
+ *
+ * Persists the user's accept/decline choice and links to the privacy policy; hidden outside the Store consent flow.
+ */
 export default function TelemetryConsentDialog() {
   const { t } = useTranslation();
   const isStoreManagedBuild =

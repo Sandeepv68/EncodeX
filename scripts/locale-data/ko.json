@@ -38,7 +38,6 @@
   "workflows.duplicate": "복제",
   "workflows.duplicateFailed": "자동화를 복제할 수 없습니다",
   "workflows.duplicateSuccess": "{{name}}(으)로 복제했습니다",
-  "workflows.error": "오류",
   "workflows.export": "내보내기",
   "workflows.exportDefinition": "{{name}} 내보내기",
   "workflows.exportFailed": "자동화를 내보낼 수 없습니다",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "실행 기록이 없습니다",
   "workflows.noStages": "단계가 없습니다.",
   "workflows.openLibrary": "라이브러리 열기",
-  "workflows.outputPath": "출력 경로",
   "workflows.paletteFilteredHint": "{{mediaKind}}과(와) 호환되는 작업을 표시하고 있습니다.",
   "workflows.paletteHint": "노드를 캔버스로 끌어다 놓거나 클릭하여 추가하세요.",
   "workflows.paletteLabel": "노드 팔레트",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "실행할 자동화를 선택하세요",
   "workflows.runPanelLabel": "검증 및 실행 상태",
   "workflows.runPanelTitle": "Console",
-  "workflows.runProgress": "자동화 실행 진행 상황",
   "workflows.runQueued": "자동화 실행이 대기열에 추가되었습니다",
   "workflows.runQueuedHint": "자동화 실행을 시작하고 있습니다.",
-  "workflows.runStatusAnnouncement": "실행 상태: {{status}}",
   "workflows.runtimeInputPath": "런타임 입력 경로",
   "workflows.runUnavailable": "이 빌드에서는 자동화 실행을 사용할 수 없습니다",
   "workflows.save": "저장",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "비디오 필터 (한 줄에 하나)",
   "workflows.fields.map": "스트림 맵 (한 줄에 하나)",
   "workflows.fields.chaptersFile": "챕터 파일",
-  "workflows.fields.copyChapters": "챕터 복사"
+  "workflows.fields.copyChapters": "챕터 복사",
+  "workflows.switchToHorizontalLayout": "가로 레이아웃으로 전환",
+  "workflows.switchToVerticalLayout": "세로 레이아웃으로 전환",
+  "workflows.minimizeDetails": "세부 정보 최소화",
+  "workflows.restoreDetails": "세부 정보 복원"
 }

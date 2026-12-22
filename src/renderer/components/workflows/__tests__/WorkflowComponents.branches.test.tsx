@@ -23,7 +23,7 @@ const flow = vi.hoisted(() => ({ props: {} as Record<string, unknown> }));
 
 vi.mock('@xyflow/react', async () => {
   const React = await import('react');
-  const passthrough = ({ children }: { children?: React.ReactNode }) => React.createElement('div', null, children);
+  const passthrough = ({ children, ...props }: { children?: React.ReactNode }) => React.createElement('div', props, children);
   return {
     ReactFlow: (props: Record<string, unknown>) => {
       flow.props = props;
@@ -31,6 +31,7 @@ vi.mock('@xyflow/react', async () => {
     },
     Background: passthrough,
     Controls: passthrough,
+    ControlButton: ({ children, ...props }: { children?: React.ReactNode }) => React.createElement('button', props, children),
     MiniMap: passthrough,
     BaseEdge: () => React.createElement('div', { 'data-testid': 'base-edge' }),
     EdgeToolbar: ({ children }: { children?: React.ReactNode }) => React.createElement('div', { 'data-testid': 'edge-toolbar' }, children),
@@ -538,6 +539,7 @@ describe('workflow component branches', () => {
     render(<WorkflowRunPanel onCancel={onCancel} onRerun={vi.fn()} onProbeInput={vi.fn()} onSelectRuntimeInput={vi.fn()} />);
 
     await chooseSelect('workflow-run-history', undefined, 1);
+    expect(screen.getByTestId('workflow-run-history')).toHaveTextContent('run-2');
     fireEvent.click(screen.getByTestId('workflow-cancel-run-panel'));
     fireEvent.change(inputFor('workflow-runtime-input'), { target: { value: '/runtime.mp4' } });
 
@@ -579,6 +581,42 @@ describe('workflow component branches', () => {
       }),
     );
     expect(screen.getByTestId('workflow-tabpanel-console')).not.toHaveAttribute('hidden');
+  });
+
+  it('minimizes and restores the whole detail card', () => {
+    render(<WorkflowDetailPanel onCancel={vi.fn()} onRerun={vi.fn()} onProbeInput={vi.fn()} onSelectRuntimeInput={vi.fn()} />);
+
+    const minimize = screen.getByTestId('workflow-detail-minimize');
+    expect(minimize).toHaveAttribute('aria-label', 'workflows.minimizeDetails');
+    expect(minimize).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.click(minimize);
+
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-label', 'workflows.restoreDetails');
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-expanded', 'false');
+    // The card collapses as a whole: the tall tab strip gives way to two
+    // compact icon-and-text buttons, and the panels stay closed.
+    expect(screen.queryByTestId('workflow-detail-tabs')).not.toBeInTheDocument();
+    expect(screen.getByRole('tablist', { name: 'workflows.detailTabsLabel' })).toBeInTheDocument();
+    expect(screen.getByTestId('workflow-tab-console')).toHaveTextContent('workflows.runPanelTitle');
+    expect(screen.getByTestId('workflow-tab-inspector')).toHaveTextContent('workflows.inspectorTitle');
+
+    // Clicking a compact tab also restores the card.
+    fireEvent.click(screen.getByTestId('workflow-tab-inspector'));
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('workflow-detail-tabs')).toBeInTheDocument();
+    expect(screen.getByTestId('workflow-tab-inspector')).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByTestId('workflow-tabpanel-inspector')).not.toHaveAttribute('hidden');
+  });
+
+  it('restores the detail card when the compact console tab is clicked', () => {
+    render(<WorkflowDetailPanel onCancel={vi.fn()} onRerun={vi.fn()} onProbeInput={vi.fn()} onSelectRuntimeInput={vi.fn()} />);
+
+    fireEvent.click(screen.getByTestId('workflow-detail-minimize'));
+    fireEvent.click(screen.getByTestId('workflow-tab-console'));
+
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('workflow-detail-tabs')).toBeInTheDocument();
   });
 
   it('opens settings from the toolbar', () => {
@@ -925,6 +963,23 @@ describe('workflow component branches', () => {
         />
         <OperationNode
           {...base(
+            'demux-2',
+            createWorkflowNode(
+              'demux-2',
+              WORKFLOW_KIND.DEMUX,
+              { x: 0, y: 0 },
+              {
+                data: {
+                  kind: WORKFLOW_KIND.DEMUX,
+                  backend: 'FFMPEG',
+                  options: { map: ['0:a:0'], demuxSplitChannels: ['0:a:0'] },
+                },
+              },
+            ),
+          )}
+        />
+        <OperationNode
+          {...base(
             'img-1',
             createWorkflowNode(
               'img-1',
@@ -970,6 +1025,7 @@ describe('workflow component branches', () => {
     expect(screen.getByTestId('workflow-canvas-node-tx-1').textContent).toContain('libx264');
     expect(screen.getByTestId('workflow-canvas-node-remux-1').textContent).toContain('workflows.fields.copyChapters');
     expect(screen.getByTestId('workflow-canvas-node-demux-1').textContent).toContain('demux.splitChannels');
+    expect(screen.getByTestId('workflow-canvas-node-demux-2').textContent).toContain('demux.splitChannels');
     expect(screen.getByTestId('workflow-canvas-node-img-1').textContent).toContain('mjpeg');
     expect(screen.getByTestId('workflow-canvas-node-empty-1').textContent).toContain('workflows.nodeMissingBackend');
     await screen.findByTestId('workflow-canvas-node-in-video');

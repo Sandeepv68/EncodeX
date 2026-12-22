@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Valitse solmu muokataksesi sen ominaisuuksia.",
     "runPanelLabel": "Validointi ja suorituksen tila",
     "runPanelTitle": "Konsoli",
-    "runProgress": "Automaation suorituksen edistyminen",
     "noIssues": "Ei validointiongelmia.",
     "libraryTitle": "Tallennetut automaatiot",
     "libraryVersion": "Versio {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Tyhjennä historia",
     "runEvents": "Suoritustapahtumat",
     "noRunEvents": "Ei suoritustapahtumia vielä",
-    "outputPath": "Lähtöpolku",
-    "error": "Virhe",
     "paletteFilteredHint": "Näytetään mediatyypille {{mediaKind}} sopivat toiminnot.",
-    "runStatusAnnouncement": "Suorituksen tila: {{status}}",
     "canvasControlsLabel": "Automaation työtilan hallinnat",
     "canvasZoomIn": "Lähennä",
     "canvasZoomOut": "Loitonna",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Mistä",
     "canvasEdgeTo": "Mihin",
     "canvasApplyEdgeReroute": "Käytä uudelleenreititystä",
-    "canvasCancelEdgeReroute": "Peru uudelleenreititys"
+    "canvasCancelEdgeReroute": "Peru uudelleenreititys",
+    "switchToHorizontalLayout": "Vaihda vaakasuuntaiseen asetteluun",
+    "switchToVerticalLayout": "Vaihda pystysuuntaiseen asetteluun",
+    "minimizeDetails": "Pienennä tiedot",
+    "restoreDetails": "Palauta tiedot"
   },
   "quickLinks": {
     "title": "Pikalinkit",

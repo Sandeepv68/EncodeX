@@ -38,7 +38,6 @@
   "workflows.duplicate": "Хувилах",
   "workflows.duplicateFailed": "Автоматжуулалтыг хувилж чадсангүй",
   "workflows.duplicateSuccess": "{{name}} нэрээр хувилбарлагдлаа",
-  "workflows.error": "Алдаа",
   "workflows.export": "Экспортлох",
   "workflows.exportDefinition": "{{name}} экспортлох",
   "workflows.exportFailed": "Автоматжуулалтыг экспортлож чадсангүй",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Одоогоор ажиллуулалт байхгүй",
   "workflows.noStages": "Одоогоор үе шат байхгүй.",
   "workflows.openLibrary": "Санг нээх",
-  "workflows.outputPath": "Гаралтын зам",
   "workflows.paletteFilteredHint": "{{mediaKind}}-д тохирох үйлдлүүдийг харуулж байна.",
   "workflows.paletteHint": "Зангилааг канвас руу чирэх эсвэл товшиж нэмнэ үү.",
   "workflows.paletteLabel": "Зангилааны самбар",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Ажиллуулах автоматжуулалт сонгоно уу",
   "workflows.runPanelLabel": "Баталгаажуулалт ба ажиллуулалтын төлөв",
   "workflows.runPanelTitle": "Консол",
-  "workflows.runProgress": "Автоматжуулалтын ажиллуулалтын явц",
   "workflows.runQueued": "Автоматжуулалтын ажиллуулалт дараалалд орлоо",
   "workflows.runQueuedHint": "Автоматжуулалтын ажиллуулалт эхэлж байна.",
-  "workflows.runStatusAnnouncement": "Ажиллуулалтын төлөв: {{status}}",
   "workflows.runtimeInputPath": "Ажиллуулах үеийн оролтын зам",
   "workflows.runUnavailable": "Энэ хувилбарт автоматжуулалт ажиллуулах боломжгүй",
   "workflows.save": "Хадгалах",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Видео шүүлтүүрүүд (мөр бүр нэг)",
   "workflows.fields.map": "Стримийн зураглал (мөр бүр нэг)",
   "workflows.fields.chaptersFile": "Бүлгийн файл",
-  "workflows.fields.copyChapters": "Бүлгүүдийг хуулах"
+  "workflows.fields.copyChapters": "Бүлгүүдийг хуулах",
+  "workflows.switchToHorizontalLayout": "Хэвтээ байрлалд шилжих",
+  "workflows.switchToVerticalLayout": "Босоо байрлалд шилжих",
+  "workflows.minimizeDetails": "Дэлгэрэнгүйдийг багасгах",
+  "workflows.restoreDetails": "Дэлгэрэнгүйдийг сэргээх"
 }

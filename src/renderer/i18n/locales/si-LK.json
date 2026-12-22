@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "ගුණාංග සංස්කරණය කිරීමට නෝඩයක් තෝරන්න.",
     "runPanelLabel": "වලංගුකරණය සහ ධාවන තත්ත්වය",
     "runPanelTitle": "කොන්සෝලය",
-    "runProgress": "ස්වයංක්‍රීයකරණ ධාවන ප්‍රගතිය",
     "noIssues": "වලංගුකරණ ගැටලු නැත.",
     "libraryTitle": "සුරකින ලද ස්වයංක්‍රීයකරණ",
     "libraryVersion": "අනුවාදය {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "ඉතිහාසය හිස් කරන්න",
     "runEvents": "ධාවන සිදුවීම්",
     "noRunEvents": "තවම ධාවන සිදුවීම් නැත",
-    "outputPath": "ප්‍රතිදාන මාර්ගය",
-    "error": "දෝෂය",
     "paletteFilteredHint": "{{mediaKind}} සමඟ අනුකූල මෙහෙයුම් පෙන්වමින්.",
-    "runStatusAnnouncement": "ධාවන තත්ත්වය: {{status}}",
     "canvasControlsLabel": "ස්වයංක්‍රීයකරණ කැන්වස පාලක",
     "canvasZoomIn": "විශාලනය කරන්න",
     "canvasZoomOut": "කුඩානය කරන්න",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "සිට",
     "canvasEdgeTo": "වෙත",
     "canvasApplyEdgeReroute": "නැවත මාර්ගගත කිරීම යොදන්න",
-    "canvasCancelEdgeReroute": "නැවත මාර්ගගත කිරීම අවලංගු කරන්න"
+    "canvasCancelEdgeReroute": "නැවත මාර්ගගත කිරීම අවලංගු කරන්න",
+    "switchToHorizontalLayout": "තිරස් පිරිසැලසුමට මාරු වන්න",
+    "switchToVerticalLayout": "සිරස් පිරිසැලසුමට මාරු වන්න",
+    "minimizeDetails": "විස්තර කුඩා කරන්න",
+    "restoreDetails": "විස්තර නැවත ස්ථාපනය කරන්න"
   },
   "quickLinks": {
     "title": "ඉක්මන් සබැඳි",

@@ -6,16 +6,24 @@
  * handling, primary audio delay, and the shared video-filter chain.
  */
 
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, FormControlLabel, MenuItem, Switch, TextField, Typography } from '@mui/material';
+import { Button, FormControlLabel, IconButton, InputAdornment, MenuItem, Switch, TextField, Tooltip, Typography } from '@mui/material';
+import { styled } from '@mui/material/styles';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faTrashCan } from '@fortawesome/free-solid-svg-icons';
-import type { RemuxInput } from '../../../../shared/types';
+import { faImage, faPlus, faTrashCan } from '@fortawesome/free-solid-svg-icons';
+import type { MediaStreamInfo, RemuxInput } from '../../../../shared/types';
 import { WORKFLOW_KIND } from '../../../../shared/workflows/types';
 import { getExtension, isContainerCompatibleWithChapters, isContainerCompatibleWithCover } from '../../../../shared/codec-containers';
-import { SUBTITLE_CODEC_CONTAINERS } from '../../../../shared/transcoder-constants';
+import { SUBTITLE_CODEC_CONTAINERS, TRANSCODER_TYPES } from '../../../../shared/transcoder-constants';
 import { AUDIO_EXTENSIONS, SUBTITLE_EXTENSIONS } from '../../../../shared/file-extensions';
+import { LOG_FAILED_TO_GET_MEDIA_INFO } from '../../../../shared/log-constants';
+import { Logger } from '../../../../shared/logger';
 import { useWorkflowStore } from '../../../stores/workflowStore';
+import { usePreviewThumbnail } from '../../../hooks/usePreviewThumbnail';
+import { fileName } from '../../../utils/path-utils';
+import InfoTooltip from '../../InfoTooltip';
+import MediaPreview from '../../MediaPreview';
 import { VideoFiltersSection } from '../../VideoFiltersSection';
 import {
   InspectorAddTrackButton,
@@ -25,6 +33,7 @@ import {
   InspectorFlexRow,
 } from '../../../styles/Workflows.styles';
 import { FieldLabel } from '../../../styles/form.styles';
+import { FlexibleText, SyncOffsetField } from '../../../styles/Remux.styles';
 import WorkflowStreamPicker from './WorkflowStreamPicker';
 import type { WorkflowNodeOptionFieldsProps } from '../Workflow.types';
 import type { TrackKind } from './WorkflowRemuxFields.types';
@@ -34,6 +43,34 @@ const ATTACHMENT_CONTAINERS = ['mkv', 'webm'];
 
 /** Default subtitle codec when no container-specific guidance exists. */
 const DEFAULT_SUBTITLE_CODEC = 'subrip';
+
+/** Cover-art image extensions the thumbnail picker accepts. */
+const THUMBNAIL_EXTENSIONS = ['jpg', 'jpeg', 'png'];
+
+const log = new Logger('renderer/components/workflows/fields/WorkflowRemuxFields');
+
+/** Codec picker with room for the selected codec and its dropdown arrow. */
+const SubtitleCodecSelect = styled(TextField)(({ theme }) => ({
+  minWidth: theme.typography.pxToRem(140),
+  '& .MuiSelect-select': {
+    paddingInline: theme.spacing(1.5, 4),
+  },
+}));
+
+const TrackDetails = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  flex: '1 1 auto',
+  minWidth: 0,
+}));
+
+/** Row that pairs the cover-art browse button with its remove action. */
+const CoverArtActions = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+}));
 
 /**
  * Classifies an embedded input as a subtitle or an audio track by its file
@@ -52,6 +89,7 @@ function trackKindOf(entry: RemuxInput): TrackKind {
 /** Renders the Remux node properties. */
 export default function WorkflowRemuxFields({ options, updateOption }: WorkflowNodeOptionFieldsProps) {
   const { t } = useTranslation();
+  const [audioInfoByPath, setAudioInfoByPath] = useState<Record<string, MediaStreamInfo>>({});
   const activeDefinition = useWorkflowStore((state) => state.activeDefinition);
   const outputNode = activeDefinition?.graph.nodes.find((item) => item.data.kind === WORKFLOW_KIND.OUTPUT);
   const outputExtension =
@@ -102,6 +140,26 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
     if (!window.electronAPI?.selectFiles) return;
     const files = await window.electronAPI.selectFiles([{ name: 'Audio Files', extensions: [...AUDIO_EXTENSIONS] }]);
     if (!files || files.length === 0) return;
+    const probedInfo = window.electronAPI?.getMediaInfo
+      ? await Promise.all(
+          files.map(async (path) => {
+            try {
+              const media = await window.electronAPI.getMediaInfo(path, TRANSCODER_TYPES[0]);
+              return [path, media.streams?.find((stream) => stream.type === 'audio')] as const;
+            } catch (err: unknown) {
+              log.error(LOG_FAILED_TO_GET_MEDIA_INFO, err);
+              return [path, undefined] as const;
+            }
+          }),
+        )
+      : [];
+    setAudioInfoByPath((previous) => {
+      const next = { ...previous };
+      for (const [path, info] of probedInfo) {
+        if (info) next[path] = info;
+      }
+      return next;
+    });
     setAdditionalInputs([...tracks, ...files.map((path) => ({ path, map: [], codec: 'copy' }))], coverArt);
   };
 
@@ -116,6 +174,14 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
     setAdditionalInputs(tracks, entry);
   };
 
+  const browseCoverArt = async () => {
+    if (!window.electronAPI?.selectFile) return;
+    const file = await window.electronAPI.selectFile([{ name: t('remux.thumbnail'), extensions: [...THUMBNAIL_EXTENSIONS] }]);
+    if (file) setCoverArt(file);
+  };
+
+  const coverArtPreview = usePreviewThumbnail(coverArt?.path);
+
   return (
     <>
       <WorkflowStreamPicker
@@ -127,7 +193,10 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
       />
 
       <InspectorFieldFull data-testid="workflow-subtitles-field">
-        <FieldLabel>{t('remux.subtitles')}</FieldLabel>
+        <FieldLabel>
+          {t('remux.subtitles')}
+          <InfoTooltip title={t('remux.subtitlesHint')} />
+        </FieldLabel>
         <InspectorAddTrackButton
           size="small"
           variant="outlined"
@@ -138,21 +207,18 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
           {t('remux.addSubtitle')}
         </InspectorAddTrackButton>
         <InspectorFlexColumn>
-          {subtitleTracks.map(({ entry, index }) => (
-            <InspectorFlexRow key={`sub-${index}-${entry.path}`}>
-              <TextField
-                size="small"
-                fullWidth
-                placeholder={t('remux.subtitlesHint')}
-                data-testid={`workflow-subtitle-path-${index}`}
-                value={entry.path}
-                onChange={(event) => updateTrack(index, { path: event.target.value })}
-              />
-              <TextField
+          {subtitleTracks.map(({ entry, index }, subtitleIndex) => (
+            <InspectorFlexRow key={`sub-${subtitleIndex}-${entry.path}`}>
+              <TrackDetails>
+                <Typography variant="body2" noWrap data-testid={`workflow-subtitle-path-${subtitleIndex}`}>
+                  {fileName(entry.path)}
+                </Typography>
+              </TrackDetails>
+              <SubtitleCodecSelect
                 select
                 size="small"
-                data-testid={`workflow-subtitle-codec-${index}`}
-                value={entry.codec ?? subtitleCodecs[0]}
+                data-testid={`workflow-subtitle-codec-${subtitleIndex}`}
+                value={entry.codec ?? 'copy'}
                 onChange={(event) => updateTrack(index, { codec: event.target.value })}
               >
                 {subtitleCodecs.map((codec) => (
@@ -160,17 +226,28 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
                     {codec}
                   </MenuItem>
                 ))}
-              </TextField>
-              <Button size="small" color="error" data-testid={`workflow-subtitle-remove-${index}`} onClick={() => removeTrack(index)}>
-                <FontAwesomeIcon icon={faTrashCan} />
-              </Button>
+              </SubtitleCodecSelect>
+              <Tooltip title={t('remux.removeSubtitle')} arrow>
+                <IconButton
+                  size="small"
+                  color="error"
+                  aria-label={t('remux.removeSubtitle')}
+                  data-testid={`workflow-subtitle-remove-${subtitleIndex}`}
+                  onClick={() => removeTrack(index)}
+                >
+                  <FontAwesomeIcon icon={faTrashCan} />
+                </IconButton>
+              </Tooltip>
             </InspectorFlexRow>
           ))}
         </InspectorFlexColumn>
       </InspectorFieldFull>
 
       <InspectorFieldFull data-testid="workflow-audio-tracks-field">
-        <FieldLabel>{t('remux.audioTracks')}</FieldLabel>
+        <FieldLabel>
+          {t('remux.audioTracks')}
+          <InfoTooltip title={t('remux.audioTracksHint')} />
+        </FieldLabel>
         <InspectorAddTrackButton
           size="small"
           variant="outlined"
@@ -181,47 +258,96 @@ export default function WorkflowRemuxFields({ options, updateOption }: WorkflowN
           {t('remux.addAudioTrack')}
         </InspectorAddTrackButton>
         <InspectorFlexColumn>
-          {audioTracks.map(({ entry, index }) => (
-            <InspectorFlexRow key={`audio-${index}-${entry.path}`}>
-              <TextField
-                size="small"
-                fullWidth
-                placeholder={t('remux.audioTracksHint')}
-                data-testid={`workflow-audio-path-${index}`}
-                value={entry.path}
-                onChange={(event) => updateTrack(index, { path: event.target.value })}
-              />
-              <TextField
-                size="small"
-                type="number"
-                label={t('remux.addedTrackDelay')}
-                data-testid={`workflow-audio-sync-${index}`}
-                value={entry.syncOffsetSeconds ?? ''}
-                onChange={(event) =>
-                  updateTrack(index, {
-                    syncOffsetSeconds: event.target.value === '' ? undefined : Number(event.target.value),
-                  })
-                }
-              />
-              <Button size="small" color="error" data-testid={`workflow-audio-remove-${index}`} onClick={() => removeTrack(index)}>
-                <FontAwesomeIcon icon={faTrashCan} />
-              </Button>
-            </InspectorFlexRow>
-          ))}
+          {audioTracks.map(({ entry, index }, audioIndex) => {
+            const info = audioInfoByPath[entry.path];
+            return (
+              <InspectorFlexRow key={`audio-${audioIndex}-${entry.path}`}>
+                <TrackDetails>
+                  <FlexibleText
+                    variant="body2"
+                    noWrap
+                    data-testid={`workflow-audio-path-${audioIndex}`}
+                    title={`${fileName(entry.path)}${info ? ` • ${info.codec} ${info.channels != null ? `${info.channels}ch` : ''}` : ''}`}
+                  >
+                    {fileName(entry.path)}
+                  </FlexibleText>
+                  {info && (
+                    <Typography variant="caption" color="text.secondary" noWrap data-testid={`workflow-audio-info-${audioIndex}`}>
+                      {info.codec}
+                      {info.channels != null ? ` • ${info.channels}ch` : ''}
+                      {info.language ? ` • ${info.language}` : ''}
+                    </Typography>
+                  )}
+                </TrackDetails>
+                <SyncOffsetField
+                  type="number"
+                  size="small"
+                  value={entry.syncOffsetSeconds ?? ''}
+                  onChange={(event) => {
+                    const raw = event.target.value;
+                    updateTrack(index, { syncOffsetSeconds: raw === '' ? 0 : Number(raw) });
+                  }}
+                  slotProps={{
+                    htmlInput: {
+                      'aria-label': t('remux.addedTrackDelay'),
+                      step: '0.1',
+                      'data-testid': `workflow-audio-sync-${audioIndex}`,
+                    },
+                    input: {
+                      endAdornment: <InputAdornment position="end">s</InputAdornment>,
+                    },
+                  }}
+                />
+                <Tooltip title={t('remux.removeAudioTrack')} arrow>
+                  <IconButton
+                    size="small"
+                    color="error"
+                    aria-label={t('remux.removeAudioTrack')}
+                    data-testid={`workflow-audio-remove-${audioIndex}`}
+                    onClick={() => removeTrack(index)}
+                  >
+                    <FontAwesomeIcon icon={faTrashCan} />
+                  </IconButton>
+                </Tooltip>
+              </InspectorFlexRow>
+            );
+          })}
         </InspectorFlexColumn>
       </InspectorFieldFull>
 
       <InspectorField>
-        <FieldLabel htmlFor="workflow-cover-art">{t('remux.thumbnail')}</FieldLabel>
-        <TextField
-          id="workflow-cover-art"
-          data-testid="workflow-cover-art"
-          size="small"
-          fullWidth
-          value={coverArt?.path ?? ''}
-          onChange={(event) => setCoverArt(event.target.value)}
-          helperText={!thumbnailSupported ? t('remux.thumbnailUnsupported', { container: outputExtension }) : t('remux.thumbnailHint')}
-        />
+        <FieldLabel>{t('remux.thumbnail')}</FieldLabel>
+        <CoverArtActions>
+          <Button
+            id="workflow-cover-art"
+            size="small"
+            variant="outlined"
+            startIcon={<FontAwesomeIcon icon={faImage} />}
+            disabled={!thumbnailSupported}
+            onClick={browseCoverArt}
+            data-testid="workflow-cover-art"
+          >
+            {t('remux.addThumbnail')}
+          </Button>
+        </CoverArtActions>
+        {coverArt && (
+          <MediaPreview
+            imageSrc={coverArtPreview}
+            alt={fileName(coverArt.path)}
+            removeLabel={t('remux.removeThumbnail')}
+            testId="workflow-cover-art-preview"
+            removeTestId="workflow-remove-cover-art"
+            variant="square"
+            onRemove={() => setCoverArt('')}
+          >
+            <Typography variant="body2" color="text.secondary">
+              {fileName(coverArt.path)}
+            </Typography>
+          </MediaPreview>
+        )}
+        <Typography variant="caption" color={!thumbnailSupported ? 'warning.main' : 'text.secondary'} data-testid="workflow-cover-art-hint">
+          {!thumbnailSupported ? t('remux.thumbnailUnsupported', { container: outputExtension }) : t('remux.thumbnailHint')}
+        </Typography>
       </InspectorField>
 
       <InspectorField>

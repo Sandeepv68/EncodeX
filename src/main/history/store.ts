@@ -18,6 +18,12 @@ function emptyStore(): HistoryStoreData {
   return { version: 1, entries: [] };
 }
 
+/**
+ * Persists operation history entries and their thumbnail files under the app's user data directory.
+ *
+ * The store reads defensively (recovering from a backup when possible), bounds file/entry sizes,
+ * writes JSON atomically, and keeps thumbnail storage constrained to its managed directory.
+ */
 export class HistoryStore {
   private readonly directory: string;
   private readonly filePath: string;

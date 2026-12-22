@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Pilih node untuk mengedit propertinya.",
     "runPanelLabel": "Status validasi dan eksekusi",
     "runPanelTitle": "Konsol",
-    "runProgress": "Kemajuan eksekusi otomatisasi",
     "noIssues": "Tidak ada masalah validasi.",
     "libraryTitle": "Otomatisasi tersimpan",
     "libraryVersion": "Versi {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Hapus riwayat",
     "runEvents": "Peristiwa eksekusi",
     "noRunEvents": "Belum ada peristiwa eksekusi",
-    "outputPath": "Jalur output",
-    "error": "Kesalahan",
     "paletteFilteredHint": "Menampilkan operasi yang kompatibel dengan {{mediaKind}}.",
-    "runStatusAnnouncement": "Status eksekusi: {{status}}",
     "canvasControlsLabel": "Kontrol kanvas otomatisasi",
     "canvasZoomIn": "Perbesar",
     "canvasZoomOut": "Perkecil",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Dari",
     "canvasEdgeTo": "Ke",
     "canvasApplyEdgeReroute": "Terapkan pengalihan rute",
-    "canvasCancelEdgeReroute": "Batalkan pengalihan rute"
+    "canvasCancelEdgeReroute": "Batalkan pengalihan rute",
+    "switchToHorizontalLayout": "Beralih ke tata letak horizontal",
+    "switchToVerticalLayout": "Beralih ke tata letak vertikal",
+    "minimizeDetails": "Minimalkan detail",
+    "restoreDetails": "Pulihkan detail"
   },
   "quickLinks": {
     "title": "Tautan cepat",

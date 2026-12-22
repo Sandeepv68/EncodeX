@@ -14,6 +14,14 @@ function hasThumbnailSink(store: HistoryRecorderOptions['store']): store is Hist
   return typeof (store as Partial<HistoryThumbnailSink>).saveThumbnail === 'function';
 }
 
+/**
+ * Records completed operations into the history store and enriches them with thumbnails.
+ *
+ * It normalizes timing/path metadata, validates the final entry against the shared
+ * history schema, best-effort generates a thumbnail, persists the entry, and then
+ * notifies any configured observer. Recording failures are logged but not rethrown
+ * after the entry has been constructed.
+ */
 export class HistoryRecorder {
   private readonly store: HistoryRecorderOptions['store'];
   private readonly generateThumbnail: NonNullable<HistoryRecorderOptions['generateThumbnail']>;

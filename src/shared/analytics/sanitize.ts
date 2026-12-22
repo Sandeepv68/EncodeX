@@ -67,6 +67,14 @@ function readBoundedString(value: unknown, maxLength: number): string | undefine
   return truncateExceptionString(trimmed, maxLength);
 }
 
+/**
+ * Sanitizes exception context to a small, non-sensitive primitive subset.
+ *
+ * Unsafe keys and values (paths, messages, URLs, oversized strings, etc.) are dropped.
+ * Returns undefined when no safe context remains.
+ * @param {AnalyticsExceptionContext} [context] - Raw exception context.
+ * @returns {AnalyticsExceptionContext | undefined} Sanitized context, or undefined.
+ */
 export function sanitizeExceptionContext(context?: AnalyticsExceptionContext): AnalyticsExceptionContext | undefined {
   if (!context) return undefined;
   const tags = sanitizeExceptionContextRecord(context.tags);
@@ -78,6 +86,15 @@ export function sanitizeExceptionContext(context?: AnalyticsExceptionContext): A
   };
 }
 
+/**
+ * Builds a bounded, JSON-safe exception payload suitable for analytics transport.
+ *
+ * Extracts name/message/stack from Error-like inputs, truncates fields, and attaches
+ * sanitized context when present.
+ * @param {unknown} error - Error value to serialize.
+ * @param {AnalyticsExceptionContext} [context] - Optional context to sanitize and include.
+ * @returns {AnalyticsExceptionPayload} Normalized exception payload.
+ */
 export function createAnalyticsExceptionPayload(error: unknown, context?: AnalyticsExceptionContext): AnalyticsExceptionPayload {
   const payload: AnalyticsExceptionPayload = {};
   if (error instanceof Error) {
@@ -101,6 +118,14 @@ export function createAnalyticsExceptionPayload(error: unknown, context?: Analyt
   return payload;
 }
 
+/**
+ * Parses and re-sanitizes an untrusted analytics exception payload.
+ *
+ * Invalid shapes and unsafe fields are discarded; returns undefined when no usable
+ * fields remain.
+ * @param {unknown} value - Untrusted payload value.
+ * @returns {AnalyticsExceptionPayload | undefined} Parsed payload, or undefined.
+ */
 export function parseAnalyticsExceptionPayload(value: unknown): AnalyticsExceptionPayload | undefined {
   if (!isRecord(value)) return undefined;
   const payload: AnalyticsExceptionPayload = {};
@@ -117,6 +142,11 @@ export function parseAnalyticsExceptionPayload(value: unknown): AnalyticsExcepti
   return Object.keys(payload).length > 0 ? payload : undefined;
 }
 
+/**
+ * Reconstructs an Error object from a sanitized analytics exception payload.
+ * @param {AnalyticsExceptionPayload} payload - Normalized exception payload.
+ * @returns {Error} Error instance carrying the payload's name/message/stack when present.
+ */
 export function createErrorFromAnalyticsExceptionPayload(payload: AnalyticsExceptionPayload): Error {
   const error = new Error(payload.message ?? 'Renderer exception');
   if (payload.name) error.name = payload.name;

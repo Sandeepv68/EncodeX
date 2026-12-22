@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Tīpakohia he kōpuku hei whakatika i ngā āhuahanga.",
     "runPanelLabel": "Manatoko me te tūnga whakahaere",
     "runPanelTitle": "Papatohu",
-    "runProgress": "Kauneketanga whakahaere aunoatanga",
     "noIssues": "Kāore he take manatoko.",
     "libraryTitle": "Ngā haerenga kua tiakina",
     "libraryVersion": "Putanga {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Whakapūtuhia te hītori",
     "runEvents": "Takahanga whakahaere",
     "noRunEvents": "Kāore anō he huihuinga whakahaere",
-    "outputPath": "Ara putanga",
-    "error": "Hapa",
     "paletteFilteredHint": "E whakaatu ana i ngā mahi e rite ki te {{mediaKind}}.",
-    "runStatusAnnouncement": "Tūnga whakahaere: {{status}}",
     "canvasControlsLabel": "Ngā whakawhereo kēhi",
     "canvasZoomIn": "Topa atu",
     "canvasZoomOut": "Topa atu ki waho",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Mai i",
     "canvasEdgeTo": "Ki",
     "canvasApplyEdgeReroute": "Hoatu te tīahotanga anō",
-    "canvasCancelEdgeReroute": "Whakakore te tīahotanga anō"
+    "canvasCancelEdgeReroute": "Whakakore te tīahotanga anō",
+    "switchToHorizontalLayout": "Huri ki te whakatakotoranga whakapae",
+    "switchToVerticalLayout": "Huri ki te whakatakotoranga poutū",
+    "minimizeDetails": "Whakaputa ngā taipara",
+    "restoreDetails": "Whakahoki ngā taipara"
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",

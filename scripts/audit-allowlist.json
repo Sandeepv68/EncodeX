@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-22",
   "policy": "The `audit` job blocks on any HIGH or CRITICAL advisory from 'npm audit --json' that is NOT on this list. Each entry below is a known, tracked, unresolvable-now advisory (fix is a dependency that must land upstream or a deliberate pinned-range exception). A new entry is only added with a tracked issue; a NEW advisory not listed here fails the build even if 'npm audit' itself is still red for these known items. Moderate and lower are below the gate line but SHOULD still be drained opportunistically.",
   "advisories": [
     {
@@ -44,6 +44,12 @@
       "severity": "high",
       "package": "picomatch",
       "note": "picomatch ReDoS via single-branch repeated extglobs; no patched release available as of 4.0.7. Dev/tooling dependency; revisit when an upstream fix ships."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-rwwr-mcmf-whxp",
+      "severity": "high",
+      "package": "plist",
+      "note": "plist uncontrolled recursion in its binary property-list parser, reached through electron-builder (devDependency) -> app-builder-lib -> plist. The parser is only used while packaging a macOS build, never at runtime, and app-builder-lib pins plist 3.1.0 exactly, so the patched 5.x line cannot be resolved without an upstream electron-builder release."
     }
   ]
 }

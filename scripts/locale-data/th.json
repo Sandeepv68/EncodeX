@@ -38,7 +38,6 @@
   "workflows.duplicate": "ทำสำเนา",
   "workflows.duplicateFailed": "ไม่สามารถทำสำเนาระบบอัตโนมัติได้",
   "workflows.duplicateSuccess": "ทำสำเนาเป็น {{name}} แล้ว",
-  "workflows.error": "ข้อผิดพลาด",
   "workflows.export": "ส่งออก",
   "workflows.exportDefinition": "ส่งออก {{name}}",
   "workflows.exportFailed": "ไม่สามารถส่งออกระบบอัตโนมัติได้",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "ยังไม่มีการเรียกใช้",
   "workflows.noStages": "ยังไม่มีขั้นตอน",
   "workflows.openLibrary": "เปิดคลัง",
-  "workflows.outputPath": "พาธเอาต์พุต",
   "workflows.paletteFilteredHint": "แสดงการดำเนินการที่เข้ากันได้กับ {{mediaKind}}",
   "workflows.paletteHint": "ลากโหนดไปยังแคนวาสหรือคลิกเพื่อเพิ่ม",
   "workflows.paletteLabel": "พาเล็ตโหนด",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "เลือกระบบอัตโนมัติที่จะเรียกใช้",
   "workflows.runPanelLabel": "สถานะการตรวจสอบและการเรียกใช้",
   "workflows.runPanelTitle": "คอนโซล",
-  "workflows.runProgress": "ความคืบหน้าการเรียกใช้ระบบอัตโนมัติ",
   "workflows.runQueued": "จัดคิวการเรียกใช้ระบบอัตโนมัติแล้ว",
   "workflows.runQueuedHint": "การเรียกใช้ระบบอัตโนมัติกำลังเริ่มต้น",
-  "workflows.runStatusAnnouncement": "สถานะการเรียกใช้: {{status}}",
   "workflows.runtimeInputPath": "พาธอินพุตขณะรัน",
   "workflows.runUnavailable": "การเรียกใช้ระบบอัตโนมัติไม่พร้อมใช้งานในบิลด์นี้",
   "workflows.save": "บันทึก",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "ตัวกรองวิดีโอ (หนึ่งรายการต่อบรรทัด)",
   "workflows.fields.map": "แผนผังสตรีม (หนึ่งรายการต่อบรรทัด)",
   "workflows.fields.chaptersFile": "ไฟล์บท",
-  "workflows.fields.copyChapters": "คัดลอกบท"
+  "workflows.fields.copyChapters": "คัดลอกบท",
+  "workflows.switchToHorizontalLayout": "สลับเป็นเค้าโครงแนวนอน",
+  "workflows.switchToVerticalLayout": "สลับเป็นเค้าโครงแนวตั้ง",
+  "workflows.minimizeDetails": "ย่อรายละเอียด",
+  "workflows.restoreDetails": "คืนรายละเอียด"
 }

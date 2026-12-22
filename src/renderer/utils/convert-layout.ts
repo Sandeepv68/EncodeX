@@ -4,11 +4,24 @@ import type { ConvertPanelId, ConvertPanelWidths } from '../stores/types';
 
 export const CONVERT_PANEL_MIN_WIDTH = 20;
 
+/**
+ * Clamps Convert workspace panel widths to the supported range.
+ *
+ * Ensures the form panel stays within `[CONVERT_PANEL_MIN_WIDTH, 100 - CONVERT_PANEL_MIN_WIDTH]`
+ * and derives the preview width so both panels always sum to 100.
+ */
 export function clampConvertPanelWidths(widths: ConvertPanelWidths): ConvertPanelWidths {
   const form = clamp(widths.form, CONVERT_PANEL_MIN_WIDTH, 100 - CONVERT_PANEL_MIN_WIDTH);
   return { form, preview: 100 - form };
 }
 
+/**
+ * Computes new Convert panel widths after a resize drag.
+ *
+ * Applies `dx` relative to the dragged `edge` for the targeted `panel`, clamps
+ * the result to the minimum width, and returns a normalized width pair that sums
+ * to 100.
+ */
 export function resizeConvertPanelWidths(
   widths: ConvertPanelWidths,
   panel: ConvertPanelId,

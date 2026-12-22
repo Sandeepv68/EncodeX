@@ -1,6 +1,7 @@
 import type { WorkflowDefinition, WorkflowMediaKind, WorkflowRuntime } from '../../shared/workflows/types';
 import type { WorkflowState } from '../stores/types';
 
+/** Public API returned by the workflows hook, combining store state with async workflow actions. */
 export type UseWorkflowsResult = Omit<
   WorkflowState,
   | 'initialize'

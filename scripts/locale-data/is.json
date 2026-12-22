@@ -38,7 +38,6 @@
   "workflows.duplicate": "Afrita",
   "workflows.duplicateFailed": "Ekki tókst að afrita sjálfvirknina",
   "workflows.duplicateSuccess": "Afritað sem {{name}}",
-  "workflows.error": "Villa",
   "workflows.export": "Flytja út",
   "workflows.exportDefinition": "Flytja út {{name}}",
   "workflows.exportFailed": "Ekki tókst að flytja út sjálfvirknina",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Engar keyrslur enn",
   "workflows.noStages": "Engin stig enn.",
   "workflows.openLibrary": "Opna safn",
-  "workflows.outputPath": "Úttaksslóð",
   "workflows.paletteFilteredHint": "Sýnir aðgerðir sem eru samhæfar {{mediaKind}}.",
   "workflows.paletteHint": "Dragðu hnút á vinnusvæðið eða smelltu til að bæta honum við.",
   "workflows.paletteLabel": "Hnútaval",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Veldu sjálfvirkni til að keyra",
   "workflows.runPanelLabel": "Gildiskönnun og keyrslustaða",
   "workflows.runPanelTitle": "Stjórnborð",
-  "workflows.runProgress": "Framvinda keyrslu sjálfvirkninnar",
   "workflows.runQueued": "Keyrsla sjálfvirkni sett í biðröð",
   "workflows.runQueuedHint": "Keyrsla sjálfvirkninnar er að hefja.",
-  "workflows.runStatusAnnouncement": "Keyrslustaða: {{status}}",
   "workflows.runtimeInputPath": "Inntaksslóð við keyrslu",
   "workflows.runUnavailable": "Keyrsla sjálfvirkni er ekki í boði í þessari útgáfu",
   "workflows.save": "Vista",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Myndasíur (ein á línu)",
   "workflows.fields.map": "Straumakort (eitt á línu)",
   "workflows.fields.chaptersFile": "Kafafiles",
-  "workflows.fields.copyChapters": "Afrita kafla"
+  "workflows.fields.copyChapters": "Afrita kafla",
+  "workflows.switchToHorizontalLayout": "Skiptu yfir í lárétt skipulagi",
+  "workflows.switchToVerticalLayout": "Skiptu yfir í lóðrétt skipulagi",
+  "workflows.minimizeDetails": "Mínka nánari upplýsingar",
+  "workflows.restoreDetails": "Endurheimta nánari upplýsingar"
 }

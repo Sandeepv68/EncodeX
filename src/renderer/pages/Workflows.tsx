@@ -45,7 +45,8 @@ import { EditorGrid, EditorLayout } from '../styles/Workflows.styles';
 export default function Workflows() {
   const { t } = useTranslation();
   const [libraryOpen, setLibraryOpen] = useState(false);
-  const [libraryCollapsed, setLibraryCollapsed] = useState(false);
+  const [libraryLayout, setLibraryLayout] = useState<'vertical' | 'horizontal'>('vertical');
+  const [libraryCollapsed, setLibraryCollapsed] = useState({ vertical: false, horizontal: false });
   const [saveOpen, setSaveOpen] = useState(false);
   const [saveAsOpen, setSaveAsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -137,8 +138,13 @@ export default function Workflows() {
           isRunning={isRunning}
           onCancel={() => latestRun && void cancel(latestRun.runId)}
         />
-        <EditorGrid $collapsed={libraryCollapsed}>
-          <WorkflowNodeLibrary collapsed={libraryCollapsed} onToggleCollapsed={() => setLibraryCollapsed((current) => !current)} />
+        <EditorGrid $collapsed={libraryLayout === 'vertical' && libraryCollapsed.vertical} $layout={libraryLayout}>
+          <WorkflowNodeLibrary
+            layout={libraryLayout}
+            collapsed={libraryCollapsed[libraryLayout]}
+            onToggleCollapsed={() => setLibraryCollapsed((current) => ({ ...current, [libraryLayout]: !current[libraryLayout] }))}
+            onToggleLayout={() => setLibraryLayout(libraryLayout === 'vertical' ? 'horizontal' : 'vertical')}
+          />
           <ReactFlowProvider>
             <WorkflowCanvas />
           </ReactFlowProvider>

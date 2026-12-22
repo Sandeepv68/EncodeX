@@ -38,7 +38,6 @@
   "workflows.duplicate": "प्रतिलिपि बनाएँ",
   "workflows.duplicateFailed": "ऑटोमेशन की प्रतिलिपि नहीं बनाई जा सकी",
   "workflows.duplicateSuccess": "{{name}} के रूप में प्रतिलिपि बनाई गई",
-  "workflows.error": "त्रुटि",
   "workflows.export": "निर्यात करें",
   "workflows.exportDefinition": "{{name}} निर्यात करें",
   "workflows.exportFailed": "ऑटोमेशन निर्यात नहीं किया जा सका",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "अभी तक कोई रन नहीं",
   "workflows.noStages": "अभी तक कोई चरण नहीं।",
   "workflows.openLibrary": "लाइब्रेरी खोलें",
-  "workflows.outputPath": "आउटपुट पथ",
   "workflows.paletteFilteredHint": "{{mediaKind}} के साथ संगत ऑपरेशन दिखाए जा रहे हैं।",
   "workflows.paletteHint": "नोड को कैनवास पर खींचें या जोड़ने के लिए क्लिक करें।",
   "workflows.paletteLabel": "नोड पैलेट",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "चलाने के लिए एक ऑटोमेशन चुनें",
   "workflows.runPanelLabel": "सत्यापन और रन स्थिति",
   "workflows.runPanelTitle": "कंसोल",
-  "workflows.runProgress": "ऑटोमेशन रन प्रगति",
   "workflows.runQueued": "ऑटोमेशन रन कतार में है",
   "workflows.runQueuedHint": "ऑटोमेशन रन शुरू हो रहा है।",
-  "workflows.runStatusAnnouncement": "रन स्थिति: {{status}}",
   "workflows.runtimeInputPath": "रनटाइम इनपुट पथ",
   "workflows.runUnavailable": "इस बिल्ड में ऑटोमेशन निष्पादन उपलब्ध नहीं है",
   "workflows.save": "सहेजें",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "वीडियो फ़िल्टर (प्रति पंक्ति एक)",
   "workflows.fields.map": "स्ट्रीम मैप (प्रति पंक्ति एक)",
   "workflows.fields.chaptersFile": "अध्याय फ़ाइल",
-  "workflows.fields.copyChapters": "अध्याय कॉपी करें"
+  "workflows.fields.copyChapters": "अध्याय कॉपी करें",
+  "workflows.switchToHorizontalLayout": "क्षैतिज लेआउट पर जाएँ",
+  "workflows.switchToVerticalLayout": "लंबवत लेआउट पर जाएँ",
+  "workflows.minimizeDetails": "विवरण संक्षिप्त करें",
+  "workflows.restoreDetails": "विवरण पुनर्स्थापित करें"
 }

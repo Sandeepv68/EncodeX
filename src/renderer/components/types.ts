@@ -85,8 +85,17 @@ export interface NavJobPopoverContent {
   pendingThumbnails?: string[];
 }
 
+/** Identifier for a selectable tab in the navigation job popover. */
 export type NavJobPopoverTabId = 'general' | 'mux';
 
+/**
+ * Describes a selectable tab in the navigation job popover.
+ * @interface NavJobPopoverTab
+ * @property {NavJobPopoverTabId} id - Tab identifier.
+ * @property {string} label - Localized tab label.
+ * @property {number} count - Badge count shown next to the tab label.
+ * @property {NavJobPopoverContent} content - Popover content displayed when the tab is active.
+ */
 export interface NavJobPopoverTab {
   id: NavJobPopoverTabId;
   label: string;
@@ -94,6 +103,15 @@ export interface NavJobPopoverTab {
   content: NavJobPopoverContent;
 }
 
+/**
+ * Minimal queue job shape used to derive batch popover content.
+ * @interface NavJobQueueJob
+ * @property {string} id - Stable job identifier.
+ * @property {string} input - Absolute source file path for the job.
+ * @property {string} status - Current queue status value.
+ * @property {number} progress - Completion percentage for the job.
+ * @property {boolean} [paused] - Whether the job is currently paused.
+ */
 export interface NavJobQueueJob {
   id: string;
   input: string;
@@ -898,6 +916,16 @@ export interface DashboardGroupBarProps {
   onReset: () => void;
 }
 
+/**
+ * Props for the history toolbar controls.
+ * @interface HistoryToolbarProps
+ * @property {HistoryQuery} query - Current search/filter/sort query state.
+ * @property {number} resultCount - Number of entries matching the current query.
+ * @property {number} totalCount - Total number of available history entries.
+ * @property {(patch: Partial<HistoryQuery>) => void} onQueryChange - Applies a partial query update.
+ * @property {() => void} onRefresh - Reloads history entries from the store/backend.
+ * @property {() => void} onClear - Clears all history entries.
+ */
 export interface HistoryToolbarProps {
   query: HistoryQuery;
   resultCount: number;
@@ -907,6 +935,18 @@ export interface HistoryToolbarProps {
   onClear: () => void;
 }
 
+/**
+ * Props for the history results list.
+ * @interface HistoryListProps
+ * @property {HistoryEntry[]} entries - Filtered history entries to render.
+ * @property {string | null} selectedId - Currently selected entry id, if any.
+ * @property {Record<string, string | null>} thumbnails - Thumbnail data URLs keyed by entry id.
+ * @property {HistoryLoadState} loadState - Current loading state for the history view.
+ * @property {string | null} error - Error message to show when loading fails.
+ * @property {(id: string) => void} onSelect - Selects an entry by id.
+ * @property {(id: string) => void} onRemove - Removes an entry by id.
+ * @property {(entry: HistoryEntry) => void} onLoadThumbnail - Requests thumbnail loading for an entry.
+ */
 export interface HistoryListProps {
   entries: HistoryEntry[];
   selectedId: string | null;
@@ -918,6 +958,16 @@ export interface HistoryListProps {
   onLoadThumbnail: (entry: HistoryEntry) => void;
 }
 
+/**
+ * Props for a single selectable history list row.
+ * @interface HistoryRowProps
+ * @property {HistoryEntry} entry - History entry rendered by the row.
+ * @property {boolean} selected - Whether the row is currently selected.
+ * @property {string | null | undefined} thumbnail - Resolved thumbnail for the entry.
+ * @property {(id: string) => void} onSelect - Selects the row's entry.
+ * @property {(id: string) => void} onRemove - Removes the row's entry.
+ * @property {(entry: HistoryEntry) => void} onLoadThumbnail - Requests thumbnail loading for the entry.
+ */
 export interface HistoryRowProps {
   entry: HistoryEntry;
   selected: boolean;
@@ -927,6 +977,14 @@ export interface HistoryRowProps {
   onLoadThumbnail: (entry: HistoryEntry) => void;
 }
 
+/**
+ * Props for the history details dialog.
+ * @interface HistoryDetailsProps
+ * @property {HistoryEntry | null} entry - Selected history entry to display, or null when closed.
+ * @property {string | null | undefined} thumbnail - Resolved thumbnail for the selected entry.
+ * @property {() => void} onClose - Closes the details dialog.
+ * @property {(id: string) => void} onRemove - Removes the displayed entry by id.
+ */
 export interface HistoryDetailsProps {
   entry: HistoryEntry | null;
   thumbnail: string | null | undefined;
@@ -934,16 +992,35 @@ export interface HistoryDetailsProps {
   onRemove: (id: string) => void;
 }
 
+/**
+ * Props for the lazy-loaded history entry thumbnail.
+ * @interface HistoryThumbnailProps
+ * @property {HistoryEntry} entry - History entry whose thumbnail may be loaded.
+ * @property {string | null | undefined} thumbnail - Resolved thumbnail data URL; null/undefined when unavailable or not loaded.
+ * @property {(entry: HistoryEntry) => void} onLoadThumbnail - Requests thumbnail loading for the entry.
+ */
 export interface HistoryThumbnailProps {
   entry: HistoryEntry;
   thumbnail: string | null | undefined;
   onLoadThumbnail: (entry: HistoryEntry) => void;
 }
 
+/** Resize handle edge used when resizing a Convert workspace panel. */
 export type ConvertResizeEdge = 'e' | 'w';
 
+/** Pointer interaction mode for a Convert workspace panel: drag-to-move or resize from an edge. */
 export type ConvertPanelInteractionMode = 'move' | ConvertResizeEdge;
 
+/**
+ * Captured pointer state for an in-progress Convert panel drag or resize interaction.
+ * @interface ConvertPanelInteraction
+ * @property {number} pointerId - Active pointer identifier used to filter pointer events.
+ * @property {ConvertPanelId} panel - Panel being dragged or resized.
+ * @property {ConvertPanelInteractionMode} mode - Interaction mode (`move` or a resize edge).
+ * @property {number} originX - Pointer X position at interaction start.
+ * @property {number} originY - Pointer Y position at interaction start.
+ * @property {ConvertPanelWidths} widths - Panel widths snapshot captured at interaction start.
+ */
 export interface ConvertPanelInteraction {
   pointerId: number;
   panel: ConvertPanelId;
@@ -953,6 +1030,16 @@ export interface ConvertPanelInteraction {
   widths: ConvertPanelWidths;
 }
 
+/**
+ * Props for the resizable Convert workspace layout.
+ * @interface ConvertWorkspaceProps
+ * @property {string} formTitle - Header title for the form panel.
+ * @property {string} previewTitle - Header title for the preview panel.
+ * @property {ReactNode} formContent - Content rendered inside the form panel.
+ * @property {ReactNode} previewContent - Content rendered inside the preview panel.
+ * @property {ReactNode} [previewActions] - Optional actions shown in the preview panel header.
+ * @property {boolean} [showPreview] - When false, hides the preview panel and shows only the form.
+ */
 export interface ConvertWorkspaceProps {
   formTitle: string;
   previewTitle: string;

@@ -38,7 +38,6 @@
   "workflows.duplicate": "Duplicera",
   "workflows.duplicateFailed": "Kunde inte duplicera automatiseringen",
   "workflows.duplicateSuccess": "Duplicerad som {{name}}",
-  "workflows.error": "Fel",
   "workflows.export": "Exportera",
   "workflows.exportDefinition": "Exportera {{name}}",
   "workflows.exportFailed": "Kunde inte exportera automatiseringen",
@@ -88,7 +87,6 @@
   "workflows.noRunHistory": "Inga körningar ännu",
   "workflows.noStages": "Inga steg ännu.",
   "workflows.openLibrary": "Öppna bibliotek",
-  "workflows.outputPath": "Utdatasökväg",
   "workflows.paletteFilteredHint": "Visar åtgärder som är kompatibla med {{mediaKind}}.",
   "workflows.paletteHint": "Dra en nod till arbetsytan eller klicka för att lägga till den.",
   "workflows.paletteLabel": "Nodpalett",
@@ -107,10 +105,8 @@
   "workflows.runNoDefinition": "Välj en automatisering att köra",
   "workflows.runPanelLabel": "Validering och körningsstatus",
   "workflows.runPanelTitle": "Konsol",
-  "workflows.runProgress": "Framdrift för automatiseringskörningen",
   "workflows.runQueued": "Automatiseringskörning köad",
   "workflows.runQueuedHint": "Automatiseringskörningen startar.",
-  "workflows.runStatusAnnouncement": "Körningsstatus: {{status}}",
   "workflows.runtimeInputPath": "Indatasökväg vid körning",
   "workflows.runUnavailable": "Automatiseringskörning är inte tillgänglig i den här versionen",
   "workflows.save": "Spara",
@@ -868,5 +864,9 @@
   "workflows.fields.videoFilters": "Videofilter (ett per rad)",
   "workflows.fields.map": "Strömmappning (ett per rad)",
   "workflows.fields.chaptersFile": "Kapitelfil",
-  "workflows.fields.copyChapters": "Kopiera kapitel"
+  "workflows.fields.copyChapters": "Kopiera kapitel",
+  "workflows.switchToHorizontalLayout": "Byt till horisontell layout",
+  "workflows.switchToVerticalLayout": "Byt till vertikal layout",
+  "workflows.minimizeDetails": "Minimera detaljer",
+  "workflows.restoreDetails": "Återställ detaljer"
 }

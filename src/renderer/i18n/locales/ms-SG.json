@@ -1437,7 +1437,6 @@
     "inspectorEmpty": "Pilih nod untuk menyunting sifatnya.",
     "runPanelLabel": "Status pengesahan dan larian",
     "runPanelTitle": "Konsol",
-    "runProgress": "Kemajuan larian automasi",
     "noIssues": "Tiada isu pengesahan.",
     "libraryTitle": "Automasi tersimpan",
     "libraryVersion": "Versi {{version}}",
@@ -1545,10 +1544,7 @@
     "clearHistory": "Kosongkan sejarah",
     "runEvents": "Peristiwa larian",
     "noRunEvents": "Belum ada peristiwa larian",
-    "outputPath": "Laluan output",
-    "error": "Ralat",
     "paletteFilteredHint": "Menunjukkan operasi yang serasi dengan {{mediaKind}}.",
-    "runStatusAnnouncement": "Status larian: {{status}}",
     "canvasControlsLabel": "Kawalan kanvas automasi",
     "canvasZoomIn": "Zum masuk",
     "canvasZoomOut": "Zum keluar",
@@ -1586,7 +1582,11 @@
     "canvasEdgeFrom": "Dari",
     "canvasEdgeTo": "Ke",
     "canvasApplyEdgeReroute": "Gunakan pengubahan laluan",
-    "canvasCancelEdgeReroute": "Batal pengubahan laluan"
+    "canvasCancelEdgeReroute": "Batal pengubahan laluan",
+    "switchToHorizontalLayout": "Tukar ke susun atur mendatar",
+    "switchToVerticalLayout": "Tukar ke susun atur menegak",
+    "minimizeDetails": "Kecilkan butiran",
+    "restoreDetails": "Pulihkan butiran"
   },
   "quickLinks": {
     "title": "Pautan Pantas",

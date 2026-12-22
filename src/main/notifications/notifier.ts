@@ -2,6 +2,13 @@
 import { IPC } from '../../shared/ipc-channels';
 import type { NotificationTarget, NotifierOptions } from './types';
 
+/**
+ * Sends OS desktop notifications for EncodeX events when enabled and appropriate.
+ *
+ * Notifications are suppressed when unsupported, disabled, or when the main window is focused.
+ * Recent notifications can be deduped by key, and clicks refocus the app and optionally route
+ * the renderer to a target view.
+ */
 export class DesktopNotifier {
   private opts: NotifierOptions;
   private enabled = false;
@@ -72,10 +79,19 @@ export class DesktopNotifier {
 }
 
 let instance: DesktopNotifier | null = null;
+/**
+ * Creates and stores the singleton desktop notifier used by the main process.
+ * @param {NotifierOptions} opts - Dependencies required by the notifier.
+ * @returns {DesktopNotifier} The initialized notifier instance.
+ */
 export function initNotifier(opts: NotifierOptions): DesktopNotifier {
   instance = new DesktopNotifier(opts);
   return instance;
 }
+/**
+ * Returns the previously initialized desktop notifier, if any.
+ * @returns {DesktopNotifier | null} The singleton notifier, or null before initialization.
+ */
 export function getNotifier(): DesktopNotifier | null {
   return instance;
 }
