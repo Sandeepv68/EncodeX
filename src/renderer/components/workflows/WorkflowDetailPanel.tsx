@@ -61,7 +61,10 @@ export default function WorkflowDetailPanel({
               aria-selected={tab === 'console'}
               aria-controls="workflow-tabpanel-console"
               data-testid="workflow-tab-console"
-              onClick={() => setTab('console')}
+              onClick={() => {
+                setTab('console');
+                setMinimized(false);
+              }}
             >
               <FontAwesomeIcon icon={faTerminal} />
               {t('workflows.runPanelTitle')}
@@ -72,7 +75,10 @@ export default function WorkflowDetailPanel({
               aria-selected={tab === 'inspector'}
               aria-controls="workflow-tabpanel-inspector"
               data-testid="workflow-tab-inspector"
-              onClick={() => setTab('inspector')}
+              onClick={() => {
+                setTab('inspector');
+                setMinimized(false);
+              }}
             >
               <FontAwesomeIcon icon={faSliders} />
               {t('workflows.inspectorTitle')}

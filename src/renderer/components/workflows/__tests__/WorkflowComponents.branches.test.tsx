@@ -601,14 +601,21 @@ describe('workflow component branches', () => {
     expect(screen.getByTestId('workflow-tab-console')).toHaveTextContent('workflows.runPanelTitle');
     expect(screen.getByTestId('workflow-tab-inspector')).toHaveTextContent('workflows.inspectorTitle');
 
-    // The compact buttons still switch the panel underneath.
+    // Clicking a compact tab also restores the card.
     fireEvent.click(screen.getByTestId('workflow-tab-inspector'));
+    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('workflow-detail-tabs')).toBeInTheDocument();
     expect(screen.getByTestId('workflow-tab-inspector')).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByTestId('workflow-tabpanel-inspector')).not.toHaveAttribute('hidden');
+  });
+
+  it('restores the detail card when the compact console tab is clicked', () => {
+    render(<WorkflowDetailPanel onCancel={vi.fn()} onRerun={vi.fn()} onProbeInput={vi.fn()} onSelectRuntimeInput={vi.fn()} />);
 
     fireEvent.click(screen.getByTestId('workflow-detail-minimize'));
+    fireEvent.click(screen.getByTestId('workflow-tab-console'));
+
     expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByTestId('workflow-detail-minimize')).toHaveAttribute('aria-label', 'workflows.minimizeDetails');
     expect(screen.getByTestId('workflow-detail-tabs')).toBeInTheDocument();
   });
 
