@@ -33,6 +33,25 @@ export const WelcomeTitle = styled(Typography)<{ component?: ElementType }>(({ t
   },
 }));
 
+/**
+ * The greeting line of the welcome heading.
+ *
+ * The text cross-fades between locales, so it fades out before the next
+ * translation is swapped in and fades back in afterwards.
+ */
+export const WelcomeGreetingText = styled('span', {
+  shouldForwardProp: (prop) => prop !== '$visible',
+})<{ $visible: boolean }>(({ theme, $visible }) => ({
+  opacity: $visible ? 1 : 0,
+  transform: $visible ? 'translateY(0)' : `translateY(${theme.typography.pxToRem(8)})`,
+  transition: `opacity ${theme.typography.pxToRem(450)} cubic-bezier(0.4, 0, 0.2, 1), transform ${theme.typography.pxToRem(450)} cubic-bezier(0.4, 0, 0.2, 1)`,
+  willChange: 'opacity, transform',
+  '@media (prefers-reduced-motion: reduce)': {
+    transition: 'none',
+    transform: 'none',
+  },
+}));
+
 export const WelcomeIcon = styled('img')(({ theme }) => ({
   width: theme.typography.pxToRem(200),
   height: theme.typography.pxToRem(200),

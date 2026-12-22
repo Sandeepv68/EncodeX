@@ -38,6 +38,7 @@ import { SHORTCUTS, SHORTCUT_BY_ID, formatShortcut } from '../constants/shortcut
 import { useFeatureFlag } from '../hooks/useFeatureFlags';
 import { DASHBOARD_CARD_DESCRIPTIONS, DASHBOARD_CARD_TITLES, FAVOURITES_GROUP_ID } from '../constants/dashboard';
 import { groupKind } from '../utils/dashboard-layout';
+import { LOCALES } from '../i18n/localeMeta';
 import { useDashboardLayoutStore } from '../stores/dashboardLayoutStore';
 import type { DashboardGroupId } from '../stores/types';
 import type { DashboardView } from '../components/types';
@@ -46,6 +47,7 @@ import type { DashboardCardSpec } from './types';
 import {
   WelcomeTitle,
   WelcomeIcon,
+  WelcomeGreetingText,
   DashboardSubtitle,
   FeatureCard,
   CardLink,
@@ -79,6 +81,85 @@ import SortableDashboardCard from '../components/SortableDashboardCard';
 
 /** Logger instance scoped to this page. */
 const log = new Logger('renderer/pages/Dashboard');
+
+/** How many random locales the welcome greeting cycles through. */
+const WELCOME_ROTATION_COUNT = 5;
+/** How long each translation stays fully visible before it starts fading out. */
+const WELCOME_ROTATION_STEP_MS = 1600;
+/** Duration of the fade transition between two translations. */
+const WELCOME_FADE_MS = 450;
+
+/**
+ * Session flag for the welcome rotation.
+ *
+ * The rotation is a one-time greeting, so it only plays the first time the
+ * dashboard is shown in an app run. The flag lives in module scope, which
+ * means it is gone once the app is closed and the renderer is reloaded.
+ */
+let welcomeRotationPlayed = false;
+
+/**
+ * Picks a random set of distinct locale codes for the welcome rotation.
+ *
+ * The current user language is left out so the greeting always ends on the
+ * language the user actually chose.
+ * @param {number} count - How many locales to pick.
+ * @param {string} currentLanguage - The active language code to exclude.
+ * @returns {string[]} The picked locale codes.
+ */
+function pickWelcomeLocales(count: number, currentLanguage: string): string[] {
+  const pool = LOCALES.map((locale) => locale.code).filter((code) => code !== currentLanguage);
+  const picked: string[] = [];
+  for (let index = 0; index < count && pool.length > 0; index += 1) {
+    const randomIndex = Math.floor(Math.random() * pool.length);
+    picked.push(pool[randomIndex]);
+    pool.splice(randomIndex, 1);
+  }
+  return picked;
+}
+
+/**
+ * The welcome greeting shown in the dashboard heading.
+ *
+ * On mount it cycles through a handful of random locales, cross-fading between
+ * the translations, and finally settles on the language the user selected.
+ * @returns {JSX.Element} The rotating greeting.
+ */
+function WelcomeGreeting() {
+  const { t, i18n } = useTranslation();
+  const currentLanguage = i18n?.language ?? '';
+  // The rotation only plays on the first dashboard render of this app run.
+  const [rotate] = useState(() => !welcomeRotationPlayed);
+  const [locales] = useState(() => (rotate ? pickWelcomeLocales(WELCOME_ROTATION_COUNT, currentLanguage) : []));
+  const [step, setStep] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    welcomeRotationPlayed = true;
+  }, []);
+
+  useEffect(() => {
+    // The last step is the user's own language - it stays on screen.
+    if (step >= locales.length) return;
+    const fadeOut = window.setTimeout(() => setVisible(false), WELCOME_ROTATION_STEP_MS);
+    const swap = window.setTimeout(() => {
+      setStep((current) => current + 1);
+      setVisible(true);
+    }, WELCOME_ROTATION_STEP_MS + WELCOME_FADE_MS);
+    return () => {
+      window.clearTimeout(fadeOut);
+      window.clearTimeout(swap);
+    };
+  }, [locales.length, step]);
+
+  const text = step < locales.length ? t('dashboard.welcome', { lng: locales[step] }) : t('dashboard.welcome');
+
+  return (
+    <WelcomeGreetingText $visible={visible} data-testid="dashboard-welcome-greeting">
+      {text} 👋
+    </WelcomeGreetingText>
+  );
+}
 
 function DashboardDropPlaceholder() {
   const { active, over } = useDndContext();
@@ -320,7 +401,7 @@ export default function Dashboard() {
     <DashboardRoot>
       <WelcomeTitle variant="h4" component="h1">
         <WelcomeIcon src={appIcon} alt="" draggable={false} />
-        {t('dashboard.welcome')} 👋
+        <WelcomeGreeting />
       </WelcomeTitle>
       <DashboardSubtitle color="text.secondary">{t('dashboard.subtitle')}</DashboardSubtitle>
       <DashboardActionsRow view={view} editing={editing} onToggleView={handleToggleView} onToggleEdit={handleToggleEdit} />
