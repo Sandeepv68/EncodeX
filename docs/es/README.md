@@ -102,49 +102,59 @@ Consulta [Referencia de características](./features-reference.md) para conocer 
 ## 📸 Capturas de pantalla
 
 <div align="center">
-  <img src="../../site/public/images/home_dashboard.webp" alt="Panel principal" width="800" />
+  <img src="../../assets/marketting/dashboard_readme_asset.png" alt="Panel principal" width="800" />
   <p><strong>🏠 Panel principal</strong></p>
 </div>
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/convert.webp" alt="Conversión multimedia" /><br />
+    <td align="center">
+      <img src="../../assets/marketting/convert_readme_asset.png" alt="Conversión multimedia" /><br />
       <strong>🔄 Conversión multimedia</strong>
     </td>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/extract_audio.webp" alt="Extracción de audio" /><br />
-      <strong>🎵 Extracción de audio</strong>
+    <td align="center">
+      <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
+      <strong>🤖 Copilot</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="../../site/public/images/cut_video.webp" alt="Corte de vídeo" /><br />
-      <strong>✂️ Corte de vídeo</strong>
-    </td>
-    <td align="center">
-      <img src="../../site/public/images/image_compress.webp" alt="Compresión de imágenes" /><br />
-      <strong>🖼️ Compresión de imágenes</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="../../site/public/images/batch_process.webp" alt="Cola por lotes" /><br />
+      <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="Cola por lotes" /><br />
       <strong>📋 Cola por lotes</strong>
     </td>
     <td align="center">
-      <img src="../../site/public/images/media_info.webp" alt="Información multimedia" /><br />
-      <strong>ℹ️ Información multimedia</strong>
+      <img src="../../assets/marketting/cut_video_readme_asset.png" alt="Corte de vídeo" /><br />
+      <strong>✂️ Corte de vídeo</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="../../site/public/images/copilot.webp" alt="Copilot" /><br />
-      <strong>🤖 Copilot</strong>
+      <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="Extracción de audio" /><br />
+      <strong>🎵 Extracción de audio</strong>
     </td>
     <td align="center">
-      <img src="../../site/public/images/batch_queue_mux.webp" alt="Cola de multiplexación" /><br />
+      <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
+      <strong>🔀 Remux</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
+      <strong>🧩 Demux</strong>
+    </td>
+    <td align="center">
+      <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="Cola de multiplexación" /><br />
       <strong>🎬 Cola de multiplexación</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/logs_readme_asset.png" alt="Registros" /><br />
+      <strong>🧾 Registros</strong>
+    </td>
+    <td align="center">
+      <img src="../../assets/marketting/settings_readme_asset.png" alt="Ajustes" /><br />
+      <strong>⚙️ Ajustes</strong>
     </td>
   </tr>
 </table>

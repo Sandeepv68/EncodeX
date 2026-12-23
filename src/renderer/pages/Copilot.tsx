@@ -38,6 +38,7 @@ import type { QueueJob } from '../../shared/types';
 import { TRANSCODER_TYPES } from '../../shared/transcoder-constants';
 import type { CopilotOperationChoice, CopilotPlan } from '../../shared/copilot';
 import { formatError } from '../../shared/errors';
+import { Logger } from '../../shared/logger';
 import Conversation, { type ConversationMessage } from '../components/copilot/Conversation';
 import ChatComposer from '../components/copilot/ChatComposer';
 import type { ComposerAttachment } from '../components/copilot/types';
@@ -48,6 +49,8 @@ import { buildMuxQueuePayloads, isMuxQueueOperation } from '../utils/copilot-mux
 import { VisuallyHidden } from '../styles/a11y.styles';
 import type { SettingsLocationState } from '../types';
 import { CopilotAlert, CopilotAlertWrapper, CopilotConversationColumn, CopilotPage } from '../styles/Copilot.styles';
+
+const log = new Logger('renderer/pages/Copilot');
 
 /** How long the plan request may take before the page shows a failure. */
 const PLAN_TIMEOUT_MS = 60_000;
@@ -147,7 +150,8 @@ export default function Copilot() {
       setSavedChats(readSavedCopilotChats());
       notify.success('copilot.chatSaved');
       return true;
-    } catch {
+    } catch (err) {
+      log.error('Failed to save Copilot chat', id, err);
       setGlobalError(t('copilot.savedChatSaveFailed'));
       return false;
     }
@@ -394,6 +398,7 @@ export default function Copilot() {
         failWith(t('copilot.planFailed'));
       }
     } catch (e) {
+      log.error('Copilot plan request failed', e);
       failWith(formatError(e).message);
     } finally {
       setBusy(false);

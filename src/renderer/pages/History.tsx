@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
+import { Logger } from '../../shared/logger';
 import PageContainer from '../components/PageContainer';
 import AppDialog from '../components/AppDialog';
 import HistoryToolbar from '../components/history/HistoryToolbar';
@@ -11,6 +12,8 @@ import { callBridgeVoid } from '../utils/bridge-call';
 import { filterHistoryEntries } from '../utils/history';
 import { pageIcons } from '../pageIcons';
 import type { HistoryEntry } from '../../shared/history/types';
+
+const log = new Logger('renderer/pages/History');
 
 /**
  * Renders the History page with filtering, entry selection, thumbnail loading, and clear/remove actions.
@@ -56,6 +59,7 @@ export default function History() {
 
   const handleConfirmClear = () => {
     setConfirmClear(false);
+    log.info('Clearing operation history');
     void useHistoryStore.getState().clear();
   };
 

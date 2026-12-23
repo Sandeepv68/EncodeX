@@ -1,9 +1,12 @@
 import { create } from 'zustand';
+import { Logger } from '../../shared/logger';
 import { parseHistoryEntry } from '../../shared/history/schema';
 import type { HistoryEntry } from '../../shared/history/types';
 import { bridgePromise, withBridgeTimeout } from '../utils/bridge-call';
 import { isHistoryDataUrl } from '../utils/history';
 import type { HistoryQuery, HistoryState } from './types';
+
+const log = new Logger('renderer/stores/historyStore');
 
 const HISTORY_BRIDGE_TIMEOUT_MS = 5000;
 
@@ -65,6 +68,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
       });
     } catch (error) {
       if (request !== requestSequence) return;
+      log.error('historyList failed', error);
       set({ entries: [], loadState: 'error', error: describeError(error), selectedId: null, thumbnails: {} });
     }
   },
@@ -85,6 +89,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
         undefined,
       );
     } catch (error) {
+      log.error('historyClear failed', error);
       set({ error: describeError(error) });
     }
   },
@@ -111,6 +116,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
         false,
       );
     } catch (error) {
+      log.error('historyRemove failed', id, error);
       set({ entries: previous, error: describeError(error) });
     }
   },

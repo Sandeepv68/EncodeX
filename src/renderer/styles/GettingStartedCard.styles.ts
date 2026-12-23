@@ -16,28 +16,77 @@ const fadeSlideUp = (theme: Theme) => keyframes`
 `;
 
 /** Card container — a rounded, slightly tinted surface with hairline border. */
-export const GettingStartedRoot = styled(Paper)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(1.5),
-  padding: theme.spacing(2, 2, 2, 2.5),
-  marginBottom: theme.spacing(3),
-  // Grows to the full width of the dashboard column so every action fits on
-  // a single row instead of wrapping onto extra lines.
-  width: '100%',
-  boxSizing: 'border-box',
-  background: theme.palette.mode === 'dark' ? alpha(theme.palette.background.paper, 0.85) : alpha(theme.palette.primary.main, 0.07),
-  border: `${theme.typography.pxToRem(1)} solid`,
-  borderColor: theme.palette.divider,
-  boxShadow: theme.palette.mode === 'dark' ? SHADOWS(theme).SOFT_DARK : SHADOWS(theme).SOFT_LIGHT,
-  animation: `${fadeSlideUp(theme)} 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards`,
-  '@media (prefers-reduced-motion: reduce)': {
-    animation: 'none',
-  },
-}));
+export const GettingStartedRoot = styled(Paper)(({ theme }) => {
+  const isDark = theme.palette.mode === 'dark';
+  return {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(1.5),
+    padding: theme.spacing(2, 2, 2, 2.5),
+    marginBottom: theme.spacing(3),
+    // Grows to the full width of the dashboard column so every action fits on
+    // a single row instead of wrapping onto extra lines.
+    width: '100%',
+    boxSizing: 'border-box',
+    position: 'relative',
+    overflow: 'hidden',
+    isolation: 'isolate',
+    background: isDark
+      ? `linear-gradient(135deg, ${alpha(theme.palette.primary.main, 0.22)} 0%, ${alpha(theme.palette.background.paper, 0.92)} 55%, ${alpha(theme.palette.primary.main, 0.14)} 100%)`
+      : `linear-gradient(135deg, ${alpha(theme.palette.primary.main, 0.14)} 0%, ${alpha(theme.palette.background.paper, 0.96)} 55%, ${alpha(theme.palette.primary.main, 0.1)} 100%)`,
+    border: `${theme.typography.pxToRem(1)} solid`,
+    borderColor: theme.palette.divider,
+    boxShadow: theme.palette.mode === 'dark' ? SHADOWS(theme).SOFT_DARK : SHADOWS(theme).SOFT_LIGHT,
+    animation: `${fadeSlideUp(theme)} 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards`,
+    '@media (prefers-reduced-motion: reduce)': {
+      animation: 'none',
+    },
+  };
+});
+
+/**
+ * Decorative layer that paints the credit-card bubble field.
+ *
+ * It sits behind the card content and never intercepts pointer events.
+ */
+export const CardDecor = styled(Box)({
+  position: 'absolute',
+  inset: 0,
+  zIndex: 0,
+  pointerEvents: 'none',
+  overflow: 'hidden',
+  borderRadius: 'inherit',
+});
+
+/** A single bubble: a flat, solid circle in one shade of the accent color. */
+export const Bubble = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'bubbleSize' && prop !== 'bubbleTop' && prop !== 'bubbleLeft' && prop !== 'bubbleTone',
+})<{
+  bubbleSize: string;
+  bubbleTop: string;
+  bubbleLeft: string;
+  bubbleTone: number;
+}>(({ theme, bubbleSize, bubbleTop, bubbleLeft, bubbleTone }) => {
+  const base = theme.palette.primary.main;
+  return {
+    position: 'absolute',
+    top: bubbleTop,
+    left: bubbleLeft,
+    // Sized against the card width so the circle scales with the card and can
+    // never collide with its neighbours.
+    width: bubbleSize,
+    height: 'auto',
+    aspectRatio: '1 / 1',
+    borderRadius: '50%',
+    pointerEvents: 'none',
+    backgroundColor: alpha(base, bubbleTone),
+  };
+});
 
 /** Top row holding the title block and the dismiss button. */
 export const GettingStartedHeader = styled(Box)(({ theme }) => ({
+  position: 'relative',
+  zIndex: 1,
   display: 'flex',
   alignItems: 'flex-start',
   justifyContent: 'space-between',
@@ -84,6 +133,8 @@ export const GettingStartedBody = styled(Typography)(({ theme }) => {
  * full set, the row scrolls horizontally instead of breaking the layout.
  */
 export const ActionRow = styled(Box)(({ theme }) => ({
+  position: 'relative',
+  zIndex: 1,
   display: 'flex',
   flexWrap: 'nowrap',
   alignItems: 'center',

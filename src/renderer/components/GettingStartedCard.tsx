@@ -43,6 +43,8 @@ import {
   ActionRow,
   ActionButton,
   DismissButton,
+  CardDecor,
+  Bubble,
 } from '../styles/GettingStartedCard.styles';
 import { useSettingsStore } from '../stores/settingsStore';
 import { notify } from '../utils/notify';
@@ -70,6 +72,23 @@ const GOALS: GoalSpec[] = [
   { goal: 'extract', to: '/audio-extract', i18nKey: 'extract' },
   { goal: 'trim', to: '/video-cut', i18nKey: 'trim' },
   { goal: 'remux', to: '/remux', i18nKey: 'remux' },
+];
+
+/**
+ * Placement of the decorative bubbles that give the card its credit-card look.
+ *
+ * Sizes are percentages of the card width and positions are percentages of the
+ * card box, so the three circles keep their proportions and never overlap:
+ * each one owns a disjoint horizontal band.
+ *
+ * `tone` is the opacity of the flat fill (all bubbles share the accent hue, in
+ * different shades).
+ * @const {ReadonlyArray<{size:string;top:string;left:string;tone:number}>}
+ */
+const BUBBLES: ReadonlyArray<{ size: string; top: string; left: string; tone: number }> = [
+  { size: '70%', top: '-30%', left: '-40%', tone: 0.1 },
+  { size: '34%', top: '4%', left: '38%', tone: 0.07 },
+  { size: '28%', top: '-46%', left: '74%', tone: 0.12 },
 ];
 
 /**
@@ -171,6 +190,17 @@ export default function GettingStartedCard(): ReactElement | null {
 
   return (
     <GettingStartedRoot data-testid="getting-started-card">
+      <CardDecor aria-hidden="true">
+        {BUBBLES.map((bubble, index) => (
+          <Bubble
+            key={`getting-started-bubble-${index}`}
+            bubbleSize={bubble.size}
+            bubbleTop={bubble.top}
+            bubbleLeft={bubble.left}
+            bubbleTone={bubble.tone}
+          />
+        ))}
+      </CardDecor>
       <GettingStartedHeader>
         <div>
           <GettingStartedHint component="span">{t('gettingStarted.hint')}</GettingStartedHint>

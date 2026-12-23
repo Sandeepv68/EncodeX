@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import About from '../About';
 import { useTermsStore } from '../../stores/termsStore';
+import { useUpdateStore } from '../../stores/updateStore';
 import { assertNoAxeViolations } from '../../../test-utils/axe';
 
 const AUTHOR_GITHUB_URL = 'https://github.com/Sandeepv68';
@@ -95,6 +96,15 @@ describe('About', () => {
     fireEvent.click(screen.getByTestId('about-read-terms'));
     expect(useTermsStore.getState().dialogOpen).toBe(true);
     expect(useTermsStore.getState().mode).toBe('view');
+  });
+
+  it('checks for updates when the update button is clicked', () => {
+    useUpdateStore.setState({ dialogOpen: false, status: 'idle', errorMessage: null });
+    render(<About />);
+    fireEvent.click(screen.getByRole('button', { name: 'about.checkForUpdates' }));
+    expect(useUpdateStore.getState().dialogOpen).toBe(true);
+    expect(useUpdateStore.getState().status).toBe('checking');
+    expect(window.electronAPI.checkForUpdates).toHaveBeenCalled();
   });
 
   it('shows a Store-managed updates notice instead of the update button', () => {

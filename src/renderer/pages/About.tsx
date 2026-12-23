@@ -14,6 +14,7 @@
  */
 
 import { useTranslation } from 'react-i18next';
+import { Logger } from '../../shared/logger';
 import { Button, Divider, GlobalStyles, Link, Typography } from '@mui/material';
 import { css } from '@emotion/react';
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons';
@@ -36,6 +37,8 @@ import {
 } from '../styles/About.styles';
 import { useUpdateStore } from '../stores/updateStore';
 import { useTermsStore } from '../stores/termsStore';
+
+const log = new Logger('renderer/pages/About');
 
 /**
  * Translation keys of the "What you can do" feature bullets, in display order.
@@ -121,6 +124,7 @@ export default function About() {
   const openTermsViewer = useTermsStore((state) => state.openViewer);
 
   const handleCheckForUpdates = () => {
+    log.info('Checking for updates from About page', pkg.version);
     openDialog();
     checkForUpdates();
   };

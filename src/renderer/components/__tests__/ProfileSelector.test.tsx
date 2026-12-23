@@ -6,6 +6,12 @@ import { useProfileStore } from '../../stores/profileStore';
 import { useToastStore } from '../../stores/toastStore';
 import { PROFILE_CATEGORIES } from '../../../shared/profiles/categories';
 import { CATEGORY_ORDER } from '../../../shared/profiles/categories';
+import { recordAnalyticsEvent } from '../../../shared/analytics/AnalyticsService';
+
+vi.mock('../../../shared/analytics/AnalyticsService', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../shared/analytics/AnalyticsService')>()),
+  recordAnalyticsEvent: vi.fn(),
+}));
 
 const firstCategoryLabel = PROFILE_CATEGORIES[CATEGORY_ORDER[0]].label;
 
@@ -18,6 +24,7 @@ describe('ProfileSelector', () => {
       profiles: useProfileStore.getState().profiles.filter((p) => p.builtin),
     });
     useToastStore.setState({ toasts: [] });
+    vi.mocked(recordAnalyticsEvent).mockClear();
   });
 
   it('renders the search field', () => {
@@ -183,6 +190,19 @@ describe('ProfileSelector', () => {
     fireEvent.click(deleteBtn);
     fireEvent.click(screen.getByRole('button', { name: /profiles\.deleteConfirm|Delete/i }));
     expect(useToastStore.getState().toasts.some((t) => t.type === 'success' && t.message === 'profiles.deleted')).toBe(true);
+  });
+
+  it('records a profile_reset analytics event when the active profile is cleared', async () => {
+    render(<ProfileSelector />);
+    fireEvent.mouseDown(screen.getByRole('combobox'));
+    const options = await screen.findAllByRole('option');
+    fireEvent.click(options[0]);
+    const chip = screen.getByTestId('profile-badge');
+    const deleteIcon = chip.querySelector('[class*="deleteIcon"]');
+    expect(deleteIcon).toBeInTheDocument();
+    fireEvent.click(deleteIcon!);
+    expect(recordAnalyticsEvent).toHaveBeenCalledWith(expect.objectContaining({ name: 'profile_reset' }));
+    expect(screen.queryByTestId('profile-badge')).not.toBeInTheDocument();
   });
 
   it('renders category group headers', async () => {
