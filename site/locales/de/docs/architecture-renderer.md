@@ -1,12 +1,12 @@
 # Renderer, Zustand & Subsysteme
 
-<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 -->
+<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=104 error-codes=29 -->
 
 ## Renderer-Architektur
 
 ### Render-Baum
 
-Alle zehn Seiten sind mit `React.lazy` code-gesplittet und laden unter einer pro-Seite-`ErrorBoundary`:
+Alle fünfzehn Seiten sind mit einem dynamischen `import()` code-gesplittet und laden unter einer pro-Seite-`ErrorBoundary`. Während das Chunk einer Seite geladen wird, zeigt die Route das Ladeskelett dieser Seite: <!-- drift: renderer-pages=15 -->
 
 | Seite           | Route          | Zweck                                                          |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -16,9 +16,14 @@ Alle zehn Seiten sind mit `React.lazy` code-gesplittet und laden unter einer pro
 | ImageCompress   | `/image-compress` | Bildkomprimierung + EXIF + Histogramme                      |
 | AudioExtract    | `/audio-extract` | Audiospuren als einen von 27 Codecs extrahieren              |
 | VideoCut        | `/video-cut`   | Player + zoombare Timeline + Trimmen                           |
+| Remux           | `/remux`       | Container-Wechsel per Stream-Copy + hinzugefügte Streams/Kapitel |
+| Demux           | `/demux`       | Extraktion pro Stream mit optionaler Konvertierung je Art      |
 | BatchQueue      | `/batch`       | Warteschlangenverwaltung (Hinzufügen/Entfernen/Alles abbrechen) |
-| Logs            | `/logs`        | Live-Log-Viewer mit Levelfilter + Download                     |
-| Settings        | `/settings`    | Thema, hwaccel, immer im Vordergrund                           |
+| Workflows       | `/workflows`   | Visueller Pipeline-Editor (Palette, Canvas, Inspektor, Run-Panel) — geschaltet über das Flag `workflows_page` |
+| Copilot         | `/copilot`     | Planung in natürlicher Sprache mit optionalen KI-Anbietern      |
+| Logs            | `/logs`        | Live-Log-Viewer mit Levelfilter, Suche, Export und Abkopplung   |
+| History         | `/history`     | Durchsuchbare Operationshistorie mit Filtern und Details       |
+| Settings        | `/settings`    | Reiter: Allgemein (Thema), Erweitert (hwaccel, Telemetrie), KI |
 | About           | `/about`       | App-Infos, Credits, Button „Nach Updates suchen"               |
 
 ### Hooks
@@ -28,6 +33,7 @@ Alle zehn Seiten sind mit `React.lazy` code-gesplittet und laden unter einer pro
 - `useErrorHandler` — Utilities zur Fehlerbehandlung.
 - `useFormErrors` — Validierungsfehler auf Feldebene.
 - `useCapabilities` — lädt Encoder-Fähigkeiten und wendet Encoder-Typ-/hwaccel-Filter auf die Codec-Auswahllisten an.
+- `useWorkflows` — einzige Aktions-Schnittstelle des Workflows-Editors: Graph-Bearbeitung, Validierung, Bibliotheks-IPC, Run-Start/Abbruch/Wiederholung, Medien-Probing und Abonnement auf Progress-Events.
 
 ## Zustandsverwaltung
 
@@ -39,8 +45,10 @@ Zustand-Stores in `src/renderer/stores/`:
 | `audioExtractStore` | Zustand des Audioextraktions-Formulars                             |
 | `errorStore`      | `currentError` + `errorHistory` (Limit 50), `showError`, `showErrorMessage`, Clear-Aktionen |
 | `queueStore`      | Spiegelt Batch-Warteschlangen-Jobs aus Hauptprozess-Ereignissen       |
+| `workflowStore`   | Aktive Workflow-Definition, Graph-Bearbeitung, Validierung, Backend-Verfügbarkeit, Run-Historie und Status pro Knoten |
 | `settingsStore`   | Einstellungen + `localStorage`-Persistenz (`encodex-theme` usw.)    |
 | `logStore`        | Aggregierte Log-Einträge (Limit 2000), Filterzustand, Download       |
+| `historyStore`    | Einträge der Operationshistorie, Such-/Filterzustand, ausgewählter Eintrag, Thumbnail-Cache |
 | `toastStore`      | Toast-Warteschlange                                                 |
 | `updateStore`     | Update-Lebenszyklus (check, available, downloading, downloaded, error) |
 
@@ -55,6 +63,16 @@ Stores sind der einzige Ort, an dem sich der UI-Zustand ändert; Komponenten abo
 - `cancelJob` bricht den Transcoder eines Jobs ab und entfernt ihn; `cancelAll` bricht jeden aktiven Transcoder ab, leert die Warteschlange und emittiert `cancelled`. Die Warteschlange unterstützt außerdem Pause/Resume, Move-to-Umsortierung, Optionsbearbeitung für wartende Jobs, Export/Import, Fertige-löschen, When-done-Power-Aktionen und dauerhafte Persistenz in `queue-state.json` (`src/main/queue/persistence.ts`).
 
 Die IPC-Schicht (`ipc/queue.ts`) leitet Warteschlangen-Ereignisse einfach über `queue-added`, `queue-removed`, `queue-status-change`, `queue-progress` und `queue-cancelled` an den Renderer weiter, und der `queueStore` spiegelt sie in den React-Zustand.
+
+## 🔀 Workflows-Editor
+
+`pages/Workflows.tsx` rendert die Route `/workflows` innerhalb eines `ReactFlowProvider`. `components/workflows/` liefert `WorkflowToolbar` (Bibliothek, Speichern, Run/Abbrechen), `WorkflowNodePalette` (Ziehquelle), `WorkflowNodeLibrary` (gespeicherte Definitionen), `WorkflowCanvas` (React-Flow-Canvas mit der eigenen `WorkflowEdge`), die Knoten-Renderer in `nodes/` (`InputNode`, `OperationNode`, `OutputNode` sowie die gemeinsamen `WorkflowNodeCard` und `WorkflowNodeStatus`), `WorkflowInspector` (Knotenoptionen und Backend), `WorkflowDetailPanel` (Details zum gewählten Knoten), die knotenspezifischen Eigenschaftsformulare in `fields/` (Transcode, Audio extrahieren, Cut, Remux, Demux, Bild komprimieren sowie der gemeinsame `WorkflowStreamPicker`), `WorkflowRunPanel` (Knoten-Timeline, Knoten-Badges, Run-Konsole, Wiederholen und Laufzeit-Eingabe-Override) und `WorkflowLibraryDrawer`.
+
+Das Modell kennt acht Knotenarten — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output` — davon sind sechs ausführbar. Den früheren Knotentyp „stage" gibt es nicht mehr: jeder Schritt zwischen Eingabe und Ausgabe ist ein Operation-Knoten.
+
+`hooks/useWorkflows.ts` kapselt die `workflowStore`-Änderungen mit Validierung und Bridge-Aufrufen, wandelt Fehler in Toasts/App-Fehler um und abonniert `onWorkflowStatus` / `onWorkflowProgress` / `onWorkflowEvent`. Der Fortschritt eines Runs, der lokal noch nicht registriert ist, wird gepuffert (begrenzt pro Run und pro Run-ID) und geleert, sobald `startRun` den Run-Datensatz anlegt. `probeInput` ruft `getMediaInfo` auf, um die Medienart für die dynamische Operation-Filterung zu ermitteln, und BMF wird deaktiviert, wenn `getBmfStatus()` die fehlenden Tools meldet.
+
+`stores/workflowStore.ts` hält die aktive Definition, den Dirty-Status, Validierungsprobleme, die Backend-Verfügbarkeit und eine begrenzte Run-Historie mit einer Statuskarte pro Knoten; `updateRun()` faltet jedes `WorkflowProgressEvent` in diesen Zustand. Die Definitionen selbst werden im Hauptprozess persistiert, nicht in `localStorage`.
 
 ## Video-Player
 
@@ -95,7 +113,7 @@ Die *Bildkomprimierung selbst* ist nur eine Konvertierung: Die Image-Compress-Se
 
 ## Fehlerbehandlung
 
-Das Fehlersystem (`src/shared/errors.ts`) definiert 28 typisierte Codes — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `PERMISSION_DENIED`, `UNKNOWN` — jeweils mit einer Standard-Benutzermeldung.
+Das Fehlersystem (`src/shared/errors.ts`) definiert 29 typisierte Codes <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — jeweils mit einer Standard-Benutzermeldung.
 
 Der Fluss ist immer derselbe:
 
@@ -112,12 +130,27 @@ IPC-Handler wickeln jede Operation in `try/catch` und werfen `formatError(err)` 
 
 ## Logging
 
-Ein zeitgestempelter `Logger` (`src/shared/logger.ts`) wird in allen Prozessen genutzt. Sowohl der Hauptprozess (`patchConsole` in `index.ts`) als auch der Renderer (`main.tsx`) patchen `console.*`, um Einträge in das geteilte Log-System weiterzuleiten:
+Ein zeitgestempelter `Logger` (`src/shared/logger.ts`) wird in allen Prozessen genutzt, und jede Log-Zeile wird aus einer geteilten Vorlagenkonstante generiert (`log-constants.ts`), damit Strings konsistent und durchsuchbar bleiben.
 
-- Main -> Renderer über den IPC-Kanal `log-message`.
-- Renderer -> direkt in den `logStore`.
+Die beiden Prozesse teilen keinen Speicher, deshalb ist `src/main/logs/log-hub.ts` der einzige Treffpunkt: ein begrenzter In-Memory-Ringpuffer (2000 Einträge) aus `{ timestamp, level, text, source, seq }`, durch den jeder Eintrag läuft.
 
-Die Logs-Seite (`pages/Logs.tsx`) aggregiert beide Quellen mit Levelfilterung (DEBUG/INFO/WARN/ERROR), Leeren und `.txt`-Download. Jede Log-Zeile wird aus einer geteilten Vorlagenkonstante generiert (`log-constants.ts`), damit Strings konsistent und durchsuchbar bleiben.
+- Der Hauptprozess veröffentlicht seine eigene `console`-Ausgabe in den Hub (`patchConsole` in `index.ts`).
+- Der Renderer spiegelt seine eigene Konsolenausgabe in den Hub (`src/renderer/logs/detached.ts`), das zugleich den Store eines Fensters aus der Hub-Historie füllt und aktuell hält.
+- Jeder Eintrag erhält eine monotone `seq`, damit ein Consumer Einträge aus mehreren Quellen ordnen und bereits angewandte verwerfen kann.
+- `src/main/logs/logs-window.ts` verwaltet ein separates Logs-Fenster, das dasselbe Renderer-Bundle mit dem Marker `detached=1` lädt und den Hub abonniert; `src/main/ipc/logs.ts` stellt die Handler bereit.
+
+Es wird nichts auf die Festplatte geschrieben — das Log existiert nur im Speicher.
+
+Die Logs-Seite (`pages/Logs.tsx`) bietet eine Levelfilterung (DEBUG/INFO/WARN/ERROR), eine Volltextsuche, eine Leeren-Schaltfläche, die auch die geteilte Historie leert, einen `.txt`-Export der sichtbaren Einträge, eine Abkoppeln-Schaltfläche und ein Audit-Panel. Hotkeys: `Ctrl+L` (Logs-Seite fokussieren), `Ctrl+Shift+D` (Fenster abkoppeln) und `F` (suchen).
+
+## Observability
+
+Observability ist Sache des Hauptprozesses; der Renderer hält nie ein Credential.
+
+- `src/main/analytics/posthogMainProvider.ts` ist das einzige Modul, das den PostHog-Client konstruiert. Es übernimmt außerdem Exception Capture, AI Observability und exportiert Anwendungslogs über einen OpenTelemetry-OTLP-Exporter nach `<POSTHOG_HOST>/i/v1/logs`.
+- `src/renderer/analytics/posthogRendererProvider.ts` reicht ausschließlich über IPC weiter — das Projekt-Token erreicht den Renderer nie.
+- Die früheren Verzeichnisse `src/main/monitoring/`, `src/renderer/monitoring/` und `src/shared/monitoring/`, die IPC-Kanäle `MONITORING_*` und die Datei `userData/monitoring-consent.json` sind entfernt; in `src/` ist kein Sentry- oder Aptabase-Code mehr vorhanden.
+- Feature Flags (`workflows_page`, `analytics_group_gate`) werden im Hauptprozess ausgewertet und über die Analytics-Bridge an den Renderer weitergereicht; die Workflows-Seite erscheint nur, wenn `workflows_page` aktiv ist.
 
 ## Internationalisierung & RTL
 

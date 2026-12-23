@@ -2,7 +2,15 @@
 
 <!-- drift: video-codecs=51 audio-codecs=27 pixel-formats=56 builtin-profiles=115 profile-categories=8 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 error-codes=29 copilot-operations=13 video-filter-presets=8 mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
-EncodeX 是一款跨平台多媒体转换工具，将 FFmpeg 的强大能力带入现代、直观的桌面界面。基于 Electron、React 和 TypeScript 构建，它让您可以在不同格式之间转换媒体、提取音频、剪切视频和压缩图像 — 全部通过简洁、灵敏的 UI 完成，并配备批处理队列、硬件加速、CLI 模式和完整的国际化。
+EncodeX 是一款跨平台多媒体转换工具，将 FFmpeg 的强大能力带入现代、直观的桌面界面。基于 Electron、React 和 TypeScript 构建，它让您可以在不同格式之间转换媒体、提取音频、剪切视频和压缩图像 — 全部通过简洁、灵敏的 UI 完成，并配备批处理队列、可视化工作流编辑器、硬件加速、CLI 模式和完整的国际化。
+
+## 1.0.0-beta.13 新功能
+
+- **工作流（Workflows）** — Automations 功能改名并重建为可视化管道编辑器：带八种节点类型的节点画布、与各独立页面一致的节点属性表单、带逐节点进度的运行控制台，以及支持导入/导出的已保存定义库。
+- **随处可用的工作流** — Remux、Demux、剪切、转码和音频提取现在也以工作流节点的形式存在，并携带与各自页面相同的默认值和辅助项。
+- **仅 PostHog 的可观测性** — Sentry 和 Aptabase 后端已移除。异常捕获、功能开关、AI Observability 和应用日志全部经由 PostHog，日志页面还新增了搜索、审计面板和 OpenTelemetry 导出。
+- **仪表板焕新** — 仪表板新增信用卡风格的 *getting started* 气泡和轮换的欢迎语。
+- **快捷键帮助优化** — 应用内快捷键对话框现在为每个分区显示一个图标。
 
 ## 1.0.0-beta.12 新功能
 
@@ -65,6 +73,8 @@ EncodeX 是一款跨平台多媒体转换工具，将 FFmpeg 的强大能力带�
 - **Remux** — 在流复制的同时更改容器，可选流映射、添加外部字幕/音频、封面、章节导入或删除、字幕编解码器选择以及音频同步偏移。
 - **Demux** — 将每个视频/音频/字幕流提取为独立文件，可选按类型转换（视频容器、音频编解码器、字幕格式），并可对重新编码的视频应用视频滤镜。
 
+这两个页面以及**音频提取**在选定输入后都会打开并排的 `MediaPlayer` 预览面板。面板带拖拽和缩放手柄、关闭/显示开关以及标题栏布局重置。
+
 ### Copilot（AI 助手）
 
 Copilot 页面根据自然语言目标针对文件和文件夹规划工作。支持 13 种操作：六种由队列支持（`convert`、`remux`、`demux`、`extract_audio`、`compress_image`、`cut`），以及七种只读媒体智能操作（`analyze`、`transcribe`、`summarize`、`chapters`、`search_transcript`、`translate`、`find_similar`）。计划可由确定性的离线 `rules` 引擎（默认）生成，也可由 OpenAI、Anthropic、Gemini 或本地运行时生成。提交计划会复用批处理队列。API 密钥会发送到主进程，加密后存储，且永远不会返回给 renderer；设置中只显示密钥是否存在以及脱敏提示。
@@ -103,6 +113,18 @@ Copilot 页面根据自然语言目标针对文件和文件夹规划工作。支
 - **完成后电源操作** — 可选在队列清空后关机、睡眠或休眠机器（按平台使用 `shutdown`、`pmset` 或 `systemctl`；Windows 支持强制关闭标志）。
 - **实时反馈** — 通过 IPC 流式传输每个任务的实时进度（百分比、时间、速度、ETA），每任务的错误处理，以及导航计数徽章显示待完成工作。
 
+### 工作流（Workflows）
+
+**Workflows** 页面（`/workflows`）是一个可视化管道编辑器。在画布上搭建媒体操作图，并将其作为单个任务运行，附逐节点进度。它取代了原有的 *Automations* 功能，旧的 *stage* 概念也已不复存在 —— 工作流现在就是节点与边的普通图。
+
+- **三栏编辑器** — 节点库（可折叠，支持垂直或水平布局）、React Flow 画布（缩略图、缩放控件、拖拽连线、逐节点运行状态环），以及带 **Console** 和 **Inspector** 标签的详情面板。此外还有已保存定义的库抽屉和工具栏（新建、库、保存、另存为、复制、删除、导入、导出、选择输入、设置、运行、取消）。
+- **八种节点类型** — `input`、`transcode`、`extractAudio`、`cut`、`remux`、`demux`、`compressImage`、`output`。
+- **逐节点属性表单** — 每个操作节点都提供与其独立页面（转换、音频提取、视频剪切、Remux、Demux、图像压缩）一致的控件，转码节点还可选择转换配置文件，remux/demux 节点带源流选择器（复选框表格，回退为原始 `-map` 字段）。
+- **校验** — 14 种问题代码覆盖空图、缺少输入/输出、重复 id、环路、孤立节点、媒体类型不匹配、后端不可用、无效引用和缺失选项。
+- **执行** — 步骤按顺序执行，每一步读取上一步的输出；冲突策略（覆盖 / 唯一后缀 / 提示）、临时目录模式（应用数据 / 系统临时）、保留中间文件和取消均可配置，终止的运行会以 `workflow` 家族记录到历史中。
+- **已保存定义** — 定义保存在 `workflows/definitions.json`（并带有一个 `.bak` 副本），可复制、删除、导入并导出为可移植 JSON。每份数据都受上限约束：100 个工作流、200 个节点、500 条边、每个文件 4 MiB。
+- **由功能开关控制** — 页面受 PostHog 的 `workflows_page` 开关控制；路由、导航项和仪表板卡片都遵循该开关。
+
 ### 多 Transcoder 核心
 
 - **FFmpeg API** — fluent-ffmpeg Node.js 绑定，提供程序化进度事件
@@ -133,9 +155,10 @@ stdio 接口暴露 36 个模型可见工具（37 个注册项，包含仅应用�
 - `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — 选择输入 / 选择输出 / 开始任务（各页面保持一致）
 - `Ctrl+Shift+P` / `Ctrl+Shift+C` — 暂停 / 取消当前任务
 - 批处理队列：`Ctrl+E` 导出、`Ctrl+I` 导入、`1`–`5` 状态过滤、`F` 聚焦搜索
+- 日志：`Ctrl+L` 清空、`Ctrl+Shift+D` 下载
 - 视频剪切播放器：`空格` 播放/暂停、`M` 静音、方向键定位
 
-组合键通过 `event.code` 匹配，因此不受键盘布局影响。工具提示的文字也来自同一注册表。
+组合键通过 `event.code` 匹配，因此不受键盘布局影响。工具提示的文字也来自同一注册表，应用内帮助对话框按分区分组显示快捷键，并为每个分区配一个图标。
 
 ### 活动指示灯与任务弹出框
 
@@ -147,7 +170,7 @@ stdio 接口暴露 36 个模型可见工具（37 个注册项，包含仅应用�
 
 ### 仪表板
 
-落地页为每个工具提供快速操作磁贴（数字键 `1`–`8` 直接跳转），并有季节性彩蛋品牌标识（见下文）。
+落地页为每个工具提供快速操作磁贴（数字键 `1`–`8` 直接跳转），并有季节性彩蛋品牌标识（见下文）。仪表板还带有信用卡风格的 *getting started* 气泡 —— 扁平气泡背景配三个醒目的强调色大圆 —— 引导新用户熟悉核心工具；此外还有轮换的欢迎语，会依次切换五个随机 locale 并带淡入淡出过渡，最终停留在用户所用语言上（每次应用运行播放一次）。
 
 ### 彩蛋
 
@@ -155,7 +178,19 @@ stdio 接口暴露 36 个模型可见工具（37 个注册项，包含仅应用�
 
 ### 日志
 
-实时日志查看器，通过 IPC 聚合主进程和 renderer 进程的控制台输出。支持级别过滤（DEBUG/INFO/WARN/ERROR）、清空和下载 `.txt` 日志文件。
+**日志**页面（`/logs`）通过 IPC 聚合主进程和 renderer 进程的控制台输出。支持级别过滤（DEBUG/INFO/WARN/ERROR）、全文搜索、清空，以及将过滤后的条目导出为 `.txt` 文件。该页面可分离到独立窗口，在主窗口繁忙时仍持续接收流，并同时显示最近的审计条目。快捷键：`Ctrl+L` 清空、`Ctrl+Shift+D` 下载过滤后的日志、`F` 聚焦搜索框。
+
+条目为 `{ timestamp, level, text, source, seq }`，保存在内存中的环形缓冲里（最近 2000 条）—— 除非用户导出，否则不会写入磁盘。相关实现位于 `src/main/logs/log-hub.ts`、`src/main/logs/logs-window.ts` 和 `src/renderer/logs/detached.ts`。
+
+### 错误监控
+
+基于 PostHog 的错误捕获，可在设置中由用户控制授权同意。未捕获的异常和未处理的 Promise 拒绝在两个进程中都会被捕获，renderer 错误通过 `analytics-capture-exception` 通道转发，`Logger.error()` 的输出也汇入同一数据流。
+
+PostHog 是唯一的后端：Sentry 和 Aptabase 后端已移除，连带 `MONITORING_*` IPC 通道、`userData/monitoring-consent.json` 文件以及 `SENTRY_*` / `APTABASE_*` 环境变量也已不复存在。异常上报（`captureException`）、AI Observability、功能开关以及 OpenTelemetry OTLP 日志导出全部经由 PostHog。
+
+### 用量分析
+
+与提供方无关、仅含分类信息（categorical-only）的用量分析（PostHog），由设置中与错误捕获相同的授权开关驱动。共 138 个事件、15 个分组；事件绝不包含媒体内容、文件名、路径或大小。按组别的发射开关（`ANALYTICS_GROUPS`）和远程的 `analytics_group_gate` 开关可以在不发布新版本的情况下静音嘈杂的分组。除非显式设置 `POSTHOG_AI_CAPTURE_CONTENT=true`，AI Observability 仅包含元数据。总共存在两个功能开关：`workflows_page` 和 `analytics_group_gate`。
 
 ### 通知
 
@@ -221,7 +256,7 @@ Toast 通知（success/info/warning/error），持续时间可配置，提供非
 
 ### 错误处理
 
-结构化错误系统，带有 28 个类型化错误码（`ErrorCode`）、面向用户的本地化消息、全局错误 snackbar、内联错误横幅、toast 通知、嵌套 React error boundaries 和应用内错误历史（上限 50）。所有错误都通过 `formatError()` 规范化并通过 IPC 传播。
+结构化错误系统，带有 29 个类型化错误码（`ErrorCode`）、面向用户的本地化消息、全局错误 snackbar、内联错误横幅、toast 通知、嵌套 React error boundaries 和应用内错误历史（上限 50）。所有错误都通过 `formatError()` 规范化并通过 IPC 传播。
 
 ### MCP Apps 与本地模型
 

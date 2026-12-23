@@ -2,7 +2,15 @@
 
 <!-- drift: video-codecs=51 audio-codecs=27 pixel-formats=56 builtin-profiles=115 profile-categories=8 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 error-codes=29 copilot-operations=13 video-filter-presets=8 mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
-EncodeX es una herramienta multiplataforma de conversión multimedia que lleva la potencia de FFmpeg a una interfaz de escritorio moderna e intuitiva. Construida con Electron, React y TypeScript, permite convertir medios entre formatos, extraer audio, cortar vídeos y comprimir imágenes — todo mediante una UI limpia y receptiva con cola por lotes, aceleración por hardware, modo CLI e internacionalización completa.
+EncodeX es una herramienta multiplataforma de conversión multimedia que lleva la potencia de FFmpeg a una interfaz de escritorio moderna e intuitiva. Construida con Electron, React y TypeScript, permite convertir medios entre formatos, extraer audio, cortar vídeos y comprimir imágenes — todo mediante una UI limpia y receptiva con cola por lotes, un editor visual de flujos de trabajo, aceleración por hardware, modo CLI e internacionalización completa.
+
+## Novedades en 1.0.0-beta.13
+
+- **Flujos de trabajo** — la característica Automatizaciones se renombra y se reconstruye como un editor visual de pipelines: un lienzo de nodos con ocho tipos de nodo, formularios de propiedades por nodo que replican las páginas individuales, una consola de ejecución con progreso por nodo y una biblioteca de definiciones guardadas con importación/exportación.
+- **Flujos de trabajo en todas partes** — Remux, Demux, Cut, Transcode y Extract Audio también existen ahora como nodos de flujo de trabajo, con los mismos valores por defecto y ayudas que sus páginas.
+- **Observabilidad solo con PostHog** — los backends de Sentry y Aptabase se eliminan. La captura de errores, las banderas de funciones, AI Observability y los registros de la aplicación pasan por PostHog, y la página de Logs ganó búsqueda, un panel de auditoría y una exportación OpenTelemetry.
+- **Renovación del dashboard** — el dashboard incorpora burbujas de *primeros pasos* estilo tarjeta de crédito y un saludo de bienvenida rotatorio.
+- **Ayuda de atajos mejorada** — el diálogo de atajos de la aplicación muestra ahora un icono por sección.
 
 ## Novedades en 1.0.0-beta.12
 
@@ -69,6 +77,8 @@ Copia de stream de las pistas de vídeo o audio sin recodificar (`-c copy`). Út
 - **Remux** — cambia el contenedor copiando los streams (sin recodificar), con mapeo de streams opcional, subtítulos o audio añadidos, carátula, importación o eliminación de capítulos, selección del códec de subtítulos y desfases de sincronización de audio.
 - **Demux** — extrae cada stream de vídeo, audio o subtítulo en su propio archivo, con conversión opcional por tipo (contenedor de vídeo, códec de audio, formato de subtítulos) y filtros de vídeo para el vídeo recodificado.
 
+Ambas páginas — y la **Extracción de audio** — abren un panel de vista previa `MediaPlayer` lado a lado cuando se selecciona una entrada. El panel tiene tiradores de arrastre y redimensión, un conmutador de cerrar/mostrar y un restablecimiento del diseño de la cabecera.
+
 ### Aceleración por hardware
 
 Codificación acelerada por hardware con detección automática de las familias de codificadores disponibles. Soporta codificadores NVIDIA NVENC, Intel QSV, AMD AMF, VAAPI, Apple VideoToolbox y Microsoft Media Foundation. La aceleración se puede activar, con un selector de modo — `auto` añade los flags `-hwaccel` correspondientes de FFmpeg para la familia de codificadores por hardware elegida, `encode` confía en la aceleración propia del codificador — y un filtro de tipo de codificador (`auto` / `hardware` / `software`) que reduce el selector de códecs de vídeo a todos, solo GPU o solo CPU. Los codificadores disponibles se sondean desde el binario FFmpeg incluido en tiempo de ejecución y los selectores de códecs se filtran a lo que el binario ofrece realmente.
@@ -103,6 +113,18 @@ Procesa múltiples archivos con operaciones configurables (transcodificar, extra
 - **Acciones de energía al terminar** — opcionalmente apaga, suspende o hiberna la máquina cuando la cola se vacía (`shutdown`, `pmset` o `systemctl` según plataforma; Windows respeta un flag de cierre forzado).
 - **Feedback en vivo** — progreso en tiempo real por trabajo (porcentaje, tiempo, velocidad, ETA) transmitido por IPC, manejo de errores por trabajo y una insignia de conteo en la navegación mostrando el trabajo pendiente.
 
+### Flujos de trabajo
+
+La página **Workflows** (`/workflows`) es un editor visual de pipelines. Construye un grafo de operaciones multimedia sobre un lienzo y ejecútalo como un único trabajo, con progreso por nodo. Sustituye a la antigua característica *Automatizaciones*, y el concepto de *etapa* ya no existe: un flujo de trabajo es ahora un grafo simple de nodos y aristas.
+
+- **Editor de tres paneles** — una biblioteca de nodos (plegable, con disposición vertical u horizontal), un lienzo React Flow (minimapa, controles de zoom, aristas por arrastre, anillos de estado de ejecución por nodo) y un panel de detalle con pestañas **Consola** e **Inspector**. Los acompañan un cajón de biblioteca con las definiciones guardadas y una barra de herramientas (nuevo, biblioteca, guardar, guardar como, duplicar, eliminar, importar, exportar, seleccionar entrada, ajustes, ejecutar, cancelar).
+- **Ocho tipos de nodo** — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output`.
+- **Formularios de propiedades por nodo** — cada nodo de operación expone controles que replican su página individual (Convertir, Extraer audio, Corte de vídeo, Remux, Demux, Comprimir imágenes), incluido un selector de perfil de conversión en el nodo de transcodificación y un selector de streams de origen en los nodos remux/demux (una tabla de casillas que recurre a un campo `-map` en bruto).
+- **Validación** — 14 códigos de problema cubren grafos vacíos, entrada/salida ausentes, ids duplicados, ciclos, nodos desconectados, medios incompatibles, backends no disponibles, referencias inválidas y opciones que faltan.
+- **Ejecución** — los pasos se ejecutan en secuencia, cada uno leyendo la salida del anterior; la política de conflictos (sobrescribir / sufijo único / preguntar), el modo de directorio temporal (datos de la app o temporal del sistema), *conservar archivos intermedios* y la cancelación son configurables, y las ejecuciones finales se registran en el historial con la familia `workflow`.
+- **Definiciones guardadas** — se almacenan en `workflows/definitions.json` (con un `.bak` hermano) y pueden duplicarse, eliminarse, importarse y exportarse como JSON portátil. Cada carga tiene límites acotados: 100 flujos de trabajo, 200 nodos, 500 aristas y 4 MiB por archivo.
+- **Tras una bandera de función** — la página está controlada por la bandera `workflows_page` de PostHog; la ruta, la entrada de navegación y las tarjetas del dashboard la respetan.
+
 ### Múltiples núcleos transcoder
 
 - **FFmpeg API** — bindings Node.js de fluent-ffmpeg con eventos de progreso programáticos
@@ -133,9 +155,10 @@ Un registro central de atajos (`src/renderer/constants/shortcuts.ts`) define 71 
 - `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — elegir entrada / elegir salida / iniciar el trabajo (consistente entre páginas)
 - `Ctrl+Shift+P` / `Ctrl+Shift+C` — pausar / cancelar el trabajo activo
 - Cola por lotes: `Ctrl+E` exportar, `Ctrl+I` importar, `1`–`5` filtros de estado, `F` enfocar búsqueda
+- Logs: `Ctrl+L` limpiar, `Ctrl+Shift+D` descargar
 - Reproductor de video cut: `Space` reproducir/pausar, `M` silenciar, teclas de flecha para desplazarse
 
-Las combinaciones se emparejan por `event.code`, así funcionan independientemente de la distribución del teclado. Los tooltips toman su texto de ayuda del mismo registro.
+Las combinaciones se emparejan por `event.code`, así funcionan independientemente de la distribución del teclado. Los tooltips toman su texto de ayuda del mismo registro, y el diálogo de ayuda de la aplicación agrupa los atajos por sección con un icono por sección.
 
 ### Indicadores de actividad y popover de trabajos
 
@@ -147,7 +170,7 @@ Cerrar la ventana con trabajos activos pasa por un flujo de confirmación: el pr
 
 ### Dashboard
 
-Una página de inicio con mosaicos de acción rápida para cada herramienta (las teclas numéricas `1`–`6` saltan directo a ellas) y branding de huevos de pascua estacionales (ver abajo).
+Una página de inicio con mosaicos de acción rápida para cada herramienta (las teclas numéricas `1`–`6` saltan directo a ellas) y branding de huevos de pascua estacionales (ver abajo). El dashboard también incorpora burbujas de *primeros pasos* estilo tarjeta de crédito — un fondo plano de burbujas con tres círculos grandes en color de acento — que guían al usuario nuevo por las herramientas principales, y un saludo de bienvenida rotatorio que recorre cinco locales aleatorios con una transición de desvanecimiento antes de fijarse en el idioma del usuario (se reproduce una vez por ejecución de la app).
 
 ### Huevos de pascua
 
@@ -155,7 +178,19 @@ En fechas festivas el Dashboard cambia el logo predeterminado de la app por arte
 
 ### Logs
 
-Visor de logs en vivo que agrega la salida de consola tanto del proceso principal como del renderer por IPC. Soporta filtrado por nivel (DEBUG/INFO/WARN/ERROR), limpieza y descarga del log como archivo `.txt`.
+La página de **Logs** (`/logs`) agrega la salida de consola tanto del proceso principal como del renderer por IPC. Admite filtrado por nivel (DEBUG/INFO/WARN/ERROR), búsqueda de texto completo, limpieza y exportación de las entradas filtradas como archivo `.txt`. La página puede desacoplarse en su propia ventana, que sigue recibiendo datos mientras la ventana principal está ocupada, y muestra las entradas de auditoría más recientes junto al flujo de registros. Atajos: `Ctrl+L` limpia, `Ctrl+Shift+D` descarga el log filtrado y `F` enfoca el campo de búsqueda.
+
+Las entradas son `{ timestamp, level, text, source, seq }` y se mantienen en un anillo en memoria con las 2000 más recientes — no se escribe nada en disco salvo que el usuario lo exporte. La implementación vive en `src/main/logs/log-hub.ts`, `src/main/logs/logs-window.ts` y `src/renderer/logs/detached.ts`.
+
+### Monitorización de errores
+
+Captura de errores respaldada por PostHog con consentimiento controlable por el usuario en Ajustes. Las excepciones no capturadas y las promesas rechazadas se capturan en ambos procesos, los errores del renderer se reenvían por el canal `analytics-capture-exception` y la salida de `Logger.error()` se conecta al mismo flujo.
+
+PostHog es el único backend: los backends de Sentry y Aptabase han desaparecido, junto con los canales IPC `MONITORING_*`, el archivo `userData/monitoring-consent.json` y las variables de entorno `SENTRY_*` / `APTABASE_*`. El informe de excepciones (`captureException`), AI Observability, las banderas de funciones y una exportación de logs OpenTelemetry OTLP pasan todos por PostHog.
+
+### Analítica de uso
+
+Analítica de uso categórica y agnostic al proveedor (PostHog) impulsada por el mismo interruptor de consentimiento de Ajustes que la captura de errores. 138 eventos en 15 grupos; los eventos nunca contienen contenido multimedia, nombres de archivo, rutas ni tamaños. Una compuerta de emisión por grupo (`ANALYTICS_GROUPS`) y la bandera remota `analytics_group_gate` pueden silenciar grupos ruidosos sin una nueva versión. AI Observability es solo metadatos salvo que se active explícitamente `POSTHOG_AI_CAPTURE_CONTENT=true`. Hay dos banderas de funciones en total: `workflows_page` y `analytics_group_gate`.
 
 ### Notificaciones
 
@@ -221,7 +256,7 @@ Gestor de actualizaciones personalizado que revisa GitHub Releases en busca de v
 
 ### Manejo de errores
 
-Sistema de errores estructurado con 28 códigos de error tipados (`ErrorCode`), mensajes localizados orientados al usuario, snackbar global de errores, banners de error en línea, notificaciones toast, React error boundaries anidados y un historial de errores dentro de la app (tope 50). Todos los errores se normalizan mediante `formatError()` y se propagan a través de IPC.
+Sistema de errores estructurado con 29 códigos de error tipados (`ErrorCode`), mensajes localizados orientados al usuario, snackbar global de errores, banners de error en línea, notificaciones toast, React error boundaries anidados y un historial de errores dentro de la app (tope 50). Todos los errores se normalizan mediante `formatError()` y se propagan a través de IPC.
 
 ### MCP Apps y modelos locales
 

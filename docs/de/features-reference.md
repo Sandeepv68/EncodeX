@@ -2,7 +2,15 @@
 
 <!-- drift: video-codecs=51 audio-codecs=27 pixel-formats=56 builtin-profiles=115 profile-categories=8 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 error-codes=29 copilot-operations=13 video-filter-presets=8 mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
-EncodeX ist ein plattformübergreifendes Multimedia-Konvertierungstool, das die Leistung von FFmpeg in eine moderne, intuitive Desktop-Oberfläche bringt. Gebaut mit Electron, React und TypeScript ermöglicht es, Medien zwischen Formaten zu konvertieren, Audio zu extrahieren, Videos zu schneiden und Bilder zu komprimieren — alles über eine aufgeräumte, reaktionsschnelle UI mit Batch-Warteschlange, Hardwarebeschleunigung, CLI-Modus und vollständiger Internationalisierung.
+EncodeX ist ein plattformübergreifendes Multimedia-Konvertierungstool, das die Leistung von FFmpeg in eine moderne, intuitive Desktop-Oberfläche bringt. Gebaut mit Electron, React und TypeScript ermöglicht es, Medien zwischen Formaten zu konvertieren, Audio zu extrahieren, Videos zu schneiden und Bilder zu komprimieren — alles über eine aufgeräumte, reaktionsschnelle UI mit Batch-Warteschlange, visuellem Workflow-Editor, Hardwarebeschleunigung, CLI-Modus und vollständiger Internationalisierung.
+
+## Neu in 1.0.0-beta.13
+
+- **Workflows** — die Automations-Funktion wurde umbenannt und zu einem visuellen Pipeline-Editor neu gebaut: eine Knotenfläche mit acht Knotentypen, Eigenschaftsformulare je Knoten, die die eigenständigen Seiten nachbilden, eine Run-Konsole mit Fortschritt je Knoten sowie eine Bibliothek gespeicherter Definitionen mit Import/Export.
+- **Workflows überall** — Remux, Demux, Schneiden, Transkodieren und Audioextraktion gibt es jetzt ebenfalls als Workflow-Knoten, mit denselben Standardwerten und Hilfen wie ihre Seiten.
+- **Observability nur mit PostHog** — die Sentry- und Aptabase-Backends sind entfernt. Fehlererfassung, Feature-Flags, AI Observability und Anwendungslogs laufen alle über PostHog, und die Logs-Seite hat Volltextsuche, ein Audit-Panel und einen OpenTelemetry-Export erhalten.
+- **Dashboard-Auffrischung** — das Dashboard erhält Credit-Card-*Erste-Schritte*-Blasen und eine rotierende Begrüßung.
+- **Shortcut-Hilfe poliert** — der Shortcut-Hilfsdialog der App zeigt jetzt ein Symbol je Abschnitt.
 
 ## Neu in 1.0.0-beta.12
 
@@ -65,6 +73,8 @@ Stream-Kopie von Video- oder Audiospuren ohne Re-Encoding (`-c copy`). Nützlich
 - **Remux** — ändern Sie den Container, während die Streams per Stream-Kopie übernommen werden (kein Re-Encoding), mit optionalem Stream-Mapping, hinzugefügten Untertiteln/Audio, Cover-Art, Kapitel-Import oder -Entfernung, Auswahl des Untertitel-Codecs und Audio-Sync-Offsets.
 - **Demux** — extrahieren Sie jeden Video-, Audio- und Untertitelstream in eine eigene Datei, mit optionaler Konvertierung pro Stream-Art (Video-Container, Audio-Codec, Untertitelformat) und Videofiltern für neu kodierte Videos.
 
+Beide Seiten — und die **Audioextraktion** — öffnen nach Auswahl einer Eingabe ein nebeneinander liegendes `MediaPlayer`-Vorschaupanel. Es hat Ziehen- und Größenänderungs-Griffe, einen Schließen-/Anzeigen-Schalter und einen Zurücksetzen des Kopfzeilen-Layouts.
+
 ### Copilot (KI-Assistent)
 
 Die Copilot-Seite plant anhand eines natürlichsprachlichen Ziels die Arbeit an Dateien und Ordnern. Sie unterstützt 13 Operationen: sechs über die Warteschlange (`convert`, `remux`, `demux`, `extract_audio`, `compress_image`, `cut`) und sieben schreibgeschützte Medienanalyse-Operationen (`analyze`, `transcribe`, `summarize`, `chapters`, `search_transcript`, `translate`, `find_similar`). Pläne können von der deterministischen Offline-Engine `rules` (Standard) oder von OpenAI, Anthropic, Gemini oder einer lokalen Laufzeit erzeugt werden. Das Übernehmen eines Plans nutzt die Batch-Warteschlange; API-Schlüssel werden an den Hauptprozess gesendet, vor der Speicherung verschlüsselt und niemals an den Renderer zurückgegeben; die Einstellungen zeigen nur an, ob ein Schlüssel vorhanden ist, sowie einen maskierten Hinweis.
@@ -103,6 +113,18 @@ Verarbeiten Sie mehrere Dateien mit konfigurierbaren Operationen (Transkodierung
 - **When-done-Power-Aktionen** — optional den Rechner herunterfahren, in Standby versetzen oder in Ruhezustand schicken, wenn die Warteschlange leer ist (`shutdown`, `pmset` oder `systemctl` je Plattform; Windows respektiert ein Force-Close-Flag).
 - **Live-Feedback** — Echtzeit-Fortschritt pro Job (Prozent, Zeit, Speed, ETA) via IPC gestreamt, Fehlerbehandlung pro Job und ein Nav-Zähler-Badge für offene Arbeit.
 
+### Workflows
+
+Die **Workflows**-Seite (`/workflows`) ist ein visueller Pipeline-Editor. Bauen Sie einen Graphen von Medienoperationen auf der Fläche und führen Sie ihn als einen einzelnen Job aus, mit Fortschritt je Knoten. Sie ersetzt das frühere Feature *Automations*, und das frühere *Stage*-Konzept ist verschwunden — ein Workflow ist jetzt ein einfacher Graph aus Knoten und Kanten.
+
+- **Editor mit drei Bereichen** — eine Knotenbibliothek (einklappbar, mit vertikaler oder horizontaler Anordnung), eine React-Flow-Fläche (Mini-Karte, Zoom-Steuerung, Kanten per Ziehen, Run-Statusringe je Knoten) und ein Detail-Dock mit den Tabs **Console** und **Inspector**. Dazu kommen eine Schublade mit den gespeicherten Definitionen und eine Werkzeugleiste (neu, Bibliothek, speichern, speichern unter, duplizieren, löschen, importieren, exportieren, Eingabe wählen, Einstellungen, ausführen, abbrechen).
+- **Acht Knotentypen** — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output`.
+- **Eigenschaftsformulare je Knoten** — jeder Operationsknoten bietet Bedienelemente, die seine eigenständige Seite nachbilden (Konvertieren, Audioextraktion, Videoschnitt, Remux, Demux, Bildkomprimierung), inklusive Profilauswahl beim Transcode-Knoten und einer Quellstream-Auswahl bei Remux-/Demux-Knoten (eine Tabelle mit Kontrollkästchen, die auf ein rohes `-map`-Feld zurückfällt).
+- **Validierung** — 14 Problemcodes decken leere Graphen, fehlende Ein-/Ausgabe, doppelte IDs, Zyklen, getrennte Knoten, unpassende Medientypen, nicht verfügbare Backends, ungültige Referenzen und fehlende Optionen ab.
+- **Ausführung** — die Schritte laufen nacheinander, jeder liest die Ausgabe des vorherigen; Konfliktstrategie (überschreiben / eindeutiges Suffix / nachfragen), Temp-Verzeichnis-Modus (App-Daten oder System-Temp), *Zwischendateien behalten* und der Abbruch sind konfigurierbar, und beendete Läufe werden in der Historie mit der Familie `workflow` vermerkt.
+- **Gespeicherte Definitionen** — sie liegen in `workflows/definitions.json` (mit einer `.bak`-Geschwisterdatei) und lassen sich duplizieren, löschen, importieren und als portables JSON exportieren. Für jede Nutzlast gelten Grenzen: 100 Workflows, 200 Knoten, 500 Kanten und 4 MiB pro Datei.
+- **Hinter einem Feature-Flag** — die Seite ist durch das PostHog-Flag `workflows_page` geschaltet; Route, Navigationseintrag und Dashboard-Karten folgen ihm.
+
 ### Mehrere Transcoder-Kerne
 
 - **FFmpeg-API** — fluent-ffmpeg Node.js-Bindings mit programmatischen Progress-Events
@@ -126,16 +148,18 @@ Der eingebettete Server bindet nur an Loopback, validiert den `Origin`-Header, u
 
 ### Tastaturkürzel
 
-Ein zentrales Shortcut-Register (`src/renderer/constants/shortcuts.ts`) definiert über 60 Kürzel in neun Bereichen (global, convert, media info, image compress, audio extract, video cut, batch queue, logs, dashboard). Highlights:
+Ein zentrales Shortcut-Register (`src/renderer/constants/shortcuts.ts`) definiert 71 Kürzel in elf Bereichen (global, convert, media info, image compress, audio extract, video cut, remux, demux, batch queue, logs, dashboard). Highlights:
 
 - `Ctrl+/` — Shortcut-Hilfsdialog öffnen
 - `Alt+0`…`Alt+9` — direkt zu einer Seite springen (inkl. Remux auf `Alt+0`)
 - `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — Eingabe wählen / Ausgabe wählen / Job starten (konsistent auf allen Seiten)
 - `Ctrl+Shift+P` / `Ctrl+Shift+C` — aktiven Job pausieren / abbrechen
 - Batch-Warteschlange: `Ctrl+E` Export, `Ctrl+I` Import, `1`–`5` Statusfilter, `F` Suche fokussieren
+- Logs: `Ctrl+L` leeren, `Ctrl+Shift+D` herunterladen
+- Remux / Demux: Eingabe wählen und starten, dieselben Chords wie auf den anderen Seiten
 - Video-Cut-Player: `Leertaste` Play/Pause, `M` stumm, Pfeiltasten zum Spulen
 
-Chords werden über `event.code` gematcht und funktionieren daher unabhängig vom Tastaturlayout. Tooltips beziehen ihren Hinweistext aus demselben Register.
+Chords werden über `event.code` gematcht und funktionieren daher unabhängig vom Tastaturlayout. Tooltips beziehen ihren Hinweistext aus demselben Register, und der Hilfsdialog der App gruppiert die Kürzel nach Bereich mit einem Symbol je Bereich.
 
 ### Aktivitäts-Blips & Job-Popover
 
@@ -147,7 +171,7 @@ Das Schließen des Fensters bei aktiven Jobs führt durch einen Bestätigungsflu
 
 ### Dashboard
 
-Eine Landingpage mit Schnellaktions-Kacheln für jedes Werkzeug (Zifferntasten `1`–`6` springen direkt hin) und saisonalem Easter-Egg-Branding (siehe unten).
+Eine Landingpage mit Schnellaktions-Kacheln für jedes Werkzeug (Zifferntasten `1`–`6` springen direkt hin) und saisonalem Easter-Egg-Branding (siehe unten). Das Dashboard trägt außerdem Credit-Card-*Erste-Schritte*-Blasen — ein flacher Blasen-Hintergrund mit drei großen Kreisen in Akzentfarbe —, die neue Nutzer durch die Kernwerkzeuge führen, sowie eine rotierende Begrüßung, die durch fünf zufällige Locales wandert, mit weicher Überblendung endet und sich auf der Sprache des Nutzers einpendelt (einmal pro App-Start).
 
 ### Easter Eggs
 
@@ -155,7 +179,19 @@ An Festtagen tauscht das Dashboard das Standard-App-Logo gegen Feiertagsmotive �
 
 ### Logs
 
-Live-Log-Viewer, der Konsolenausgaben aus Haupt- und Renderer-Prozess über IPC aggregiert. Unterstützt Levelfilterung (DEBUG/INFO/WARN/ERROR), Leeren und Download des Logs als `.txt`.
+Die **Logs**-Seite (`/logs`) aggregiert Konsolenausgaben aus Haupt- und Renderer-Prozess über IPC. Sie unterstützt Levelfilterung (DEBUG/INFO/WARN/ERROR), Volltextsuche, Leeren und den Export der gefilterten Einträge als `.txt`-Datei. Die Seite lässt sich in ein eigenes Fenster abtrennen, das weiter streamt, während das Hauptfenster beschäftigt ist, und zeigt die neuesten Audit-Einträge neben dem Log-Strom. Tastenkürzel: `Ctrl+L` leert, `Ctrl+Shift+D` lädt den gefilterten Log herunter und `F` fokussiert das Suchfeld.
+
+Einträge sind `{ timestamp, level, text, source, seq }` und liegen in einem Ring im Arbeitsspeicher mit den 2000 neuesten Einträgen — auf die Festplatte wird nichts geschrieben, außer der Nutzer exportiert. Die Umsetzung liegt in `src/main/logs/log-hub.ts`, `src/main/logs/logs-window.ts` und `src/renderer/logs/detached.ts`.
+
+### Fehlerüberwachung
+
+PostHog-gestützte Fehlererfassung mit nutzerkontrollierter Zustimmung in den Einstellungen. Unbehandelte Ausnahmen und nicht abgefangte Promise-Ablehnungen werden in beiden Prozessen erfasst, Renderer-Fehler werden über den Kanal `analytics-capture-exception` weitergeleitet, und die Ausgabe von `Logger.error()` fließt in denselben Strom.
+
+PostHog ist die einzige Backend-Implementierung: Die Sentry- und Aptabase-Backends sind verschwunden, ebenso die `MONITORING_*`-IPC-Kanäle, die Datei `userData/monitoring-consent.json` sowie die Umgebungsvariablen `SENTRY_*` / `APTABASE_*`. Ausnahmemeldungen (`captureException`), AI Observability, Feature-Flags und ein OpenTelemetry-OTLP-Logexport laufen sämtlich über PostHog.
+
+### Nutzungsstatistiken
+
+Anbieterunabhängige, rein kategorische Nutzungsstatistiken (PostHog), die vom selben Zustimmungs-Schalter in den Einstellungen gesteuert werden wie die Fehlererfassung. 138 Ereignisse in 15 Gruppen; Ereignisse enthalten niemals Medieninhalte, Dateinamen, Pfade oder Größen. Ein gruppenweiser Emissions-Gate (`ANALYTICS_GROUPS`) und das entfernte Flag `analytics_group_gate` können laute Gruppen ohne Release stumm schalten. AI Observability bleibt Metadaten-only, solange `POSTHOG_AI_CAPTURE_CONTENT=true` nicht ausdrücklich gesetzt ist. Insgesamt gibt es zwei Feature-Flags: `workflows_page` und `analytics_group_gate`.
 
 ### Benachrichtigungen
 
@@ -221,7 +257,7 @@ Eigenes Update-Management, das GitHub Releases auf neue Versionen prüft, den Nu
 
 ### Fehlerbehandlung
 
-Strukturiertes Fehlersystem mit 28 typisierten Codes (`ErrorCode`), lokalisierten Benutzermeldungen, globaler Error-Snackbar, Inline-Error-Bannern, Toast-Benachrichtigungen, verschachtelten React-Error-Boundaries und einer App-internen Fehlerhistorie (Limit 50). Alle Fehler werden über `formatError()` normalisiert und über IPC propagiert.
+Strukturiertes Fehlersystem mit 29 typisierten Codes (`ErrorCode`), lokalisierten Benutzermeldungen, globaler Error-Snackbar, Inline-Error-Bannern, Toast-Benachrichtigungen, verschachtelten React-Error-Boundaries und einer App-internen Fehlerhistorie (Limit 50). Alle Fehler werden über `formatError()` normalisiert und über IPC propagiert.
 
 ### MCP Apps und lokale Modelle
 

@@ -1,12 +1,12 @@
 # Renderer、状态与子系统
 
-<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 -->
+<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=104 error-codes=29 -->
 
 ## Renderer 架构
 
 ### 渲染树
 
-全部十三个页面都通过动态 `import()` 进行代码分割，并在每页的 `ErrorBoundary` 下加载。页面代码块加载期间，路由会显示该页面自己的加载骨架：
+全部十五个页面都通过动态 `import()` 进行代码分割，并在每页的 `ErrorBoundary` 下加载。页面代码块加载期间，路由会显示该页面自己的加载骨架： <!-- drift: renderer-pages=15 -->
 
 | 页面            | 路由           | 用途                                                           |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -19,8 +19,10 @@
 | Remux           | `/remux`       | 流复制方式更改容器 + 添加流/章节                                 |
 | Demux           | `/demux`       | 按流提取，可选按类型转换                                         |
 | BatchQueue      | `/batch`       | 队列管理（添加/移除/全部取消）                                   |
+| Workflows       | `/workflows`   | 可视化流水线编辑器（节点面板、画布、检查器、运行面板）—— 由 `workflows_page` 开关控制 |
 | Copilot         | `/copilot`     | 自然语言规划，可选 AI 提供方                                     |
-| Logs            | `/logs`        | 实时日志查看器，带级别过滤 + 下载                                |
+| Logs            | `/logs`        | 实时日志查看器，带级别过滤、搜索、导出与独立窗口                  |
+| History         | `/history`     | 可浏览的操作历史，带搜索、筛选与详情                              |
 | Settings        | `/settings`    | 主题、遥测、MCP 服务器、AI 提供方、hwaccel                       |
 | About           | `/about`       | 应用信息、致谢、"检查更新"按钮                                   |
 
@@ -31,6 +33,7 @@
 - `useErrorHandler` — 错误处理工具。
 - `useFormErrors` — 字段级验证错误。
 - `useCapabilities` — 获取编码器能力并对编解码器选择器应用编码器类型 / hwaccel 过滤。
+- `useWorkflows` — Workflows 编辑器的唯一操作入口：图编辑、校验、库 IPC、运行的启动/取消/重跑、媒体探测以及进度事件订阅。
 
 ## 状态管理
 
@@ -42,8 +45,10 @@ Zustand store 位于 `src/renderer/stores/`：
 | `audioExtractStore` | 音频提取表单状态                                                   |
 | `errorStore`      | `currentError` + `errorHistory`（上限 50）、`showError`、`showErrorMessage`、清除动作 |
 | `queueStore`      | 从主进程事件镜像批处理队列任务                                       |
+| `workflowStore`   | 当前 workflow 定义、图编辑、校验、后端可用性、运行历史与每个节点的状态 |
 | `settingsStore`   | 设置 + `localStorage` 持久化（`encodex-theme` 等）                   |
 | `logStore`        | 聚合日志条目（上限 2000）、过滤状态、下载                            |
+| `historyStore`    | 操作历史条目、查询/筛选状态、选中条目、缩略图缓存                     |
 | `toastStore`      | Toast 队列                                                          |
 | `updateStore`     | 更新生命周期状态（check, available, downloading, downloaded, restart-scheduled, error） |
 | `remuxStore`      | Remux 计划（目标容器、添加的流、章节、封面、同步）               |
@@ -69,6 +74,16 @@ Copilot 页面（`pages/Copilot.tsx`）会将针对文件和文件夹的自然�
 - `cancelJob` 取消某任务的 transcoder 并将其移除；`cancelAll` 取消所有活跃的 transcoder、清空队列并发出 `cancelled`。队列还支持暂停/恢复、move-to 重排序、排队任务的选项编辑、导出/导入、清除已完成任务、完成后电源操作，以及到 `queue-state.json` 的持久化存储（`src/main/queue/persistence.ts`）。
 
 IPC 层（`ipc/queue.ts`）仅通过 `queue-added`、`queue-removed`、`queue-status-change`、`queue-progress` 和 `queue-cancelled` 将队列事件转发给 renderer，`queueStore` 将其镜像为 React 状态。
+
+## 🔀 Workflows 编辑器
+
+`pages/Workflows.tsx` 在 `ReactFlowProvider` 中渲染 `/workflows` 路由。`components/workflows/` 提供 `WorkflowToolbar`（库、保存、运行/取消）、`WorkflowNodePalette`（拖拽来源）、`WorkflowNodeLibrary`（已保存的定义）、`WorkflowCanvas`（使用自定义 `WorkflowEdge` 的 React Flow 画布）、`nodes/` 下的节点渲染器（`InputNode`、`OperationNode`、`OutputNode`，以及共用的 `WorkflowNodeCard` 与 `WorkflowNodeStatus`）、`WorkflowInspector`（节点选项与后端）、`WorkflowDetailPanel`（选中节点的详情）、`fields/` 下按节点划分的属性表单（转码、提取音频、剪辑、remux、demux、图像压缩以及共用的 `WorkflowStreamPicker`）、`WorkflowRunPanel`（节点时间线、节点徽标、运行控制台、重跑与运行时输入覆盖）以及 `WorkflowLibraryDrawer`。
+
+模型共有八种节点类型 —— `input`、`transcode`、`extractAudio`、`cut`、`remux`、`demux`、`compressImage`、`output` —— 其中六种可执行。旧的 "stage" 节点类型已不存在：输入与输出之间的每一步都是操作节点。
+
+`hooks/useWorkflows.ts` 用校验和 bridge 调用包装 `workflowStore` 的编辑，把失败转换为 toast/应用错误，并订阅 `onWorkflowStatus` / `onWorkflowProgress` / `onWorkflowEvent`。尚未在本地注册的运行，其进度会被缓冲（按运行和按运行 id 双重限额），并在 `startRun` 创建运行记录时清空。`probeInput` 调用 `getMediaInfo` 推断媒体类型以动态过滤可用操作，当 `getBmfStatus()` 报告工具缺失时会禁用 BMF。
+
+`stores/workflowStore.ts` 保存当前定义、脏状态、校验问题、后端可用性，以及一份带每节点状态映射的有界运行历史；`updateRun()` 把每个 `WorkflowProgressEvent` 折叠进该状态。定义本身保存在主进程，而不是 `localStorage`。
 
 ## 视频播放器
 
@@ -109,7 +124,7 @@ renderer（`components/VideoTimeline.tsx`）将波形 + 拼图渲染为可缩放
 
 ## 错误处理
 
-错误系统（`src/shared/errors.ts`）定义了 28 个类型化代码 — `FILE_NOT_FOUND`、`FFMPEG_NOT_FOUND`、`FFPROBE_NOT_FOUND`、`CONVERSION_FAILED`、`INVALID_FORMAT`、`PROBE_FAILED`、`QUEUE_ERROR`、`PLAYER_ERROR`、`CANCELLED`、`BMF_NOT_AVAILABLE`、`OUTPUT_NOT_SPECIFIED`、`INPUT_NOT_SPECIFIED`、`OUTPUT_EXISTS`、`INVALID_QUEUE_FILE`、`FILTERS_REQUIRE_RE_ENCODE`、`INVALID_VIDEO_FILTERS`、`STREAM_NOT_FOUND`、`INCOMPATIBLE_CONTAINER`、`AUXILIARY_INPUT_NOT_FOUND`、`PERMISSION_DENIED`、`OPERATION_TIMED_OUT`、`UNSAFE_ARGUMENTS`、`TRANSCRIPTION_UNAVAILABLE`、`TRANSLATION_UNAVAILABLE`、`AI_NOT_CONFIGURED`、`AI_CONNECTOR_FAILED`、`AI_RESPONSE_INVALID`、`UNKNOWN` — 每个都有默认的用户可见消息。
+错误系统（`src/shared/errors.ts`）定义了 29 个类型化代码 <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`、`FFMPEG_NOT_FOUND`、`FFPROBE_NOT_FOUND`、`CONVERSION_FAILED`、`INVALID_FORMAT`、`PROBE_FAILED`、`QUEUE_ERROR`、`PLAYER_ERROR`、`CANCELLED`、`BMF_NOT_AVAILABLE`、`OUTPUT_NOT_SPECIFIED`、`INPUT_NOT_SPECIFIED`、`OUTPUT_EXISTS`、`INVALID_QUEUE_FILE`、`INVALID_WORKFLOW_FILE`、`FILTERS_REQUIRE_RE_ENCODE`、`INVALID_VIDEO_FILTERS`、`STREAM_NOT_FOUND`、`INCOMPATIBLE_CONTAINER`、`AUXILIARY_INPUT_NOT_FOUND`、`PERMISSION_DENIED`、`OPERATION_TIMED_OUT`、`UNSAFE_ARGUMENTS`、`TRANSCRIPTION_UNAVAILABLE`、`TRANSLATION_UNAVAILABLE`、`AI_NOT_CONFIGURED`、`AI_CONNECTOR_FAILED`、`AI_RESPONSE_INVALID`、`UNKNOWN` — 每个都有默认的用户可见消息。
 
 流程始终相同：
 
@@ -126,12 +141,27 @@ IPC 处理器用 `try/catch` 包裹每个操作并重新抛出 `formatError(err)
 
 ## 日志记录
 
-带时间戳的 `Logger`（`src/shared/logger.ts`）在所有进程中使用。主进程（`index.ts` 中的 `patchConsole`）和 renderer（`main.tsx`）都会 patch `console.*`，将条目转发到共享日志系统：
+带时间戳的 `Logger`（`src/shared/logger.ts`）在所有进程中使用，每行日志都从共享模板常量生成（`log-constants.ts`），确保字符串一致且可搜索。
 
-- 主进程 -> renderer 经由 `log-message` IPC 通道。
-- renderer -> 直接进入 `logStore`。
+两个进程并不共享内存，因此 `src/main/logs/log-hub.ts` 是唯一的交汇点：一个有界的内存环形缓冲区（2000 条），条目形如 `{ timestamp, level, text, source, seq }`，每条日志都要经过它。
 
-Logs 页面（`pages/Logs.tsx`）聚合这两个来源，支持级别过滤（DEBUG/INFO/WARN/ERROR）、清空和 `.txt` 下载。每行日志都从共享模板常量生成（`log-constants.ts`），确保字符串一致且可搜索。
+- 主进程把自己的 `console` 输出发布到该中心（`index.ts` 中的 `patchConsole`）。
+- renderer 也把自己的控制台输出镜像到该中心（`src/renderer/logs/detached.ts`），它同时用中心的历史为窗口的 store 预置数据并保持其同步。
+- 每条日志都会获得单调递增的 `seq`，因此消费方可以给来自多个来源的日志排序，并丢弃已经应用过的条目。
+- `src/main/logs/logs-window.ts` 管理一个独立的 Logs 窗口，它以 `detached=1` 标记加载同一个 renderer bundle 并订阅该中心；`src/main/ipc/logs.ts` 提供相应处理器。
+
+不会向磁盘写入任何内容 —— 日志只存在于内存中。
+
+Logs 页面（`pages/Logs.tsx`）提供级别过滤（DEBUG/INFO/WARN/ERROR）、自由文本搜索、同时清空共享历史的清除按钮、可见条目的 `.txt` 导出、独立窗口按钮以及审计面板。快捷键：`Ctrl+L`（聚焦 Logs 页面）、`Ctrl+Shift+D`（分离窗口）和 `F`（搜索）。
+
+## 可观测性
+
+可观测性是主进程的职责；renderer 从不持有任何凭据。
+
+- `src/main/analytics/posthogMainProvider.ts` 是唯一构造 PostHog 客户端的模块。它同时负责异常捕获、AI Observability，并通过 OpenTelemetry OTLP 导出器把应用日志导出到 `<POSTHOG_HOST>/i/v1/logs`。
+- `src/renderer/analytics/posthogRendererProvider.ts` 仅通过 IPC 转发 —— 项目 token 永远不会到达 renderer。
+- 原先的 `src/main/monitoring/`、`src/renderer/monitoring/` 和 `src/shared/monitoring/` 目录树、`MONITORING_*` IPC 通道以及 `userData/monitoring-consent.json` 文件都已消失；`src/` 中不再有任何 Sentry 或 Aptabase 代码。
+- 特性开关（`workflows_page`、`analytics_group_gate`）在主进程中求值，并通过分析桥暴露给 renderer；只有 `workflows_page` 开启时才会出现 Workflows 页面。
 
 ## 国际化与 RTL
 

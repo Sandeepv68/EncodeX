@@ -2,7 +2,15 @@
 
 <!-- drift: video-codecs=51 audio-codecs=27 pixel-formats=56 builtin-profiles=115 profile-categories=8 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 error-codes=29 copilot-operations=13 video-filter-presets=8 mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
-EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, remux streams losslessly, demux them into separate files, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, hardware acceleration, CLI mode, and full internationalization.
+EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, remux streams losslessly, demux them into separate files, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, a visual workflow editor, hardware acceleration, CLI mode, an MCP server for AI assistants, and full internationalization.
+
+## 🆕 New in 1.0.0-beta.13
+
+- **Workflows** — the Automations feature is renamed and rebuilt as a visual pipeline editor: a node canvas with eight node kinds, per-node property forms that mirror the standalone pages, a run console with per-node progress, and a saved-definition library with import/export.
+- **Workflows everywhere** — Remux, Demux, Cut, Transcode and Extract Audio now also live as workflow nodes, and the nodes carry the same defaults and helpers as their pages.
+- **PostHog-only observability** — the Sentry and Aptabase backends are removed. Error capture, feature flags, AI Observability and application logs all run through PostHog, and the Logs page gained search, an audit panel and an OpenTelemetry export.
+- **Dashboard refresh** — the dashboard gets credit-card *getting started* bubbles and a rotating welcome greeting.
+- **Shortcut help polish** — the in-app shortcuts dialog now shows a per-section icon.
 
 ## 🆕 New in 1.0.0-beta.12
 
@@ -105,6 +113,8 @@ Compress images (JPEG, PNG, WebP, BMP, GIF, TIFF, PPM, PGM, PBM) with configurab
 
 Extract audio tracks from video files. Output as AAC, MP3, AC3, FLAC, WAV, Vorbis, Opus, ALAC, or any of the 27 supported audio codecs. The source audio stream is selectable when multiple tracks are present.
 
+Once an input is selected, the Audio Extraction page opens a side-by-side `MediaPlayer` preview panel with drag and resize handles, a close/show toggle and a header layout reset.
+
 ### Video Cutting
 
 Preview and cut video segments with frame-accurate start/end time or duration selection. Includes a built-in player that decodes video frames (via an FFmpeg rawvideo pipe to an HTML Canvas element) and audio (via a separate S16LE PCM pipe converted to float and fed to the Web Audio API) in lockstep, with a zoomable multi-track timeline: video thumbnail montage, audio waveform, keep/dim region shading, drag-to-trim handles, and a scrubbing playhead.
@@ -127,6 +137,8 @@ Repackage a file's streams into a different container **without re-encoding** �
 
 Available from the GUI (`/remux`), the CLI (`encodex remux`), and the MCP `remux_media` tool, including per-file batch jobs.
 
+Once an input is selected, the Remux page opens a side-by-side `MediaPlayer` preview panel with drag and resize handles, a close/show toggle and a header layout reset.
+
 ### Stream Demuxing
 
 Split a file into its individual streams — one output file per selected stream. Each stream kind has its own target, so you can mix lossless copies and re-encodes in a single run.
@@ -137,6 +149,8 @@ Split a file into its individual streams — one output file per selected stream
 - **Per-target warnings** — the extraction plan lists every output file with its action (Copy/Convert) plus any codec or format caveats, and the output folder defaults to the source file's folder.
 
 Available from the GUI (`/demux`), the CLI (`encodex demux`), and the MCP `demux_media` tool, including per-file batch jobs.
+
+Once an input is selected, the Demux page opens a side-by-side `MediaPlayer` preview panel with drag and resize handles, a close/show toggle and a header layout reset.
 
 ### Batch Queue
 
@@ -154,13 +168,17 @@ Process multiple files with configurable operations (transcode, remux, demux, ex
 
 ### Workflows
 
-Build and run multi-stage media pipelines visually at `/workflows`. Drag nodes from the palette onto a React Flow canvas, connect them into a directed graph, and configure each operation in the inspector. The graph supports an **Input** node, **Stage** grouping nodes, six executable operations — **Transcode**, **Extract Audio**, **Cut**, **Remux**, **Demux**, and **Compress Image** — and an **Output** node. Each operation can select the FFmpeg API, FFmpeg CLI, or BMF backend (when installed), and the palette disables operations that cannot handle the probed input media kind.
+The **Workflows** page (`/workflows`) is a visual pipeline editor. Build a graph of media operations on a canvas and run it as a single job, with per-node progress. It replaces the former *Automations* feature, and the old *stage* concept is gone — a workflow is now a plain graph of nodes and edges.
 
-Definitions are versioned JSON documents persisted in `userData/workflows/definitions.json`. The library drawer offers New, Open, Save, Save As, Duplicate, Delete, Import, and Export, with a durable backup and bounded JSON validation on every read and write. Live validation reports missing input/output nodes, cycles, disconnected nodes, unknown dependencies, unsupported media operations, and unavailable backends before a run is allowed.
+- **Three-pane editor** — a node library (collapsible, with a vertical or horizontal layout), a React Flow canvas (mini-map, zoom controls, drag-to-connect edges, per-node run-status rings), and a detail dock with **Console** and **Inspector** tabs. A saved-definition library drawer and a toolbar (new, library, save, save as, duplicate, delete, import, export, select input, settings, run, cancel) sit alongside them.
+- **Eight node kinds** — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output`.
+- **Per-node property forms** — every operation node exposes controls that mirror its standalone page (Convert, Audio Extract, Video Cut, Remux, Demux, Image Compress), including a conversion-profile selector on the transcode node and a source-stream picker on remux/demux nodes (a checkbox table that falls back to a raw `-map` field).
+- **Validation** — 14 issue codes cover empty graphs, missing input/output, duplicate ids, cycles, disconnected nodes, media-kind mismatches, unavailable backends, bad references and missing options.
+- **Execution** — steps run sequentially, each reading the previous output; the conflict policy (overwrite / unique suffix / prompt), the temp directory mode (app data or system temp), *keep intermediate files* and cancel are configurable, and terminal runs are recorded in the history with the family `workflow`.
+- **Saved definitions** — definitions are stored in `workflows/definitions.json` (with a `.bak` sibling) and can be duplicated, deleted, imported and exported as portable JSON. Bounded limits apply to every payload: 100 workflows, 200 nodes, 500 edges and 4 MiB per file.
+- **Feature-flagged** — the page is gated by the `workflows_page` PostHog flag; the route, the nav entry and the dashboard cards all follow it.
 
-A run executes sequentially in the main process and streams run-level and node-level status, progress, messages, and errors over IPC into a stage timeline, node badges, and a run console. Runtime input overrides, cancel, rerun, and a bounded in-session run history are supported. Each run gets its own temp directory under `app-data/workflows/tmp` or the system temp directory; intermediate files are removed on completion unless **keep intermediate files** is enabled.
-
-> **Screenshot placeholder:** add a capture of the `/workflows` editor showing the node palette, canvas, inspector, and run panel to the feature gallery when release screenshots are regenerated.
+> **Screenshot placeholder:** add a capture of the `/workflows` editor showing the node library, canvas, detail dock and run console to the feature gallery when release screenshots are regenerated.
 
 ### Multiple Transcoder Cores
 
@@ -181,10 +199,11 @@ A central shortcut registry (`src/renderer/constants/shortcuts.ts`) defines 71 s
 - `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — pick input / pick output / start the job (consistent across pages)
 - `Ctrl+Shift+P` / `Ctrl+Shift+C` — pause / cancel the active job
 - Batch queue: `Ctrl+E` export, `Ctrl+I` import, `1`–`5` status filters, `F` focus search
+- Logs: `Ctrl+L` clear, `Ctrl+Shift+D` download
 - Remux / demux: pick input and start, same chords as the other pages
 - Video cut player: `Space` play/pause, `M` mute, arrow keys to seek
 
-Chords are matched by `event.code`, so they work independently of keyboard layout. Tooltips derive their hint text from the same registry.
+Chords are matched by `event.code`, so they work independently of keyboard layout. Tooltips derive their hint text from the same registry, and the in-app help dialog groups the shortcuts by section with a per-section icon.
 
 ### Activity Blips & Job Popover
 
@@ -196,7 +215,7 @@ Closing the window while jobs are active routes through a confirmation flow: the
 
 ### Dashboard
 
-A landing page with quick-action tiles for every tool (number keys `1`–`8` jump straight to them, `6` = Remux, `7` = Demux) and seasonal easter-egg branding (see below).
+A landing page with quick-action tiles for every tool (number keys `1`–`8` jump straight to them, `6` = Remux, `7` = Demux) and seasonal easter-egg branding (see below). The dashboard also carries credit-card *getting started* bubbles — a flat bubble background with three large accent-coloured circles — that walk a new user through the core tools, and a rotating welcome greeting that cycles through five random locales with a fading transition before settling on the user's language (played once per app run).
 
 ### Easter Eggs
 
@@ -204,7 +223,19 @@ On festival dates the Dashboard swaps the default app logo for holiday artwork �
 
 ### Logs
 
-Live log viewer that aggregates console output from both the main and renderer processes over IPC. Supports level filtering (DEBUG/INFO/WARN/ERROR), clearing, and downloading the log as a `.txt` file.
+The **Logs** page (`/logs`) aggregates console output from both the main and renderer processes over IPC. It supports level filtering (DEBUG/INFO/WARN/ERROR), full-text search, clearing, and exporting the filtered entries as a `.txt` file. The page can be detached into its own window, which keeps streaming while the main window is busy, and it shows the most recent audit entries alongside the log stream. Hotkeys: `Ctrl+L` clears, `Ctrl+Shift+D` downloads the filtered log and `F` focuses the search field.
+
+Entries are `{ timestamp, level, text, source, seq }` and are kept in an in-memory ring of the 2000 most recent entries — nothing is written to disk unless the user exports it. The implementation lives in `src/main/logs/log-hub.ts`, `src/main/logs/logs-window.ts` and `src/renderer/logs/detached.ts`.
+
+### Error Monitoring
+
+PostHog-backed error capture with user-controlled consent in Settings. Uncaught exceptions and unhandled rejections are captured in both processes, renderer errors relay over the `analytics-capture-exception` channel, and `Logger.error()` output is bridged into the same stream.
+
+PostHog is the only backend: the Sentry and Aptabase backends are gone, together with the `MONITORING_*` IPC channels, the `userData/monitoring-consent.json` file and the `SENTRY_*` / `APTABASE_*` environment variables. Exception reporting (`captureException`), AI Observability, feature flags and an OpenTelemetry OTLP log export all run through PostHog.
+
+### Usage Analytics
+
+Provider-agnostic, categorical-only usage analytics (PostHog) driven by the same Settings consent switch as error capture. 138 events across 15 groups; events never contain media content, file names, paths, or sizes. A per-group emission gate (`ANALYTICS_GROUPS`) and the remote `analytics_group_gate` flag can silence noisy groups without a release. AI Observability is metadata-only unless `POSTHOG_AI_CAPTURE_CONTENT=true` is explicitly set. Two feature flags exist in total: `workflows_page` and `analytics_group_gate`.
 
 ### Notifications
 

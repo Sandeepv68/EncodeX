@@ -60,10 +60,11 @@ Todos os nomes de canais são centralizados em `src/shared/ipc-channels.ts`.
 | `schedule-install-on-restart` | `installerPath, version`       | `void`                        |
 | `cancel-install-on-restart` | —                               | `void`                        |
 | `get-pending-install` | —                                        | `PendingInstall \| null`      |
-| `monitoring-get-state` | —                                       | `{ enabled }`                 |
-| `monitoring-set-enabled` | `enabled`                             | `{ enabled, backend }`        |
 | `analytics-get-state` | —                                        | `{ enabled, backend }`        |
 | `analytics-set-enabled` | `enabled`                              | `{ enabled, backend }`        |
+| `analytics-track-event`       | `event`                                  | `void`                                                 |
+| `analytics-capture-exception` | `payload`                                | `void`                                                 |
+| `analytics-get-posthog-config` | —                                        | `{ projectToken?, host? }`                             |
 | `mcp-settings-get`    | —                                        | `McpSettings`                 |
 | `mcp-settings-set`    | `settings`                               | `McpSettings`                 |
 | `ai-settings-get`     | —                                        | `AiSettingsView`              |
@@ -71,6 +72,16 @@ Todos os nomes de canais são centralizados em `src/shared/ipc-channels.ts`.
 | `ai-connect-test`     | `candidate?`                             | `AiConnectTestResult`         |
 | `ai-models-list`      | `candidate?`                             | `AiModelsListResult`          |
 | `dev-capture-screenshot` | —                                     | `string` (PNG path)           |
+| `workflow-list`                | —                                        | `WorkflowDefinition[]`                                 |
+| `workflow-get`                 | `id`                                     | `WorkflowDefinition \| null`                           |
+| `workflow-save`                | `definition`                             | `WorkflowDefinition`                                   |
+| `workflow-delete`              | `id`                                     | `boolean`                                              |
+| `workflow-duplicate`           | `{ id, name? }`                          | `WorkflowDefinition \| null`                           |
+| `workflow-import`              | —                                        | `WorkflowDefinition \| null` (native dialog)           |
+| `workflow-export`              | `id`                                     | `string \| null` (path, native dialog)                 |
+| `workflow-start`               | `WorkflowStartRequest`                   | `string` (run id)                                      |
+| `workflow-cancel`              | `{ runId }`                              | `boolean`                                              |
+| `logs-history`                 | —                                        | `LogEntry[]`                                           |
 
 ## Somente envio (renderer para main)
 
@@ -82,6 +93,9 @@ Todos os nomes de canais são centralizados em `src/shared/ipc-channels.ts`.
 | `window-confirm-close`     | —         |
 | `window-set-always-on-top` | `boolean` |
 | `terms-reject`             | —         |
+| `logs-window-open`         | —         |
+| `logs-publish`             | `LogEntry[]` |
+| `logs-clear`               | —         |
 
 ## Eventos (main para renderer)
 
@@ -100,6 +114,11 @@ Todos os nomes de canais são centralizados em `src/shared/ipc-channels.ts`.
 | `player-audio`             | `PlayerAudioChunk`            |
 | `player-error`             | `string`                      |
 | `log-message`              | `LogEntry`                    |
+| `logs-window-state`        | `number \| null` (detached window id) |
+| `logs-cleared`             | —                             |
+| `workflow-status`          | `WorkflowProgressEvent`       |
+| `workflow-progress`        | `WorkflowProgressEvent`       |
+| `workflow-event`           | `WorkflowProgressEvent`       |
 | `audit-entry`              | `AuditEntry`                  |
 | `update-available`         | `UpdateInfo`                  |
 | `update-not-available`     | —                             |
@@ -171,12 +190,28 @@ O script preload expõe todo o IPC via `window.electronAPI` (tipada em `src/rend
 - `rejectTerms() -> void`
 - `analyticsGetState() -> Promise<{ enabled, backend }>`
 - `analyticsSetEnabled(enabled) -> Promise<{ enabled, backend }>`
+- `analyticsTrackEvent(event) -> Promise<void>`
+- `analyticsCaptureException(payload) -> Promise<void>`
+- `analyticsGetPosthogConfig() -> Promise<{ projectToken?, host? }>`
+- `openLogsWindow() -> void`
+- `logsGetHistory() -> Promise<LogEntry[]>`
+- `logsPublishEntries(entries) -> void`
+- `logsClear() -> void`
 - `mcpGetSettings() -> Promise<McpSettings>`
 - `mcpSetSettings(settings) -> Promise<McpSettings>`
 - `aiGetSettings() -> Promise<AiSettingsView>`
 - `aiSetSettings(update) -> Promise<AiSettingsView>`
 - `aiConnectTest(candidate?) -> Promise<AiConnectTestResult>`
 - `aiListModels(candidate?) -> Promise<AiModelsListResult>`
+- `workflowList() -> Promise<WorkflowDefinition[]>`
+- `workflowGet(id) -> Promise<WorkflowDefinition | null>`
+- `workflowSave(definition) -> Promise<WorkflowDefinition>`
+- `workflowDelete(id) -> Promise<boolean>`
+- `workflowDuplicate({ id, name? }) -> Promise<WorkflowDefinition | null>`
+- `workflowImport() -> Promise<WorkflowDefinition | null>`
+- `workflowExport(id) -> Promise<string | null>`
+- `workflowStart(request) -> Promise<string>`
+- `workflowCancel(runId) -> Promise<boolean>`
 - `captureDevScreenshot() -> Promise<string>`
 
 ### Listeners de eventos (cada um retorna uma função de limpeza)
@@ -194,6 +229,11 @@ O script preload expõe todo o IPC via `window.electronAPI` (tipada em `src/rend
 - `onPlayerAudio(cb) -> () => void`
 - `onPlayerError(cb) -> () => void`
 - `onLogMessage(cb) -> () => void`
+- `onLogsWindowState(cb) -> () => void`
+- `onLogsCleared(cb) -> () => void`
+- `onWorkflowStatus(cb) -> () => void`
+- `onWorkflowProgress(cb) -> () => void`
+- `onWorkflowEvent(cb) -> () => void`
 - `onAuditEntry(cb) -> () => void`
 - `onUpdateAvailable(cb) -> () => void`
 - `onUpdateNotAvailable(cb) -> () => void`

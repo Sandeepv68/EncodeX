@@ -51,6 +51,8 @@
 
 EncodeX es la interfaz gráfica gratuita y de código abierto de FFmpeg que lleva todo su poder a una interfaz de escritorio moderna e intuitiva. Te permite convertir medios entre formatos, extraer audio, cortar vídeos y comprimir imágenes: todo a través de una interfaz limpia y receptiva con cola por lotes, aceleración por hardware, modo CLI y una internacionalización completa.
 
+¿Quieres encadenar varias operaciones? El **editor de Workflows** integrado te permite construir un pipeline visual en un lienzo de nodos — transcodificar, remux, demux, recortar, extraer audio — y ejecutar toda la cadena como una sola tarea.
+
 ¿Quieres que un asistente de IA haga el trabajo? EncodeX también incluye un **servidor MCP** integrado, para que herramientas como Claude Desktop, Cursor, VS Code y agentes personalizados puedan convertir y gestionar tus archivos multimedia por ti mediante el [Model Context Protocol](https://modelcontextprotocol.io) — sin salir de tu propia máquina.
 
 La conversión se ejecuta **en tu propio equipo** — sin cuentas, sin subidas de medios, sin marcas de agua, sin suscripciones. El asistente Copilot solo contacta con un proveedor de IA en la nube si tú lo configuras.
@@ -65,6 +67,7 @@ La conversión se ejecuta **en tu propio equipo** — sin cuentas, sin subidas d
 - ✅ **Potenciado por FFmpeg** — 51 códecs de vídeo, 27 códecs de audio, 56 formatos de píxel
 - ✅ **Aceleración por hardware** — NVIDIA, Intel, AMD, Apple Silicon para codificaciones rápidas
 - ✅ **Procesamiento por lotes** — convierte carpetas completas a la vez
+- ✅ **Flujos de trabajo visuales** — encadena operaciones multimedia en un lienzo de nodos y ejecútalas como una sola tarea
 - ✅ **Servidor MCP listo para IA** — usa EncodeX desde Claude, Cursor, VS Code y agentes personalizados
 - ✅ **Multiplataforma** — Windows, macOS y Linux (x64 y arm64)
 - ✅ **56 configuraciones regionales** con soporte RTL
@@ -72,6 +75,7 @@ La conversión se ejecuta **en tu propio equipo** — sin cuentas, sin subidas d
 ## ✨ Características
 
 - **🔄 Conversión multimedia** — 51 códecs de vídeo, 27 códecs de audio, 56 formatos de píxel con controles de códec/bitrate/escala/calidad
+- **🔀 Workflows** — editor de pipelines visuales: un lienzo de nodos con 8 tipos de nodo (entrada, transcodificación, extracción de audio, recorte, remux, demux, compresión de imagen, salida), formularios de propiedades por nodo que reflejan las páginas independientes, progreso por nodo en una consola de ejecución y una biblioteca de definiciones guardadas con importación/exportación JSON
 - **🌀 Rotación y espejo** — Rota vídeos e imágenes 90°, 180° o 270° en el sentido de las agujas del reloj y reflejalos horizontal o verticalmente; en el modo de copia de flujo, las salidas MP4/MOV/MKV guardan la rotación como metadatos sin pérdida de calidad
 - **🎛️ Perfiles de conversión** — 115 preconfiguraciones en 8 categorías (YouTube, Instagram, TikTok, Apple, Android, ProRes, HLS y más) con creación de perfiles personalizados y seguimiento de uso reciente
 - **⚡ Aceleración por hardware** — NVIDIA NVENC, Intel QSV, AMD AMF, VAAPI, Apple VideoToolbox, Media Foundation
@@ -82,22 +86,25 @@ La conversión se ejecuta **en tu propio equipo** — sin cuentas, sin subidas d
 - **🧭 Primeros pasos** — tarjeta del panel con seis objetivos: Preguntar a Copilot, Convertir, Comprimir, Extraer audio, Recortar y Remux
 - **📜 Términos y condiciones** — un diálogo de términos en el primer inicio bloquea la aplicación
 - **📋 Cola por lotes** — Procesamiento en paralelo (hasta 4 tareas simultáneas, 1 por defecto) con progreso en tiempo real, errores por tarea, pausa/reanudación, reordenamiento por arrastrar y soltar, edición de opciones de tarea, filtros por estado, exportación/importación JSON y acciones de energía al terminar (apagado/suspensión/hibernación)
+- **🧾 Registros** — visor de registros en la aplicación para ambos procesos con filtro por nivel, búsqueda de texto completo, un panel de auditoría, exportación a `.txt` y un modo para desacoplar en su propia ventana
 - **🖼️ Compresión de imágenes** — JPEG/PNG/WebP/BMP/GIF/TIFF con calidad/escala, visor EXIF, histogramas RGB/luma
 - **🎵 Extracción de audio** — Cualquiera de los 27 códecs de audio a partir de cualquier archivo de vídeo
 - **ℹ️ Información multimedia** — Sondeo completo por flujo: códec, perfil, resolución, metadatos de color, frecuencia de fotogramas, etc.
 - **⌨️ Modo CLI** — Scripting sin interfaz gráfica con subcomandos (`convert`, `info`, `capabilities`, `compress`, `extract-audio`, `remux`, `demux`, `batch`)
-- **🤖 Servidor MCP** — servidor [Model Context Protocol](https://modelcontextprotocol.io) integrado: 36 herramientas visibles para el modelo, 3 recursos y 4 prompts mediante stdio (`encodex --mcp`), además de un endpoint HTTP local opcional (desactivado por defecto) que añade 6 herramientas de paridad con la GUI (cola en vivo, vista previa, línea de tiempo, información del sistema, actualizaciones) para un total de 42 herramientas visibles para el modelo. Ejecuta conversiones puntuales o gestiona trabajos asíncronos desde Claude Desktop, Claude Code, Cursor, VS Code o cualquier cliente MCP
+- **🤖 Servidor MCP** — servidor [Model Context Protocol](https://modelcontextprotocol.io) integrado: 36 herramientas visibles para el modelo, 3 recursos y 4 prompts mediante stdio (`encodex --mcp`), además de un endpoint HTTP local opcional (desactivado por defecto) que añade 6 herramientas de paridad con la GUI (cola en vivo, vista previa, línea de tiempo, información del sistema, actualizaciones, cancelar todos los trabajos) para un total de 42 herramientas visibles para el modelo. Ejecuta conversiones puntuales o gestiona trabajos asíncronos desde Claude Desktop, Claude Code, Cursor, VS Code o cualquier cliente MCP
 - **⚙️ 3 núcleos de transcodificación** — API de FFmpeg (fluent-ffmpeg), CLI de FFmpeg (child_process), plataforma BMF
 - **🌍 56 configuraciones regionales** — con soporte RTL (árabe, hebreo)
-- **⌨️ Atajos de teclado** — 71 atajos en 11 secciones de ayuda, con un diálogo de ayuda integrado (`Ctrl+/`)
+- **⌨️ Atajos de teclado** — 71 atajos en 11 secciones de ayuda, con un diálogo de ayuda integrado (`Ctrl+/`) que los agrupa por sección
 - **🔔 Blips de actividad** — Indicadores de navegación en vivo con ventanas emergentes al pasar el cursor que muestran el progreso de cada tarea de un vistazo
 - **🛡️ Confirmación de cierre** — Advierte antes de cerrar la ventana mientras haya tareas en ejecución
 - **🎉 Huevos de pascua** — Logotipos temáticos de la aplicación en fechas especiales
 - **🔄 Actualizaciones integradas** — Comprueba las versiones de GitHub Releases, descarga el instalador de la plataforma cuando lo solicites (nunca se instala automáticamente), progreso en tiempo real
-- **🛡️ Manejo de errores** — 28 códigos de error tipados, snackbar global, banners integrados, limites de error de React
+- **🛡️ Manejo de errores** — 29 códigos de error tipados, snackbar global, banners integrados, limites de error de React
 - **🌗 Tema oscuro/claro** — Consciente del sistema con conmutador manual y preferencias persistentes
 
 Consulta [Referencia de características](./features-reference.md) para conocer el desglose completo de las características, los formatos compatibles y las listas de códecs.
+
+> **Nuevo en `1.0.0-beta.13`:** el **editor de Workflows** — un lienzo de nodos visual que encadena operaciones de transcodificación, remux, demux, recorte, extracción de audio y compresión de imágenes en una sola ejecución, con formularios de propiedades por nodo, progreso por nodo y definiciones guardadas que puedes importar y exportar. Los backends de Sentry y Aptabase también han desaparecido: la captura de errores, las feature flags, AI Observability y los registros de la aplicación ahora pasan todos por PostHog. Para `1.0.0-beta.12` y anteriores, consulta `1.0.0-beta.12`, `1.0.0-beta.10` y `1.0.0-beta.9`.
 
 ## 📸 Capturas de pantalla
 
@@ -275,7 +282,7 @@ Consulta [Uso de la CLI](./cli.md) para conocer todos los subcomandos, opciones 
 ## 🧪 Pruebas
 
 ```bash
-npm test           # Ejecuta las pruebas unitarias (330 archivos de prueba/spec en src/)
+npm test           # Ejecuta las pruebas unitarias (419 archivos de prueba/spec en src/)
 npm run test:watch
 npm run test:coverage
 npm run test:unit
@@ -299,6 +306,7 @@ Consulta [Pruebas](./testing.md) para conocer el desglose completo de la suite d
 | [Arquitectura de procesos](./architecture-processes.md) | Modelo de procesos, sistema de compilación, secuencia de inicio, modo CLI |
 | [Arquitectura de transcodificadores](./architecture-transcoders.md) | Abstracción de transcodificador, núcleos FFmpeg/BMF, aceleración por hardware |
 | [Arquitectura del renderizador](./architecture-renderer.md) | Árbol de renderizado, páginas, almacenes, cola, reproductor, i18n, temas |
+| [Analíticas](../ANALYTICS.md) | Análisis de uso, taxonomía de eventos, feature flags, consentimiento |
 | [Gestor de actualizaciones](./update-manager.md) | Detalles de implementación del gestor de actualizaciones integrado |
 | [Wiki](https://github.com/Sandeepv68/EncodeX/wiki) | Wiki de la comunidad (refleja los documentos en un formato navegable) |
 | [Sitio de documentación](https://encodex.in/es/) | Sitio de VitePress con recorrido por las características, guías y blog de versiones |

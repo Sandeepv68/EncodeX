@@ -5,165 +5,222 @@ src/
 +-- test-setup.ts                      # Vitest global setup: jest-dom matchers + i18n/electronAPI mocks
 +-- test-setup.crash.ts                # Vitest setup that trips the crash tripwire
 +-- test-utils/                        # Shared test helpers (not test files themselves)
-¦   +-- axe.ts                         # axe-core rule configuration + page scan helper
-¦   +-- crash-tripwire.ts              # Fails a test when the app crashes mid-run
-¦   +-- deferred.ts                    # Deferred promise helper
-¦   +-- hostile-api.ts                 # Hostile/malformed electronAPI payloads
-¦   +-- listener-probe.ts              # IPC listener leak probe
-¦   +-- media-corpus.ts                # Synthetic + corrupt media corpus helpers
-¦   +-- page-render.tsx                # Shared page render helper for renderer tests
+ï¿½   +-- axe.ts                         # axe-core rule configuration + page scan helper
+ï¿½   +-- crash-tripwire.ts              # Fails a test when the app crashes mid-run
+ï¿½   +-- deferred.ts                    # Deferred promise helper
+ï¿½   +-- hostile-api.ts                 # Hostile/malformed electronAPI payloads
+ï¿½   +-- listener-probe.ts              # IPC listener leak probe
+ï¿½   +-- media-corpus.ts                # Synthetic + corrupt media corpus helpers
+ï¿½   +-- page-render.tsx                # Shared page render helper for renderer tests
 +-- main/                              # Electron main process
-¦   +-- index.ts                       # Entry: --mcp branch, CLI detection, splash + main window, console bridging
-¦   +-- capabilities.ts                # Encoder probing (ffmpeg -encoders / -hwaccels)
-¦   +-- process-utils.ts               # Child-process helpers (spawn, suspend, resume, kill)
-¦   +-- spawn-timeout.ts               # Spawn helpers with timeout/abort handling
-¦   +-- media-binaries.ts              # Resolves ffmpeg/ffprobe binary paths (static fallback ? system)
-¦   +-- media-files.ts                 # Supported media file discovery/extensions
-¦   +-- power-actions.ts               # Shut down / sleep / hibernate helpers (shutdown, pmset, systemctl)
-¦   +-- preview-cache.ts               # LRU cache for image/video previews
-¦   +-- cli-logo.ts                    # ASCII art + logo theme colors for CLI output
-¦   +-- image-info.ts                  # EXIF extraction + RGB/luma histogram via ffmpeg
-¦   +-- image-preview.ts               # Downscaled base64 image previews
-¦   +-- image-file-info.ts             # Image dimensions/size probing
-¦   +-- video-preview.ts               # Single-frame video thumbnails
-¦   +-- updater.ts                     # GitHub Releases update checker, download, install
-¦   +-- ffprobe-static.d.ts            # Module declaration for ffprobe-static
-¦   +-- generated/                     # Build-time generated configs (git-ignored)
-¦   ¦   +-- ¦   ¦   +-- ¦   +-- cli/                           # Commander-based CLI entry (subcommands)
-¦   ¦   +-- cli.ts                     # Entry: legacy shim, subcommand dispatch, exit codes
-¦   ¦   +-- cli-options.ts             # Shared global options + CliExitError
-¦   ¦   +-- cli-ui.ts                  # Colors, spinners, progress bars, tables
-¦   ¦   +-- cli-util.ts                # Glob expansion, output derivation, formatting
-¦   ¦   +-- cli-convert.ts             # convert subcommand
-¦   ¦   +-- cli-info.ts                # info + capabilities subcommands
-¦   ¦   +-- cli-compress.ts            # compress + extract-audio subcommands
-¦   ¦   +-- cli-batch.ts               # batch subcommand (JobQueue + MultiBar)
-¦   ¦   +-- cli-remux.ts               # remux subcommand (stream copy + tracks/chapters/sync)
-¦   ¦   +-- cli-demux.ts               # demux subcommand (per-stream extraction)
-¦   +-- ipc/                           # IPC handler modules (error-wrapped)
-¦   ¦   +-- handlers.ts                # Central registration + error wrapper
-¦   ¦   +-- dialogs.ts                 # select-file / select-files / select-folder-files / select-output / select-directory / expand-paths
-¦   ¦   +-- conversion.ts              # convert / cancel / pause / resume
-¦   ¦   +-- copilot.ts                 # copilot-plan handler
-¦   ¦   +-- queue.ts                   # queue CRUD + cancel-all + move/update/export/import
-¦   ¦   +-- player.ts                  # player open / seek / close / get-frame
-¦   ¦   +-- timeline.ts                # extract-waveform / extract-thumbnails
-¦   ¦   +-- image.ts                   # image info / preview / file info
-¦   ¦   +-- capabilities.ts            # get-capabilities / get-bmf-status
-¦   ¦   +-- window.ts                  # minimize / maximize / close / always-on-top / terms-reject / close-confirmation
-¦   ¦   +-- updater.ts                 # check / download / install / schedule-install-on-restart
-¦   ¦   +-- system.ts                  # queue-reveal / set-launch-at-login
-¦   ¦   +-- dev.ts                     # dev-capture-screenshot (dev mode only)
-¦   ¦   +-- send.ts                    # Event broadcast helpers
-¦   ¦   +-- types.ts                   # Type-safe main->renderer sender signature
-¦   +-- ai/                            # Copilot AI providers and routing
-¦   ¦   +-- connectors.ts              # Provider connectors (OpenAI, Anthropic, Gemini, local)
-¦   ¦   +-- intelligence.ts            # Analysis / plan generation
-¦   ¦   +-- model-resolution.ts        # Model aliases and defaults
-¦   ¦   +-- models.ts                  # Model catalogue
-¦   ¦   +-- operation-router.ts        # Maps planned actions to engine operations
-¦   ¦   +-- provider-registry.ts       # Provider registration / selection
-¦   ¦   +-- settings.ts                # AI settings persistence + secret encryption
-¦   ¦   +-- settings-ipc.ts            # ai-settings-* / ai-connect-test / ai-models-list bridge
-¦   +-- analytics/                     # PostHog usage-analytics adapters
-¦   ¦   +-- posthogMainProvider.ts     # PostHog provider
-¦   ¦   +-- consent.ts                 # userData analytics-consent.json load/save
-¦   ¦   +-- ipcBridge.ts               # analytics-get-state / analytics-set-enabled handlers
-¦   ¦   +-- providerFactory.ts         # Provider selection
-¦   +-- security/
-¦   ¦   +-- csp.ts                     # Content-Security-Policy headers
-¦   +-- mcp/                           # Embedded MCP server (GUI mode)
-¦   ¦   +-- http-server.ts             # Streamable HTTP transport (127.0.0.1, DNS-rebinding guard, bearer token)
-¦   ¦   +-- gui-tools.ts               # 6 GUI-parity tools (queue state, preview, timeline, system info, updates)
-¦   ¦   +-- settings.ts                # userData/mcp-settings.json persistence (BOM-tolerant, clamped)
-¦   ¦   +-- settings-ipc.ts            # mcp-settings-get / mcp-settings-set IPC bridge
-¦   +-- monitoring/                    # Error-monitoring adapters (main process)
-¦   ¦   +-- types.ts                   # MonitorProvider contract for main
-¦   ¦   +-- ¦   ¦   +-- providerFactory.ts         # Provider selection from env/DSN
-¦   ¦   +-- ¦   ¦   +-- consent.ts                 # userData/monitoring-consent.json load/save
-¦   +-- player/
-¦   ¦   +-- frame-decoder.ts           # Rawvideo frame + PCM audio pipe decoder
-¦   ¦   +-- types.ts                   # Decoded frame/audio structures + config types
-¦   +-- queue/
-¦   ¦   +-- job-queue.ts               # Concurrency-capped batch queue (1-4 parallel jobs) with EventEmitter
-¦   ¦   +-- persistence.ts             # Durable queue snapshot (queue-state.json) save/restore
-¦   ¦   +-- queue-transfer.ts          # Queue export/import (JSON) + validation
-¦   +-- timeline/
-¦   ¦   +-- timeline-media.ts          # Waveform + thumbnail-montage extraction
-¦   +-- transcoders/
-¦       +-- types.ts                   # ITranscoder contract + raw ffprobe JSON shapes
-¦       +-- factory.ts                 # Transcoder factory (FFMPEG | FFTOOL | BMF)
-¦       +-- ffmpeg-core.ts             # fluent-ffmpeg API core
-¦       +-- fftool-core.ts             # Direct CLI invocation via child_process
-¦       +-- bmf-core.ts                # BMF framework CLI wrapper
-¦       +-- bmf-availability.ts        # Probes PATH for bmf_ffmpeg / bmf_ffprobe
-¦       +-- ffmpeg-utils.ts            # Shared command/flag builders
-¦       +-- ffprobe-mapper.ts          # ffprobe JSON -> MediaInfo normalization
-¦       +-- hwaccel.ts                 # Hardware-acceleration filter/flag resolution
+ï¿½   +-- index.ts                       # Entry: --mcp branch, CLI detection, splash + main window, console bridging
+ï¿½   +-- capabilities.ts                # Encoder probing (ffmpeg -encoders / -hwaccels)
+ï¿½   +-- process-utils.ts               # Child-process helpers (spawn, suspend, resume, kill)
+ï¿½   +-- spawn-timeout.ts               # Spawn helpers with timeout/abort handling
+ï¿½   +-- media-binaries.ts              # Resolves ffmpeg/ffprobe binary paths (static fallback ? system)
+ï¿½   +-- media-files.ts                 # Supported media file discovery/extensions
+ï¿½   +-- power-actions.ts               # Shut down / sleep / hibernate helpers (shutdown, pmset, systemctl)
+ï¿½   +-- preview-cache.ts               # LRU cache for image/video previews
+ï¿½   +-- cli-logo.ts                    # ASCII art + logo theme colors for CLI output
+ï¿½   +-- image-info.ts                  # EXIF extraction + RGB/luma histogram via ffmpeg
+ï¿½   +-- image-preview.ts               # Downscaled base64 image previews
+ï¿½   +-- image-file-info.ts             # Image dimensions/size probing
+ï¿½   +-- video-preview.ts               # Single-frame video thumbnails
+ï¿½   +-- updater.ts                     # GitHub Releases update checker, download, install
+ï¿½   +-- ffprobe-static.d.ts            # Module declaration for ffprobe-static
+ï¿½   +-- generated/                     # Build-time generated configs (git-ignored)
+ï¿½   ï¿½   +-- posthogBuildConfig.ts      # PostHog app key + host (npm run gen:posthog-config)
+ï¿½   ï¿½   +-- ï¿½   ï¿½   +-- ï¿½   +-- cli/                           # Commander-based CLI entry (subcommands)
+ï¿½   ï¿½   +-- cli.ts                     # Entry: legacy shim, subcommand dispatch, exit codes
+ï¿½   ï¿½   +-- cli-options.ts             # Shared global options + CliExitError
+ï¿½   ï¿½   +-- cli-ui.ts                  # Colors, spinners, progress bars, tables
+ï¿½   ï¿½   +-- cli-util.ts                # Glob expansion, output derivation, formatting
+ï¿½   ï¿½   +-- cli-convert.ts             # convert subcommand
+ï¿½   ï¿½   +-- cli-info.ts                # info + capabilities subcommands
+ï¿½   ï¿½   +-- cli-compress.ts            # compress + extract-audio subcommands
+ï¿½   ï¿½   +-- cli-batch.ts               # batch subcommand (JobQueue + MultiBar)
+ï¿½   ï¿½   +-- cli-remux.ts               # remux subcommand (stream copy + tracks/chapters/sync)
+ï¿½   ï¿½   +-- cli-demux.ts               # demux subcommand (per-stream extraction)
+ï¿½   +-- ipc/                           # IPC handler modules (error-wrapped)
+ï¿½   ï¿½   +-- handlers.ts                # Central registration + error wrapper
+ï¿½   ï¿½   +-- dialogs.ts                 # select-file / select-files / select-folder-files / select-output / select-directory / expand-paths
+ï¿½   ï¿½   +-- conversion.ts              # convert / cancel / pause / resume
+ï¿½   ï¿½   +-- copilot.ts                 # copilot-plan handler
+ï¿½   ï¿½   +-- workflows.ts               # workflow library CRUD/import/export + start/cancel + event forwarding
+ï¿½   ï¿½   +-- queue.ts                   # queue CRUD + cancel-all + move/update/export/import
+ï¿½   ï¿½   +-- player.ts                  # player open / seek / close / get-frame
+ï¿½   ï¿½   +-- timeline.ts                # extract-waveform / extract-thumbnails
+ï¿½   ï¿½   +-- history.ts                 # history list / detail / thumbnail queries
+ï¿½   ï¿½   +-- image.ts                   # image info / preview / file info
+ï¿½   ï¿½   +-- capabilities.ts            # get-capabilities / get-bmf-status
+ï¿½   ï¿½   +-- window.ts                  # minimize / maximize / close / always-on-top / terms-reject / close-confirmation
+ï¿½   ï¿½   +-- updater.ts                 # check / download / install / schedule-install-on-restart
+ï¿½   ï¿½   +-- system.ts                  # queue-reveal / set-launch-at-login
+ï¿½   ï¿½   +-- dev.ts                     # dev-capture-screenshot (dev mode only)
+ï¿½   ï¿½   +-- send.ts                    # Event broadcast helpers
+ï¿½   ï¿½   +-- types.ts                   # Type-safe main->renderer sender signature
+ï¿½   +-- ai/                            # Copilot AI providers and routing
+ï¿½   ï¿½   +-- connectors.ts              # Provider connectors (OpenAI, Anthropic, Gemini, local)
+ï¿½   ï¿½   +-- intelligence.ts            # Analysis / plan generation
+ï¿½   ï¿½   +-- model-resolution.ts        # Model aliases and defaults
+ï¿½   ï¿½   +-- models.ts                  # Model catalogue
+ï¿½   ï¿½   +-- operation-router.ts        # Maps planned actions to engine operations
+ï¿½   ï¿½   +-- provider-registry.ts       # Provider registration / selection
+ï¿½   ï¿½   +-- settings.ts                # AI settings persistence + secret encryption
+ï¿½   ï¿½   +-- settings-ipc.ts            # ai-settings-* / ai-connect-test / ai-models-list bridge
+ï¿½   +-- analytics/                     # PostHog usage-analytics adapters
+ï¿½   ï¿½   +-- posthogMainProvider.ts     # PostHog provider
+ï¿½   ï¿½   +-- providerFactory.ts         # Provider selection
+ï¿½   ï¿½   +-- consent.ts                 # userData analytics-consent.json load/save
+ï¿½   ï¿½   +-- ipcBridge.ts               # analytics-get-state / analytics-set-enabled handlers
+ï¿½   ï¿½   +-- flags.ts                   # Feature-flag evaluation for the main process
+ï¿½   ï¿½   +-- groups.ts                  # Analytics group traits (device/app identity)
+ï¿½   ï¿½   +-- groupGate.ts               # Gate that decides when a group trait may be sent
+ï¿½   ï¿½   +-- hardware.ts                # Hardware profile traits for analytics
+ï¿½   ï¿½   +-- buildInfo.ts               # Build/version traits for analytics
+ï¿½   ï¿½   +-- types.ts                   # Analytics consent file shape
+ï¿½   ï¿½   +-- __tests__/                 # Provider, consent and trait tests
+ï¿½   +-- security/
+ï¿½   ï¿½   +-- csp.ts                     # Content-Security-Policy headers
+ï¿½   +-- mcp/                           # Embedded MCP server (GUI mode)
+ï¿½   ï¿½   +-- http-server.ts             # Streamable HTTP transport (127.0.0.1, DNS-rebinding guard, bearer token)
+ï¿½   ï¿½   +-- gui-tools.ts               # 6 GUI-parity tools (queue state, preview, timeline, system info, updates)
+ï¿½   ï¿½   +-- settings.ts                # userData/mcp-settings.json persistence (BOM-tolerant, clamped)
+ï¿½   ï¿½   +-- settings-ipc.ts            # mcp-settings-get / mcp-settings-set IPC bridge
+ï¿½   +-- logs/                          # Buffered app logs + detached log window
+ï¿½   ï¿½   +-- log-hub.ts                 # Central log buffer, subscribers and file sink
+ï¿½   ï¿½   +-- log-hub.types.ts           # Log entry, level and sink contracts
+ï¿½   ï¿½   +-- logs-window.ts             # Detached log viewer window (main side)
+ï¿½   ï¿½   +-- __tests__/                 # Log hub and log-window tests
+ï¿½   +-- player/
+ï¿½   ï¿½   +-- frame-decoder.ts           # Rawvideo frame + PCM audio pipe decoder
+ï¿½   ï¿½   +-- types.ts                   # Decoded frame/audio structures + config types
+ï¿½   +-- queue/
+ï¿½   ï¿½   +-- job-queue.ts               # Concurrency-capped batch queue (1-4 parallel jobs) with EventEmitter
+ï¿½   ï¿½   +-- persistence.ts             # Durable queue snapshot (queue-state.json) save/restore
+ï¿½   ï¿½   +-- queue-transfer.ts          # Queue export/import (JSON) + validation
+ï¿½   +-- timeline/
+ï¿½   ï¿½   +-- timeline-media.ts          # Waveform + thumbnail-montage extraction
+ï¿½   +-- workflows/                     # Workflow runtime: plan execution + definition persistence
+ï¿½   ï¿½   +-- runner.ts                  # WorkflowRunner: executes a compiled plan step by step
+ï¿½   ï¿½   +-- store.ts                   # WorkflowStore: persists to <userData>/workflows/definitions.json
+ï¿½   ï¿½   +-- step-executors.ts          # Node kind -> ConversionOptions -> ITranscoder call
+ï¿½   ï¿½   +-- events.ts                  # WorkflowEventBus: typed run status/progress events
+ï¿½   ï¿½   +-- temp-files.ts              # Per-run temp root/path resolution and cleanup
+ï¿½   ï¿½   +-- output-path.ts             # Output path resolution for workflow steps
+ï¿½   ï¿½   +-- types.ts                   # Runner, event bus and store contracts
+ï¿½   ï¿½   +-- index.ts                   # Public runtime exports
+ï¿½   ï¿½   +-- __tests__/                 # Runner, store, temp-file and executor tests
+ï¿½   +-- transcoders/
+ï¿½       +-- types.ts                   # ITranscoder contract + raw ffprobe JSON shapes
+ï¿½       +-- factory.ts                 # Transcoder factory (FFMPEG | FFTOOL | BMF)
+ï¿½       +-- ffmpeg-core.ts             # fluent-ffmpeg API core
+ï¿½       +-- fftool-core.ts             # Direct CLI invocation via child_process
+ï¿½       +-- bmf-core.ts                # BMF framework CLI wrapper
+ï¿½       +-- bmf-availability.ts        # Probes PATH for bmf_ffmpeg / bmf_ffprobe
+ï¿½       +-- ffmpeg-utils.ts            # Shared command/flag builders
+ï¿½       +-- ffprobe-mapper.ts          # ffprobe JSON -> MediaInfo normalization
+ï¿½       +-- hwaccel.ts                 # Hardware-acceleration filter/flag resolution
 +-- mcp/                               # Standalone MCP server (Node entry, shared with --mcp)
-¦   +-- index.ts                       # Entry: stdio handshake, tool/resources/prompts registration
-¦   +-- run.ts                         # Raw fd 0/1 stdio transport + server startup/shutdown
-¦   +-- server.ts                      # Server wiring: tools, resources, prompts, protocol lifecycle
-¦   +-- operations.ts                  # MCP tool implementations (convert, analyze, plan, batch, …)
-¦   +-- conversion-options.ts          # MCP call -> ConversionOptions mapping + arg parsing
-¦   +-- safety.ts                      # Tool safety tiers + batch envelope limits
-¦   +-- http.ts                        # Streamable HTTP transport primitives
-¦   +-- http-server.ts                 # Standalone HTTP server entry (npm run mcp:http)
-¦   +-- local-model-client.ts          # On-device model runtime client (local AI provider)
-¦   +-- stt-engine.ts                  # Speech-to-text engine (whisper adapter)
-¦   +-- translate-engine.ts            # Translation engine adapter
-¦   +-- frame-sampler.ts               # Sampled frame extraction for thumbnails/highlights
-¦   +-- ui/                            # MCP Apps approval bridge + UI resource registry
-¦   ¦   +-- registry.ts                # UI resource registry
-¦   ¦   +-- resources.ts               # UI resource payloads
-¦   ¦   +-- approval.ts                # User approval flow for MCP-initiated operations
-¦   ¦   +-- bundle.ts                  # Bundled single-file view documents
-¦   +-- jobs/
-¦       +-- manager.ts                 # In-memory async job manager (shared with GUI queue in embedded mode)
+ï¿½   +-- index.ts                       # Entry: stdio handshake, tool/resources/prompts registration
+ï¿½   +-- run.ts                         # Raw fd 0/1 stdio transport + server startup/shutdown
+ï¿½   +-- server.ts                      # Server wiring: tools, resources, prompts, protocol lifecycle
+ï¿½   +-- operations.ts                  # MCP tool implementations (convert, analyze, plan, batch, ï¿½)
+ï¿½   +-- conversion-options.ts          # MCP call -> ConversionOptions mapping + arg parsing
+ï¿½   +-- safety.ts                      # Tool safety tiers + batch envelope limits
+ï¿½   +-- http.ts                        # Streamable HTTP transport primitives
+ï¿½   +-- http-server.ts                 # Standalone HTTP server entry (npm run mcp:http)
+ï¿½   +-- local-model-client.ts          # On-device model runtime client (local AI provider)
+ï¿½   +-- stt-engine.ts                  # Speech-to-text engine (whisper adapter)
+ï¿½   +-- translate-engine.ts            # Translation engine adapter
+ï¿½   +-- frame-sampler.ts               # Sampled frame extraction for thumbnails/highlights
+ï¿½   +-- ui/                            # MCP Apps approval bridge + UI resource registry
+ï¿½   ï¿½   +-- registry.ts                # UI resource registry
+ï¿½   ï¿½   +-- resources.ts               # UI resource payloads
+ï¿½   ï¿½   +-- approval.ts                # User approval flow for MCP-initiated operations
+ï¿½   ï¿½   +-- bundle.ts                  # Bundled single-file view documents
+ï¿½   +-- jobs/
+ï¿½       +-- manager.ts                 # In-memory async job manager (shared with GUI queue in embedded mode)
 +-- preload/
-¦   +-- index.ts                       # contextBridge exposes electronAPI to renderer
+ï¿½   +-- index.ts                       # contextBridge exposes electronAPI to renderer
 +-- renderer/                          # React UI (served by Vite, root: src/renderer)
-¦   +-- main.tsx                       # React entry: monitoring bootstrap + HashRouter + DirectionProvider + I18nextProvider
-¦   +-- App.tsx                        # Root layout: TitleBar, Drawer, routes, snackbar, toasts
-¦   +-- ColorModeContext.tsx           # Dark/light theme context
-¦   +-- useLanguageDirection.ts        # RTL/LTR detection hook
-¦   +-- sessionCleanup.ts              # Queue/terms/theme persistence + session cleanup
-¦   +-- theme.ts                       # MUI light/dark theme definitions
-¦   +-- colors.ts                      # Shared color palette
-¦   +-- electron-api.d.ts              # Global Window.electronAPI type declaration
-¦   +-- monitoring/
-¦   ¦   +-- ¦   ¦   +-- providerFactory.ts         # Renderer provider selection (queries consent from main)
-¦   +-- analytics/
-¦   ¦   +-- posthogRendererProvider.ts # Renderer PostHog adapter (events flow to main)
-¦   ¦   +-- providerFactory.ts          # Renderer provider selection
-¦   +-- dev/
-¦   ¦   +-- useDevScreenshot.ts        # Dev-only window screenshot capture
-¦   +-- mcp-views/                     # MCP Apps React views shared with external hosts (13 views)
-¦   ¦   +-- host.ts                    # McpViewHost contract every view talks to
-¦   ¦   +-- registry.tsx               # View id -> React component
-¦   ¦   +-- views/                     # Batch, Capabilities, Confirm, Convert, Error, Inspector, Job, Lab, MediaInfo, Plan, Profiles, Queue, Workflow
-¦   ¦   +-- kit/                       # Shared view primitives
-¦   ¦   +-- standalone/                # Entry external hosts run in their iframe
-¦   +-- components/                    # Shared UI components (72 modules: 54 top-level + copilot/ and settings/ subfolders) <!-- drift:renderer-components=104 --> <!-- drift:renderer-components-top=59 -->
-¦   +-- constants/
-¦   ¦   +-- shortcuts.ts               # 71 keyboard shortcuts registry (11 sections) + tooltip hints <!-- drift:shortcuts=71 --> <!-- drift:shortcut-sections=11 -->
-¦   +-- hooks/                         # useConversion, useErrorHandler, useFormErrors, useMediaTask, useCapabilities, useHotkeys, useFieldId
-¦   +-- i18n/                          # i18next config, RTL provider, 56 locales (36 base language subtags) <!-- drift:locales=56 --> <!-- drift:locale-subtags=36 -->
-¦   +-- pages/                         # 13 code-split page components (Convert, Remux, Demux, Copilot, BatchQueue, Dashboard, MediaInfo, ImageCompress, AudioExtract, VideoCut, Settings, Logs, About) <!-- drift:renderer-pages=15 -->
-¦   +-- stores/                        # 21 Zustand stores (queue, conversion, settings, profile, terms, batchConfig, audioExtract, videoCut, logs, errors, toasts, update, task, dismissedAlerts, aiSettings, aiConnection, audit, copilotChats, remux, demux) <!-- drift:renderer-stores=25 -->
-¦   +-- styles/                        # Extracted MUI style constants per component (76 modules + Copilot/Settings subfolders) <!-- drift:renderer-styles=84 -->
-¦   +-- utils/                         # formatters, preview cache helpers, easter egg dates, batch options
+ï¿½   +-- main.tsx                       # React entry: analytics bootstrap + HashRouter + DirectionProvider + I18nextProvider
+ï¿½   +-- App.tsx                        # Root layout: TitleBar, Drawer, routes, snackbar, toasts
+ï¿½   +-- ColorModeContext.tsx           # Dark/light theme context
+ï¿½   +-- useLanguageDirection.ts        # RTL/LTR detection hook
+ï¿½   +-- sessionCleanup.ts              # Queue/terms/theme persistence + session cleanup
+ï¿½   +-- theme.ts                       # MUI light/dark theme definitions
+ï¿½   +-- colors.ts                      # Shared color palette
+ï¿½   +-- electron-api.d.ts              # Global Window.electronAPI type declaration
+ï¿½   +-- analytics/                     # PostHog usage-analytics adapters
+ï¿½   ï¿½   +-- posthogRendererProvider.ts # Renderer PostHog adapter (events flow to main)
+ï¿½   ï¿½   +-- providerFactory.ts         # Renderer provider selection (queries consent from main)
+ï¿½   ï¿½   +-- __tests__/                 # Renderer provider tests
+ï¿½   +-- logs/                          # Detached log-viewer window support
+ï¿½   ï¿½   +-- detached.ts                # Detached-window bootstrap for the log viewer
+ï¿½   ï¿½   +-- __tests__/                 # Detached window tests
+ï¿½   +-- dev/
+ï¿½   ï¿½   +-- useDevScreenshot.ts        # Dev-only window screenshot capture
+ï¿½   +-- mcp-views/                     # MCP Apps React views shared with external hosts (13 views)
+ï¿½   ï¿½   +-- host.ts                    # McpViewHost contract every view talks to
+ï¿½   ï¿½   +-- registry.tsx               # View id -> React component
+ï¿½   ï¿½   +-- views/                     # Batch, Capabilities, Confirm, Convert, Error, Inspector, Job, Lab, MediaInfo, Plan, Profiles, Queue, Workflow
+ï¿½   ï¿½   +-- kit/                       # Shared view primitives
+ï¿½   ï¿½   +-- standalone/                # Entry external hosts run in their iframe
+ï¿½   +-- components/                    # Shared UI components (104 modules: 59 top-level + copilot/, history/, settings/ and workflows/ subfolders) <!-- drift:renderer-components=104 --> <!-- drift:renderer-components-top=59 --> <!-- drift:renderer-component-tests=63 -->
+ï¿½   ï¿½   +-- workflows/                 # Visual workflow editor components
+ï¿½   ï¿½   ï¿½   +-- WorkflowCanvas.tsx     # React Flow canvas with custom nodes/edges
+ï¿½   ï¿½   ï¿½   +-- WorkflowEdge.tsx       # Custom edge renderer between workflow nodes
+ï¿½   ï¿½   ï¿½   +-- WorkflowInspector.tsx  # Selected node options editor
+ï¿½   ï¿½   ï¿½   +-- WorkflowDetailPanel.tsx # Node detail side panel
+ï¿½   ï¿½   ï¿½   +-- WorkflowRunPanel.tsx   # Run timeline, node badges and run console
+ï¿½   ï¿½   ï¿½   +-- WorkflowNodeLibrary.tsx # Node catalogue browser
+ï¿½   ï¿½   ï¿½   +-- WorkflowNodePalette.tsx # Drag-and-drop node palette
+ï¿½   ï¿½   ï¿½   +-- WorkflowLibraryDrawer.tsx # Saved-definition library drawer
+ï¿½   ï¿½   ï¿½   +-- WorkflowOperationFields.tsx # Per-operation option fields
+ï¿½   ï¿½   ï¿½   +-- WorkflowToolbar.tsx    # Save/load/run/cancel toolbar
+ï¿½   ï¿½   ï¿½   +-- workflowKindIcons.ts   # Node-kind -> icon mapping
+ï¿½   ï¿½   ï¿½   +-- Workflow.types.ts      # Workflow component/view-model types
+ï¿½   ï¿½   ï¿½   +-- WorkflowNode.types.ts  # Workflow node prop shapes
+ï¿½   ï¿½   ï¿½   +-- nodes/                 # Input, operation and output node renderers
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowNodeCard.tsx # Shared node card shell
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowNodeStatus.tsx # Node status badge
+ï¿½   ï¿½   ï¿½   ï¿½   +-- InputNode.tsx      # Input node renderer
+ï¿½   ï¿½   ï¿½   ï¿½   +-- OperationNode.tsx  # Operation node renderer
+ï¿½   ï¿½   ï¿½   ï¿½   +-- OutputNode.tsx     # Output node renderer
+ï¿½   ï¿½   ï¿½   +-- fields/                # Per-operation option field groups
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowTranscodeFields.tsx # Transcode option fields
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowExtractAudioFields.tsx # Extract-audio option fields
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowCutFields.tsx # Cut option fields
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowRemuxFields.tsx # Remux option fields
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowRemuxFields.types.ts # Remux field contracts
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowDemuxFields.tsx # Demux option fields
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowCompressImageFields.tsx # Image-compress option fields
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowStreamPicker.tsx # Stream selection picker
+ï¿½   ï¿½   ï¿½   ï¿½   +-- WorkflowStreamPicker.types.ts # Stream picker contracts
+ï¿½   ï¿½   ï¿½   +-- __tests__/             # Workflow component tests
+ï¿½   +-- constants/
+ï¿½   ï¿½   +-- shortcuts.ts               # 71 keyboard shortcuts registry (11 sections) + tooltip hints <!-- drift:shortcuts=71 --> <!-- drift:shortcut-sections=11 -->
+ï¿½   +-- hooks/                         # useConversion, useErrorHandler, useFormErrors, useMediaTask, useCapabilities, useHotkeys, useFieldId, useMuxQueueStatus, useWorkflows
+ï¿½   ï¿½   +-- useWorkflows.ts            # Workflow editor actions + run-event subscription
+ï¿½   ï¿½   +-- useWorkflows.types.ts      # Workflow hook result contracts
+ï¿½   +-- i18n/                          # i18next config, RTL provider, 56 locales (36 base language subtags) <!-- drift:locales=56 --> <!-- drift:locale-subtags=36 -->
+ï¿½   +-- pages/                         # 15 code-split page components (Convert, Remux, Demux, Copilot, BatchQueue, Dashboard, MediaInfo, ImageCompress, AudioExtract, VideoCut, Workflows, Settings, Logs, About) <!-- drift:renderer-pages=15 -->
+ï¿½   +-- stores/                        # 25 Zustand stores (queue, muxQueue, conversion, settings, profile, terms, batchConfig, audioExtract, videoCut, logs, errors, toasts, update, task, dismissedAlerts, aiSettings, aiConnection, audit, copilotChats, remux, demux, workflow) <!-- drift:renderer-stores=25 -->
+ï¿½   ï¿½   +-- workflowStore.ts           # Workflow editor + run state (Zustand)
+ï¿½   +-- styles/                        # Extracted MUI style constants per component (84 modules + Copilot/Settings subfolders) <!-- drift:renderer-styles=84 -->
+ï¿½   +-- utils/                         # formatters, preview cache helpers, easter egg dates, batch options
 +-- shared/                            # Code shared between processes
     +-- app-constants.ts               # App-wide constants
     +-- constants.ts                   # Numeric/string constants
     +-- errors.ts                      # ErrorCode enum, AppError, formatError()
-    +-- ipc-channels.ts                # All IPC channel name constants (incl. MCP/monitoring/terms/dev)
+    +-- ipc-channels.ts                # All IPC channel name constants (135 channels: MCP/workflows/analytics/terms/dev) <!-- drift:ipc-channels=135 -->
     +-- ipc-guards.ts                  # Runtime payload validation for IPC handlers
     +-- csp.ts                         # Content-Security-Policy directives
     +-- types.ts                       # Domain interfaces (ConversionOptions, MediaInfo, ...)
     +-- terms.ts                       # Versioned Terms & Conditions (TERMS_VERSION)
     +-- logger.ts                      # Timestamped logger (main/renderer)
-    +-- log-constants.ts               # Shared log message constants (581 exported) 581
+    +-- log-constants.ts               # Shared log message constants (599 exported) <!-- drift:log-constants=599 -->
     +-- validation.ts                  # Time/scale/bitrate/range validation helpers
     +-- math.ts                        # Math helpers (clamp, round, percent)
     +-- progress.ts                    # Progress/ETA computation helpers
@@ -180,51 +237,69 @@ src/
     +-- video-filters.ts               # Curated video filter presets + chain normalization
     +-- remux-utils.ts                 # Remux/demux argument builders and validation
     +-- audit.ts                       # Mutating-operation audit entry contract + guard
-    +-- ai/                            # Copilot/AI contracts and planners (analyze, recommend, workflow, STT, translation, …)
-    ¦   +-- index.ts                   # Barrel export for the AI planner modules
-    ¦   +-- types.ts                   # Shared AI contracts (provider, intent, constraints)
-    ¦   +-- settings.ts                # AiSettingsView / AiSettingsUpdate / connect-test results
-    ¦   +-- provider.ts                # Provider interface + capabilities
-    ¦   +-- connector.ts               # Connector contract
-    ¦   +-- llm.ts                     # LLM request/response helpers
-    ¦   +-- connect-error.ts           # Normalized provider connection errors
-    ¦   +-- analyze.ts                 # Media analysis (compat / quality / size)
-    ¦   +-- advisor.ts                 # Encoder/hardware-path advice
-    ¦   +-- agent.ts                   # Agent planning over a folder of media
-    ¦   +-- chapters.ts                # Chapter generation
-    ¦   +-- edit.ts                    # Edit/clip planning
-    ¦   +-- error-explain.ts           # Error explanation + fixes
-    ¦   +-- estimate.ts                # Output-size estimation
-    ¦   +-- folder.ts                  # Folder-level analysis
-    ¦   +-- highlight.ts               # Scene/highlight detection
-    ¦   +-- media-facts.ts             # Shared media fact extraction
-    ¦   +-- quality.ts                 # Output quality reports
-    ¦   +-- recommend.ts               # Setting recommendations
-    ¦   +-- similarity.ts              # Duplicate / near-duplicate detection
-    ¦   +-- social.ts                  # Social-platform packaging plans
-    ¦   +-- stt.ts                     # Speech-to-text contracts
-    ¦   +-- subtitles.ts               # Subtitle contracts
-    ¦   +-- summarize.ts               # Summarization + topics
-    ¦   +-- target-size.ts             # Compress-to-target ladder
-    ¦   +-- text.ts                    # Shared text utilities
-    ¦   +-- transcript.ts              # Transcript contracts
-    ¦   +-- transcript-search.ts       # Transcript search + spans
-    ¦   +-- translate.ts               # Translation contracts
-    ¦   +-- units.ts                   # Unit conversions
-    ¦   +-- validate.ts                # Output validation checks
-    ¦   +-- workflow.ts                # Multi-step workflow plans
+    +-- ai/                            # Copilot/AI contracts and planners (analyze, recommend, workflow, STT, translation, ï¿½)
+    ï¿½   +-- index.ts                   # Barrel export for the AI planner modules
+    ï¿½   +-- types.ts                   # Shared AI contracts (provider, intent, constraints)
+    ï¿½   +-- settings.ts                # AiSettingsView / AiSettingsUpdate / connect-test results
+    ï¿½   +-- provider.ts                # Provider interface + capabilities
+    ï¿½   +-- connector.ts               # Connector contract
+    ï¿½   +-- llm.ts                     # LLM request/response helpers
+    ï¿½   +-- connect-error.ts           # Normalized provider connection errors
+    ï¿½   +-- analyze.ts                 # Media analysis (compat / quality / size)
+    ï¿½   +-- advisor.ts                 # Encoder/hardware-path advice
+    ï¿½   +-- agent.ts                   # Agent planning over a folder of media
+    ï¿½   +-- chapters.ts                # Chapter generation
+    ï¿½   +-- edit.ts                    # Edit/clip planning
+    ï¿½   +-- error-explain.ts           # Error explanation + fixes
+    ï¿½   +-- estimate.ts                # Output-size estimation
+    ï¿½   +-- folder.ts                  # Folder-level analysis
+    ï¿½   +-- highlight.ts               # Scene/highlight detection
+    ï¿½   +-- media-facts.ts             # Shared media fact extraction
+    ï¿½   +-- quality.ts                 # Output quality reports
+    ï¿½   +-- recommend.ts               # Setting recommendations
+    ï¿½   +-- similarity.ts              # Duplicate / near-duplicate detection
+    ï¿½   +-- social.ts                  # Social-platform packaging plans
+    ï¿½   +-- stt.ts                     # Speech-to-text contracts
+    ï¿½   +-- subtitles.ts               # Subtitle contracts
+    ï¿½   +-- summarize.ts               # Summarization + topics
+    ï¿½   +-- target-size.ts             # Compress-to-target ladder
+    ï¿½   +-- text.ts                    # Shared text utilities
+    ï¿½   +-- transcript.ts              # Transcript contracts
+    ï¿½   +-- transcript-search.ts       # Transcript search + spans
+    ï¿½   +-- translate.ts               # Translation contracts
+    ï¿½   +-- units.ts                   # Unit conversions
+    ï¿½   +-- validate.ts                # Output validation checks
+    ï¿½   +-- workflow.ts                # Multi-step workflow plans
     +-- profiles/                      # Conversion profiles
-    ¦   +-- builtin.ts                 # 115 built-in profiles across 8 categories <!-- drift:builtin-profiles=115 --> <!-- drift:profile-categories=8 -->
-    ¦   +-- categories.ts              # Profile category metadata (web-social, devices, video, professional, streaming, audio, images, advanced)
-    ¦   +-- index.ts                   # Profile types + helpers
-    +-- monitoring/                    # Provider-agnostic monitoring facade
-    ¦   +-- types.ts                   # MonitorProvider contract ("port")
-    ¦   +-- noopProvider.ts            # Safe no-op fallback
+    ï¿½   +-- builtin.ts                 # 115 built-in profiles across 8 categories <!-- drift:builtin-profiles=115 --> <!-- drift:profile-categories=8 -->
+    ï¿½   +-- categories.ts              # Profile category metadata (web-social, devices, video, professional, streaming, audio, images, advanced)
+    ï¿½   +-- index.ts                   # Profile types + helpers
+    +-- workflows/                     # Workflow model shared by renderer, preload and main
+    ï¿½   +-- types.ts                   # Definition, plan, step and run-event types
+    ï¿½   +-- node-kinds.ts              # Node kinds, executable kinds and media compatibility
+    ï¿½   +-- defaults.ts                # Empty graphs, default settings and ids
+    ï¿½   +-- references.ts              # {{nodeId.field}} reference resolution
+    ï¿½   +-- validate.ts                # Graph validation + topological ordering
+    ï¿½   +-- compile.ts                 # Validator -> ordered steps + temp path compiler
+    ï¿½   +-- limits.ts                  # Bounded JSON limits + store paths
+    ï¿½   +-- input-source.ts            # Input source parsing and normalization
+    ï¿½   +-- mux-options.ts             # Mux option builders for workflow steps
+    ï¿½   +-- schema.ts                  # zod schemas + parse helpers for all IPC/disk payloads
+    ï¿½   +-- media-kind.ts              # Media kind classification helpers
+    ï¿½   +-- node-status.ts             # Node run status values and transitions
+    ï¿½   +-- output.ts                  # Output target resolution helpers
+    ï¿½   +-- electron-api.types.ts      # Renderer bridge typings
+    ï¿½   +-- index.ts                   # Public shared-model exports
+    ï¿½   +-- __tests__/                 # Model, schema, validate and compile tests
     +-- analytics/                     # Lightweight analytics service + events
-        +-- AnalyticsService.ts        # Facade singleton (initAnalytics / recordAnalyticsEvent / …)
+        +-- AnalyticsService.ts        # Facade singleton (initAnalytics / recordAnalyticsEvent / ï¿½)
         +-- types.ts                   # AnalyticsProvider contract ("port")
         +-- events.ts                  # Authoritative event taxonomy (names, payloads, groups, tiers)
         +-- analytics-summaries.ts     # Aggregate/summary helpers for dashboards
+        +-- featureFlags.ts            # Feature-flag definitions and evaluation
+        +-- featureFlagDefaults.ts     # Default feature-flag values
+        +-- personProperties.ts        # Person-property normalization for analytics
+        +-- sanitize.ts                # Event/property sanitization before sending
         +-- noopProvider.ts            # Safe no-op fallback
 
 e2e/                                  # Playwright-based end-to-end tests
@@ -235,20 +310,21 @@ e2e/                                  # Playwright-based end-to-end tests
 +-- hostile-preload.d.ts               # Types for the hostile preload fixture
 +-- quarantine.json                    # Quarantined (known-flaky) e2e specs
 +-- fixtures/
-¦   +-- app.ts                         # Electron app launch/teardown helpers
+ï¿½   +-- app.ts                         # Electron app launch/teardown helpers
 +-- mocks/
-¦   +-- control.ts                     # Typed helpers for driving mock electronAPI
-¦   +-- main-store.js                  # In-memory state backing the mock preload
-¦   +-- preload.js                     # Mock preload (replaces real preload in test mode)
+ï¿½   +-- control.ts                     # Typed helpers for driving mock electronAPI
+ï¿½   +-- main-store.js                  # In-memory state backing the mock preload
+ï¿½   +-- preload.js                     # Mock preload (replaces real preload in test mode)
 +-- mcp/                               # MCP end-to-end specs
-¦   +-- stdio.spec.ts                  # stdio handshake + tool catalogue
-¦   +-- http-standalone.spec.ts        # Standalone HTTP transport + auth
-¦   +-- embedded-gui.spec.ts           # Embedded HTTP server with GUI-parity tools
-¦   +-- mcp-apps.spec.ts               # MCP Apps UI bridge + approval flow
-¦   +-- vscode-client.spec.ts          # VS Code MCP client configuration
-¦   +-- vscode-ui.spec.ts              # VS Code UI integration
+ï¿½   +-- stdio.spec.ts                  # stdio handshake + tool catalogue
+ï¿½   +-- http-standalone.spec.ts        # Standalone HTTP transport + auth
+ï¿½   +-- embedded-gui.spec.ts           # Embedded HTTP server with GUI-parity tools
+ï¿½   +-- mcp-apps.spec.ts               # MCP Apps UI bridge + approval flow
+ï¿½   +-- vscode-client.spec.ts          # VS Code MCP client configuration
+ï¿½   +-- vscode-ui.spec.ts              # VS Code UI integration
 +-- quarantine/                        # Quarantined spec bodies (see quarantine.json)
 +-- specs/                             # 35 E2E spec files (43 e2e files total) <!-- drift:e2e-specs=35 -->
+    +-- workflows.spec.ts              # Visual workflow editor and runtime
     +-- shell.spec.ts
     +-- convert.spec.ts
     +-- batch.spec.ts
@@ -296,6 +372,7 @@ scripts/                              # Build/CI helper scripts (lint configs, g
 +-- mcp-smoke.mjs                     # MCP stdio smoke test
 +-- mcp-full-test.mjs                 # MCP tool-catalogue regression run
 +-- perf-compare.mjs                  # Perf baseline comparison
++-- generate-posthog-config.mjs        # Bakes the PostHog app key into src/main/generated/
 +-- +-- +-- generate-blog.mjs                 # Generates the release blog index
 +-- generate-rss.mjs                  # Generates the site feed
 +-- normalize-build.mjs               # Normalizes the built docs site
@@ -311,3 +388,5 @@ eslint-rules/                         # Custom ESLint rule implementations (+ no
 
 assets/                               # Icons and other static app assets
 ```
+
+> **Nota:** los antiguos Ã¡rboles `src/main/monitoring/`, `src/renderer/monitoring/` y `src/shared/monitoring/` (monitoreo de errores con Sentry) se eliminaron, junto con los proveedores de Aptabase. Las analÃ­ticas de uso las gestiona PostHog en `src/main/analytics/`, `src/renderer/analytics/` y `src/shared/analytics/`.

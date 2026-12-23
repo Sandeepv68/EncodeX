@@ -2,12 +2,20 @@
 
 <!-- drift: video-codecs=51 audio-codecs=27 pixel-formats=56 builtin-profiles=115 profile-categories=8 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 error-codes=29 copilot-operations=13 video-filter-presets=8 mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
-EncodeX ist ein plattformübergreifendes Multimedia-Konvertierungstool, das die Leistung von FFmpeg in eine moderne, intuitive Desktop-Oberfläche bringt. Gebaut mit Electron, React und TypeScript ermöglicht es, Medien zwischen Formaten zu konvertieren, Audio zu extrahieren, Videos zu schneiden und Bilder zu komprimieren — alles über eine aufgeräumte, reaktionsschnelle UI mit Batch-Warteschlange, Hardwarebeschleunigung, CLI-Modus und vollständiger Internationalisierung.
+EncodeX ist ein plattformübergreifendes Multimedia-Konvertierungstool, das die Leistung von FFmpeg in eine moderne, intuitive Desktop-Oberfläche bringt. Gebaut mit Electron, React und TypeScript ermöglicht es, Medien zwischen Formaten zu konvertieren, Audio zu extrahieren, Videos zu schneiden und Bilder zu komprimieren — alles über eine aufgeräumte, reaktionsschnelle UI mit Batch-Warteschlange, visuellem Workflow-Editor, Hardwarebeschleunigung, CLI-Modus und vollständiger Internationalisierung.
+
+## Neu in 1.0.0-beta.13
+
+- **Workflows** — die Automations-Funktion wurde umbenannt und zu einem visuellen Pipeline-Editor neu gebaut: eine Knotenfläche mit acht Knotentypen, Eigenschaftsformulare je Knoten, die die eigenständigen Seiten nachbilden, eine Run-Konsole mit Fortschritt je Knoten sowie eine Bibliothek gespeicherter Definitionen mit Import/Export.
+- **Workflows überall** — Remux, Demux, Schneiden, Transkodieren und Audioextraktion gibt es jetzt ebenfalls als Workflow-Knoten, mit denselben Standardwerten und Hilfen wie ihre Seiten.
+- **Observability nur mit PostHog** — die Sentry- und Aptabase-Backends sind entfernt. Fehlererfassung, Feature-Flags, AI Observability und Anwendungslogs laufen alle über PostHog, und die Logs-Seite hat Volltextsuche, ein Audit-Panel und einen OpenTelemetry-Export erhalten.
+- **Dashboard-Auffrischung** — das Dashboard erhält Credit-Card-*Erste-Schritte*-Blasen und eine rotierende Begrüßung.
+- **Shortcut-Hilfe poliert** — der Shortcut-Hilfsdialog der App zeigt jetzt ein Symbol je Abschnitt.
 
 ## Neu in 1.0.0-beta.12
 
-- **Globaler Standard-Ausgabeordner** — wählen Sie unter Einstellungen → Allgemein einen Speicherort für alle Jobs. Die Standardordner sind `Videos\EncodeX` unter Windows und Linux sowie `Movies/EncodeX` unter macOS. Für einzelne Jobs festgelegte Ordner haben Vorrang.
-- **Automatische Ausgabevorschläge** — jeder Workflow schlägt einen Ausgabeort im globalen Ordner vor. Der Ordner wird erstellt, wenn die Einstellung gespeichert wird oder er erstmals benötigt wird.
+- **Globaler Ausgabeordner** — wählen Sie unter Einstellungen → Allgemein einen gemeinsamen Standardordner für alle Vorgänge. Standardmäßig ist dies `Videos\EncodeX` unter Windows und Linux bzw. `Movies/EncodeX` unter macOS. Der Ordner wird automatisch erstellt, wenn die Einstellung gespeichert wird oder er erstmals benötigt wird. Für jeden Vorgang kann weiterhin ein anderer Ordner festgelegt werden.
+- **Einheitliche Vorschläge** — Ausgabepfade werden automatisch beim Konvertieren, Extrahieren von Audio, Komprimieren von Bildern, Schneiden von Videos, bei Remux, Demux, in der Batch-Warteschlange und bei MCP-Vorgängen ausgefüllt.
 
 ## Neu in 1.0.0-beta.10
 
@@ -38,11 +46,11 @@ EncodeX ist ein plattformübergreifendes Multimedia-Konvertierungstool, das die 
 
 ### Medienkonvertierung
 
-Konvertieren Sie zwischen Video-/Audioformaten mit granularer Kontrolle über Codecauswahl (51 Video-Codecs aus Software- und Hardware-Encoder-Familien, 27 Audio-Codecs), Bitrate, Ausgabeauflösung (mit optionaler Erhaltung des Seitenverhältnisses), Pixelformat (56 Formate gruppiert nach Bittiefe), Qualitätsstufe (qscale), Einbeziehung der Audiospur und Wahl des Transcoder-Kerns. Mehrere Dateien können über die Batch-Warteschlange eingereiht werden (siehe unten).
+Konvertieren Sie zwischen Video-/Audioformaten mit granularer Kontrolle über Codecauswahl (51 Video-Codecs aus Software- und Hardware-Encoder-Familien, 27 Audio-Codecs), Bitrate, Ausgabeauflösung (mit optionaler Erhaltung des Seitenverhältnisses), Pixelformat (56 Formate gruppiert nach Bittiefe), Qualitätsstufe (qscale), Einbeziehung der Audiospur, Wahl des Transcoder-Kerns und Videofilter (8 vorkonfigurierte Vorlagen: Zuschneiden, Bildrate, Deinterlacing, Entrauschen, Schärfen, Farbe, Graustufen, Weichzeichnen). Mehrere Dateien können über die Batch-Warteschlange eingereiht werden (siehe unten).
 
 ### Medienrotation & Spiegelung
 
-Drehen Sie Videos und Bilder um 90°, 180° oder 270° im Uhrzeigersinn und spiegeln Sie sie horizontal oder vertikal — auf der Konvertieren-Seite und in der Batch-Warteschlange (Transcodieren- und Bildkomprimierung-Panels sowie der Dialog für Job-Optionen). Die Drehung nutzt FFmpegs `transpose`-Filter (`transpose=1` bzw. `transpose=2,transpose=2` bzw. `transpose=2`), kombiniert mit `hflip`/`vflip` in einer einzigen `-vf`-Filterkette neben `scale`; Spiegelungen werden immer neu kodiert. Im Stream-Copy-Modus wird die Drehung verlustfrei als `-metadata:s:v rotate=N` gespeichert — nur für MP4/MOV/MKV-Ausgaben; andere Container und Bildausgaben nutzen immer den Pixel-Weg (Neukodierung).
+Drehen Sie Videos und Bilder um 90°, 180° oder 270° im Uhrzeigersinn und spiegeln Sie sie horizontal oder vertikal — auf der Konvertieren-Seite und in der Batch-Warteschlange (Transcodieren- und Bildkomprimierung-Panels sowie der Dialog für Job-Optionen). Die Drehung nutzt FFmpegs `transpose`-Filter (`transpose=1` bzw. `transpose=2,transpose=2` bzw. `transpose=2`), kombiniert mit `hflip`/`vflip` in einer einzigen `-vf`-Filterkette neben `scale`; Spiegelungen werden immer neu kodiert. Im Stream-Copy-Modus wird die Drehung verlustfrei als `-metadata:s:v rotate=N` gespeichert — nur für MP4/MOV/MKV-Ausgaben; andere Container und Bildausgaben nutzen immer den Pixel-Weg (Neukodierung). MP4/MOV/MKV-Ausgaben speichern die Drehung im Stream-Copy-Modus als verlustfreie Metadaten.
 
 ### Konvertierungsprofile
 
@@ -64,6 +72,8 @@ Stream-Kopie von Video- oder Audiospuren ohne Re-Encoding (`-c copy`). Nützlich
 
 - **Remux** — ändern Sie den Container, während die Streams per Stream-Kopie übernommen werden (kein Re-Encoding), mit optionalem Stream-Mapping, hinzugefügten Untertiteln/Audio, Cover-Art, Kapitel-Import oder -Entfernung, Auswahl des Untertitel-Codecs und Audio-Sync-Offsets.
 - **Demux** — extrahieren Sie jeden Video-, Audio- und Untertitelstream in eine eigene Datei, mit optionaler Konvertierung pro Stream-Art (Video-Container, Audio-Codec, Untertitelformat) und Videofiltern für neu kodierte Videos.
+
+Beide Seiten — und die **Audioextraktion** — öffnen nach Auswahl einer Eingabe ein nebeneinander liegendes `MediaPlayer`-Vorschaupanel. Es hat Ziehen- und Größenänderungs-Griffe, einen Schließen-/Anzeigen-Schalter und einen Zurücksetzen des Kopfzeilen-Layouts.
 
 ### Copilot (KI-Assistent)
 
@@ -103,6 +113,18 @@ Verarbeiten Sie mehrere Dateien mit konfigurierbaren Operationen (Transkodierung
 - **When-done-Power-Aktionen** — optional den Rechner herunterfahren, in Standby versetzen oder in Ruhezustand schicken, wenn die Warteschlange leer ist (`shutdown`, `pmset` oder `systemctl` je Plattform; Windows respektiert ein Force-Close-Flag).
 - **Live-Feedback** — Echtzeit-Fortschritt pro Job (Prozent, Zeit, Speed, ETA) via IPC gestreamt, Fehlerbehandlung pro Job und ein Nav-Zähler-Badge für offene Arbeit.
 
+### Workflows
+
+Die **Workflows**-Seite (`/workflows`) ist ein visueller Pipeline-Editor. Bauen Sie einen Graphen von Medienoperationen auf der Fläche und führen Sie ihn als einen einzelnen Job aus, mit Fortschritt je Knoten. Sie ersetzt das frühere Feature *Automations*, und das frühere *Stage*-Konzept ist verschwunden — ein Workflow ist jetzt ein einfacher Graph aus Knoten und Kanten.
+
+- **Editor mit drei Bereichen** — eine Knotenbibliothek (einklappbar, mit vertikaler oder horizontaler Anordnung), eine React-Flow-Fläche (Mini-Karte, Zoom-Steuerung, Kanten per Ziehen, Run-Statusringe je Knoten) und ein Detail-Dock mit den Tabs **Console** und **Inspector**. Dazu kommen eine Schublade mit den gespeicherten Definitionen und eine Werkzeugleiste (neu, Bibliothek, speichern, speichern unter, duplizieren, löschen, importieren, exportieren, Eingabe wählen, Einstellungen, ausführen, abbrechen).
+- **Acht Knotentypen** — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output`.
+- **Eigenschaftsformulare je Knoten** — jeder Operationsknoten bietet Bedienelemente, die seine eigenständige Seite nachbilden (Konvertieren, Audioextraktion, Videoschnitt, Remux, Demux, Bildkomprimierung), inklusive Profilauswahl beim Transcode-Knoten und einer Quellstream-Auswahl bei Remux-/Demux-Knoten (eine Tabelle mit Kontrollkästchen, die auf ein rohes `-map`-Feld zurückfällt).
+- **Validierung** — 14 Problemcodes decken leere Graphen, fehlende Ein-/Ausgabe, doppelte IDs, Zyklen, getrennte Knoten, unpassende Medientypen, nicht verfügbare Backends, ungültige Referenzen und fehlende Optionen ab.
+- **Ausführung** — die Schritte laufen nacheinander, jeder liest die Ausgabe des vorherigen; Konfliktstrategie (überschreiben / eindeutiges Suffix / nachfragen), Temp-Verzeichnis-Modus (App-Daten oder System-Temp), *Zwischendateien behalten* und der Abbruch sind konfigurierbar, und beendete Läufe werden in der Historie mit der Familie `workflow` vermerkt.
+- **Gespeicherte Definitionen** — sie liegen in `workflows/definitions.json` (mit einer `.bak`-Geschwisterdatei) und lassen sich duplizieren, löschen, importieren und als portables JSON exportieren. Für jede Nutzlast gelten Grenzen: 100 Workflows, 200 Knoten, 500 Kanten und 4 MiB pro Datei.
+- **Hinter einem Feature-Flag** — die Seite ist durch das PostHog-Flag `workflows_page` geschaltet; Route, Navigationseintrag und Dashboard-Karten folgen ihm.
+
 ### Mehrere Transcoder-Kerne
 
 - **FFmpeg-API** — fluent-ffmpeg Node.js-Bindings mit programmatischen Progress-Events
@@ -111,31 +133,33 @@ Verarbeiten Sie mehrere Dateien mit konfigurierbaren Operationen (Transkodierung
 
 ### Einstellungen
 
-Eigene Einstellungsseite für Thema, Hardwarebeschleunigung (an/aus, Modus, Encoder-Typ), Fenster immer im Vordergrund, Autostart, Batch-Konkurrenz, die When-done-Power-Aktion und den MCP-Server (an/aus, Port, Zugriffstoken). Präferenzen persistieren im `localStorage` und greifen beim Start.
+Eigene Einstellungsseite für Thema, Hardwarebeschleunigung (an/aus, Modus, Encoder-Typ), Fenster immer im Vordergrund, Autostart, Batch-Konkurrenz und die When-done-Power-Aktion. Präferenzen persistieren im `localStorage` und greifen beim Start.
 
-### MCP-Server {#mcp-server}
+### MCP Server {#mcp-server}
 
-EncodeX kann als [Model Context Protocol](https://modelcontextprotocol.io)-Server fungieren, sodass KI-Assistenten und Automatisierungs-Clients es direkt bedienen können. Zwei Oberflächen stehen zur Verfügung:
+EncodeX kann als [Model Context Protocol](https://modelcontextprotocol.io)-Server fungieren, sodass KI-Assistenten und Automatisierungs-Clients EncodeX direkt bedienen können. Es stehen zwei Oberflächen zur Verfügung:
 
-- **Eigenständiger stdio-Server** — wird mit `encodex --mcp` (oder `node dist/mcp/index.js`) gestartet, spricht JSON-RPC über stdio, wobei stdout für Protokollnachrichten reserviert ist. Dies ist der Modus, den MCP-Hosts verwenden, die einen Serverprozess starten.
-- **Eingebetteter HTTP-Server** — ein optionaler Streamable-HTTP-Endpunkt unter `http://127.0.0.1:8765/mcp`, der unter **Einstellungen → MCP-Server** aktiviert wird, während die GUI läuft. Er teilt sich denselben Tool-Kern und die Job-Warteschlange der laufenden App.
+- **Eigenständiger stdio-Server** — gestartet mit `encodex --mcp` (oder `node dist/mcp/index.js`); spricht JSON-RPC über stdio, wobei stdout für Protokollnachrichten reserviert ist. Dies ist der Modus, den MCP-Hosts verwenden, die einen Serverprozess starten.
+- **Eingebetteter HTTP-Server** — ein optionaler Streamable-HTTP-Endpunkt unter `http://127.0.0.1:8765/mcp`, der bei laufender GUI über **Einstellungen → MCP Server** aktiviert wird. Er teilt sich denselben Tool-Kern und die Aufgabenwarteschlange der laufenden App.
 
-Die stdio-Oberfläche stellt 36 modellseitig sichtbare Tools bereit (37 Registrierungen, einschließlich des nur app-internen `commit_operation`); die eingebettete HTTP-Oberfläche fügt 6 GUI-äquivalente Tools hinzu (`get_queue_state`, `cancel_all_jobs`, `get_timeline`, `extract_preview`, `get_system_info`, `check_for_updates`), insgesamt 42 modellseitig sichtbare Tools (43 Registrierungen). Beide Oberflächen stellen 3 Ressourcen (`encodex://profiles`, `encodex://capabilities`, `encodex://codecs`) und 4 Prompt-Vorlagen (`convert-video`, `extract-audio`, `compress-image`, `batch-convert`) bereit. Konvertierungen sind asynchron: einen Job starten und dann per `get_job` oder `list_jobs` Fortschritt und Ergebnisse abfragen.
+Die stdio-Oberfläche stellt 36 modellseitig sichtbare Tools bereit (37 Registrierungen, einschließlich des nur app-internen `commit_operation`); die eingebettete HTTP-Oberfläche fügt 6 GUI-Paritäts-Tools hinzu (`get_queue_state`, `cancel_all_jobs`, `get_timeline`, `extract_preview`, `get_system_info`, `check_for_updates`), insgesamt 42 modellseitig sichtbare Tools (43 Registrierungen). Beide Oberflächen bieten 3 Ressourcen (`encodex://profiles`, `encodex://capabilities`, `encodex://codecs`) und 4 Prompt-Vorlagen (`convert-video`, `extract-audio`, `compress-image`, `batch-convert`). Konvertierungen laufen asynchron: Job starten und anschließend `get_job` oder `list_jobs` für Fortschritt und Ergebnisse abfragen.
 
-Der eingebettete Server bindet nur an Loopback, validiert den `Origin`-Header, unterstützt ein optionales Bearer-Token (in konstanter Zeit verglichen) und akzeptiert unter `/mcp` nur `GET`, `POST` und `DELETE`. Alle Sitzungen werden zwangsweise geschlossen, wenn der Server stoppt oder die App beendet wird. Die MCP-Einstellungen (aktiviert, Port, Token) persistieren in `mcp-settings.json` im User-Data-Verzeichnis.
+Der eingebettete Server bindet nur an Loopback, validiert den `Origin`-Header, unterstützt ein optionales Bearer-Token (in konstanter Zeit verglichen) und akzeptiert auf `/mcp` ausschließlich `GET`, `POST` und `DELETE`. Alle Sitzungen werden beim Stoppen des Servers oder beim Beenden der App zwangsgeschlossen. MCP-Einstellungen (aktiviert, Port, Token) persistieren in `mcp-settings.json` im Benutzerdatenverzeichnis.
 
 ### Tastaturkürzel
 
-Ein zentrales Shortcut-Register (`src/renderer/constants/shortcuts.ts`) definiert über 60 Kürzel in neun Bereichen (global, convert, media info, image compress, audio extract, video cut, batch queue, logs, dashboard). Highlights:
+Ein zentrales Shortcut-Register (`src/renderer/constants/shortcuts.ts`) definiert 71 Kürzel in elf Bereichen (global, convert, media info, image compress, audio extract, video cut, remux, demux, batch queue, logs, dashboard). Highlights:
 
 - `Ctrl+/` — Shortcut-Hilfsdialog öffnen
-- `Alt+1`…`Alt+9` — direkt zu einer Seite springen
-- `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — Eingabe wählen / Ausgabe wählen / Job starten (seitenübergreifend konsistent)
+- `Alt+0`…`Alt+9` — direkt zu einer Seite springen (inkl. Remux auf `Alt+0`)
+- `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — Eingabe wählen / Ausgabe wählen / Job starten (konsistent auf allen Seiten)
 - `Ctrl+Shift+P` / `Ctrl+Shift+C` — aktiven Job pausieren / abbrechen
 - Batch-Warteschlange: `Ctrl+E` Export, `Ctrl+I` Import, `1`–`5` Statusfilter, `F` Suche fokussieren
+- Logs: `Ctrl+L` leeren, `Ctrl+Shift+D` herunterladen
+- Remux / Demux: Eingabe wählen und starten, dieselben Chords wie auf den anderen Seiten
 - Video-Cut-Player: `Leertaste` Play/Pause, `M` stumm, Pfeiltasten zum Spulen
 
-Chords werden über `event.code` gematcht und funktionieren daher unabhängig vom Tastaturlayout. Tooltips beziehen ihren Hinweistext aus demselben Register.
+Chords werden über `event.code` gematcht und funktionieren daher unabhängig vom Tastaturlayout. Tooltips beziehen ihren Hinweistext aus demselben Register, und der Hilfsdialog der App gruppiert die Kürzel nach Bereich mit einem Symbol je Bereich.
 
 ### Aktivitäts-Blips & Job-Popover
 
@@ -147,7 +171,7 @@ Das Schließen des Fensters bei aktiven Jobs führt durch einen Bestätigungsflu
 
 ### Dashboard
 
-Eine Landingpage mit Schnellaktions-Kacheln für jedes Werkzeug (Zifferntasten `1`–`6` springen direkt hin) und saisonalem Easter-Egg-Branding (siehe unten).
+Eine Landingpage mit Schnellaktions-Kacheln für jedes Werkzeug (Zifferntasten `1`–`6` springen direkt hin) und saisonalem Easter-Egg-Branding (siehe unten). Das Dashboard trägt außerdem Credit-Card-*Erste-Schritte*-Blasen — ein flacher Blasen-Hintergrund mit drei großen Kreisen in Akzentfarbe —, die neue Nutzer durch die Kernwerkzeuge führen, sowie eine rotierende Begrüßung, die durch fünf zufällige Locales wandert, mit weicher Überblendung endet und sich auf der Sprache des Nutzers einpendelt (einmal pro App-Start).
 
 ### Easter Eggs
 
@@ -155,7 +179,19 @@ An Festtagen tauscht das Dashboard das Standard-App-Logo gegen Feiertagsmotive �
 
 ### Logs
 
-Live-Log-Viewer, der Konsolenausgaben aus Haupt- und Renderer-Prozess über IPC aggregiert. Unterstützt Levelfilterung (DEBUG/INFO/WARN/ERROR), Leeren und Download des Logs als `.txt`.
+Die **Logs**-Seite (`/logs`) aggregiert Konsolenausgaben aus Haupt- und Renderer-Prozess über IPC. Sie unterstützt Levelfilterung (DEBUG/INFO/WARN/ERROR), Volltextsuche, Leeren und den Export der gefilterten Einträge als `.txt`-Datei. Die Seite lässt sich in ein eigenes Fenster abtrennen, das weiter streamt, während das Hauptfenster beschäftigt ist, und zeigt die neuesten Audit-Einträge neben dem Log-Strom. Tastenkürzel: `Ctrl+L` leert, `Ctrl+Shift+D` lädt den gefilterten Log herunter und `F` fokussiert das Suchfeld.
+
+Einträge sind `{ timestamp, level, text, source, seq }` und liegen in einem Ring im Arbeitsspeicher mit den 2000 neuesten Einträgen — auf die Festplatte wird nichts geschrieben, außer der Nutzer exportiert. Die Umsetzung liegt in `src/main/logs/log-hub.ts`, `src/main/logs/logs-window.ts` und `src/renderer/logs/detached.ts`.
+
+### Fehlerüberwachung
+
+PostHog-gestützte Fehlererfassung mit nutzerkontrollierter Zustimmung in den Einstellungen. Unbehandelte Ausnahmen und nicht abgefangte Promise-Ablehnungen werden in beiden Prozessen erfasst, Renderer-Fehler werden über den Kanal `analytics-capture-exception` weitergeleitet, und die Ausgabe von `Logger.error()` fließt in denselben Strom.
+
+PostHog ist die einzige Backend-Implementierung: Die Sentry- und Aptabase-Backends sind verschwunden, ebenso die `MONITORING_*`-IPC-Kanäle, die Datei `userData/monitoring-consent.json` sowie die Umgebungsvariablen `SENTRY_*` / `APTABASE_*`. Ausnahmemeldungen (`captureException`), AI Observability, Feature-Flags und ein OpenTelemetry-OTLP-Logexport laufen sämtlich über PostHog.
+
+### Nutzungsstatistiken
+
+Anbieterunabhängige, rein kategorische Nutzungsstatistiken (PostHog), die vom selben Zustimmungs-Schalter in den Einstellungen gesteuert werden wie die Fehlererfassung. 138 Ereignisse in 15 Gruppen; Ereignisse enthalten niemals Medieninhalte, Dateinamen, Pfade oder Größen. Ein gruppenweiser Emissions-Gate (`ANALYTICS_GROUPS`) und das entfernte Flag `analytics_group_gate` können laute Gruppen ohne Release stumm schalten. AI Observability bleibt Metadaten-only, solange `POSTHOG_AI_CAPTURE_CONTENT=true` nicht ausdrücklich gesetzt ist. Insgesamt gibt es zwei Feature-Flags: `workflows_page` und `analytics_group_gate`.
 
 ### Benachrichtigungen
 
@@ -217,11 +253,11 @@ Rechts-nach-links-Layout für arabische und hebräische Locales (`ar-SA`, `ar-AE
 
 ### Integrierte Updates
 
-Eigenes Update-Management, das GitHub Releases auf neue Versionen prüft, den Nutzer über Verfügbarkeit informiert, den plattformspezifischen Installer (`.exe` / `.dmg` / `.AppImage`) in der App mit Echtzeit-Fortschritt herunterlädt und den Installer nach Abschluss startet. Der Versionsvergleich nutzt Semver mit Entfernung von Pre-release-Suffixen. Der Update-Fluss ist vollständig in die About-Seite integriert, mit „Nach Updates suchen“-Button und einem globalen Dialog.
+Eigenes Update-Management, das GitHub Releases auf neue Versionen prüft, den Nutzer über Verfügbarkeit informiert, den plattformspezifischen Installer (`.exe` / `.dmg` / `.AppImage`) in der App mit Echtzeit-Fortschritt herunterlädt und dem Nutzer erlaubt, sofort zu installieren oder die Installation für den nächsten Neustart zu planen. Der Versionsvergleich folgt der Semver-Priorität einschließlich Pre-Release-Identifiers; Build-Metadaten werden ignoriert. Falls GitHub einen SHA-256- oder SHA-512-Asset-Digest veröffentlicht, wird der Download dagegen verifiziert. Es gibt keine Codesignierung/Notarisierung, und Updates werden niemals automatisch installiert. Der Update-Fluss ist vollständig in die About-Seite integriert, mit „Nach Updates suchen“-Button und einem globalen Dialog.
 
 ### Fehlerbehandlung
 
-Strukturiertes Fehlersystem mit typisierten Codes (`ErrorCode`), lokalisierten Benutzermeldungen, globaler Error-Snackbar, Inline-Error-Bannern, Toast-Benachrichtigungen, verschachtelten React-Error-Boundaries und einer App-internen Fehlerhistorie (Limit 50). Alle Fehler werden über `formatError()` normalisiert und über IPC propagiert.
+Strukturiertes Fehlersystem mit 29 typisierten Codes (`ErrorCode`), lokalisierten Benutzermeldungen, globaler Error-Snackbar, Inline-Error-Bannern, Toast-Benachrichtigungen, verschachtelten React-Error-Boundaries und einer App-internen Fehlerhistorie (Limit 50). Alle Fehler werden über `formatError()` normalisiert und über IPC propagiert.
 
 ### MCP Apps und lokale Modelle
 

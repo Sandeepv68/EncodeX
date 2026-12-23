@@ -3,6 +3,11 @@
 Anonymous, categorical usage analytics for EncodeX. PostHog is the only
 analytics backend; when no project token is configured, analytics run as a no-op.
 
+> **Note:** the Aptabase backend was removed together with the Sentry error
+> backend. There is no `APTABASE_APP_KEY`, no `@aptabase/electron` dependency
+> and no `src/*/analytics/aptabase*Provider.ts` any more. `ANALYTICS_PROVIDER`
+> now accepts `posthog` or `noop`.
+
 ## Architecture
 
 ```text
@@ -41,8 +46,32 @@ analytics backend; when no project token is configured, analytics run as a no-op
 | `POSTHOG_DEBUG` | Set to `1` for verbose PostHog logs in local dev. |
 | `ANALYTICS_PROVIDER` | Optional override: `posthog` or `noop`. |
 | `ANALYTICS_GROUPS` | Optional comma-separated event-group gate. |
+| `POSTHOG_LOGS_ENABLED` | Set to `false` to stop the OpenTelemetry log export. Default `true`. |
+| `POSTHOG_SURVEYS_ENABLED` | Set to `true` to enable in-app surveys. Default `false`. |
+| `POSTHOG_AI_CAPTURE_CONTENT` | Set to `true` to send AI prompt/completion content. Default is metadata only. |
 
 No DSN/token is shipped in the renderer bundle; the main process owns secrets.
+
+## Feature flags
+
+Flags are evaluated in the main process only, with a 2-second timeout, cached to
+`userData/analytics-flags.json`, and resolved to the renderer over IPC. The app
+evaluates exactly two flags, both named in `src/shared/analytics/featureFlags.ts`:
+
+| Flag | Default | Owner | Purpose |
+| --- | --- | --- | --- |
+| `workflows_page` | on in development builds | `workflows` | Gates the Workflows page, its nav entry, and the dashboard cards that link to it |
+| `analytics_group_gate` | `true` | `analytics` | Remote-config payload listing analytics groups to suppress |
+
+## Observability
+
+PostHog is also the only observability backend. Uncaught exceptions and
+unhandled rejections are captured in both processes, renderer exceptions relay
+over `analytics-capture-exception`, AI generations are reported as
+`$ai_generation` / `$ai_span`, and application log entries are exported to
+PostHog as OpenTelemetry log records at `<POSTHOG_HOST>/i/v1/logs`. The in-app
+Logs page shows the same entries locally. See the wiki's *Observability & Logs*
+page for details.
 
 ## Consent
 

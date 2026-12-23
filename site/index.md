@@ -1,13 +1,13 @@
 ---
 layout: home
 title: "EncodeX — Free FFmpeg Video Converter for Windows, Mac & Linux"
-description: "EncodeX is a free, open-source FFmpeg GUI for Windows, macOS, and Linux. Convert video and audio, compress files, trim clips, and extract music — entirely on your computer, with no command line. Includes a built-in MCP server for AI assistants. Download it directly or install it from the Microsoft Store."
+description: "EncodeX is a free, open-source FFmpeg GUI for Windows, macOS, and Linux. Convert video and audio, compress files, trim clips, and extract music — entirely on your computer, with no command line. Includes a visual workflow editor and a built-in MCP server for AI assistants. Download it directly or install it from the Microsoft Store."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:
   name: EncodeX<br>Free & Open Source · Windows · macOS · Linux
   text: FFmpeg power. Without the command line.
-  tagline: A free, open-source smart media converter for Windows, macOS, and Linux. Convert video, pull out audio, trim clips, and shrink files — conversion runs on your computer and your media never leaves it. With the built-in MCP server, AI assistants like Claude, Cursor, or VS Code can drive the same engine with natural language.
+  tagline: A free, open-source smart media converter for Windows, macOS, and Linux. Convert video, pull out audio, trim clips, and shrink files — conversion runs on your computer and your media never leaves it. Chain several steps together in the visual workflow editor, and let AI assistants like Claude, Cursor, or VS Code drive the same engine with natural language.
   image:
     src: /images/home_dashboard.webp
     alt: EncodeX dashboard with a video loaded and a YouTube 1080p profile selected
@@ -95,6 +95,12 @@ Tell EncodeX what you want to do, and it handles the technical stuff.
     <span class="card-emoji">🗂️</span>
     <p class="card-head">Handle a whole folder at once</p>
     <p>Drop in 50 files and walk away. EncodeX works through them — it can even shut down your PC when done.</p>
+    <p><a href="/features">All features →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">Chain steps into a pipeline</p>
+    <p>Drag nodes onto a canvas — transcode, remux, demux, cut, extract audio — wire them together, and run the whole graph as one job with progress on every node.</p>
     <p><a href="/features">All features →</a></p>
   </div>
   <div class="card">
@@ -263,7 +269,7 @@ EncodeX is **completely free, forever** — no account, no subscription, and no 
 
 ## Built for Beginners. Powerful Enough for Developers.
 
-EncodeX wears several hats. Use the **drag-and-drop interface** for everyday tasks, drop into **headless mode** for scripting, connect an **AI assistant** through the built-in MCP server, or describe a job to the built-in **Copilot**.
+EncodeX wears several hats. Use the **drag-and-drop interface** for everyday tasks, drop into **headless mode** for scripting, connect an **AI assistant** through the built-in MCP server, describe a job to the built-in **Copilot**, or chain several steps together in the visual **workflow editor**.
 
 <div class="card-grid three-col">
   <div class="card">
@@ -280,6 +286,11 @@ EncodeX wears several hats. Use the **drag-and-drop interface** for everyday tas
     <span class="card-emoji">🤖</span>
     <p class="card-head">The MCP Server</p>
     <p>Ask → Automate → Integrate. Let Claude, Cursor, VS Code, and custom agents drive the same engine. <a href="/mcp">Explore MCP →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">The Workflow Editor</p>
+    <p>Wire → Chain → Run. Build a pipeline of media operations on a node canvas and run the whole graph as one job. <a href="/features">See how it works →</a></p>
   </div>
 </div>
 

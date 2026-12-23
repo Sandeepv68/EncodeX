@@ -92,7 +92,7 @@ Las opciones globales pueden ir antes o después del nombre del subcomando.
 | `--hwaccel-mode <auto\|encode>` | Modo de aceleración por hardware (predeterminado: `auto`)             |
 | `--filters <chain>`         | Cadena de filtros de vídeo (separada por comas)                           |
 | `--preset <preset_id>`      | Preajuste de filtro de vídeo curado (repetible)                       |
-| `--info`                    | Imprime la información multimedia de la entrada y sale                        |
+| `--info`                    | Imprime la información multimedia de la entrada y sale (requiere modo CLI, p. ej. `--cli`) |
 
 ## Opciones de compress
 

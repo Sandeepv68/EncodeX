@@ -2,12 +2,20 @@
 
 <!-- drift: video-codecs=51 audio-codecs=27 pixel-formats=56 builtin-profiles=115 profile-categories=8 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 error-codes=29 copilot-operations=13 video-filter-presets=8 mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
-EncodeX est un outil multimédia de conversion multiplateforme qui met la puissance de FFmpeg dans une interface bureau moderne et intuitive. Construit avec Electron, React et TypeScript, il permet de convertir des médias entre formats, d'extraire l'audio, de découper des vidéos et de compresser des images — le tout via une UI propre et réactive avec une file par lots, l'accélération matérielle, un mode CLI et une internationalisation complète.
+EncodeX est un outil multimédia de conversion multiplateforme qui met la puissance de FFmpeg dans une interface bureau moderne et intuitive. Construit avec Electron, React et TypeScript, il permet de convertir des médias entre formats, d'extraire l'audio, de découper des vidéos et de compresser des images — le tout via une UI propre et réactive avec une file par lots, un éditeur visuel de flux de travail, l'accélération matérielle, un mode CLI et une internationalisation complète.
+
+## Nouveautés de 1.0.0-beta.13
+
+- **Flux de travail** — la fonctionnalité Automatisations est renommée et reconstruite sous forme d'éditeur visuel de pipelines : un canevas de nœuds avec huit types de nœuds, des formulaires de propriétés par nœud qui reprennent les pages dédiées, une console d'exécution avec progression par nœud et une bibliothèque de définitions enregistrées avec import/export.
+- **Flux de travail partout** — Remux, Demux, Découpe, Transcodage et Extraction audio existent désormais aussi comme nœuds de flux de travail, avec les mêmes valeurs par défaut et les mêmes aides que leurs pages.
+- **Observabilité PostHog uniquement** — les backends Sentry et Aptabase sont supprimés. La capture d'erreurs, les feature flags, AI Observability et les journaux de l'application passent tous par PostHog, et la page Journaux a gagné une recherche, un panneau d'audit et une exportation OpenTelemetry.
+- **Tableau de bord rafraîchi** — le tableau de bord gagne des bulles *premiers pas* façon carte de crédit et un message de bienvenue rotatif.
+- **Aide des raccourcis soignée** — le dialogue de raccourcis de l'application affiche maintenant une icône par section.
 
 ## Nouveautés de 1.0.0-beta.12
 
-- **Dossier de sortie global par défaut** — choisissez un emplacement unique pour toutes les tâches dans Paramètres → Général, avec `Videos\EncodeX` comme valeur par défaut sous Windows et Linux, et `Movies/EncodeX` sous macOS. Les dossiers choisis pour chaque tâche restent prioritaires.
-- **Suggestions de sortie automatiques** — chaque flux de travail propose une sortie dans le dossier global, qui est créé lors de l'enregistrement du paramètre ou à sa première utilisation.
+- **Dossier de sortie global** — choisissez un dossier par défaut commun à toutes les opérations dans Paramètres → Général. Il pointe initialement vers `Videos\EncodeX` sous Windows et Linux, ou `Movies/EncodeX` sous macOS, et est créé automatiquement lors de l'enregistrement du paramètre ou à sa première utilisation. Chaque opération peut toujours utiliser un autre dossier.
+- **Suggestions cohérentes** — les chemins de sortie sont renseignés automatiquement dans Conversion, Extraction audio, Compression d'images, Découpe vidéo, Remux, Demux, la file d'attente par lots et les opérations MCP.
 
 ## Nouveautés de 1.0.0-beta.10
 
@@ -65,6 +73,8 @@ Copie de flux vidéo ou audio sans ré-encodage (`-c copy`). Utile pour changer 
 - **Remux** — changer de conteneur en copie de flux (sans réencodage), avec mapping de flux facultatif, sous-titres et pistes audio ajoutés, jaquette, import ou suppression des chapitres, choix du codec de sous-titres et décalages de synchronisation audio.
 - **Demux** — extraire chaque flux vidéo/audio/sous-titres dans son propre fichier, avec conversion facultative par type (conteneur vidéo, codec audio, format de sous-titres) et filtres vidéo pour la vidéo réencodée.
 
+Ces deux pages — et l'**Extraction audio** — ouvrent un panneau d'aperçu `MediaPlayer` côte à côte dès qu'une entrée est sélectionnée. Le panneau dispose de poignées de redimensionnement et de déplacement, d'un bouton masquer/afficher et d'une réinitialisation de la mise en page de l'en-tête.
+
 ### Copilot (assistant IA)
 
 La page Copilot planifie un travail à partir d'un objectif en langage naturel portant sur des fichiers et dossiers. Elle prend en charge 13 opérations : six adossées à la file (`convert`, `remux`, `demux`, `extract_audio`, `compress_image`, `cut`) et sept opérations d'intelligence média en lecture seule (`analyze`, `transcribe`, `summarize`, `chapters`, `search_transcript`, `translate`, `find_similar`). Les plans peuvent être produits par le moteur déterministe hors ligne `rules` (par défaut), ou par OpenAI, Anthropic, Gemini ou un runtime local. Valider un plan réutilise la file par lots ; les clés API sont envoyées au processus principal, chiffrées avant stockage, et ne sont jamais renvoyées au renderer ; les réglages n'exposent que la présence d'une clé et un indice masqué.
@@ -103,6 +113,18 @@ Traitez plusieurs fichiers avec des opérations configurables (transcodage, extr
 - **Actions d'alimentation après fin** — éteindre, mettre en veille ou hiberner la machine à la fin de la file (`shutdown`, `pmset` ou `systemctl` selon la plateforme ; Windows honore un flag de fermeture forcée).
 - **Retour en direct** — progression par tâche en temps réel (pourcentage, temps, vitesse, ETA) diffusée via IPC, gestion d'erreur par tâche, et badge de compteur de navigation montrant le travail restant.
 
+### Flux de travail
+
+La page **Workflows** (`/workflows`) est un éditeur visuel de pipelines. Construisez un graphe d'opérations médias sur un canevas et exécutez-le comme une seule tâche, avec une progression par nœud. Elle remplace l'ancienne fonctionnalité *Automatisations*, et la notion d'*étape* a disparu : un flux de travail est désormais un simple graphe de nœuds et d'arêtes.
+
+- **Éditeur à trois volets** — une bibliothèque de nœuds (repliable, disposition verticale ou horizontale), un canevas React Flow (mini-carte, contrôles de zoom, arêtes par glisser-déposer, anneaux d'état d'exécution par nœud) et un panneau de détail avec les onglets **Console** et **Inspecteur**. Les accompagnent un tiroir de bibliothèque des définitions enregistrées et une barre d'outils (nouveau, bibliothèque, enregistrer, enregistrer sous, dupliquer, supprimer, importer, exporter, choisir l'entrée, réglages, exécuter, annuler).
+- **Huit types de nœuds** — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output`.
+- **Formulaires de propriétés par nœud** — chaque nœud d'opération expose des contrôles qui reprennent sa page dédiée (Conversion, Extraction audio, Découpe vidéo, Remux, Demux, Compression d'images), avec un sélecteur de profil de conversion sur le nœud de transcodage et un sélecteur de flux source sur les nœuds remux/demux (un tableau à cases à cocher qui revient à un champ `-map` brut).
+- **Validation** — 14 codes de problème couvrent les graphes vides, l'entrée/sortie manquantes, les identifiants dupliqués, les cycles, les nœuds déconnectés, les médias incompatibles, les backends indisponibles, les références invalides et les options manquantes.
+- **Exécution** — les étapes s'exécutent séquentiellement, chacune lisant la sortie de la précédente ; la politique de conflit (écrasement / suffixe unique / invite), le mode de répertoire temporaire (données de l'app ou temporaire système), *conserver les fichiers intermédiaires* et l'annulation sont configurables, et les exécutions terminales sont consignées dans l'historique avec la famille `workflow`.
+- **Définitions enregistrées** — elles sont stockées dans `workflows/definitions.json` (avec un `.bak` frère) et peuvent être dupliquées, supprimées, importées et exportées en JSON portable. Des limites strictes s'appliquent : 100 flux de travail, 200 nœuds, 500 arêtes et 4 Mio par fichier.
+- **Derrière un feature flag** — la page est conditionnée par le flag PostHog `workflows_page` ; la route, l'entrée de navigation et les cartes du tableau de bord le suivent.
+
 ### Cœurs transcoder multiples
 
 - **API FFmpeg** — bindings Node.js fluent-ffmpeg avec événements de progression programmatiques
@@ -133,9 +155,10 @@ Un registre central de raccourcis (`src/renderer/constants/shortcuts.ts`) défin
 - `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — choisir l'entrée / choisir la sortie / lancer la tâche (cohérent entre pages)
 - `Ctrl+Shift+P` / `Ctrl+Shift+C` — mettre en pause / annuler la tâche active
 - File par lots : `Ctrl+E` export, `Ctrl+I` import, `1`–`5` filtres de statut, `F` focus recherche
+- Journaux : `Ctrl+L` purge, `Ctrl+Shift+D` téléchargement
 - Lecteur video cut : `Espace` lecture/pause, `M` muet, flèches pour naviguer
 
-Les combinaisons sont reconnues via `event.code`, donc elles fonctionnent indépendamment de la disposition clavier. Les infobulles tirent leur texte d'aide du même registre.
+Les combinaisons sont reconnues via `event.code`, donc elles fonctionnent indépendamment de la disposition clavier. Les infobulles tirent leur texte d'aide du même registre, et le dialogue d'aide de l'application regroupe les raccourcis par section avec une icône par section.
 
 ### Blips d'activité & popover de tâche
 
@@ -147,7 +170,7 @@ Fermer la fenêtre alors que des tâches sont actives passe par un flux de confi
 
 ### Tableau de bord
 
-Une page d'accueil avec tuiles d'actions rapides pour chaque outil (touches numériques `1`–`8` pour y sauter) et un branding saisonnier œuf de Pâque (voir ci-dessous).
+Une page d'accueil avec tuiles d'actions rapides pour chaque outil (touches numériques `1`–`8` pour y sauter) et un branding saisonnier œuf de Pâque (voir ci-dessous). Le tableau de bord comporte aussi des bulles *premiers pas* façon carte de crédit — un fond plat de bulles avec trois grands cercles aux couleurs d'accent — qui accompagnent un nouvel utilisateur à travers les outils essentiels, ainsi qu'un message de bienvenue rotatif qui parcourt cinq locales aléatoires avec une transition en fondu avant de se stabiliser sur la langue de l'utilisateur (joué une fois par exécution de l'application).
 
 ### Œufs de Pâque
 
@@ -155,7 +178,19 @@ Aux dates de fêtes, le tableau de bord remplace le logo par défaut par un visu
 
 ### Logs
 
-Visionneuse de logs en direct qui agrège la sortie console des processus principal et renderer via IPC. Prend en charge le filtrage par niveau (DEBUG/INFO/WARN/ERROR), la purge et le téléchargement du log en `.txt`.
+La page **Journaux** (`/logs`) agrège la sortie console des processus principal et renderer via IPC. Elle prend en charge le filtrage par niveau (DEBUG/INFO/WARN/ERROR), la recherche plein texte, la purge et le téléchargement des entrées filtrées en `.txt`. La page peut être détachée dans sa propre fenêtre, qui continue de recevoir le flux pendant que la fenêtre principale est occupée, et affiche les entrées d'audit les plus récentes à côté du flux de journaux. Raccourcis : `Ctrl+L` purge, `Ctrl+Shift+D` télécharge le journal filtré et `F` place le focus sur la recherche.
+
+Les entrées sont `{ timestamp, level, text, source, seq }` et sont conservées dans un anneau en mémoire des 2000 entrées les plus récentes — rien n'est écrit sur le disque sauf export par l'utilisateur. L'implémentation se trouve dans `src/main/logs/log-hub.ts`, `src/main/logs/logs-window.ts` et `src/renderer/logs/detached.ts`.
+
+### Supervision des erreurs
+
+Capture d'erreurs adossée à PostHog avec un consentement contrôlable par l'utilisateur dans les Réglages. Les exceptions non interceptées et les rejets de promesses non gérés sont capturés dans les deux processus, les erreurs du renderer remontent via le canal `analytics-capture-exception` et la sortie de `Logger.error()` est raccordée au même flux.
+
+PostHog est le seul backend : les backends Sentry et Aptabase ont disparu, avec les canaux IPC `MONITORING_*`, le fichier `userData/monitoring-consent.json` et les variables d'environnement `SENTRY_*` / `APTABASE_*`. Le rapport d'exceptions (`captureException`), AI Observability, les feature flags et une exportation de journaux OpenTelemetry OTLP passent tous par PostHog.
+
+### Statistiques d'usage
+
+Statistiques d'usage catégorielles et indépendantes du fournisseur (PostHog), pilotées par le même interrupteur de consentement des Réglages que la capture d'erreurs. 138 événements répartis en 15 groupes ; les événements ne contiennent jamais de contenu média, de noms de fichiers, de chemins ni de tailles. Une porte d'émission par groupe (`ANALYTICS_GROUPS`) et le flag distant `analytics_group_gate` peuvent faire taire les groupes bruyants sans nouvelle version. AI Observability reste limitée aux métadonnées sauf si `POSTHOG_AI_CAPTURE_CONTENT=true` est explicitement activé. Deux feature flags existent au total : `workflows_page` et `analytics_group_gate`.
 
 ### Notifications
 
@@ -221,7 +256,7 @@ Gestionnaire de mises à jour personnalisé qui consulte GitHub Releases pour de
 
 ### Gestion des erreurs
 
-Système d'erreurs structuré avec 28 codes typés (`ErrorCode`), messages localisés destinés à l'utilisateur, snackbar d'erreurs globale, bannières d'erreurs inline, notifications toast, React error boundaries imbriquées et historique d'erreurs intégré (plafond 50). Toutes les erreurs sont normalisées via `formatError()` et propagées à travers IPC.
+Système d'erreurs structuré avec 29 codes typés (`ErrorCode`), messages localisés destinés à l'utilisateur, snackbar d'erreurs globale, bannières d'erreurs inline, notifications toast, React error boundaries imbriquées et historique d'erreurs intégré (plafond 50). Toutes les erreurs sont normalisées via `formatError()` et propagées à travers IPC.
 
 ### MCP Apps et modèles locaux
 

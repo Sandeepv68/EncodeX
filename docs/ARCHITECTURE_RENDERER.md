@@ -1,10 +1,12 @@
 # 🖥️ Renderer, State & Subsystems
 
+<!-- drift: renderer-pages=15 renderer-stores=25 renderer-components=104 renderer-components-top=59 renderer-styles=84 error-codes=29 -->
+
 ## 🌳 Renderer Architecture
 
 ### Render tree
 
-All fifteen pages are code-split with a dynamic `import()` and loaded under a per-page `ErrorBoundary`. While a page chunk is in flight, the route renders that page's own loading skeleton:
+All fifteen pages are code-split with a dynamic `import()` and loaded under a per-page `ErrorBoundary`. While a page chunk is in flight, the route renders that page's own loading skeleton: <!-- drift: renderer-pages=15 -->
 
 | Page            | Route          | Purpose                                                        |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -17,7 +19,7 @@ All fifteen pages are code-split with a dynamic `import()` and loaded under a pe
 | Remux           | `/remux`       | Container change with stream copy + added streams/chapters     |
 | Demux           | `/demux`       | Per-stream extraction with optional per-kind conversion        |
 | BatchQueue      | `/batch`       | Queue management (add/remove/cancel-all)                       |
-| Workflows     | `/workflows` | Visual pipeline editor (palette, canvas, inspector, run panel) |
+| Workflows     | `/workflows` | Visual pipeline editor (palette, canvas, inspector, run panel) — feature-flag gated by `workflows_page` |
 | Copilot         | `/copilot`     | Natural-language planning with optional AI providers           |
 | Logs            | `/logs`        | Live log viewer with level filter + download                   |
 | History         | `/history`     | Browsable operation history with search, filters and details   |
@@ -43,7 +45,7 @@ Zustand stores in `src/renderer/stores/`:
 | `audioExtractStore` | Audio extraction form state                                       |
 | `errorStore`      | `currentError` + `errorHistory` (cap 50), `showError`, `showErrorMessage`, clear actions |
 | `queueStore`      | Mirrors batch queue jobs from main-process events                   |
-| `workflowStore` | Active workflow definition, graph edits, validation, backend availability, run history and per-node/stage statuses |
+| `workflowStore` | Active workflow definition, graph edits, validation, backend availability, run history and per-node statuses |
 | `settingsStore`   | Settings + `localStorage` persistence (`encodex-theme`, etc.)       |
 | `logStore`        | Aggregated log entries (cap 2000), filter state, download           |
 | `historyStore`    | Operation history entries, query/filter state, selected entry, thumbnail cache |
@@ -75,11 +77,13 @@ The IPC layer (`ipc/queue.ts`) simply forwards queue events to the renderer over
 
 ## 🔀 Workflows Editor
 
-`pages/Workflows.tsx` renders the `/workflows` route inside a `ReactFlowProvider`. `components/workflows/` supplies `WorkflowToolbar` (library, save, run/cancel), `WorkflowNodePalette` (drag source), `WorkflowCanvas` (React Flow canvas with custom edge), the four custom node renderers in `nodes/` (input, stage, operation, output), `WorkflowInspector` (node options and backend), `WorkflowStageList`, `WorkflowRunPanel` (stage timeline, node badges, run console, rerun and runtime input override), and `WorkflowLibraryDrawer`. Layout/grid styles live in `styles/Workflows.styles.ts`.
+`pages/Workflows.tsx` renders the `/workflows` route inside a `ReactFlowProvider`. `components/workflows/` supplies `WorkflowToolbar` (library, save, run/cancel), `WorkflowNodePalette` (drag source), `WorkflowNodeLibrary` (saved definitions), `WorkflowCanvas` (React Flow canvas with the custom `WorkflowEdge`), the node renderers in `nodes/` (`InputNode`, `OperationNode`, `OutputNode`, plus the shared `WorkflowNodeCard` and `WorkflowNodeStatus`), `WorkflowInspector` (node options and backend), `WorkflowDetailPanel` (selected-node details), the per-node property forms in `fields/` (transcode, extract-audio, cut, remux, demux, compress-image and the shared `WorkflowStreamPicker`), `WorkflowRunPanel` (node timeline, node badges, run console, rerun and runtime input override), and `WorkflowLibraryDrawer`. Layout/grid styles live in `styles/Workflows.styles.ts`.
+
+The model has eight node kinds — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output` — of which six are executable. The old "stage" node kind no longer exists: every step between the input and the output is an operation node.
 
 `hooks/useWorkflows.ts` wraps `workflowStore` edits with validation and bridge calls, converts failures into toasts/app errors, and subscribes to `onWorkflowStatus` / `onWorkflowProgress` / `onWorkflowEvent`. Progress for a run that has not been registered locally yet is buffered (bounded per run and per run id) and flushed when `startRun` creates the run record. `probeInput` calls `getMediaInfo` to infer a media kind for dynamic operation filtering, and BMF is disabled when `getBmfStatus()` reports the tools missing.
 
-`stores/workflowStore.ts` holds the active definition, dirty state, validation issues, backend availability, and a bounded run history with per-node and per-stage status maps; `updateRun()` folds every `WorkflowProgressEvent` into that state. Definitions themselves are persisted in the main process, not in `localStorage`.
+`stores/workflowStore.ts` holds the active definition, dirty state, validation issues, backend availability, and a bounded run history with a per-node status map; `updateRun()` folds every `WorkflowProgressEvent` into that state. Definitions themselves are persisted in the main process, not in `localStorage`.
 
 ## 🎬 Video Player
 
@@ -120,7 +124,7 @@ Image *compression itself* is just a conversion: the Image Compress page builds 
 
 ## 🛡️ Error Handling
 
-The error system (`src/shared/errors.ts`) defines 28 typed codes — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — each with a default user-facing message.
+The error system (`src/shared/errors.ts`) defines 29 typed codes <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — each with a default user-facing message.
 
 The flow is always the same:
 
@@ -137,12 +141,27 @@ IPC handlers wrap every operation in `try/catch` and rethrow `formatError(err)`,
 
 ## 🧾 Logging
 
-A timestamped `Logger` (`src/shared/logger.ts`) is used in all processes. Both the main process (`patchConsole` in `index.ts`) and the renderer (`main.tsx`) patch `console.*` to forward entries into the shared log system:
+A timestamped `Logger` (`src/shared/logger.ts`) is used in all processes, and every log line is generated from a shared template constant (`log-constants.ts`) so strings stay consistent and searchable.
 
-- Main -> renderer via the `log-message` IPC channel.
-- Renderer -> `logStore` directly.
+The two processes do not share memory, so `src/main/logs/log-hub.ts` is the single meeting point: an in-memory bounded ring (2000 entries) of `{ timestamp, level, text, source, seq }` that every entry passes through.
 
-The Logs page (`pages/Logs.tsx`) aggregates both sources with level filtering (DEBUG/INFO/WARN/ERROR), clearing, and `.txt` download. Every log line is generated from a shared template constant (`log-constants.ts`) so strings stay consistent and searchable.
+- The main process publishes its own `console` output into the hub (`patchConsole` in `index.ts`).
+- The renderer mirrors its own console output into the hub (`src/renderer/logs/detached.ts`), which also seeds a window's store from the hub history and keeps it up to date.
+- Every entry gets a monotonic `seq`, so a consumer can order entries coming from several sources and drop the ones it already applied.
+- `src/main/logs/logs-window.ts` manages a detached Logs window that loads the same renderer bundle with a `detached=1` marker and subscribes to the hub; `src/main/ipc/logs.ts` exposes the handlers.
+
+Nothing is written to disk — the log lives in memory only.
+
+The Logs page (`pages/Logs.tsx`) offers a level filter (DEBUG/INFO/WARN/ERROR), a free-text search, a clear button that also empties the shared history, a `.txt` export of the visible entries, a detach button, and an audit panel. Hotkeys: `Ctrl+L` (focus the Logs page), `Ctrl+Shift+D` (detach the window) and `F` (search).
+
+## 📈 Observability
+
+Observability is a main-process concern; the renderer never holds a credential.
+
+- `src/main/analytics/posthogMainProvider.ts` is the only module that constructs the PostHog client. It also captures exceptions, exposes AI Observability, and exports application logs to `<POSTHOG_HOST>/i/v1/logs` via an OpenTelemetry OTLP exporter.
+- `src/renderer/analytics/posthogRendererProvider.ts` relays over IPC only — the project token never reaches the renderer.
+- The former `src/main/monitoring/`, `src/renderer/monitoring/` and `src/shared/monitoring/` trees, the `MONITORING_*` IPC channels and the `userData/monitoring-consent.json` file are gone; there is no Sentry or Aptabase code left in `src/`.
+- Feature flags (`workflows_page`, `analytics_group_gate`) are evaluated in the main process and exposed to the renderer through the analytics bridge; the Workflows page only appears when `workflows_page` is on.
 
 ## 🌍 Internationalization & RTL
 
@@ -177,7 +196,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["Workflows page"] --> B["useWorkflows + workflowStore"] --> C["workflowSave / workflowStart"] --> D["ipc/workflows.ts<br/>WorkflowStore + WorkflowRunner"] --> E["executeWorkflowStep<br/>ITranscoder.convert()"] --> F["WorkflowEventBus<br/>status / progress / event"] --> G["workflow-status / workflow-progress / workflow-event"] --> H["onWorkflow* listeners<br/>updateRun"] --> I["node badges / stage timeline / run console"]
+    A["Workflows page"] --> B["useWorkflows + workflowStore"] --> C["workflowSave / workflowStart"] --> D["ipc/workflows.ts<br/>WorkflowStore + WorkflowRunner"] --> E["executeWorkflowStep<br/>ITranscoder.convert()"] --> F["WorkflowEventBus<br/>status / progress / event"] --> G["workflow-status / workflow-progress / workflow-event"] --> H["onWorkflow* listeners<br/>updateRun"] --> I["node badges / node timeline / run console"]
 ```
 
 ### Video playback

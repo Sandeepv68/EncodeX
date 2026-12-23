@@ -6,7 +6,7 @@ ogImage: "https://encodex.in/images/home_dashboard.webp"
 hero:
   name: EncodeX<br>Kostenlos & Open Source · Windows · macOS · Linux
   text: FFmpeg-Kraft. Ohne Befehlszeile.
-  tagline: Eine kostenlose, quelloffene Smart-Media-Konverter für Windows, macOS und Linux. Video konvertieren, Audio extrahieren, Clips schneiden und Dateien verkleinern — die Konvertierung läuft auf Ihrem Computer und Ihre Medien verlassen ihn nie. Mit dem integrierten MCP-Server können KI-Assistenten wie Claude, Cursor oder VS Code dieselbe Engine in natürlicher Sprache steuern.
+  tagline: Eine kostenlose, quelloffene Smart-Media-Konverter für Windows, macOS und Linux. Video konvertieren, Audio extrahieren, Clips schneiden und Dateien verkleinern — die Konvertierung läuft auf Ihrem Computer und Ihre Medien verlassen ihn nie. Verketten Sie mehrere Schritte im visuellen Workflow-Editor und lassen Sie KI-Assistenten wie Claude, Cursor oder VS Code dieselbe Engine in natürlicher Sprache steuern.
   image:
     src: /images/home_dashboard.webp
     alt: EncodeX-Startbildschirm mit geladenem Video und ausgewähltem YouTube-1080p-Profil
@@ -94,6 +94,12 @@ Sagen Sie EncodeX, was Sie erreichen wollen — es erledigt das Technische für 
     <span class="card-emoji">🗂️</span>
     <p class="card-head">Ganze Ordner auf einmal</p>
     <p>50 Dateien hineinziehen und weggehen. EncodeX arbeitet sie ab — und fährt den PC am Ende sogar herunter.</p>
+    <p><a href="/de/features">Alle Funktionen →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">Schritte zu einer Pipeline verbinden</p>
+    <p>Ziehen Sie Knoten auf eine Zeichenfläche — Transcodieren, Remuxen, Demuxen, Schneiden, Audio extrahieren — verbinden Sie sie miteinander und führen Sie den gesamten Graphen als einen Auftrag aus, mit Fortschritt auf jedem Knoten.</p>
     <p><a href="/de/features">Alle Funktionen →</a></p>
   </div>
   <div class="card">
@@ -262,7 +268,7 @@ EncodeX ist **für immer komplett kostenlos** — kein Konto, kein Abo und keine
 
 ## Einfach für alle. Stark für Entwickler.
 
-EncodeX trägt mehrere Hüte. Nutzen Sie die **Drag-&-Drop-Oberfläche** für alltägliche Aufgaben, wechseln Sie in den **Headless-Modus** für Scripting, verbinden Sie einen **KI-Assistenten** über den integrierten MCP-Server oder beschreiben Sie eine Aufgabe dem integrierten **Copilot**.
+EncodeX trägt mehrere Hüte. Nutzen Sie die **Drag-&-Drop-Oberfläche** für alltägliche Aufgaben, wechseln Sie in den **Headless-Modus** für Scripting, verbinden Sie einen **KI-Assistenten** über den integrierten MCP-Server, beschreiben Sie eine Aufgabe dem integrierten **Copilot** oder verketten Sie mehrere Schritte im visuellen **Workflow-Editor**.
 
 <div class="card-grid three-col">
   <div class="card">
@@ -279,6 +285,11 @@ EncodeX trägt mehrere Hüte. Nutzen Sie die **Drag-&-Drop-Oberfläche** für al
     <span class="card-emoji">🤖</span>
     <p class="card-head">Der MCP-Server</p>
     <p>Fragen → Automatisieren → Integrieren. Lassen Sie Claude, Cursor, VS Code und eigene Agenten dieselbe Engine steuern. <a href="/de/docs/cli#mcp-server-mode">MCP entdecken →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">Der Workflow-Editor</p>
+    <p>Verdrahten → Verketten → Ausführen. Bauen Sie eine Pipeline aus Medienoperationen auf einer Knoten-Zeichenfläche und führen Sie den gesamten Graphen als einen Auftrag aus. <a href="/de/features">So funktioniert es →</a></p>
   </div>
 </div>
 

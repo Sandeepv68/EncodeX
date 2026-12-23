@@ -10,14 +10,21 @@ Alle Kanalnamen sind in `src/shared/ipc-channels.ts` zentralisiert.
 | --------------------- | ---------------------------------------- | ----------------------------- |
 | `select-file`         | `filters?`                               | `string \| null`              |
 | `select-files`        | `filters?`                               | `string[]`                    |
+| `select-folder-files` | —                                        | `string[]`                    |
 | `select-output`       | —                                        | `string \| null`              |
 | `select-directory`    | —                                        | `string \| null`              |
+| `output-folder-get`   | —                                        | `string` (effektiver globaler Ausgabeordner) |
+| `output-folder-default` | —                                      | `string` (Medienordner der Plattform plus `EncodeX`) |
+| `output-folder-set`   | `folder` (`''` setzt den Standard zurück) | `string` (bereinigter persistenter Ordner) |
+| `expand-paths`        | `paths`                                  | `string[]`                    |
 | `get-media-info`      | `filePath, transcoderType`               | `MediaInfo`                   |
 | `get-image-info`      | `filePath`                               | `ImageExifData \| null`       |
 | `get-image-preview`   | `filePath`                               | `string \| null` (data URL)   |
 | `get-image-file-info` | `filePath`                               | `ImageFileInfo \| null`       |
 | `get-video-preview`   | `filePath`                               | `string \| null` (data URL)   |
 | `get-capabilities`    | —                                        | `EncoderCapabilities \| null` |
+| `get-bmf-status`      | —                                        | `BmfStatus`                   |
+| `copilot-plan`        | `CopilotPlanRequest`                     | `CopilotPlan`                 |
 | `convert-file`        | `input, output, options, transcoderType` | `void`                        |
 | `cancel-conversion`   | —                                        | `void`                        |
 | `pause-conversion`    | —                                        | `void`                        |
@@ -50,6 +57,31 @@ Alle Kanalnamen sind in `src/shared/ipc-channels.ts` zentralisiert.
 | `install-update`      | `installerPath`                          | `void`                        |
 | `cancel-download`     | —                                        | `void`                        |
 | `open-release-notes`  | `url`                                    | `void`                        |
+| `schedule-install-on-restart` | `installerPath, version`       | `void`                        |
+| `cancel-install-on-restart` | —                               | `void`                        |
+| `get-pending-install` | —                                        | `PendingInstall \| null`      |
+| `analytics-get-state` | —                                        | `{ enabled, backend }`        |
+| `analytics-set-enabled` | `enabled`                              | `{ enabled, backend }`        |
+| `analytics-track-event`       | `event`                                   | `void`                                               |
+| `analytics-capture-exception` | `payload`                                 | `void`                                               |
+| `analytics-get-posthog-config` | —                                         | `{ projectToken?, host? }`                           |
+| `mcp-settings-get`    | —                                        | `McpSettings`                 |
+| `mcp-settings-set`    | `settings`                               | `McpSettings`                 |
+| `ai-settings-get`     | —                                        | `AiSettingsView`              |
+| `ai-settings-set`     | `update`                                 | `AiSettingsView`              |
+| `ai-connect-test`     | `candidate?`                             | `AiConnectTestResult`         |
+| `ai-models-list`      | `candidate?`                             | `AiModelsListResult`          |
+| `dev-capture-screenshot` | —                                     | `string` (PNG path)           |
+| `workflow-list`                | —                                         | `WorkflowDefinition[]`                               |
+| `workflow-get`                 | `id`                                      | `WorkflowDefinition \| null`                         |
+| `workflow-save`                | `definition`                              | `WorkflowDefinition`                                 |
+| `workflow-delete`              | `id`                                      | `boolean`                                            |
+| `workflow-duplicate`           | `{ id, name? }`                           | `WorkflowDefinition \| null`                         |
+| `workflow-import`              | —                                         | `WorkflowDefinition \| null` (native dialog)         |
+| `workflow-export`              | `id`                                      | `string \| null` (path, native dialog)               |
+| `workflow-start`               | `WorkflowStartRequest`                    | `string` (run id)                                    |
+| `workflow-cancel`              | `{ runId }`                               | `boolean`                                            |
+| `logs-history`                 | —                                         | `LogEntry[]`                                         |
 
 ## Send-only (Renderer an Main)
 
@@ -60,6 +92,10 @@ Alle Kanalnamen sind in `src/shared/ipc-channels.ts` zentralisiert.
 | `window-close`             | —         |
 | `window-confirm-close`     | —         |
 | `window-set-always-on-top` | `boolean` |
+| `terms-reject`             | —         |
+| `logs-window-open`         | —         |
+| `logs-publish`             | `LogEntry[]` |
+| `logs-clear`               | —         |
 
 ## Events (Main an Renderer)
 
@@ -78,6 +114,12 @@ Alle Kanalnamen sind in `src/shared/ipc-channels.ts` zentralisiert.
 | `player-audio`             | `PlayerAudioChunk`            |
 | `player-error`             | `string`                      |
 | `log-message`              | `LogEntry`                    |
+| `logs-window-state`        | `number \| null` (detached window id) |
+| `logs-cleared`             | —                             |
+| `workflow-status`          | `WorkflowProgressEvent`       |
+| `workflow-progress`        | `WorkflowProgressEvent`       |
+| `workflow-event`           | `WorkflowProgressEvent`       |
+| `audit-entry`              | `AuditEntry`                  |
 | `update-available`         | `UpdateInfo`                  |
 | `update-not-available`     | —                             |
 | `update-progress`          | `UpdateProgress`              |
@@ -93,14 +135,18 @@ Das Preload-Skript stellt den gesamten IPC über `window.electronAPI` bereit (ty
 - `getPathForFile(file) -> string`
 - `selectFile(filters?) -> Promise<string | null>`
 - `selectFiles(filters?) -> Promise<string[]>`
+- `selectFolderFiles() -> Promise<FolderSelection>`
 - `selectOutput() -> Promise<string | null>`
 - `selectDirectory() -> Promise<string | null>`
+- `expandPaths(paths) -> Promise<string[]>`
+- `copilotPlan(request) -> Promise<CopilotPlan>`
 - `getMediaInfo(filePath, transcoderType) -> Promise<MediaInfo>`
 - `getImageInfo(filePath) -> Promise<ImageExifData | null>`
 - `getImagePreview(filePath) -> Promise<string | null>`
 - `getImageFileInfo(filePath) -> Promise<ImageFileInfo | null>`
 - `getVideoPreview(filePath) -> Promise<string | null>`
 - `getCapabilities() -> Promise<EncoderCapabilities | null>`
+- `getBmfStatus() -> Promise<BmfStatus>`
 - `convertFile(input, output, options, transcoderType) -> Promise<void>`
 - `pauseConversion() -> Promise<void>`
 - `resumeConversion() -> Promise<void>`
@@ -138,6 +184,35 @@ Das Preload-Skript stellt den gesamten IPC über `window.electronAPI` bereit (ty
 - `installUpdate(installerPath) -> Promise<void>`
 - `cancelDownload() -> Promise<void>`
 - `openReleaseNotes(url) -> Promise<void>`
+- `scheduleInstallOnRestart(installerPath, version) -> Promise<void>`
+- `cancelRestartInstall() -> Promise<void>`
+- `getPendingInstall() -> Promise<PendingInstall | null>`
+- `rejectTerms() -> void`
+- `analyticsGetState() -> Promise<{ enabled, backend }>`
+- `analyticsSetEnabled(enabled) -> Promise<{ enabled, backend }>`
+- `analyticsTrackEvent(event) -> Promise<void>`
+- `analyticsCaptureException(payload) -> Promise<void>`
+- `analyticsGetPosthogConfig() -> Promise<{ projectToken?, host? }>`
+- `openLogsWindow() -> void`
+- `logsGetHistory() -> Promise<LogEntry[]>`
+- `logsPublishEntries(entries) -> void`
+- `logsClear() -> void`
+- `mcpGetSettings() -> Promise<McpSettings>`
+- `mcpSetSettings(settings) -> Promise<McpSettings>`
+- `aiGetSettings() -> Promise<AiSettingsView>`
+- `aiSetSettings(update) -> Promise<AiSettingsView>`
+- `aiConnectTest(candidate?) -> Promise<AiConnectTestResult>`
+- `aiListModels(candidate?) -> Promise<AiModelsListResult>`
+- `workflowList() -> Promise<WorkflowDefinition[]>`
+- `workflowGet(id) -> Promise<WorkflowDefinition | null>`
+- `workflowSave(definition) -> Promise<WorkflowDefinition>`
+- `workflowDelete(id) -> Promise<boolean>`
+- `workflowDuplicate({ id, name? }) -> Promise<WorkflowDefinition | null>`
+- `workflowImport() -> Promise<WorkflowDefinition | null>`
+- `workflowExport(id) -> Promise<string | null>`
+- `workflowStart(request) -> Promise<string>`
+- `workflowCancel(runId) -> Promise<boolean>`
+- `captureDevScreenshot() -> Promise<string>`
 
 ### Event-Listener (jeder gibt eine Cleanup-Funktion zurück)
 
@@ -154,6 +229,12 @@ Das Preload-Skript stellt den gesamten IPC über `window.electronAPI` bereit (ty
 - `onPlayerAudio(cb) -> () => void`
 - `onPlayerError(cb) -> () => void`
 - `onLogMessage(cb) -> () => void`
+- `onLogsWindowState(cb) -> () => void`
+- `onLogsCleared(cb) -> () => void`
+- `onWorkflowStatus(cb) -> () => void`
+- `onWorkflowProgress(cb) -> () => void`
+- `onWorkflowEvent(cb) -> () => void`
+- `onAuditEntry(cb) -> () => void`
 - `onUpdateAvailable(cb) -> () => void`
 - `onUpdateNotAvailable(cb) -> () => void`
 - `onUpdateProgress(cb) -> () => void`

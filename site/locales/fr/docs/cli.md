@@ -40,7 +40,7 @@ encodex batch 'videos/**/*.mov' --concurrency 2 --output-dir converted
 encodex convert input.mp4 output.mp4 --transcoder FFTOOL
 ```
 
-Une fois le mode CLI actif, l'usage à plat hérité (`encodex in.mp4 out.mp4`, `encodex --info in.mp4`) est automatiquement transformé en shim vers la sous-commande correspondante. `encodex --info in.mp4` seul ne contient qu'un seul argument positionnel : il ouvre l'interface graphique, sauf si `--cli` est également passé.
+Une fois le mode CLI actif, l'usage à plat hérité (`encodex in.mp4 out.mp4`, `encodex --info in.mp4`) est automatiquement transformé en shim vers la sous-commande correspondante. `encodex --info in.mp4` seul ne contient qu'un seul argument positionnel : il ouvre l'interface graphique, sauf si `--cli` est également passé. `remux` et `demux` ne sont accessibles qu'en sous-commandes explicites (ou via leurs alias `rmx` et `split`) — une invocation nue à deux arguments positionnels reste toujours un `convert`.
 
 Pour rendre `encodex` disponible globalement, exécutez `npm link` depuis la racine du projet (ou `npm install -g .`). La forme brute `npx electron . --cli ...` reste une alternative fonctionnelle.
 
@@ -53,8 +53,8 @@ Pour rendre `encodex` disponible globalement, exécutez `npm link` depuis la rac
 | `capabilities`     | Lister les capacités transcoder disponibles (table ou `--json`)   |
 | `compress`         | Compresser une image                                              |
 | `extract-audio`    | Extraire le flux audio (codec par défaut `libmp3lame`). Alias : `audio` |
-| `remux`            | Copier les flux dans un autre conteneur sans réencodage. Alias : `rmx` |
-| `demux`            | Extraire chaque flux d'un fichier dans un fichier séparé. Alias : `split` |
+| `remux`            | Changer de conteneur en copie de flux (sans réencodage). Alias : `rmx` |
+| `demux`            | Extraire des flux individuels d'un fichier. Alias : `split`        |
 | `batch`            | Convertir plusieurs entrées (fichiers, globs ou répertoires) avec une file |
 
 ## Options globales

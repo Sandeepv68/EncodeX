@@ -11,7 +11,7 @@
 npm install
 ```
 
-This installs all dependencies including `ffmpeg-static` and `ffprobe-static`, which download platform-specific binaries during their postinstall scripts. The `prepare` hook also runs `npm run gen:sentry-config`, `npm run gen:aptabase-config`, and `npm run gen:posthog-config`, which bake the Sentry DSN and any configured Aptabase/PostHog credentials (if present in `.env`) into git-ignored files under `src/main/generated/`.
+This installs all dependencies including `ffmpeg-static` and `ffprobe-static`, which download platform-specific binaries during their postinstall scripts. The `prepare` hook also runs `npm run gen:posthog-config`, which bakes any configured PostHog credentials (if present in `.env`) into a git-ignored file under `src/main/generated/`.
 
 ## 📁 Output files
 
@@ -61,7 +61,7 @@ The MCP server entry (`dist/mcp/index.js`) is produced by `npm run build:main` a
 | `npm run build:renderer`      | Vite production build — outputs to `dist/renderer/`         |
 | `npm run build:main`          | `tsc -p tsconfig.main.json` — outputs to `dist/main/`       |
 | `npm run build:preload`       | `tsc -p tsconfig.preload.json` — outputs to `dist/preload/` |
-| `npm run build`               | All three in sequence (after `gen:sentry-config` and `gen:aptabase-config`) |
+| `npm run build`               | All three in sequence (after `gen:posthog-config`)          |
 | `npm run start`               | Launch compiled app from `dist/` via `electron .`           |
 | `npm run electron:dev`        | Vite + Electron dev environment                             |
 | `npm run dev:start`           | Build then launch                                           |
@@ -70,6 +70,7 @@ The MCP server entry (`dist/mcp/index.js`) is produced by `npm run build:main` a
 | `npm run pack`                | Build + electron-builder `--dir`                            |
 | `npm run dist`                | Build + electron-builder (NSIS/DMG/AppImage)                |
 | `npm run icons:generate`      | Regenerate desktop icons from the app icon                  |
+| `npm run gen:posthog-config`  | Bake the PostHog build config into `src/main/generated/`    |
 | `npm run fetch:binaries`      | Download the platform ffmpeg/ffprobe binaries               |
 | `npm run mcp`                 | Run the standalone MCP server (`node dist/mcp/index.js`)    |
 | `npm run mcp:http`            | Run the standalone MCP HTTP transport (`dist/mcp/http-server.js`) |
@@ -96,4 +97,4 @@ The [Testing page](Testing) covers the full testing script list; the [Contributi
 | Media      | FFmpeg (bundled via ffmpeg-static) |
 | i18n       | i18next (56 locales, 36 base language subtags) <!-- drift: locales=56 --> <!-- drift: locale-subtags=36 --> |
 | AI         | @modelcontextprotocol/server + /node (MCP server) |
-| Monitoring | provider-agnostic layer with a Sentry adapter |
+| Observability | PostHog (analytics, exceptions, feature flags, log export) |

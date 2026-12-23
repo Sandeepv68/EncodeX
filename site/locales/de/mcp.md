@@ -35,7 +35,7 @@ Sie bleiben in Ihrer Lieblings-KI-App. EncodeX übernimmt die schwere Arbeit im 
 
 ## Was kann ein Assistent über MCP tun?
 
-Der eigenständige stdio-Server stellt **36 modellsichtbare Werkzeuge, 3 Ressourcen und 4 Prompts** bereit (37 Registrierungen, einschließlich eines reinen App-Werkzeugs). Der eingebettete Server fügt **6 GUI-Werkzeuge** für insgesamt **42 Werkzeuge** hinzu:
+Der eigenständige stdio-Server stellt **36 modellsichtbare Werkzeuge, 3 Ressourcen und 4 Prompts** bereit (37 Registrierungen, einschließlich eines reinen App-Werkzeugs). Der eingebettete Server fügt **6 GUI-Werkzeuge** für insgesamt **42 Werkzeuge** hinzu: <!-- drift: mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
 - **Konvertieren** von Video und Audio zwischen Formaten
 - **Extrahieren** von Audio aus Videodateien
@@ -44,7 +44,7 @@ Der eigenständige stdio-Server stellt **36 modellsichtbare Werkzeuge, 3 Ressour
 - **Remux und Demux** — Container wechseln oder Streams aufteilen
 - **Ausführen und Verfolgen von asynchronen Stapeljobs** — Arbeit einreihen, Status prüfen, Ergebnisse abrufen
 
-Den vollständigen Werkzeugkatalog finden Sie in der [Funktionsreferenz](/docs/features-reference#mcp-server).
+Den vollständigen Werkzeugkatalog finden Sie in der [Funktionsreferenz](/de/docs/features-reference#mcp-server).
 
 ## Zwei Verbindungswege
 
