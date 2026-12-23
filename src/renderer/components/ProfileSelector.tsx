@@ -28,6 +28,8 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import type { ConversionProfile, ProfileCategory } from '../../shared/types';
 import type { AutocompleteRenderGroupParams } from '@mui/material/Autocomplete';
 import { CATEGORY_ORDER, PROFILE_CATEGORIES } from '../../shared/profiles/categories';
+import { recordAnalyticsEvent } from '../../shared/analytics/AnalyticsService';
+import { createAnalyticsEvent } from '../../shared/analytics/events';
 import { useProfileStore } from '../stores/profileStore';
 import { notify } from '../utils/notify';
 import { highlightSegments } from '../utils/string-utils';
@@ -303,7 +305,13 @@ export default function ProfileSelector({ onCreateNew, onApplyProfile, testId }:
         <ActiveProfileRow>
           <Grow in timeout={350}>
             <SelectorFullWidthBox>
-              <ProfileBadge profile={activeProfile} onClear={() => setActiveProfileId(null)} />
+              <ProfileBadge
+                profile={activeProfile}
+                onClear={() => {
+                  recordAnalyticsEvent(createAnalyticsEvent('profile_reset', { category: activeProfile.category }));
+                  setActiveProfileId(null);
+                }}
+              />
             </SelectorFullWidthBox>
           </Grow>
         </ActiveProfileRow>

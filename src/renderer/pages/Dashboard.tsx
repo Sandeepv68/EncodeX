@@ -266,6 +266,9 @@ export default function Dashboard() {
   function handleToggleView(): void {
     const next: DashboardView = view === 'dashboard' ? 'quick-links' : 'dashboard';
     recordAnalyticsEvent(createAnalyticsEvent('dashboard_view_changed', { route: next }));
+    if (next === 'quick-links') {
+      recordAnalyticsEvent(createAnalyticsEvent('quick_links_tab_viewed', { category: 'all' }));
+    }
     setView(next);
     if (next === 'quick-links') setEditing(false);
   }
