@@ -18,6 +18,7 @@
 
 import { useRef, useEffect, useLayoutEffect, useMemo, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Logger } from '../../shared/logger';
 import { IconButton, InputAdornment, Tooltip, Typography, MenuItem } from '@mui/material';
 import { faEraser, faDownload, faMagnifyingGlass, faXmark, faUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { useLogStore } from '../stores/logStore';
@@ -84,6 +85,8 @@ const LEVEL_COLORS: Record<string, string> = {
  *
  * @const {number}
  */
+const log = new Logger('renderer/pages/Logs');
+
 export const LOG_ROW_HEIGHT = 18;
 
 /** Extra rows kept mounted above and below the visible viewport. */
@@ -248,6 +251,7 @@ export default function Logs() {
    * @returns {void}
    */
   const handleClear = () => {
+    log.info('Clearing in-memory log entries');
     clear();
     callBridgeVoid(() => window.electronAPI?.logsClear?.(), 'logsClear');
     recordAnalyticsEvent(createAnalyticsEvent('logs_cleared', {}));
@@ -294,6 +298,7 @@ export default function Logs() {
     a.click();
     URL.revokeObjectURL(url);
     notify.success('toast.logsDownloaded');
+    log.info('Exported log entries', filtered.length);
     recordAnalyticsEvent(createAnalyticsEvent('logs_exported', { entryCount: filtered.length }));
   };
 

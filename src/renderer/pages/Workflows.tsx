@@ -38,8 +38,11 @@ import WorkflowLibraryDrawer from '../components/workflows/WorkflowLibraryDrawer
 import WorkflowNodeLibrary from '../components/workflows/WorkflowNodeLibrary';
 import WorkflowToolbar from '../components/workflows/WorkflowToolbar';
 import { useWorkflows } from '../hooks/useWorkflows';
+import { Logger } from '../../shared/logger';
 import { latestWorkflowRun, useWorkflowStore } from '../stores/workflowStore';
 import { EditorGrid, EditorLayout } from '../styles/Workflows.styles';
+
+const log = new Logger('renderer/pages/Workflows');
 
 /** Renders the `/workflows` route. */
 export default function Workflows() {
@@ -99,6 +102,7 @@ export default function Workflows() {
   const confirmSave = async () => {
     const trimmed = saveName.trim();
     if (!trimmed) return;
+    log.info('Saving workflow', trimmed);
     renameWorkflow(trimmed);
     const saved = await saveWorkflow();
     if (saved) setSaveOpen(false);
@@ -110,6 +114,7 @@ export default function Workflows() {
   };
 
   const confirmSaveAs = async () => {
+    log.info('Saving workflow as', saveAsName);
     const saved = await saveWorkflowAs(saveAsName);
     if (saved) setSaveAsOpen(false);
   };

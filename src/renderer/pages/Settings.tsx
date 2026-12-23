@@ -14,6 +14,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Logger } from '../../shared/logger';
 import { Tab } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMicrochip, faSliders } from '@fortawesome/free-solid-svg-icons';
@@ -28,6 +29,8 @@ import AiSettingsTab from '../components/settings/AiSettingsTab';
 import { SettingsRoot, SettingsHeader, SettingsTitle, SettingsTabs, SettingsTabLabel, SettingsTabPanel } from '../styles/Settings.styles';
 import { TitleIcon } from '../styles/PageContainer.styles';
 import { pageIcons } from '../pageIcons';
+
+const log = new Logger('renderer/pages/Settings');
 
 /**
  * Renders the settings page (`/settings`).
@@ -61,6 +64,7 @@ export default function Settings() {
     // MUI only raises `onChange` when a *different* tab is selected, so this
     // handler only ever runs for a real change of tab.
     setTab(next);
+    log.debug('Settings tab changed', next);
     recordAnalyticsEvent(createAnalyticsEvent('settings_tab_viewed', { tab: next }));
   };
 
