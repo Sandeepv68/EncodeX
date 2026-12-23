@@ -1,13 +1,14 @@
 ﻿import { alpha, styled } from '@mui/material/styles';
 import { Box, DialogContent, DialogTitle, Divider, IconButton, Typography } from '@mui/material';
 
-export const AppDialogTitle = styled(DialogTitle)({
+export const AppDialogTitle = styled(DialogTitle)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
+  gap: theme.spacing(1.5),
   flex: 1,
   minWidth: 0,
-  paddingRight: 16,
-});
+  paddingRight: theme.spacing(2),
+}));
 
 export const AppDialogHeader = styled(Box)(({ theme }) => ({
   display: 'flex',
