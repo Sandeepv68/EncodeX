@@ -33,6 +33,24 @@ encodex compress photo.png -f jpg -q 30
 # Extract audio (mp3 by default)
 encodex extract-audio input.mp4
 
+# Remux (stream copy) into a new container
+encodex remux input.mkv -f mp4
+encodex rmx input.mkv -o output.mp4
+
+# Remux with extra tracks, cover art and chapters
+encodex remux input.mkv -o output.mkv \
+  --add-audio commentary.m4a \
+  --add-subtitle 'subs.en.srt::mov_text' \
+  --thumbnail cover.jpg \
+  --chapters chapters.ffmeta
+
+# Demux every stream kind into separate files
+encodex demux input.mkv --output-dir parts
+
+# Demux only some kinds, re-encoding as requested
+encodex demux input.mkv --audio --audio-codec mp3 --output-dir parts
+encodex split input.mkv --audio --output-dir parts
+
 # Batch-convert several files / globs
 encodex batch 'videos/**/*.mov' --concurrency 2 --output-dir converted
 
@@ -40,7 +58,7 @@ encodex batch 'videos/**/*.mov' --concurrency 2 --output-dir converted
 encodex convert input.mp4 output.mp4 --transcoder FFTOOL
 ```
 
-Uma vez que o modo CLI está ativo, o uso plano legado (`encodex in.mp4 out.mp4`, `encodex --info in.mp4`) é convertido automaticamente por shim para o subcomando correspondente. `encodex --info in.mp4` sozinho tem um argumento posicional e abre a GUI, a menos que `--cli` também seja passado.
+Uma vez que o modo CLI está ativo, o uso plano legado (`encodex in.mp4 out.mp4`, `encodex --info in.mp4`) é convertido automaticamente por shim para o subcomando correspondente. `encodex --info in.mp4` sozinho tem um argumento posicional e abre a GUI, a menos que `--cli` também seja passado. `remux` e `demux` são acessíveis apenas como subcomandos explícitos (ou seus aliases `rmx`/`split`) — uma invocação simples com dois argumentos posicionais sempre continua sendo um `convert`.
 
 Para tornar o `encodex` disponível globalmente, execute `npm link` na raiz do projeto (ou `npm install -g .`). A forma bruta `npx electron . --cli ...` continua funcionando como alternativa.
 
@@ -53,9 +71,9 @@ Para tornar o `encodex` disponível globalmente, execute `npm link` na raiz do p
 | `capabilities`     | Listar as capacidades transcoder disponíveis (tabela ou `--json`) |
 | `compress`         | Comprimir uma imagem                                              |
 | `extract-audio`    | Extrair o stream de áudio (codec padrão `libmp3lame`). Alias: `audio` |
-| `batch`            | Converter múltiplas entradas (arquivos, globs ou diretórios) com uma fila |
 | `remux`            | Copiar streams de um arquivo para outro contêiner sem re-encodar. Alias: `rmx` |
 | `demux`            | Extrair cada stream de um arquivo para um arquivo separado. Alias: `split` |
+| `batch`            | Converter múltiplas entradas (arquivos, globs ou diretórios) com uma fila |
 
 ## Opções globais
 
@@ -93,7 +111,7 @@ As opções globais podem ser colocadas antes ou depois do nome do subcomando.
 | `--hwaccel-mode <auto\\|encode>` | Modo de aceleração por hardware (padrão: `auto`)          |
 | `--filters <chain>`         | Cadeia de filtros de vídeo (separada por vírgulas)             |
 | `--preset <preset_id>`      | Preset de filtro de vídeo curado (repetível)                   |
-| `--info`                    | Imprime informações da mídia da entrada e sai                  |
+| `--info`                    | Imprime informações da mídia da entrada e sai (requer o modo CLI, ex. `--cli`) |
 
 ## Opções compress
 

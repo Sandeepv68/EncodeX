@@ -44,28 +44,30 @@ Coverage reports are generated in `coverage/`:
 
 ## ✅ Test Suite
 
-The suite is run by Vitest 4 across **386 test/spec files** in `src/`. <!-- drift:test-files=419 --> Coverage uses the v8 provider.
+The suite is run by Vitest 4 across **419 test/spec files** in `src/` (300 `*.test.ts`, 118 `*.test.tsx`, 1 `*.spec.tsx`), **43 test files** in `e2e/` (42 `*.spec.ts` plus one fixture test), and **12 performance suites** in `perf/`. <!-- drift:test-files=419 e2e-specs=35 --> Coverage uses the v8 provider.
 
 Output-folder coverage includes per-OS defaults, persistence and creation in `src/main/__tests__/output-folder.test.ts`, IPC handlers in `src/main/ipc/__tests__/system.test.ts`, renderer path suggestions and settings hydration, MCP planner overrides, and the Settings/Convert E2E specs.
 
 | Area                                      | What's Covered                                                                                                                                                                                             |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Shared (57 files)**                     | Error normalization, constants, codec/container mapping, validation, types, logger, IPC channel registry, estimation, progress, math, AI/copilot contracts, video filters, remux utilities, audit          |
-| **Main (110 files)**                       | CLI entry, window lifecycle, encoder probing, queue semantics, process utilities, media binary resolution, power actions, preview cache, image/video preview generation, cli-logo, AI providers, analytics |
+| **Shared (65 files)**                     | Error normalization, constants, codec/container mapping, validation, types, logger, IPC channel registry, estimation, progress, math, AI/copilot contracts, workflow definitions, video filters, remux utilities, audit |
+| **Main (45 files)**                       | CLI entry, window lifecycle, encoder probing, queue semantics, process utilities, media binary resolution, power actions, preview cache, image/video preview generation, cli-logo, AI providers, analytics |
+| **Main workflows (9 files)**              | Workflow runner and its branches, workflow store, temp-file handling, step executors (incl. `step-executors.demux`), event bus                                                             |
+| **Main logs (2 files)**                   | Log hub and the detached logs window                                                                                                                          |
 | **Main CLI**                              | CLI subcommand parsing, option handling, conversion/compress/remux/demux subcommands, utility functions, integration tests                                                                                 |
-| **Main IPC (20 files)**                   | Per-channel IPC handlers, event broadcasting, error wrapping, system handlers, Copilot/AI/analytics/update, dev screenshot                                                                                 |
+| **Main IPC (23 files)**                   | Per-channel IPC handlers, event broadcasting, error wrapping, system handlers, Copilot/AI/analytics/update, dev screenshot                                                                                 |
 | **Main transcoders**                      | All three cores, hardware-acceleration flag building, ffprobe mapping, factory dispatch, transcoder interface contract                                                                                     |
 | **Main player / queue / timeline**        | Rawvideo frame decoding, audio pipe, buffering, queue transfer, waveform extraction, thumbnail montage generation                                                                                          |
 | **Main MCP (5 files)**                    | HTTP server (integration), GUI-parity tools, settings persistence                                                                                                                                          |
-| **Monitoring (9 files)**                  | MonitoringService facade, noop provider, logger bridge, Sentry providers (main + renderer), provider factories, consent + IPC bridge                                                                       |
 | **Standalone MCP (32 files)**             | Server wiring, the full tool catalogue (37 registrations), conversion-options mapping, job manager, safety/validation, STT/translation, stdio integration                                                  |
 | **Preload (3 files)**                     | Full `electronAPI` bridge surface, every IPC method                                                                                                                                                        |
-| **Renderer components (54 files)**        | Rendering, interactions, error states, accessibility for all shared UI components <!-- drift:renderer-component-tests=63 -->                                                                               |
-| **Renderer hooks (11 files)**              | Conversion orchestration, error handling, form validation, media task lifecycle, RTL direction, keyboard shortcuts, AI connection                                                                          |
-| **Renderer pages (14 files)**             | Full page flows: form state, validation, IPC invocation, settings persistence, Copilot, Remux/Demux, about/update                                                                                          |
-| **Renderer stores (23 files)**            | Zustand store state transitions and persistence, terms gate, batch config, profiles, dismissed alerts, AI/audit/remux/demux                                                                                |
-| **Renderer constants / utils (22 files)** | Formatting helpers, preview cache, easter egg dates, queue reorder logic, string/security/storage utils, shortcuts registry                                                                                |
-| **Renderer monitoring**                   | Renderer Sentry provider + factory selection                                                                                                                                                               |
+| **Renderer components (63 files)**        | Rendering, interactions, error states, accessibility for all shared UI components <!-- drift:renderer-component-tests=63 -->                                                                               |
+| **Renderer workflow components (4 files)** | Workflow component branches, node properties, node fields, stream picker                                                                                          |
+| **Renderer logs (1 file)**               | Detached logs window                                                                                                                                          |
+| **Renderer hooks (14 files)**              | Conversion orchestration, error handling, form validation, media task lifecycle, RTL direction, keyboard shortcuts, AI connection                                                                          |
+| **Renderer pages (15 files)**             | Full page flows: form state, validation, IPC invocation, settings persistence, Copilot, Remux/Demux, about/update                                                                                          |
+| **Renderer stores (25 files)**            | Zustand store state transitions and persistence, terms gate, batch config, profiles, dismissed alerts, AI/audit/remux/demux                                                                                |
+| **Renderer constants / utils (26 files)** | Formatting helpers, preview cache, easter egg dates, queue reorder logic, string/security/storage utils, shortcuts registry                                                                                |
 | **Renderer app / misc**                   | App shell routing, color palette, session cleanup, terms debug spec                                                                                                                                        |
 | **Integration**                           | Full pipeline: Error → `formatError` → store → display → clear; terms gate bootstrap; MCP stdio round-trip                                                                                                 |
 
@@ -79,7 +81,7 @@ The test environment (`src/test-setup.ts`) provides:
 
 ## 🌐 E2E Tests
 
-Vitest end-to-end tests live in `e2e/` (node environment, 60s timeouts), driving the packaged app through Playwright's Electron automation:
+Vitest end-to-end tests live in `e2e/` (node environment, 60s timeouts), driving the packaged app through Playwright's Electron automation. The tree holds 43 test files in total: 35 `*.spec.ts` under `e2e/specs/`, 6 under `e2e/mcp/`, the root `e2e/cli.spec.ts`, and the `e2e/fixtures/__tests__/boot-budget.test.ts` fixture test. <!-- drift:e2e-specs=35 -->
 
 | Spec File                                    | What's Covered                                                                                                                                                     |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -118,6 +120,7 @@ Vitest end-to-end tests live in `e2e/` (node environment, 60s timeouts), driving
 | `e2e/specs/remux-demux-filters.spec.ts`      | Remux/Demux pages and video filter presets                                                                                                                         |
 | `e2e/specs/settings-ai.spec.ts`              | AI provider settings and connection test                                                                                                                           |
 | `e2e/specs/settings-mcp.spec.ts`             | Embedded MCP server settings                                                                                                                                       |
+| `e2e/specs/workflows.spec.ts`               | Workflows page: definition library, node graph editing, run panel and progress events                                                                              |
 | `e2e/fixtures/__tests__/boot-budget.test.ts` | Unit tests for boot-budget helper math                                                                                                                             |
 | `e2e/mcp/stdio.spec.ts`                      | stdio handshake and tool catalogue                                                                                                                                 |
 | `e2e/mcp/http-standalone.spec.ts`            | Standalone HTTP transport and auth                                                                                                                                 |
@@ -128,7 +131,7 @@ Vitest end-to-end tests live in `e2e/` (node environment, 60s timeouts), driving
 
 ## 🚀 Performance Benchmarks
 
-`perf/` holds the benchmark suites run with their own Vitest config (`npm run perf`, split into three phases):
+`perf/` holds 12 performance suites (11 `*.perf.test.ts` and 1 `*.perf.test.tsx`) run with their own Vitest config (`npm run perf`, split into three phases):
 
 | Suite                  | What's Measured                                     |
 | ---------------------- | --------------------------------------------------- |
@@ -172,8 +175,6 @@ npm run lint:strings        # no hardcoded UI strings
 npm run lint:strings:test   # unit test for the above rule
 npm run lint:unused         # no unused declarations
 npm run lint:unused:test     # unit test for the above rule
-npm run lint:aptabase       # no direct @aptabase imports
-npm run lint:aptabase:test  # unit test for the above rule
 npm run lint:regex          # no super-linear backtracking regexes
 npm run lint:jsdoc          # JSDoc on newly added declarations (diff-aware)
 npm run lint:jsdoc:test     # unit test for the above rule

@@ -1,6 +1,6 @@
 # Welcome to the EncodeX Wiki
 
-EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, hardware acceleration, conversion profiles, an MCP server for AI assistants, CLI mode, and full internationalization. Everything runs locally on your machine — no accounts, no uploads, no watermarks, no subscriptions.
+EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, hardware acceleration, conversion profiles, a visual **workflow** editor, an MCP server for AI assistants, CLI mode, and full internationalization. Everything runs locally on your machine — no accounts, no uploads, no watermarks, no subscriptions.
 
 ![EncodeX dashboard](images/home_dashboard.webp)
 
@@ -23,8 +23,8 @@ EncodeX is a cross-platform multimedia conversion tool that brings the power of 
 - [[IPC-Channels]] — IPC channel reference and electronAPI bridge
 - [[Project-Structure]] — Full directory tree with annotations
 - [[Update-Manager]] — In-app update manager implementation
-- [[Monitoring]] — Provider-agnostic error monitoring (Sentry-backed)
-- [[Analytics]] — Anonymous, categorical-only usage analytics (PostHog/Aptabase)
+- [[Monitoring]] — Observability and the in-app Logs page (PostHog-backed)
+- [[Analytics]] — Anonymous, categorical-only usage analytics (PostHog)
 
 ## 🧪 Quality
 

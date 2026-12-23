@@ -1,6 +1,6 @@
 # 🔌 IPC Channels
 
-All channel names are centralized in `src/shared/ipc-channels.ts` (128 channels). <!-- drift:ipc-channels=135 --> The preload script (`src/preload/index.ts`) exposes everything through `window.electronAPI`.
+All channel names are centralized in `src/shared/ipc-channels.ts` (135 channels). <!-- drift:ipc-channels=135 --> The preload script (`src/preload/index.ts`) exposes everything through `window.electronAPI`.
 
 ## 📥 Requests (invoke from renderer)
 
@@ -71,11 +71,10 @@ All channel names are centralized in `src/shared/ipc-channels.ts` (128 channels)
 | `schedule-install-on-restart` | `installerPath, version`          | `void`                        |
 | `cancel-install-on-restart` | —                                  | `void`                        |
 | `get-pending-install` | —                                        | `PendingInstall \| null`      |
-| `monitoring-get-state` | —                                       | `{ enabled, backend }`        |
-| `monitoring-set-enabled` | `enabled`                              | `{ enabled, backend }`        |
 | `analytics-get-state` | —                                        | `{ enabled, backend }`        |
 | `analytics-set-enabled` | `enabled`                              | `{ enabled, backend }`        |
 | `analytics-track-event` | `event`                                | `void`                        |
+| `analytics-capture-exception` | `payload`                            | `void`                        |
 | `analytics-get-posthog-config` | —                                | `{ projectToken?, host? }`    |
 | `mcp-settings-get`    | —                                        | `McpSettings`                 |
 | `mcp-settings-set`    | `settings`                               | `McpSettings` (sanitized)     |
@@ -187,9 +186,9 @@ The preload script exposes all IPC via `window.electronAPI` (typed in `src/rende
 - `windowMinimize()` / `windowMaximizeToggle()` / `windowClose()` / `windowCloseConfirmed()`
 - `windowSetAlwaysOnTop(flag)`
 - `rejectTerms()` — quit the app (used when the terms gate is declined; bypasses close confirmation)
-- `monitoringGetState()` / `monitoringSetEnabled(enabled)` — query/toggle error-monitoring consent
-- `analyticsGetState()` / `analyticsSetEnabled(enabled)` — query/toggle usage analytics
-- `analyticsTrackEvent(event)` / `analyticsGetPosthogConfig()` — relay renderer analytics and read the public PostHog config
+- `analyticsGetState()` / `analyticsSetEnabled(enabled)` — query/toggle the usage-analytics consent (observability)
+- `analyticsTrackEvent(event)` / `analyticsCaptureException(payload)` — relay a renderer analytics event or renderer exception to the active main-process backend
+- `analyticsGetPosthogConfig()` — fetch the public PostHog config for the renderer (the token is never baked into the renderer bundle)
 - `mcpGetSettings()` / `mcpSetSettings(settings)` — read/update embedded MCP server settings
 - `mcpUiCallTool({ name, args })` / `mcpUiListViews()` — in-app MCP App view bridge
 - `aiGetSettings()` / `aiSetSettings(update)` / `aiConnectTest(candidate?)` / `aiListModels(candidate?)` — read/update and probe the Copilot AI provider

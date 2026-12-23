@@ -13,6 +13,9 @@
 | `select-folder-files` | —                                        | `string[]`                    |
 | `select-output`       | —                                        | `string \| null`              |
 | `select-directory`    | —                                        | `string \| null`              |
+| `output-folder-get`   | —                                        | `string`（生效的全局输出文件夹） |
+| `output-folder-default` | —                                      | `string`（平台媒体文件夹加 `EncodeX`） |
+| `output-folder-set`   | `folder`（`''` 恢复默认值）              | `string`（清理并持久化的文件夹） |
 | `expand-paths`        | `paths`                                  | `string[]`                    |
 | `get-media-info`      | `filePath, transcoderType`               | `MediaInfo`                   |
 | `get-image-info`      | `filePath`                               | `ImageExifData \| null`       |
@@ -54,20 +57,31 @@
 | `install-update`      | `installerPath`                          | `void`                        |
 | `cancel-download`     | —                                        | `void`                        |
 | `open-release-notes`  | `url`                                    | `void`                        |
-| `schedule-install-on-restart` | `installerPath, version`        | `void`                        |
+| `schedule-install-on-restart` | `installerPath, version`         | `void`                        |
 | `cancel-install-on-restart` | —                                  | `void`                        |
 | `get-pending-install` | —                                        | `PendingInstall \| null`      |
-| `monitoring-get-state` | —                                       | `{ enabled }`                 |
-| `monitoring-set-enabled` | `enabled`                             | `{ enabled, backend }`        |
 | `analytics-get-state` | —                                        | `{ enabled, backend }`        |
 | `analytics-set-enabled` | `enabled`                              | `{ enabled, backend }`        |
+| `analytics-track-event`       | `event`                                  | `void`                        |
+| `analytics-capture-exception` | `payload`                                | `void`                        |
+| `analytics-get-posthog-config` | —                                        | `{ projectToken?, host? }`    |
 | `mcp-settings-get`    | —                                        | `McpSettings`                 |
 | `mcp-settings-set`    | `settings`                               | `McpSettings`                 |
 | `ai-settings-get`     | —                                        | `AiSettingsView`              |
 | `ai-settings-set`     | `update`                                 | `AiSettingsView`              |
 | `ai-connect-test`     | `candidate?`                             | `AiConnectTestResult`         |
 | `ai-models-list`      | `candidate?`                             | `AiModelsListResult`          |
-| `dev-capture-screenshot` | —                                     | `string` (PNG path)           |
+| `dev-capture-screenshot` | —                                     | `string`（PNG 路径）           |
+| `workflow-list`                | —                                        | `WorkflowDefinition[]`        |
+| `workflow-get`                 | `id`                                     | `WorkflowDefinition \| null`  |
+| `workflow-save`                | `definition`                             | `WorkflowDefinition`          |
+| `workflow-delete`              | `id`                                     | `boolean`                     |
+| `workflow-duplicate`           | `{ id, name? }`                          | `WorkflowDefinition \| null`  |
+| `workflow-import`              | —                                        | `WorkflowDefinition \| null` (native dialog) |
+| `workflow-export`              | `id`                                     | `string \| null` (path, native dialog) |
+| `workflow-start`               | `WorkflowStartRequest`                   | `string` (run id)             |
+| `workflow-cancel`              | `{ runId }`                              | `boolean`                     |
+| `logs-history`                 | —                                        | `LogEntry[]`                  |
 
 ## 仅发送（renderer 到 main）
 
@@ -79,6 +93,9 @@
 | `window-confirm-close`     | —         |
 | `window-set-always-on-top` | `boolean` |
 | `terms-reject`             | —         |
+| `logs-window-open`         | —         |
+| `logs-publish`             | `LogEntry[]` |
+| `logs-clear`               | —         |
 
 ## 事件（main 到 renderer）
 
@@ -97,6 +114,11 @@
 | `player-audio`             | `PlayerAudioChunk`            |
 | `player-error`             | `string`                      |
 | `log-message`              | `LogEntry`                    |
+| `logs-window-state`        | `number \| null` (detached window id) |
+| `logs-cleared`             | —                             |
+| `workflow-status`          | `WorkflowProgressEvent`       |
+| `workflow-progress`        | `WorkflowProgressEvent`       |
+| `workflow-event`           | `WorkflowProgressEvent`       |
 | `audit-entry`              | `AuditEntry`                  |
 | `update-available`         | `UpdateInfo`                  |
 | `update-not-available`     | —                             |
@@ -113,9 +135,9 @@ preload 脚本通过 `window.electronAPI` 暴露全部 IPC（类型定义在 `sr
 - `getPathForFile(file) -> string`
 - `selectFile(filters?) -> Promise<string | null>`
 - `selectFiles(filters?) -> Promise<string[]>`
+- `selectFolderFiles() -> Promise<FolderSelection>`
 - `selectOutput() -> Promise<string | null>`
 - `selectDirectory() -> Promise<string | null>`
-- `selectFolderFiles() -> Promise<FolderSelection>`
 - `expandPaths(paths) -> Promise<string[]>`
 - `copilotPlan(request) -> Promise<CopilotPlan>`
 - `getMediaInfo(filePath, transcoderType) -> Promise<MediaInfo>`
@@ -166,16 +188,30 @@ preload 脚本通过 `window.electronAPI` 暴露全部 IPC（类型定义在 `sr
 - `cancelRestartInstall() -> Promise<void>`
 - `getPendingInstall() -> Promise<PendingInstall | null>`
 - `rejectTerms() -> void`
-- `monitoringGetState() -> Promise<{ enabled }>`
-- `monitoringSetEnabled(enabled) -> Promise<{ enabled, backend }>`
 - `analyticsGetState() -> Promise<{ enabled, backend }>`
 - `analyticsSetEnabled(enabled) -> Promise<{ enabled, backend }>`
+- `analyticsTrackEvent(event) -> Promise<void>`
+- `analyticsCaptureException(payload) -> Promise<void>`
+- `analyticsGetPosthogConfig() -> Promise<{ projectToken?, host? }>`
+- `openLogsWindow() -> void`
+- `logsGetHistory() -> Promise<LogEntry[]>`
+- `logsPublishEntries(entries) -> void`
+- `logsClear() -> void`
 - `mcpGetSettings() -> Promise<McpSettings>`
 - `mcpSetSettings(settings) -> Promise<McpSettings>`
 - `aiGetSettings() -> Promise<AiSettingsView>`
 - `aiSetSettings(update) -> Promise<AiSettingsView>`
 - `aiConnectTest(candidate?) -> Promise<AiConnectTestResult>`
 - `aiListModels(candidate?) -> Promise<AiModelsListResult>`
+- `workflowList() -> Promise<WorkflowDefinition[]>`
+- `workflowGet(id) -> Promise<WorkflowDefinition | null>`
+- `workflowSave(definition) -> Promise<WorkflowDefinition>`
+- `workflowDelete(id) -> Promise<boolean>`
+- `workflowDuplicate({ id, name? }) -> Promise<WorkflowDefinition | null>`
+- `workflowImport() -> Promise<WorkflowDefinition | null>`
+- `workflowExport(id) -> Promise<string | null>`
+- `workflowStart(request) -> Promise<string>`
+- `workflowCancel(runId) -> Promise<boolean>`
 - `captureDevScreenshot() -> Promise<string>`
 
 ### 事件监听器（每个都返回清理函数）
@@ -193,6 +229,11 @@ preload 脚本通过 `window.electronAPI` 暴露全部 IPC（类型定义在 `sr
 - `onPlayerAudio(cb) -> () => void`
 - `onPlayerError(cb) -> () => void`
 - `onLogMessage(cb) -> () => void`
+- `onLogsWindowState(cb) -> () => void`
+- `onLogsCleared(cb) -> () => void`
+- `onWorkflowStatus(cb) -> () => void`
+- `onWorkflowProgress(cb) -> () => void`
+- `onWorkflowEvent(cb) -> () => void`
 - `onAuditEntry(cb) -> () => void`
 - `onUpdateAvailable(cb) -> () => void`
 - `onUpdateNotAvailable(cb) -> () => void`

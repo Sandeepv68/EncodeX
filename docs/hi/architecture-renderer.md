@@ -1,12 +1,12 @@
 # Renderer, state और सबसिस्टम
 
-<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 -->
+<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=104 error-codes=29 -->
 
 ## Renderer आर्किटेक्चर
 
 ### रेंडर ट्री
 
-सभी तेरह पेज डायनेमिक `import()` से code-split हैं और प्रति-पेज `ErrorBoundary` के अंतर्गत load होते हैं। पेज का chunk लोड होने तक रूट उसी पेज का लोडिंग स्केलेटन दिखाता है:
+सभी पंद्रह पेज डायनेमिक `import()` से code-split हैं और प्रति-पेज `ErrorBoundary` के अंतर्गत load होते हैं। पेज का chunk लोड होने तक रूट उसी पेज का लोडिंग स्केलेटन दिखाता है: <!-- drift: renderer-pages=15 -->
 
 | पेज             | Route          | उद्देश्य                                                       |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -19,8 +19,10 @@
 | Remux           | `/remux`       | stream copy के साथ container बदलना + जोड़े गए streams/chapters     |
 | Demux           | `/demux`       | प्रति-stream निष्कर्षण, वैकल्पिक प्रति-प्रकार रूपांतरण के साथ        |
 | BatchQueue      | `/batch`       | क्यू प्रबंधन (add/remove/cancel-all)                            |
+| Workflows       | `/workflows`   | विज़ुअल pipeline editor (palette, canvas, inspector, run panel) — `workflows_page` flag के पीछे gated |
 | Copilot         | `/copilot`     | वैकल्पिक AI providers के साथ प्राकृतिक-भाषा योजना                  |
-| Logs            | `/logs`        | level filter + download के साथ live log viewer                 |
+| Logs            | `/logs`        | level filter, search, export और detach के साथ live log viewer     |
+| History         | `/history`     | search, filters और details के साथ browsable operation history    |
 | Settings        | `/settings`    | theme, telemetry, MCP server, AI provider, hwaccel             |
 | About           | `/about`       | ऐप info, credits, "अपडेट के लिए जाँचें" button                  |
 
@@ -31,6 +33,7 @@
 - `useErrorHandler` — error handling utilities।
 - `useFormErrors` — field-level validation errors।
 - `useCapabilities` — encoder capabilities fetch करता है और codec pickers पर encoder-type / hwaccel filters apply करता है।
+- `useWorkflows` — Workflows editor का एकमात्र action surface: graph edits, validation, library IPC, run start/cancel/rerun, media probing और progress-event subscription।
 
 ## State प्रबंधन
 
@@ -42,8 +45,10 @@ Zustand stores `src/renderer/stores/` में:
 | `audioExtractStore` | ऑडियो extraction form state                                       |
 | `errorStore`      | `currentError` + `errorHistory` (cap 50), `showError`, `showErrorMessage`, clear actions |
 | `queueStore`      | main-process events से batch queue jobs mirror करता है               |
+| `workflowStore`   | सक्रिय workflow definition, graph edits, validation, backend availability, run history और प्रति-node status |
 | `settingsStore`   | सेटिंग्स + `localStorage` persistence (`encodex-theme`, आदि)         |
 | `logStore`        | aggregated log entries (cap 2000), filter state, download           |
+| `historyStore`    | operation history entries, query/filter state, selected entry, thumbnail cache |
 | `toastStore`      | Toast queue                                                         |
 | `updateStore`     | Update lifecycle state (check, available, downloading, downloaded, restart-scheduled, error) |
 | `remuxStore`      | Remux plan (target container, added streams, chapters, cover, sync) |
@@ -69,6 +74,16 @@ Copilot पेज (`pages/Copilot.tsx`) फ़ाइलों और फ़ो�
 - `cancelJob` एक job का transcoder cancel करता है और उसे remove करता है; `cancelAll` प्रत्येक active transcoder cancel करता है, queue clear करता है, और `cancelled` emit करता है। Queue pause/resume, move-to reordering, queued jobs के लिए option editing, export/import, clear-completed, when-done power actions, और `queue-state.json` में durable persistence भी support करती है (`src/main/queue/persistence.ts`)।
 
 IPC layer (`ipc/queue.ts`) केवल queue events को renderer तक `queue-added`, `queue-removed`, `queue-status-change`, `queue-progress`, और `queue-cancelled` पर forward करती है, और `queueStore` उन्हें React state में mirror करता है।
+
+## 🔀 Workflows एडिटर
+
+`pages/Workflows.tsx` `/workflows` route को एक `ReactFlowProvider` के अंदर render करता है। `components/workflows/` में `WorkflowToolbar` (library, save, run/cancel), `WorkflowNodePalette` (drag source), `WorkflowNodeLibrary` (saved definitions), `WorkflowCanvas` (custom `WorkflowEdge` के साथ React Flow canvas), `nodes/` में node renderers (`InputNode`, `OperationNode`, `OutputNode`, साथ ही साझा `WorkflowNodeCard` और `WorkflowNodeStatus`), `WorkflowInspector` (node options और backend), `WorkflowDetailPanel` (चयनित node का विवरण), `fields/` में प्रति-node property forms (transcode, extract-audio, cut, remux, demux, compress-image और साझा `WorkflowStreamPicker`), `WorkflowRunPanel` (node timeline, node badges, run console, rerun और runtime input override) तथा `WorkflowLibraryDrawer` शामिल हैं।
+
+मॉडल में आठ node kinds हैं — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output` — जिनमें से छह executable हैं। पुराना "stage" node kind अब मौजूद नहीं है: input और output के बीच का हर चरण एक operation node होता है।
+
+`hooks/useWorkflows.ts` `workflowStore` की edits को validation और bridge calls के साथ wrap करता है, failures को toasts/app errors में बदलता है, और `onWorkflowStatus` / `onWorkflowProgress` / `onWorkflowEvent` पर subscribe करता है। जिस run का local registration अभी नहीं हुआ, उसका progress buffer होता है (प्रति run और प्रति run id सीमित) और `startRun` के run record बनाने पर flush हो जाता है। `probeInput` media kind infer करने के लिए `getMediaInfo` कॉल करता है ताकि operations dynamically filter हों, और `getBmfStatus()` tools की कमी बताता है तो BMF disabled हो जाता है।
+
+`stores/workflowStore.ts` active definition, dirty state, validation issues, backend availability और एक bounded run history रखता है जिसमें प्रति-node status map होता है; `updateRun()` हर `WorkflowProgressEvent` को उस state में fold करता है। Definitions मुख्य प्रोसेस में persist होती हैं, `localStorage` में नहीं।
 
 ## वीडियो प्लेयर
 
@@ -109,7 +124,7 @@ Image *compression स्वयं* बस एक conversion है: Image Compr
 
 ## एरर हैंडलिंग
 
-Error system (`src/shared/errors.ts`) 28 typed codes define करता है — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — प्रत्येक default user-facing message के साथ।
+Error system (`src/shared/errors.ts`) 29 typed codes define करता है <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — प्रत्येक default user-facing message के साथ।
 
 फ़्लो हमेशा same रहता है:
 
@@ -126,12 +141,27 @@ IPC handlers प्रत्येक operation को `try/catch` में wra
 
 ## Logging
 
-Timestamped `Logger` (`src/shared/logger.ts`) सभी processes में उपयोग होता है। main process (`index.ts` में `patchConsole`) और renderer (`main.tsx`) दोनों `console.*` patch करते हैं entries को shared log system में forward करने के लिए:
+Timestamped `Logger` (`src/shared/logger.ts`) सभी processes में उपयोग होता है, और हर log line shared template constant (`log-constants.ts`) से generate होती है ताकि strings consistent और searchable रहें।
 
-- Main -> renderer `log-message` IPC channel के माध्यम से।
-- Renderer -> सीधे `logStore`।
+दोनों processes memory share नहीं करते, इसलिए `src/main/logs/log-hub.ts` एकमात्र मिलन बिंदु है: `{ timestamp, level, text, source, seq }` का एक सीमित आकार का in-memory ring (2000 एंट्री) जिससे हर entry गुज़रती है।
 
-Logs page (`pages/Logs.tsx`) दोनों sources aggregate करता है level filtering (DEBUG/INFO/WARN/ERROR), clearing, और `.txt` download के साथ। हर log line shared template constant (`log-constants.ts`) से generate होती है ताकि strings consistent और searchable रहें।
+- Main process अपना `console` output hub में publish करता है (`index.ts` में `patchConsole`)।
+- Renderer अपना console output भी hub में mirror करता है (`src/renderer/logs/detached.ts`), जो hub के history से window के store को seed करता है और उसे अद्यतन रखता है।
+- हर entry को एक monotonic `seq` मिलता है, इसलिए consumer कई स्रोतों से आई entries को क्रमबद्ध कर सकता है और जो पहले लागू कर चुका है उन्हें छोड़ सकता है।
+- `src/main/logs/logs-window.ts` एक अलग Logs विंडो प्रबंधित करता है जो `detached=1` मार्कर के साथ वही renderer bundle लोड करती है और hub की subscriber है; `src/main/ipc/logs.ts` handlers उपलब्ध कराता है।
+
+डिस्क पर कुछ भी नहीं लिखा जाता — लॉग केवल मेमोरी में रहता है।
+
+Logs page (`pages/Logs.tsx`) level filter (DEBUG/INFO/WARN/ERROR), free-text search, साझा history खाली करने वाला clear button, दिखाई देने वाली entries का `.txt` export, एक detach button और एक audit panel देता है। Hotkeys: `Ctrl+L` (Logs पेज पर फ़ोकस), `Ctrl+Shift+D` (विंडो अलग करें) और `F` (खोज)।
+
+## Observability
+
+Observability मुख्य प्रोसेस का काम है; renderer कभी कोई credential नहीं रखता।
+
+- `src/main/analytics/posthogMainProvider.ts` PostHog client बनाने वाला एकमात्र मॉड्यूल है। यह exceptions capture भी करता है, AI Observability उपलब्ध कराता है, और OpenTelemetry OTLP exporter के माध्यम से application logs को `<POSTHOG_HOST>/i/v1/logs` पर export करता है।
+- `src/renderer/analytics/posthogRendererProvider.ts` केवल IPC के माध्यम से relay करता है — project token कभी renderer तक नहीं पहुँचता।
+- पुरानी `src/main/monitoring/`, `src/renderer/monitoring/` और `src/shared/monitoring/` ट्री, `MONITORING_*` IPC चैनल और `userData/monitoring-consent.json` फ़ाइल ग़ायब हैं; `src/` में Sentry या Aptabase का कोई कोड शेष नहीं है।
+- Feature flags (`workflows_page`, `analytics_group_gate`) मुख्य प्रोसेस में evaluate होते हैं और analytics bridge के ज़रिए renderer को उपलब्ध कराए जाते हैं; Workflows पेज केवल तब दिखता है जब `workflows_page` चालू हो।
 
 ## Internationalization & RTL
 

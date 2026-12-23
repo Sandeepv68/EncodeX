@@ -51,6 +51,8 @@
 
 EncodeX ist die kostenlose, quelloffene FFmpeg-Oberfläche, die die Leistung von FFmpeg in eine moderne, intuitive Desktop-Oberfläche bringt. Mit ihr kannst du Medien zwischen Formaten konvertieren, Audio extrahieren, Videos schneiden und Bilder komprimieren – alles über eine aufgeräumte, reaktionsschnelle UI mit Batch-Warteschlange, Hardwarebeschleunigung, CLI-Modus und vollständiger Internationalisierung.
 
+Möchtest du mehrere Operationen miteinander verknüpfen? Der integrierte **Workflows**-Editor lässt dich auf einer Knotenleinwand eine visuelle Pipeline bauen — transkodieren, remuxen, demuxen, schneiden, Audio extrahieren — und die gesamte Kette als einen Job ausführen.
+
 Willst du die Arbeit einem KI-Assistenten überlassen? EncodeX enthält außerdem einen integrierten **MCP-Server**, sodass Werkzeuge wie Claude Desktop, Cursor, VS Code und eigene Agenten deine Medien über das [Model Context Protocol](https://modelcontextprotocol.io) für dich konvertieren und verwalten können — weiterhin vollständig auf deinem eigenen Rechner.
 
 Die Konvertierung läuft **lokal auf deinem Computer** — keine Konten, keine Medien-Uploads, keine Wasserzeichen, keine Abonnements. Der Copilot-Assistent kontaktiert nur dann einen Cloud-KI-Anbieter, wenn du einen konfigurierst.
@@ -65,6 +67,7 @@ Die Konvertierung läuft **lokal auf deinem Computer** — keine Konten, keine M
 - ✅ **FFmpeg-powered** — 51 Video-Codecs, 27 Audio-Codecs, 56 Pixelformate
 - ✅ **Hardwarebeschleunigung** — NVIDIA, Intel, AMD, Apple Silicon für schnelle Encodes
 - ✅ **Stapelverarbeitung** — Ganze Ordner auf einmal konvertieren
+- ✅ **Visuelle Workflows** — Medienoperationen auf einer Knotenleinwand verknüpfen und als einen Job ausführen
 - ✅ **KI-bereiter MCP-Server** — EncodeX über Claude, Cursor, VS Code und eigene Agenten steuern
 - ✅ **Plattformübergreifend** — Windows, macOS und Linux (x64 und arm64)
 - ✅ **56 Gebietsschemata** mit RTL-Unterstützung
@@ -72,6 +75,7 @@ Die Konvertierung läuft **lokal auf deinem Computer** — keine Konten, keine M
 ## ✨ Funktionen
 
 - **🔄 Medienkonvertierung** — 51 Video-Codecs, 27 Audio-Codecs, 56 Pixelformate mit Codec-/Bitraten-/Skalierungs-/Qualitätsreglern
+- **🔀 Workflows** — visueller Pipeline-Editor: eine Knotenleinwand mit 8 Knotentypen (Eingabe, Transkodierung, Audio extrahieren, Schneiden, Remux, Demux, Bild komprimieren, Ausgabe), Eigenschaftsformulare pro Knoten analog zu den eigenständigen Seiten, Fortschritt pro Knoten in einer Ausführungskonsole und eine Bibliothek gespeicherter Definitionen mit JSON-Import/-Export
 - **🌀 Drehung & Spiegelung** — Videos und Bilder um 90°, 180° oder 270° im Uhrzeigersinn drehen und horizontal oder vertikal spiegeln; im Stream-Copy-Modus speichern MP4/MOV/MKV-Ausgaben die Drehung als verlustfreie Metadaten
 - **🎛️ Konvertierungsprofile** — 115 vorkonfigurierte Voreinstellungen in 8 Kategorien (YouTube, Instagram, TikTok, Apple, Android, ProRes, HLS u. a.) mit individueller Profilestellung und Letzte-Verwendet-Verfolgung
 - **⚡ Hardwarebeschleunigung** — NVIDIA NVENC, Intel QSV, AMD AMF, VAAPI, Apple VideoToolbox, Media Foundation, automatisch erkannt
@@ -82,19 +86,22 @@ Die Konvertierung läuft **lokal auf deinem Computer** — keine Konten, keine M
 - **🧭 Erste Schritte** — Dashboard-Karte mit sechs Zielen: Copilot fragen, Konvertieren, Komprimieren, Audio extrahieren, Schneiden, Remuxen
 - **📜 Allgemeine Geschäftsbedingungen** — Ein Erststart-Dialog fordert die Zustimmung zu den Nutzungsbedingungen
 - **📋 Batch-Warteschlange** — Parallele Verarbeitung (bis zu 4 gleichzeitige Jobs, standardmäßig 1) mit Live-Fortschritt, Fehlern pro Job, Pause/Fortsetzen, Drag-and-Drop-Neuanordnung, Bearbeitung von Job-Optionen, Statusfiltern, JSON-Export/-Import und Energiemaßnahmen nach Abschluss (Herunterfahren/Standby/Ruhezustand)
+- **🧾 Protokolle** — In-App-Protokollviewer für beide Prozesse mit Level-Filterung, Volltextsuche, Audit-Panel, `.txt`-Export und einem Modus zum Lösen in ein eigenes Fenster
 - **🖼️ Bildkomprimierung** — JPEG/PNG/WebP/BMP/GIF/TIFF mit Qualität/Skalierung, EXIF-Viewer, RGB-/Luma-Histogrammen
 - **🎵 Audioextraktion** — Jeder der 27 Audio-Codecs aus jeder Videodatei
 - **ℹ️ Medieninfo** — Vollständige Pro-Prüfung pro Stream: Codec, Profil, Auflösung, Farbmetadaten, Bildrate usw.
 - **⌨️ CLI-Modus** — Headless-Skripting mit Unterbefehlen (`convert`, `info`, `capabilities`, `compress`, `extract-audio`, `remux`, `demux`, `batch`)
-- **🤖 MCP-Server** — Integrierter [Model Context Protocol](https://modelcontextprotocol.io)-Server: 36 modellsichtbare Tools, 3 Ressourcen und 4 Prompts über stdio (`encodex --mcp`), plus ein optionaler eingebetteter localhost-HTTP-Endpunkt (standardmäßig deaktiviert), der 6 GUI-äquivalente Tools hinzufügt (Live-Warteschlange, Vorschau, Timeline, Systeminfos, Updates) — insgesamt 42 modellsichtbare Tools. Einmalige Konvertierungen ausführen oder asynchrone Jobs über Claude Desktop, Claude Code, Cursor, VS Code oder einen beliebigen MCP-Client verwalten
+- **🤖 MCP-Server** — Integrierter [Model Context Protocol](https://modelcontextprotocol.io)-Server: 36 modellsichtbare Tools, 3 Ressourcen und 4 Prompts über stdio (`encodex --mcp`), plus ein optionaler eingebetteter localhost-HTTP-Endpunkt (standardmäßig deaktiviert), der 6 GUI-äquivalente Tools hinzufügt (Live-Warteschlange, Vorschau, Timeline, Systeminfos, Updates, alle Jobs abbrechen) — insgesamt 42 modellsichtbare Tools. Einmalige Konvertierungen ausführen oder asynchrone Jobs über Claude Desktop, Claude Code, Cursor, VS Code oder einen beliebigen MCP-Client verwalten
 - **⚙️ 3 Transcoder-Kerne** — FFmpeg-API (fluent-ffmpeg), FFmpeg-CLI (child_process), BMF-Framework
 - **🌍 56 Gebietsschemata** mit RTL-Unterstützung (Arabisch, Hebräisch)
-- **⌨️ Tastaturkürzel** — 71 Kürzel in 11 Hilfebereichen mit In-App-Hilfedialog (`Ctrl+/`)
+- **⌨️ Tastaturkürzel** — 71 Kürzel in 11 Hilfebereichen mit In-App-Hilfedialog (`Ctrl+/`), der sie nach Bereich gruppiert
 - **🔄 In-App-Updates** — Prüft GitHub Releases, lädt den Plattform-Installer auf Nachfrage herunter (wird niemals automatisch installiert), Fortschritt in Echtzeit
-- **🛡️ Fehlerbehandlung** — 28 typisierte Fehlercodes, globale Snackbar, Inline-Banner, React-Error-Boundaries
+- **🛡️ Fehlerbehandlung** — 29 typisierte Fehlercodes, globale Snackbar, Inline-Banner, React-Error-Boundaries
 - **🌗 Dunkles/Helles Design** — Systembezogen mit manuellem Umschalter und dauerhaften Einstellungen
 
 Eine vollständige Aufschlüsselung der Funktionen, unterstützten Formate und Codec-Listen findest du in [Funktionen](./features-reference.md).
+
+> **Neu in `1.0.0-beta.13`:** der **Workflows**-Editor — eine visuelle Knotenleinwand, die Transkodierungs-, Remux-, Demux-, Schnitt-, Audioextraktions- und Bildkomprimierungsoperationen in einen Lauf zusammenführt, mit Eigenschaftsformularen pro Knoten, Fortschritt pro Knoten und gespeicherten Definitionen, die du importieren und exportieren kannst. Die Sentry- und Aptabase-Backends sind außerdem verschwunden: Fehlererfassung, Feature-Flags, AI Observability und Anwendungsprotokolle laufen jetzt alle über PostHog. Für `1.0.0-beta.12` und früher siehe `1.0.0-beta.12`, `1.0.0-beta.10` und `1.0.0-beta.9`.
 
 ## 📸 Screenshots
 
@@ -272,7 +279,7 @@ Eine vollständige Übersicht aller Unterbefehle, Optionen und Beispiele findest
 ## 🧪 Tests
 
 ```bash
-npm test           # Führt Unit-Tests aus (375 Test-/Spezifikationsdateien unter src/)
+npm test           # Führt Unit-Tests aus (419 Test-/Spezifikationsdateien unter src/)
 npm run test:watch
 npm run test:coverage
 npm run test:unit
@@ -296,6 +303,7 @@ Eine vollständige Aufschlüsselung der Testsammlung, Testeinrichtung und E2E-Sp
 | [Prozesse, Build-System & Start](./architecture-processes.md) | Prozessmodell, Build-System, Startsequenz, CLI-Modus |
 | [Transcoder-Abstraktion & Konvertierung](./architecture-transcoders.md) | Transcoder-Abstraktion, FFmpeg/BMF-Kerne, Hardwarebeschleunigung |
 | [Renderer, Zustand & Subsysteme](./architecture-renderer.md) | Render-Baum, Seiten, Stores, Warteschlange, Player, i18n, Theming |
+| [Analysen](../ANALYTICS.md) | Nutzungsanalysen, Ereignistaxonomie, Feature-Flags, Einwilligung |
 | [Update-Manager](./update-manager.md) | Implementierungsdetails des In-App-Update-Managers                   |
 | [Wiki](https://github.com/Sandeepv68/EncodeX/wiki) | Community-Wiki (spiegelt die Dokumentation in durchsuchbarer Form) |
 | [Dokumentations-Website](https://encodex.in/de/) | VitePress-Website mit Funktionstour, Anleitungen und Release-Blog |

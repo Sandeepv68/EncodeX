@@ -2,12 +2,20 @@
 
 <!-- drift: video-codecs=51 audio-codecs=27 pixel-formats=56 builtin-profiles=115 profile-categories=8 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 error-codes=29 copilot-operations=13 video-filter-presets=8 mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
-EncodeX एक क्रॉस-प्लेटफ़ॉर्म मल्टीमीडिया रूपांतरण उपकरण है जो FFmpeg की शक्ति को एक आधुनिक, सहज desktop interface में लाता है। Electron, React, और TypeScript के साथ built, यह आपको formats के बीच media convert करने, audio extract करने, videos cut करने, और images compress करने देता है — सब कुछ एक clean, responsive UI के माध्यम से batch queue, hardware acceleration, CLI mode, और full internationalization के साथ।
+EncodeX एक क्रॉस-प्लेटफ़ॉर्म मल्टीमीडिया रूपांतरण उपकरण है जो FFmpeg की शक्ति को एक आधुनिक, सहज desktop interface में लाता है। Electron, React, और TypeScript के साथ built, यह आपको formats के बीच media convert करने, audio extract करने, videos cut करने, और images compress करने देता है — सब कुछ एक clean, responsive UI के माध्यम से batch queue, visual workflow editor, hardware acceleration, CLI mode, और full internationalization के साथ।
+
+## 1.0.0-beta.13 में नया
+
+- **Workflows** — Automations feature का नाम बदलकर इसे visual pipeline editor के रूप में दोबारा बनाया गया: आठ node kinds वाला node canvas, standalone pages को mirror करने वाले per-node property forms, per-node progress के साथ run console, और import/export वाली saved-definition library।
+- **हर जगह Workflows** — Remux, Demux, Cut, Transcode और Extract Audio अब workflow nodes के रूप में भी उपलब्ध हैं, और nodes अपने pages वाले ही defaults और helpers carry करते हैं।
+- **सिर्फ़ PostHog observability** — Sentry और Aptabase backends हटा दिए गए हैं। Error capture, feature flags, AI Observability और application logs सब PostHog से चलते हैं, और Logs page को search, audit panel और OpenTelemetry export मिला है।
+- **Dashboard refresh** — dashboard को credit-card *getting started* bubbles और एक rotating welcome greeting मिली है।
+- **Shortcut help polish** — in-app shortcuts dialog अब हर section के लिए एक icon दिखाता है।
 
 ## 1.0.0-beta.12 में नया
 
-- **वैश्विक डिफ़ॉल्ट आउटपुट फ़ोल्डर** — सेटिंग्स → सामान्य में सभी जॉब के लिए एक जगह चुनें। Windows और Linux पर डिफ़ॉल्ट `Videos\EncodeX` है और macOS पर `Movies/EncodeX`। किसी जॉब के लिए अलग से चुना गया फ़ोल्डर इस डिफ़ॉल्ट से ऊपर प्राथमिकता रखता है।
-- **अपने आप आउटपुट सुझाव** — हर वर्कफ़्लो वैश्विक फ़ोल्डर में आउटपुट का सुझाव देता है, और सेटिंग सेव करते समय या पहली बार ज़रूरत पड़ने पर फ़ोल्डर बन जाता है।
+- **वैश्विक आउटपुट फ़ोल्डर** — सेटिंग्स → सामान्य में हर ऑपरेशन के लिए एक साझा डिफ़ॉल्ट फ़ोल्डर चुनें। Windows और Linux पर यह `Videos\EncodeX` से शुरू होता है और macOS पर `Movies/EncodeX` से। सेटिंग सेव करते समय या पहली बार ज़रूरत पड़ने पर यह फ़ोल्डर अपने आप बन जाता है। हर ऑपरेशन के लिए अलग फ़ोल्डर चुनने की सुविधा भी बनी रहती है।
+- **एक जैसे सुझाव** — Convert, Audio Extract, Image Compress, Video Cut, Remux, Demux, Batch Queue और MCP ऑपरेशन में आउटपुट पाथ अपने आप भर जाते हैं।
 
 ## 1.0.0-beta.10 में नया
 
@@ -80,14 +88,16 @@ Video files से audio tracks extract करें। Output AAC, MP3, AC3, FL
 
 Frame-accurate start/end time या duration selection के साथ video segments preview और cut करें। Built-in player शामिल है जो video frames decode करता है (FFmpeg rawvideo pipe से HTML Canvas element तक) और audio (अलग S16LE PCM pipe से float में convert करके Web Audio API को feed) lockstep में, zoomable multi-track timeline के साथ: video thumbnail montage, audio waveform, keep/dim region shading, drag-to-trim handles, और scrubbing playhead।
 
-### Copilot (AI सहायक)
-
-Copilot पेज (`/copilot`) फ़ाइलों और फ़ोल्डरों पर एक प्राकृतिक-भाषा लक्ष्य से काम की योजना बनाता है। यह 13 operations सपोर्ट करता है: छह queue-backed (`convert`, `remux`, `demux`, `extract_audio`, `compress_image`, `cut`) और सात केवल-पठन media-intelligence operations (`analyze`, `transcribe`, `summarize`, `chapters`, `search_transcript`, `translate`, `find_similar`)। Plans deterministic, offline `rules` engine (डिफ़ॉल्ट) से, या OpenAI, Anthropic, Gemini, या local runtime से बन सकते हैं। Plan commit करने पर Batch Queue उपयोग होती है; API keys main process को भेजी जाती हैं, संग्रहण से पहले encrypt होती हैं, और कभी renderer को वापस नहीं भेजी जातीं।
-
 ### Remux और Demux
 
 - **Remux** — re-encode किए बिना stream copy करते हुए container बदलें, वैकल्पिक stream mapping, जोड़े गए subtitles/audio, cover art, chapter import या हटाने, subtitle codec चयन, और audio-sync offsets के साथ।
 - **Demux** — हर video/audio/subtitle stream को अलग फ़ाइल में extract करें, प्रति-प्रकार रूपांतरण (video container, audio codec, subtitle format) और re-encoded video के लिए video filters के साथ।
+
+ये दोनों pages — और **Audio extraction** — input select होते ही side-by-side `MediaPlayer` preview panel खोलते हैं। Panel में drag और resize handles, close/show toggle, और header layout reset होते हैं।
+
+### Copilot (AI सहायक)
+
+Copilot पेज (`/copilot`) फ़ाइलों और फ़ोल्डरों पर एक प्राकृतिक-भाषा लक्ष्य से काम की योजना बनाता है। यह 13 operations सपोर्ट करता है: छह queue-backed (`convert`, `remux`, `demux`, `extract_audio`, `compress_image`, `cut`) और सात केवल-पठन media-intelligence operations (`analyze`, `transcribe`, `summarize`, `chapters`, `search_transcript`, `translate`, `find_similar`)। Plans deterministic, offline `rules` engine (डिफ़ॉल्ट) से, या OpenAI, Anthropic, Gemini, या local runtime से बन सकते हैं। Plan commit करने पर Batch Queue उपयोग होती है; API keys main process को भेजी जाती हैं, संग्रहण से पहले encrypt होती हैं, और कभी renderer को वापस नहीं भेजी जातीं।
 
 ### Batch queue
 
@@ -102,6 +112,18 @@ Configurable operations (transcode, audio extraction, image compression, remux, 
 - **Status filters** — job list को queued / running / done / failed द्वारा filter करें, plus focusable search field।
 - **When-done power actions** — optionally queue drain होने पर machine shut down, sleep, या hibernate करें (platform के अनुसार `shutdown`, `pmset`, या `systemctl`; Windows force-close flag honor करता है)।
 - **Live feedback** — real-time per-job progress (percent, time, speed, ETA) IPC पर streamed, per-job error handling, और outstanding work दिखाने वाला nav count badge।
+
+### Workflows
+
+**Workflows** page (`/workflows`) एक visual pipeline editor है। Canvas पर media operations का graph बनाएँ और उसे एक ही job की तरह run करें, per-node progress के साथ। यह पुराने *Automations* feature की जगह आता है, और अब *stage* concept अद्यापि मौजूद नहीं है — एक workflow अब सिर्फ़ nodes और edges का plain graph है।
+
+- **तीन panes वाला editor** — एक node library (collapsible, vertical या horizontal layout), एक React Flow canvas (mini-map, zoom controls, drag-to-connect edges, per-node run-status rings), और **Console** तथा **Inspector** tabs वाला detail dock। साथ में saved-definition library drawer और एक toolbar (new, library, save, save as, duplicate, delete, import, export, select input, settings, run, cancel) भी है।
+- **आठ node kinds** — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output`।
+- **Per-node property forms** — हर operation node अपने standalone page (Convert, Audio Extract, Video Cut, Remux, Demux, Image Compress) के controls expose करता है, transcode node पर conversion-profile selector और remux/demux nodes पर source-stream picker (checkbox table, जो raw `-map` field पर fallback करता है) के साथ।
+- **Validation** — 14 issue codes empty graphs, missing input/output, duplicate ids, cycles, disconnected nodes, media-kind mismatches, unavailable backends, bad references और missing options को cover करते हैं।
+- **Execution** — steps sequentially चलते हैं, हर step पिछले step का output पढ़ता है; conflict policy (overwrite / unique suffix / prompt), temp directory mode (app-data / system-temp), keep-intermediate-files और cancel configurable हैं, और terminal runs history में `workflow` family के साथ record होते हैं।
+- **Saved definitions** — definitions `workflows/definitions.json` में (एक `.bak` sibling के साथ) store होती हैं और उन्हें duplicate, delete, import और portable JSON के रूप में export किया जा सकता है। हर payload पर सीमाएँ लागू हैं: 100 workflows, 200 nodes, 500 edges और 4 MiB प्रति file।
+- **Feature-flagged** — page PostHog के `workflows_page` flag से gated है; route, nav entry और dashboard cards सब उसी का पालन करते हैं।
 
 ### Multiple transcoder cores
 
@@ -133,9 +155,10 @@ Embedded सर्वर सिर्फ़ loopback से binds होता �
 - `Ctrl+O` / `Ctrl+Shift+S` / `Ctrl+Enter` — input pick / output pick / job start (pages में consistent)
 - `Ctrl+Shift+P` / `Ctrl+Shift+C` — active job pause / cancel
 - Batch queue: `Ctrl+E` export, `Ctrl+I` import, `1`–`5` status filters, `F` search focus
+- Logs: `Ctrl+L` clear, `Ctrl+Shift+D` download
 - Video cut player: `Space` play/pause, `M` mute, seek के लिए arrow keys
 
-Chords `event.code` द्वारा match होते हैं, इसलिए वे keyboard layout से independent काम करते हैं। Tooltips अपना hint text same registry से derive करते हैं।
+Chords `event.code` द्वारा match होते हैं, इसलिए वे keyboard layout से independent काम करते हैं। Tooltips अपना hint text same registry से derive करते हैं, और in-app help dialog shortcuts को section-wise group करता है, हर section के साथ एक icon।
 
 ### Activity blips & job popover
 
@@ -147,7 +170,7 @@ Jobs active होने पर window close करना confirmation flow स�
 
 ### Dashboard
 
-हर tool के लिए quick-action tiles वाला landing page (number keys `1`–`8` सीधे jump करते हैं) और seasonal easter-egg branding (नीचे देखें)।
+हर tool के लिए quick-action tiles वाला landing page (number keys `1`–`8` सीधे jump करते हैं) और seasonal easter-egg branding (नीचे देखें)। Dashboard में credit-card *getting started* bubbles भी हैं — flat bubble background के साथ तीन बड़े accent-coloured circles — जो नए user को core tools से गुज़राते हैं, और एक rotating welcome greeting जो पाँच random locales से चलकर fading transition के बाद user की भाषा पर settle हो जाता है (हर app run में एक बार)।
 
 ### Easter eggs
 
@@ -155,7 +178,19 @@ Festival dates पर Dashboard default app logo को holiday artwork से s
 
 ### Logs
 
-Live log viewer जो main और renderer दोनों processes से console output IPC पर aggregate करता है। Level filtering (DEBUG/INFO/WARN/ERROR), clearing, और `.txt` file के रूप में log download support करता है।
+**Logs** page (`/logs`) main और renderer दोनों processes से console output को IPC पर aggregate करता है। Level filtering (DEBUG/INFO/WARN/ERROR), full-text search, clearing, और filtered entries को `.txt` file के रूप में export करना support करता है। Page को अपनी अलग window में detach किया जा सकता है, जो main window busy रहने पर भी stream करती रहती है, और log stream के साथ हाल की audit entries भी दिखाती है। Hotkeys: `Ctrl+L` clear करता है, `Ctrl+Shift+D` filtered log download करता है, और `F` search field पर focus करता है।
+
+Entries `{ timestamp, level, text, source, seq }` होती हैं और memory के ring में रखी जाती हैं — सबसे हाल की 2000 entries तक; जब तक user export न करे, disk पर कुछ भी नहीं लिखा जाता। Implementation `src/main/logs/log-hub.ts`, `src/main/logs/logs-window.ts` और `src/renderer/logs/detached.ts` में है।
+
+### Error monitoring
+
+PostHog-backed error capture, जिसे Settings में user-controlled consent चलाता है। Uncaught exceptions और unhandled rejections दोनों processes में capture होते हैं, renderer errors `analytics-capture-exception` channel से relay होते हैं, और `Logger.error()` का output भी उसी stream में आ जाता है।
+
+PostHog अब एकमात्र backend है: Sentry और Aptabase backends हटा दिए गए हैं, साथ ही `MONITORING_*` IPC channels, `userData/monitoring-consent.json` file, और `SENTRY_*` / `APTABASE_*` environment variables भी ग़ायब हैं। Exception reporting (`captureException`), AI Observability, feature flags और OpenTelemetry OTLP log export — सब PostHog से चलते हैं।
+
+### Usage analytics
+
+Provider-agnostic, categorical-only usage analytics (PostHog), जो error capture जैसे ही Settings consent switch से चलता है। 138 events, 15 groups में; events में media content, file names, paths या sizes कभी नहीं जाते। Per-group emission gate (`ANALYTICS_GROUPS`) और remote `analytics_group_gate` flag किसी बिना release के noisy groups को चुप कर सकते हैं। AI Observability metadata-only रहता है, जब तक `POSTHOG_AI_CAPTURE_CONTENT=true` explicitly set न हो। कुल दो feature flags हैं: `workflows_page` और `analytics_group_gate`।
 
 ### Notifications
 

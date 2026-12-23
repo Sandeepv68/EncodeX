@@ -1,13 +1,13 @@
 ---
 layout: home
 title: "EncodeX — Convertisseur vidéo gratuit avec FFmpeg pour Windows, Mac et Linux"
-description: "EncodeX est une interface FFmpeg gratuite et open source pour Windows, macOS et Linux. Convertissez vidéos et audios, compressez des fichiers, coupez des clips et extrayez de la musique — entièrement sur votre ordinateur, sans ligne de commande. Inclut un serveur MCP intégré pour les assistants IA. Également disponible en téléchargement direct ou sur le Microsoft Store."
+description: "EncodeX est une interface FFmpeg gratuite et open source pour Windows, macOS et Linux. Convertissez vidéos et audios, compressez des fichiers, coupez des clips et extrayez de la musique — entièrement sur votre ordinateur, sans ligne de commande. Inclut un éditeur visuel de flux de travail et un serveur MCP intégré pour les assistants IA. Également disponible en téléchargement direct ou sur le Microsoft Store."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:
   name: EncodeX<br>Gratuit et open source · Windows · macOS · Linux
   text: La puissance de FFmpeg. Sans la ligne de commande.
-  tagline: Un convertisseur multimédia intelligent gratuit et open source pour Windows, macOS et Linux. Convertissez des vidéos, extrayez l'audio, coupez des clips et allégez des fichiers — la conversion se fait sur votre ordinateur et vos médias ne le quittent jamais. Avec le serveur MCP intégré, des assistants IA comme Claude, Cursor ou VS Code pilotent le même moteur en langage naturel.
+  tagline: Un convertisseur multimédia intelligent gratuit et open source pour Windows, macOS et Linux. Convertissez des vidéos, extrayez l'audio, coupez des clips et allégez des fichiers — la conversion se fait sur votre ordinateur et vos médias ne le quittent jamais. Enchaînez plusieurs étapes dans l'éditeur visuel de flux de travail et laissez des assistants IA comme Claude, Cursor ou VS Code piloter le même moteur en langage naturel.
   image:
     src: /images/home_dashboard.webp
     alt: Écran d'accueil d'EncodeX avec une vidéo chargée et le profil YouTube 1080p sélectionné
@@ -95,6 +95,12 @@ Dites à EncodeX ce que vous voulez faire, et il s'occupe de la partie technique
     <span class="card-emoji">🗂️</span>
     <p class="card-head">Traitez tout un dossier d'un coup</p>
     <p>Déposez 50 fichiers et partez. EncodeX les traite — il peut même éteindre le PC à la fin.</p>
+    <p><a href="/fr/features">Toutes les fonctionnalités →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">Enchaînez les étapes en une chaîne</p>
+    <p>Glissez des nœuds sur un canevas — transcodage, remux, demux, découpe, extraction audio — reliez-les et exécutez tout le graphe comme un seul traitement, avec la progression sur chaque nœud.</p>
     <p><a href="/fr/features">Toutes les fonctionnalités →</a></p>
   </div>
   <div class="card">
@@ -263,7 +269,7 @@ EncodeX est **gratuit, pour toujours** — pas d'abonnement, pas de compte et pa
 
 ## Simple pour tous. Puissant pour les développeurs.
 
-EncodeX joue plusieurs rôles. Utilisez l'**interface glisser-déposer** pour les tâches du quotidien, passez en **mode headless** pour script et automatisation, connectez un **assistant IA** via le serveur MCP intégré, ou décrivez une tâche au **Copilot** intégré.
+EncodeX joue plusieurs rôles. Utilisez l'**interface glisser-déposer** pour les tâches du quotidien, passez en **mode headless** pour script et automatisation, connectez un **assistant IA** via le serveur MCP intégré, décrivez une tâche au **Copilot** intégré, ou enchaînez plusieurs étapes dans l'**éditeur visuel de flux de travail**.
 
 <div class="card-grid three-col">
   <div class="card">
@@ -280,6 +286,11 @@ EncodeX joue plusieurs rôles. Utilisez l'**interface glisser-déposer** pour le
     <span class="card-emoji">🤖</span>
     <p class="card-head">Le serveur MCP</p>
     <p>Demander → Automatiser → Connecter. Laissez Claude, Cursor, VS Code et des agents personnalisés piloter le même moteur. <a href="/fr/docs/cli#mcp-server-mode">Découvrir MCP →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">L'éditeur de flux de travail</p>
+    <p>Branchez → Enchaînez → Exécutez. Construisez une chaîne d'opérations multimédia sur un canevas de nœuds et exécutez tout le graphe comme un seul traitement. <a href="/fr/features">Voir comment ça marche →</a></p>
   </div>
 </div>
 

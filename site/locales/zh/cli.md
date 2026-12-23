@@ -65,6 +65,8 @@ encodex convert vacation.mkv vacation.mp4 --video-codec libx264 --audio-codec aa
 
 ## CLI 命令
 
+CLI 提供 **8 个子命令**： <!-- drift: cli-subcommands=8 -->
+
 | 命令               | 功能                                                  |
 | ------------------ | ----------------------------------------------------- |
 | `encodex convert`  | 在两种格式之间转换单个文件                             |

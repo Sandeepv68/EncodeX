@@ -1,6 +1,6 @@
 # ??? Project Structure
 
-<!-- drift:renderer-components=104 renderer-components-top=59 renderer-styles=84 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 renderer-pages=15 renderer-stores=25 log-constants=599 builtin-profiles=115 profile-categories=8 e2e-specs=35 -->
+<!-- drift:renderer-components=104 renderer-components-top=59 renderer-component-tests=63 renderer-styles=84 shortcuts=71 shortcut-sections=11 locales=56 locale-subtags=36 renderer-pages=15 renderer-stores=25 ipc-channels=135 log-constants=599 builtin-profiles=115 profile-categories=8 e2e-specs=35 -->
 
 ```
 src/
@@ -26,8 +26,17 @@ src/
 ¦   +-- ai/                            # Copilot planning, provider connectors, AI settings
 ¦   ¦   +-- types.ts                   # AI provider, model and operation contracts
 ¦   +-- analytics/                     # PostHog usage-analytics provider + consent
+¦   ¦   +-- posthogMainProvider.ts     # PostHog provider
+¦   ¦   +-- providerFactory.ts         # Provider selection
+¦   ¦   +-- consent.ts                 # userData analytics-consent.json load/save
+¦   ¦   +-- ipcBridge.ts               # analytics-get-state / analytics-set-enabled handlers
+¦   ¦   +-- flags.ts                   # Feature-flag evaluation for the main process
+¦   ¦   +-- groups.ts                  # Analytics group traits (device/app identity)
+¦   ¦   +-- groupGate.ts               # Gate that decides when a group trait may be sent
+¦   ¦   +-- hardware.ts                # Hardware profile traits for analytics
+¦   ¦   +-- buildInfo.ts               # Build/version traits for analytics
 ¦   ¦   +-- types.ts                   # Analytics consent file shape
-¦   +-- ¦   ¦   +-- types.ts                   # Monitoring consent and provider SDK shapes
+¦   ¦   +-- __tests__/                 # Provider, consent and trait tests
 ¦   +-- security/                      # Content-Security-Policy and security policy
 ¦   +-- mcp/                           # Embedded HTTP server, GUI tools, MCP settings
 ¦   ¦   +-- types.ts                   # GUI-tool deps, HTTP server and local-client contracts
@@ -38,13 +47,14 @@ src/
 ¦   +-- updater.ts                      # GitHub Releases update checker, download, install
 ¦   +-- ffprobe-static.d.ts            # Module declaration for ffprobe-static
 ¦   +-- generated/                     # Build-time generated config (git-ignored)
-¦   ¦   +-- ¦   ¦   +-- ¦   +-- ipc/                           # IPC handler modules (error-wrapped)
+¦   +-- ipc/                           # IPC handler modules (error-wrapped)
 ¦   ¦   +-- handlers.ts                # Central registration + error wrapper
 ¦   ¦   +-- dialogs.ts                 # select-file / select-files / select-folder-files / select-output / expand-paths
 ¦   ¦   +-- conversion.ts              # convert / cancel / pause / resume
 ¦   ¦   +-- queue.ts                   # queue CRUD + cancel-all
 ¦   ¦   +-- player.ts                  # player open / seek / close / get-frame
 ¦   ¦   +-- timeline.ts                # extract-waveform / extract-thumbnails
+¦   ¦   +-- history.ts                 # history list / detail / thumbnail queries
 ¦   ¦   +-- image.ts                   # image info / preview / file info
 ¦   ¦   +-- capabilities.ts            # get-capabilities / get-bmf-status
 ¦   ¦   +-- copilot.ts                 # copilot-plan
@@ -53,17 +63,24 @@ src/
 ¦   ¦   +-- window.ts                  # minimize / maximize / close / always-on-top
 ¦   ¦   +-- updater.ts                 # check / download / install / schedule-on-restart
 ¦   ¦   +-- system.ts                  # queue-reveal / set-launch-at-login
+¦   ¦   +-- notifications.ts           # notification permission + delivery handlers
 ¦   ¦   +-- send.ts                    # Event broadcast helpers
 ¦   ¦   +-- types.ts                   # Type-safe main->renderer sender signature
-¦   +-- workflows/                   # Versioned workflow library + main-process pipeline runner
+¦   +-- workflows/                     # Versioned workflow library + main-process pipeline runner
 ¦   ¦   +-- events.ts                  # Typed status/progress/event bus
 ¦   ¦   +-- index.ts                   # Public runtime exports
 ¦   ¦   +-- runner.ts                  # Parse/compile/execute plan, cancel, temp cleanup
 ¦   ¦   +-- step-executors.ts          # Node kind -> ConversionOptions -> ITranscoder call
-¦   ¦   +-- store.ts                   # Bounded definitions.json persistence with backup
+¦   ¦   +-- store.ts                   # Bounded <userData>/workflows/definitions.json persistence with backup
 ¦   ¦   +-- temp-files.ts              # Per-run temp root/path resolution and cleanup
+¦   ¦   +-- output-path.ts             # Output path resolution for workflow steps
 ¦   ¦   +-- types.ts                   # Runner, event bus and factory contracts
-¦   ¦   +-- __tests__/                 # runner, store, temp-file tests
+¦   ¦   +-- __tests__/                 # Runner, store, temp-file and executor tests
+¦   +-- logs/                          # Buffered app logs + detached log window
+¦   ¦   +-- log-hub.ts                 # Central log buffer, subscribers and file sink
+¦   ¦   +-- log-hub.types.ts           # Log entry, level and sink contracts
+¦   ¦   +-- logs-window.ts             # Detached log viewer window (main side)
+¦   ¦   +-- __tests__/                 # Log hub and log-window tests
 ¦   +-- player/
 ¦   ¦   +-- frame-decoder.ts           # Rawvideo frame + PCM audio pipe decoder
 ¦   ¦   +-- types.ts                   # Decoded frame/audio structures + config types
@@ -109,6 +126,9 @@ src/
 ¦   +-- global.css                     # Global styles
 ¦   +-- index.html                     # Vite entry HTML
 ¦   +-- pageIcons.tsx                  # Page -> icon mapping
+¦   +-- logs/                          # Detached log-viewer window support
+¦   ¦   +-- detached.ts                # Detached-window bootstrap for the log viewer
+¦   ¦   +-- __tests__/                 # Detached window tests
 ¦   +-- mcp-views/                     # MCP App views (React), shared with external hosts
 ¦   ¦   +-- host.ts                    # The McpViewHost contract every view talks to
 ¦   ¦   +-- registry.tsx               # View id -> React component
@@ -155,17 +175,37 @@ src/
 ¦   ¦   +-- UpdateDialog.tsx           # In-app update dialog (check/download/install)
 ¦   ¦   +-- VideoFiltersSection.tsx    # Curated video-filter presets editor
 ¦   ¦   +-- VideoTimeline.tsx          # Zoomable waveform + thumbnail timeline
-¦   ¦   +-- workflows/               # Visual pipeline editor components
-¦   ¦   ¦   +-- WorkflowCanvas.tsx   # React Flow canvas with custom nodes/edges
-¦   ¦   ¦   +-- WorkflowInspector.tsx # Selected node options + backend editor
+¦   ¦   +-- workflows/                 # Visual pipeline editor components
+¦   ¦   ¦   +-- WorkflowCanvas.tsx     # React Flow canvas with custom nodes/edges
+¦   ¦   ¦   +-- WorkflowEdge.tsx       # Custom edge renderer between workflow nodes
+¦   ¦   ¦   +-- WorkflowInspector.tsx  # Selected node options + backend editor
+¦   ¦   ¦   +-- WorkflowDetailPanel.tsx # Node detail side panel
+¦   ¦   ¦   +-- WorkflowRunPanel.tsx   # Stage timeline, node badges, run console
+¦   ¦   ¦   +-- WorkflowNodeLibrary.tsx # Node catalogue browser
+¦   ¦   ¦   +-- WorkflowNodePalette.tsx # Drag-and-drop node palette
 ¦   ¦   ¦   +-- WorkflowLibraryDrawer.tsx # Saved-definition library drawer
-¦   ¦   ¦   +-- WorkflowNodePalette.tsx   # Drag-and-drop node palette
 ¦   ¦   ¦   +-- WorkflowOperationFields.tsx # Per-operation option fields
-¦   ¦   ¦   +-- WorkflowRunPanel.tsx # Stage timeline, node badges, run console
-¦   ¦   ¦   +-- WorkflowStageList.tsx # Stage grouping list
-¦   ¦   ¦   +-- WorkflowToolbar.tsx  # Save/load/run/cancel toolbar
-¦   ¦   ¦   +-- nodes/                 # Input, stage, operation, output node renderers
-¦   ¦   ¦   +-- types.ts               # Workflow component/view-model types
+¦   ¦   ¦   +-- WorkflowToolbar.tsx    # Save/load/run/cancel toolbar
+¦   ¦   ¦   +-- workflowKindIcons.ts   # Node-kind -> icon mapping
+¦   ¦   ¦   +-- Workflow.types.ts      # Workflow component/view-model types
+¦   ¦   ¦   +-- WorkflowNode.types.ts  # Workflow node prop shapes
+¦   ¦   ¦   +-- nodes/                 # Input, operation and output node renderers
+¦   ¦   ¦   ¦   +-- WorkflowNodeCard.tsx # Shared node card shell
+¦   ¦   ¦   ¦   +-- WorkflowNodeStatus.tsx # Node status badge
+¦   ¦   ¦   ¦   +-- InputNode.tsx      # Input node renderer
+¦   ¦   ¦   ¦   +-- OperationNode.tsx  # Operation node renderer
+¦   ¦   ¦   ¦   +-- OutputNode.tsx     # Output node renderer
+¦   ¦   ¦   +-- fields/                # Per-operation option field groups
+¦   ¦   ¦   ¦   +-- WorkflowTranscodeFields.tsx # Transcode option fields
+¦   ¦   ¦   ¦   +-- WorkflowExtractAudioFields.tsx # Extract-audio option fields
+¦   ¦   ¦   ¦   +-- WorkflowCutFields.tsx # Cut option fields
+¦   ¦   ¦   ¦   +-- WorkflowRemuxFields.tsx # Remux option fields
+¦   ¦   ¦   ¦   +-- WorkflowRemuxFields.types.ts # Remux field contracts
+¦   ¦   ¦   ¦   +-- WorkflowDemuxFields.tsx # Demux option fields
+¦   ¦   ¦   ¦   +-- WorkflowCompressImageFields.tsx # Image-compress option fields
+¦   ¦   ¦   ¦   +-- WorkflowStreamPicker.tsx # Stream selection picker
+¦   ¦   ¦   ¦   +-- WorkflowStreamPicker.types.ts # Stream picker contracts
+¦   ¦   ¦   +-- __tests__/             # Workflow component tests
 ¦   ¦   +-- copilot/                   # Copilot chat, plan, and saved-chat components
 ¦   ¦   ¦   +-- types.ts               # Copilot component prop shapes
 ¦   ¦   +-- settings/                  # Theme, MCP, and AI-provider settings sections
@@ -225,7 +265,7 @@ src/
 ¦   ¦   +-- batchConfig.ts             # Batch encoding config persistence
 ¦   ¦   +-- dismissedAlertsStore.ts    # Dismissed alert banners (Zustand)
 ¦   ¦   +-- types.ts                   # Zustand store state shapes + actions
-¦   +-- styles/                        # Extracted MUI style constants per component (78 modules)
+¦   +-- styles/                        # Extracted MUI style constants per component (84 modules) <!-- drift:renderer-styles=84 -->
 ¦   ¦   +-- Workflows.styles.ts      # Workflow editor grid/layout styles
 ¦   ¦   +-- Workflows.styles.types.ts # Workflow style slot contracts
 ¦   ¦   +-- UpdateDialog.styles.ts     # Styled components for the update dialog
@@ -234,13 +274,13 @@ src/
 ¦       +-- types.ts                   # Shared renderer utility types
 +-- shared/                            # Code shared between processes
     +-- errors.ts                      # ErrorCode enum, AppError interface, formatError()
-    +-- ipc-channels.ts                # All IPC channel name constants
+    +-- ipc-channels.ts                # All IPC channel name constants (135 channels) <!-- drift:ipc-channels=135 -->
     +-- types.ts                       # Shared interfaces: ConversionOptions, QueueJob,
     ¦                                  #   MediaInfo, MediaStreamInfo, PlayerFrame, etc.
     +-- constants.ts                   # Numeric/string constants (timeline, waveform, window, ...)
     +-- app-constants.ts               # app/window layout, nav items, storage keys
     +-- copilot.ts                     # Copilot plan request/result contracts
-    +-- workflows/                   # Workflow model shared by renderer, preload and main
+    +-- workflows/                     # Workflow model shared by renderer, preload and main
     ¦   +-- types.ts                   # Definition, plan, step, run-event types
     ¦   +-- schema.ts                  # zod schemas + parse helpers for all IPC/disk payloads
     ¦   +-- limits.ts                  # Bounded JSON limits + store paths
@@ -249,9 +289,14 @@ src/
     ¦   +-- references.ts              # {{nodeId.field}} reference resolution
     ¦   +-- defaults.ts                # Empty graphs, default settings and ids
     ¦   +-- node-kinds.ts              # Node kinds, executable kinds, media compatibility
+    ¦   +-- input-source.ts            # Input source parsing and normalization
+    ¦   +-- mux-options.ts             # Mux option builders for workflow steps
+    ¦   +-- media-kind.ts              # Media kind classification helpers
+    ¦   +-- node-status.ts             # Node run status values and transitions
+    ¦   +-- output.ts                  # Output target resolution helpers
     ¦   +-- electron-api.types.ts      # Renderer bridge typings
     ¦   +-- index.ts                   # Public shared-model exports
-    ¦   +-- __tests__/                 # model, schema, validate, compile tests
+    ¦   +-- __tests__/                 # Model, schema, validate and compile tests
     +-- mcp-ui.ts                      # MCP Apps contract: extension id, view URIs, payload types
     +-- theme/                         # The design system, shared with the MCP App views
     ¦   +-- colors.ts                  # The eight palettes and the semantic color constants
@@ -262,8 +307,6 @@ src/
     ¦   +-- types.ts                   # Provider-agnostic AI layer contracts
     +-- analytics/                     # Analytics events, summaries, renderer service
     ¦   +-- types.ts                   # Analytics event and summary contracts
-    +-- monitoring/                    # Monitoring provider contracts
-    ¦   +-- types.ts                   # Monitoring provider contracts
     +-- profiles/                      # Built-in profiles and category metadata
     ¦   +-- types.ts                   # Profile category metadata types
     +-- transcoder-constants.ts        # FFmpeg flags, defaults, progress patterns
@@ -277,7 +320,7 @@ src/
     +-- audit.ts                       # Mutating-operation audit record contract
     +-- mcp-settings.ts                # Embedded MCP server settings + port rules
     +-- mcp-ui.ts                      # MCP Apps UI bridge contract
-    +-- log-constants.ts               # Shared log message constants (581 exported)
+    +-- log-constants.ts               # Shared log message constants (599 exported) <!-- drift:log-constants=599 -->
     +-- logger.ts                      # Timestamped logger (main/renderer)
     +-- validation.ts                  # Time/scale/bitrate/range validation helpers
 
@@ -333,3 +376,8 @@ e2e/
     +-- navigation-drawer.spec.ts / error-states.spec.ts
     +-- real-convert.spec.ts           # Real FFmpeg conversion (Tier B)
 ```
+
+> **Note:** the former `src/main/monitoring/`, `src/renderer/monitoring/` and
+> `src/shared/monitoring/` trees (Sentry error monitoring) were removed, together
+> with the Aptabase providers. Usage analytics are handled by PostHog in
+> `src/main/analytics/`, `src/renderer/analytics/` and `src/shared/analytics/`.

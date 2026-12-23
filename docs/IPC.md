@@ -73,8 +73,6 @@ All channel names are centralized in `src/shared/ipc-channels.ts`.
 | `schedule-install-on-restart`  | `installerPath, version`                 | `void`                                         |
 | `cancel-install-on-restart`    | —                                        | `void`                                         |
 | `get-pending-install`          | —                                        | `PendingInstall \| null`                       |
-| `monitoring-get-state`         | —                                        | `{ enabled }`                                  |
-| `monitoring-set-enabled`       | `enabled`                                | `{ enabled, backend }`                         |
 | `analytics-get-state`          | —                                        | `{ enabled, backend }`                         |
 | `analytics-set-enabled`        | `enabled`                                | `{ enabled, backend }`                         |
 | `analytics-track-event`        | `event`                                  | `void`                                         |

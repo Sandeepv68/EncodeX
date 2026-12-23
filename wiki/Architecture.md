@@ -28,9 +28,10 @@ Node.js environment. Owns the application lifecycle and all privileged capabilit
 - Extracts waveforms and thumbnail montages (`timeline/timeline-media.ts`).
 - Reads EXIF data, histograms, image dimensions, and previews (`image-*.ts`, `video-preview.ts`, `preview-cache.ts`).
 - Implements the embedded MCP HTTP server (Streamable HTTP) and its GUI-parity tools (`mcp/`).
-- Hosts the error-monitoring backend (Sentry adapter, consent persistence) and the `MONITORING_*` IPC bridge (`monitoring/`).
+- Runs the workflow engine: compiles a workflow definition into a plan, executes the steps sequentially, and streams status/progress back to the renderer (`workflows/`).
+- Owns the shared in-memory log hub and the detached Logs window (`logs/`), and bridges renderer `console` output into it (`patchConsole` in `index.ts`).
+- Hosts the PostHog analytics backend (exception capture, feature flags, consent persistence) and the analytics IPC bridge (`analytics/`).
 - Executes when-done power actions (shut down / sleep / hibernate) on queue completion (`power-actions.ts`).
-- Bridges renderer `console` output into the log system (`patchConsole` in `index.ts`).
 
 ### Shared MCP Server (`src/mcp/`)
 
@@ -46,7 +47,7 @@ Browser environment served by Vite in development and loaded from `dist/renderer
 
 ### Shared Layer (`src/shared/`)
 
-Pure TypeScript, imported by all three processes. Contains the IPC channel registry, domain types, error system, logger, constants, codec lists, validation helpers, log message constants, profile catalogue, terms, and the provider-agnostic monitoring facade (`monitoring/`).
+Pure TypeScript, imported by all three processes. Contains the IPC channel registry, domain types, error system, logger, constants, codec lists, validation helpers, log message constants, profile catalogue, terms, the workflow domain model (node kinds, validation, compilation, limits, schemas) and the provider-agnostic analytics facade (`analytics/`).
 
 ## 🔄 Transcoder Abstraction
 
@@ -96,6 +97,24 @@ preload onConversionProgress -> renderer hook (useMediaTask)
 useConversion / page state -> ProgressBar UI
 ```
 
+## 🔀 Workflow Flow
+
+```
+Canvas edit (renderer)
+    |
+    v
+workflowStore / useWorkflows  ->  validateWorkflow (shared)  ->  issue list
+    |                                   ^
+    v                                   |
+electronAPI.workflowStart  ->  src/main/workflows/runner.ts
+    |                              compileWorkflow -> linear plan
+    v                              executePlan: step 1 -> step 2 -> ... -> step N
+Transcoder cores (FFMPEG / FFTOOL / BMF)   (each step reads the previous output)
+    |
+    v
+workflow-status / workflow-progress / workflow-event  ->  renderer
+```
+
 ## 🛡️ Error Handling
 
 29 typed error codes (`FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `CONVERSION_FAILED`, `CANCELLED`, etc.) with user-facing localized messages. <!-- drift: error-codes=29 --> All errors flow through `formatError()` which normalizes to `AppError { code, message, detail, timestamp }` and are displayed via the unified `ToastContainer`, `ErrorBanner`, and `ErrorBoundary`.
@@ -112,7 +131,8 @@ For more detail on specific subsystems, see the source code in `src/` and the do
 | Image Processing | `src/main/image-info.ts`, `src/main/image-preview.ts`, `src/main/image-file-info.ts`, `src/main/preview-cache.ts` |
 | Conversion Profiles | `src/shared/profiles/builtin.ts`, `src/shared/profiles/categories.ts`, `src/renderer/stores/profileStore.ts` |
 | MCP Server | `src/mcp/index.ts`, `src/main/mcp/http-server.ts` — see the [MCP page](MCP) and `docs/MCP.md` |
-| Monitoring | `src/shared/monitoring/MonitoringService.ts`, `src/main/monitoring/sentryMainProvider.ts` — see the [Monitoring page](Monitoring) |
+| Workflows | `src/shared/workflows/types.ts`, `src/main/workflows/runner.ts`, `src/renderer/components/workflows/WorkflowCanvas.tsx` — see the [Workflows page](Workflows) |
+| Observability & Logs | `src/main/analytics/posthogMainProvider.ts`, `src/main/logs/log-hub.ts`, `src/renderer/pages/Logs.tsx` — see the [Monitoring page](Monitoring) |
 | Terms Gate | `src/shared/terms.ts`, `src/renderer/stores/termsStore.ts`, `src/renderer/components/TermsDialog.tsx` |
 | Power Actions | `src/main/power-actions.ts` |
 | Shortcuts | `src/renderer/constants/shortcuts.ts` |

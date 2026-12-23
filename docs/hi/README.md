@@ -51,6 +51,8 @@
 
 EncodeX मुफ़्त, ओपन-सोर्स FFmpeg GUI है जो FFmpeg की पूरी शक्ति को एक आधुनिक, सहज desktop interface में लाता है। यह आपको मीडिया को formats के बीच convert करने, audio extract करने, videos cut करने, और images compress करने देता है — सब कुछ एक clean, responsive UI के माध्यम से, batch queue, hardware acceleration, CLI mode, और पूर्ण internationalization के साथ।
 
+कई ऑपरेशनों को एक साथ जोड़ना चाहते हैं? बिल्ट-इन **Workflows** एडिटर आपको नोड कैनवास पर एक विज़ुअल पाइपलाइन बनाने देता है — ट्रांसकोड, रीमक्स, डीमक्स, कट, ऑडियो एक्सट्रैक्ट — और पूरी चेन को एक ही जॉब के रूप में चलाने देता है।
+
 AI असिस्टेंट से काम करवाना चाहते हैं? EncodeX एक **बिल्ट-इन MCP सर्वर** के साथ भी आता है, ताकि Claude Desktop, Cursor, VS Code और custom agents जैसे टूल [Model Context Protocol](https://modelcontextprotocol.io) के माध्यम से आपके मीडिया को convert और manage कर सकें — और यह सब आपके अपने कंप्यूटर पर ही रहता है।
 
 रूपांतरण **आपके कंप्यूटर पर स्थानीय रूप से** चलता है — कोई खाता नहीं, कोई media upload नहीं, कोई watermark नहीं, कोई subscription नहीं। Copilot असिस्टेंट केवल तभी cloud AI provider से संपर्क करता है जब आप एक configure करते हैं।
@@ -65,6 +67,7 @@ AI असिस्टेंट से काम करवाना चाहत�
 - ✅ **FFmpeg powered** — 51 video codecs, 27 audio codecs, 56 pixel formats
 - ✅ **हार्डवेयर त्वरण** — NVIDIA, Intel, AMD, Apple Silicon तेज़ encodes के लिए
 - ✅ **बैच प्रोसेसिंग** — पूरे फ़ोल्डर एक साथ convert करें
+- ✅ **विज़ुअल वर्कफ़्लो** — नोड कैनवास पर मीडिया ऑपरेशन जोड़ें और उन्हें एक ही जॉब के रूप में चलाएँ
 - ✅ **AI-रेडी MCP सर्वर** — Claude, Cursor, VS Code और custom agents से EncodeX चलाएँ
 - ✅ **क्रॉस-प्लेटफ़ॉर्म** — Windows, macOS, और Linux (x64 और arm64)
 - ✅ **56 locales** RTL समर्थन के साथ
@@ -72,6 +75,7 @@ AI असिस्टेंट से काम करवाना चाहत�
 ## ✨ विशेषताएँ
 
 - **🔄 मीडिया रूपांतरण** — 51 video codecs, 27 audio codecs, 56 pixel formats जिनमें codec/bitrate/scale/quality नियंत्रण हैं
+- **🔀 Workflows** — विज़ुअल पाइपलाइन एडिटर: 8 नोड प्रकारों (इनपुट, ट्रांसकोड, ऑडियो एक्सट्रैक्ट, कट, रीमक्स, डीमक्स, इमेज कम्प्रेस, आउटपुट) वाला नोड कैनवास, स्वतंत्र पेजों जैसे प्रॉपर्टी फ़ॉर्म हर नोड के लिए, रन कंसोल में हर नोड की प्रगति, और JSON इम्पोर्ट/एक्सपोर्ट के साथ सेव की गई डिफ़िनिशन लाइब्रेरी
 - **🌀 रोटेशन और मिरर** — वीडियो और छवियों को 90°, 180° या 270° दक्षिणावर्त घुमाएँ और उन्हें क्षैतिज या लंबवत फ़्लिप करें; स्ट्रीम-कॉपी मोड में MP4/MOV/MKV आउटपुट रोटेशन को बिना क्वालिटी लॉस के मेटाडेटा के रूप में सहेजते हैं
 - **🎛️ रूपांतरण प्रोफ़ाइल** — 8 श्रेणियों (YouTube, Instagram, TikTok, Apple, Android, ProRes, HLS आदि) में 115 पूर्व-कॉन्फ़िगर किए गए प्रीसेट, कस्टम प्रोफ़ाइल निर्माण और हाल ही में उपयोग की गई प्रोफ़ाइलों की ट्रैकिंग के साथ
 - **⚡ हार्डवेयर त्वरण** — NVIDIA NVENC, Intel QSV, AMD AMF, VAAPI, Apple VideoToolbox, Media Foundation
@@ -82,14 +86,15 @@ AI असिस्टेंट से काम करवाना चाहत�
 - **🧭 Getting Started** — डैशबोर्ड कार्ड जिसमें छह लक्ष्य हैं: Ask Copilot, Convert, Compress, Extract audio, Trim, Remux
 - **📜 Terms & Conditions** — पहली बार चलने पर terms dialog ऐप को gate करता है
 - **📋 बैच क्यू** — real-time progress, per-job errors, pause/resume, drag-and-drop reordering, job option editing, status filters, JSON export/import, और when-done power actions (shutdown/sleep/hibernate) के साथ समानांतर प्रोसेसिंग (अधिकतम 4 समवर्ती jobs, डिफ़ॉल्ट 1)
+- **🧾 लॉग** — दोनों प्रोसेस के लिए in-app लॉग व्यूअर, जिसमें लेवल फ़िल्टरिंग, फ़ुल-टेक्स्ट सर्च, एक ऑडिट पैनल, `.txt` एक्सपोर्ट और अपने खुद के विंडो में अलग होने (detach) का मोड है
 - **🖼️ इमेज कम्प्रेशन** — JPEG/PNG/WebP/BMP/GIF/TIFF जिनमें quality/scale, EXIF viewer, RGB/luma histograms हैं
 - **🎵 ऑडियो एक्सट्रैक्शन** — किसी भी video file से 27 audio codecs में से कोई भी
 - **ℹ️ मीडिया जानकारी** — प्रत्येक stream का पूर्ण per-stream probe: codec, profile, resolution, color metadata, frame rate, आदि
 - **⌨️ CLI मोड** — subcommands (`convert`, `info`, `capabilities`, `compress`, `extract-audio`, `remux`, `demux`, `batch`) के साथ headless scripting
-- **🤖 MCP सर्वर** — बिल्ट-इन [Model Context Protocol](https://modelcontextprotocol.io) सर्वर: stdio पर 36 model-visible tools, 3 resources और 4 prompts (`encodex --mcp`), साथ ही एक वैकल्पिक embedded localhost HTTP endpoint (डिफ़ॉल्ट रूप से बंद) जो 6 GUI-parity tools (live queue, preview, timeline, system info, updates) जोड़ता है, कुल 42 model-visible tools के लिए। Claude Desktop, Claude Code, Cursor, VS Code या किसी भी MCP client से one-off conversions चलाएँ या async jobs manage करें
+- **🤖 MCP सर्वर** — बिल्ट-इन [Model Context Protocol](https://modelcontextprotocol.io) सर्वर: stdio पर 36 model-visible tools, 3 resources और 4 prompts (`encodex --mcp`), साथ ही एक वैकल्पिक embedded localhost HTTP endpoint (डिफ़ॉल्ट रूप से बंद) जो 6 GUI-parity tools (live queue, preview, timeline, system info, updates, सभी जॉब्स रद्द करें) जोड़ता है, कुल 42 model-visible tools के लिए। Claude Desktop, Claude Code, Cursor, VS Code या किसी भी MCP client से one-off conversions चलाएँ या async jobs manage करें
 - **⚙️ 3 ट्रांसकोडर कोर** — FFmpeg API (fluent-ffmpeg), FFmpeg CLI (child_process), BMF Framework
 - **🌍 56 लोकेल** — RTL समर्थन (Arabic, Hebrew) के साथ
-- **⌨️ कीबोर्ड शॉर्टकट** — 11 सेक्शनों में 71 शॉर्टकट, एक in-app help dialog (`Ctrl+/`) के साथ
+- **⌨️ कीबोर्ड शॉर्टकट** — 11 सेक्शनों में 71 शॉर्टकट, एक in-app help dialog (`Ctrl+/`) के साथ जो उन्हें सेक्शन के अनुसार समूहित करता है
 - **🔔 गतिविधि संकेत** — hover popovers के साथ live nav indicators जो एक नज़र में प्रति-job प्रगति दिखाते हैं
 - **🛡️ बंद करने की पुष्टि** — jobs चलते समय window बंद करने से पहले चेतावनी देता है
 - **🎉 ईस्टर एग्स** — विशेष तिथियों पर holiday-themed app logos
@@ -98,6 +103,8 @@ AI असिस्टेंट से काम करवाना चाहत�
 - **🌗 डार्क/लाइट थीम** — manual toggle के साथ system-aware, persistent preferences
 
 पूरी फ़ीचर सूची, समर्थित formats और codec सूचियों के लिए [फ़ीचर्स](features-reference.md) देखें।
+
+> **`1.0.0-beta.13` में नया:** **Workflows** एडिटर — एक विज़ुअल नोड कैनवास जो ट्रांसकोड, रीमक्स, डीमक्स, कट, ऑडियो एक्सट्रैक्ट और इमेज कम्प्रेस ऑपरेशनों को एक ही रन में जोड़ता है, साथ में हर नोड के लिए प्रॉपर्टी फ़ॉर्म, हर नोड की प्रगति, और आप इम्पोर्ट व एक्सपोर्ट कर सकने वाली सेव की गई डिफ़िनिशन। Sentry और Aptabase बैकएंड भी अब गायब हैं: एरर कैप्चर, फ़ीचर फ़्लैग, AI Observability और एप्लिकेशन लॉग अब सभी PostHog के ज़रिए चलते हैं। `1.0.0-beta.12` और उससे पुराने संस्करणों के लिए `1.0.0-beta.12`, `1.0.0-beta.10` और `1.0.0-beta.9` देखें।
 
 ## 📸 स्क्रीनशॉट
 
@@ -277,7 +284,7 @@ encodex --mcp
 ## 🧪 टेस्टिंग
 
 ```bash
-npm test           # unit tests चलाएँ (src/ में 375 test/spec files)
+npm test           # unit tests चलाएँ (src/ में 419 test/spec files)
 npm run test:watch
 npm run test:coverage
 npm run test:unit
@@ -301,6 +308,7 @@ npm run test:e2e   # build आवश्यक है
 | [प्रोसेस, बिल्ड सिस्टम और स्टार्टअप](architecture-processes.md) | Process model, build system, startup sequence, CLI mode |
 | [Transcoder एब्स्ट्रैक्शन और रूपांतरण](architecture-transcoders.md) | Transcoder abstraction, FFmpeg/BMF cores, hardware acceleration |
 | [Renderer, state और सबसिस्टम](architecture-renderer.md) | Render tree, pages, stores, queue, player, i18n, theming |
+| [विश्लेषण](../ANALYTICS.md) | उपयोग विश्लेषण, इवेंट वर्गीकरण, फ़ीचर फ़्लैग, सहमति |
 | [अपडेट मैनेजर](update-manager.md) | In-app update manager के implementation details |
 | [Wiki](https://github.com/Sandeepv68/EncodeX/wiki) | सामुदायिक wiki (docs को browsable रूप में दर्शाता है) |
 | [दस्तावेज़ साइट](https://encodex.in/hi/) | features tour, guides और release blog के साथ VitePress site |

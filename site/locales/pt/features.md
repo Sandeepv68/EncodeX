@@ -16,6 +16,13 @@ Funciona no Windows, Mac e Linux, é totalmente grátis e fala mais de 56 idioma
 
 ---
 
+## Novo em 1.0.0-beta.13
+
+- **Fluxos de trabalho visuais** — o recurso Automações agora é um editor de pipelines: arraste nós para o canvas, conecte-os e execute o grafo inteiro como um único job, com progresso por nó. Remux, Demux, Corte, Transcodificação e Extração de áudio também viraram nós.
+- **Um único backend de analytics** — as integrações com Sentry e Aptabase saíram. Relatórios de erro, feature flags, observabilidade de IA e logs do aplicativo agora passam todos pelo PostHog, e a página de Logs ganhou busca de texto completo, painel de auditoria e exportação OpenTelemetry.
+- **Um dashboard mais amigável** — bolhas de *primeiros passos* em estilo de cartão de crédito guiam novos usuários pelas ferramentas principais, e uma saudação giratória te recebe em um de cinco idiomas aleatórios antes de se fixar no seu.
+- **Um retoque** — o diálogo de atalhos do app (`Ctrl+/`) agora mostra um ícone por seção.
+
 ## Novo em 1.0.0-beta.12
 
 - **Uma pasta de saída para tudo** — escolha onde o EncodeX salva vídeos convertidos, áudios extraídos, imagens comprimidas, arquivos remuxados e resultados em lote em Configurações → Geral. Os padrões são `Videos\EncodeX` no Windows e no Linux, ou `Movies/EncodeX` no macOS.
@@ -70,7 +77,7 @@ Se você usa as mesmas configurações sempre, salve-as como seu próprio perfil
 
 Achou uma aula, podcast, entrevista ou show em vídeo e quer só o som? Arraste o vídeo, escolha MP3 (ou outro formato de áudio) e receba um arquivo de música para ouvir onde quiser.
 
-Se o vídeo tiver várias faixas de áudio (como idiomas diferentes), você escolhe qual manter.
+Se o vídeo tiver várias faixas de áudio (como idiomas diferentes), você escolhe qual manter. Escolhida a entrada, uma prévia `MediaPlayer` abre ao lado do formulário para você conferir o trecho enquanto decide.
 
 ## Cortar vídeos
 
@@ -107,6 +114,15 @@ Tem 50 vídeos? Não converta um por um. Arraste todos para a fila — o EncodeX
 - Reordene a lista arrastando
 - Avisa quando terminar — ou desliga o computador sozinho ao final da fila
 
+## Monte pipelines visualmente
+
+Alguns trabalhos têm mais de uma etapa: extrair o áudio, cortar um trecho e depois recodificar para a web. A página **Workflows** permite montar isso como um grafo — arraste um nó de entrada, as operações que precisar e um nó de saída para o canvas, conecte-os e configure cada etapa com os mesmos controles que você já conhece das páginas individuais.
+
+- **Oito tipos de nó** — entrada, transcodificação, extração de áudio, corte, remux, demux, compressão de imagem, saída
+- **Ajustes por etapa** — cada nó expõe as opções da sua própria página, inclusive perfis de conversão para transcodificar e um seletor de streams para remux e demux
+- **Console de execução ao vivo** — problemas de validação, progresso por nó, histórico de execuções e a opção de cancelar ou repetir a qualquer momento
+- **Definições salvas** — guarde seus pipelines em uma biblioteca que você pode duplicar, excluir, importar e exportar como JSON portátil
+
 ## Deixe um assistente de IA conduzir
 
 O EncodeX inclui um **servidor MCP** integrado — o padrão aberto [Model Context Protocol](https://modelcontextprotocol.io) que permite aos assistentes de IA usar seus apps. Conecte Claude Desktop, Claude Code, Cursor, VS Code ou qualquer cliente compatível com MCP e é só pedir em linguagem simples: converter um arquivo, extrair áudio, comprimir uma pasta de fotos ou verificar uma tarefa em lote.
@@ -141,12 +157,14 @@ Na maioria dos computadores modernos, o EncodeX usa automaticamente o chip gráf
 
 - **Modo claro ou escuro** — segue o sistema ou muda manualmente
 - **Mais de 56 idiomas** — português, espanhol, hindi, chinês, japonês, árabe e hebraico (com interface da direita para a esquerda)
-- **Atalhos de teclado** — para quem prefere não usar o mouse
+- **Atalhos de teclado** — para quem prefere não usar o mouse, com uma folha de referência por seção em `Ctrl+/`
 - **Sempre atualizado** — o EncodeX avisa sobre versões novas e instala por você
 
 ## Privado desde a concepção
 
 Tudo acontece no seu próprio computador: seus arquivos nunca saem dele. Sem cadastro, sem upload, sem rastreamento.
+
+Por trás disso há apenas o PostHog — as antigas integrações com Sentry e Aptabase foram removidas. São medidos 138 eventos de produto em 15 grupos, e eles nunca contêm conteúdo de mídia, nomes de arquivos, caminhos ou tamanhos.
 
 ---
 

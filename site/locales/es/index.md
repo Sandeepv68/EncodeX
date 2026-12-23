@@ -1,13 +1,13 @@
 ---
 layout: home
 title: "EncodeX — Convertidor de video gratuito con FFmpeg para Windows, Mac y Linux"
-description: "EncodeX es una interfaz gráfica de FFmpeg gratuita y de código abierto para Windows, macOS y Linux. Convierte vídeo y audio, comprime archivos, recorta clips y extrae música — todo en tu computadora, sin línea de comandos. Incluye un servidor MCP integrado para asistentes de IA. También puedes instalarlo desde Microsoft Store."
+description: "EncodeX es una interfaz gráfica de FFmpeg gratuita y de código abierto para Windows, macOS y Linux. Convierte vídeo y audio, comprime archivos, recorta clips y extrae música — todo en tu computadora, sin línea de comandos. Incluye un editor visual de flujos de trabajo y un servidor MCP integrado para asistentes de IA. También puedes instalarlo desde Microsoft Store."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:
   name: EncodeX<br>Gratis y de código abierto · Windows · macOS · Linux
   text: El poder de FFmpeg. Sin la línea de comandos.
-  tagline: "Un convertidor multimedia inteligente gratuito y de código abierto para Windows, macOS y Linux. Convierte vídeo, extrae audio, recorta clips y reduce archivos: la conversión se ejecuta en tu computadora y tus archivos nunca salen de ella. Con el servidor MCP integrado, asistentes de IA como Claude, Cursor o VS Code pueden manejar el mismo motor usando lenguaje natural."
+  tagline: "Un convertidor multimedia inteligente gratuito y de código abierto para Windows, macOS y Linux. Convierte vídeo, extrae audio, recorta clips y reduce archivos: la conversión se ejecuta en tu computadora y tus archivos nunca salen de ella. Encadena varios pasos en el editor visual de flujos de trabajo y deja que asistentes de IA como Claude, Cursor o VS Code manejen el mismo motor usando lenguaje natural."
   image:
     src: /images/home_dashboard.webp
     alt: Pantalla de inicio de EncodeX con un vídeo cargado y el perfil YouTube 1080p seleccionado
@@ -95,6 +95,12 @@ Dile a EncodeX qué quieres lograr y él se encarga de lo técnico.
     <span class="card-emoji">🗂️</span>
     <p class="card-head">Maneja una carpeta completa de una vez</p>
     <p>Mete 50 archivos y vete. EncodeX los procesa — incluso puede apagar la PC al terminar.</p>
+    <p><a href="/es/features">Todas las funciones →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">Encadena pasos en una tubería</p>
+    <p>Arrastra nodos a un lienzo — transcodifica, remux, demux, recorta, extrae audio — conéctalos entre sí y ejecuta todo el grafo como un único trabajo, con progreso en cada nodo.</p>
     <p><a href="/es/features">Todas las funciones →</a></p>
   </div>
   <div class="card">
@@ -263,7 +269,7 @@ EncodeX es **completamente gratis, para siempre** — sin cuentas, sin suscripci
 
 ## Para todos: sencillo. Para desarrolladores: potente.
 
-EncodeX tiene varias facetas. Usa la **interfaz de arrastrar y soltar** para las tareas de cada día, entra en el **modo sin interfaz** para scripting, conecta un **asistente de IA** mediante el servidor MCP integrado o describe un trabajo al **Copilot** integrado.
+EncodeX tiene varias facetas. Usa la **interfaz de arrastrar y soltar** para las tareas de cada día, entra en el **modo sin interfaz** para scripting, conecta un **asistente de IA** mediante el servidor MCP integrado, describe un trabajo al **Copilot** integrado o encadena varios pasos en el **editor visual de flujos de trabajo**.
 
 <div class="card-grid three-col">
   <div class="card">
@@ -280,6 +286,11 @@ EncodeX tiene varias facetas. Usa la **interfaz de arrastrar y soltar** para las
     <span class="card-emoji">🤖</span>
     <p class="card-head">El servidor MCP</p>
     <p>Pide → Automatiza → Integra. Deja que Claude, Cursor, VS Code y agentes personalizados manejen el mismo motor. <a href="/es/docs/cli#mcp-server-mode">Explorar MCP →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">El editor de flujos de trabajo</p>
+    <p>Conecta → Encadena → Ejecuta. Construye una tubería de operaciones multimedia en un lienzo de nodos y ejecuta todo el grafo como un único trabajo. <a href="/es/features">Mira cómo funciona →</a></p>
   </div>
 </div>
 

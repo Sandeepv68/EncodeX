@@ -13,7 +13,7 @@ Installieren Sie die App, ziehen Sie ein Video oder ein Bild in das Fenster, wä
 
 ### Installation aus dem Microsoft Store
 
-EncodeX ist für **Windows 10 und 11** im Microsoft Store verfügbar. Store-Installationen werden von Microsoft signiert und bereitgestellt; Updates kommen automatisch über den Microsoft Store. Die SmartScreen-Warnung weiter unten gilt nur für direkte Downloads.
+EncodeX ist für **Windows 10 und 11** im [Microsoft Store](https://apps.microsoft.com/detail/9NWL11S50L1F) verfügbar. Store-Installationen werden von Microsoft signiert und bereitgestellt; Updates kommen automatisch über den Microsoft Store. Die SmartScreen-Warnung weiter unten gilt nur für direkte Downloads.
 
 <div class="download-store-badge-row">
   <MicrosoftStoreBadge />
