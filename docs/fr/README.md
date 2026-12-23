@@ -102,50 +102,57 @@ Consultez la [Référence des fonctionnalités](./features-reference.md) pour la
 ## 📸 Captures d'écran
 
 <div align="center">
-  <img src="../../site/public/images/home_dashboard.webp" alt="Tableau de bord" width="800" />
+  <img src="../../assets/marketting/dashboard_readme_asset.png" alt="Tableau de bord" width="800" />
   <p><strong>🏠 Tableau de bord</strong></p>
 </div>
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/convert.webp" alt="Conversion de médias" /><br />
-      <strong>🔄 Conversion de médias</strong>
+    <td align="center">
+      <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
+      <strong>🤖 Copilot</strong>
     </td>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/extract_audio.webp" alt="Extraction audio" /><br />
+    <td align="center">
+      <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="File d'attente par lots" /><br />
+      <strong>📋 File d'attente par lots</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/cut_video_readme_asset.png" alt="Découpe vidéo" /><br />
+      <strong>✂️ Découpe vidéo</strong>
+    </td>
+    <td align="center">
+      <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="Extraction audio" /><br />
       <strong>🎵 Extraction audio</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="../../site/public/images/cut_video.webp" alt="Coupe vidéo" /><br />
-      <strong>✂️ Coupe vidéo</strong>
+      <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
+      <strong>🔀 Remux</strong>
     </td>
     <td align="center">
-      <img src="../../site/public/images/image_compress.webp" alt="Compression d'images" /><br />
-      <strong>🖼️ Compression d'images</strong>
+      <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
+      <strong>🧩 Demux</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="../../site/public/images/batch_process.webp" alt="File d'attente par lot" /><br />
-      <strong>📋 File d'attente par lot</strong>
+      <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="File d'attente Mux" /><br />
+      <strong>🎬 File d'attente Mux</strong>
     </td>
     <td align="center">
-      <img src="../../site/public/images/media_info.webp" alt="Informations média" /><br />
-      <strong>ℹ️ Informations média</strong>
+      <img src="../../assets/marketting/logs_readme_asset.png" alt="Journaux" /><br />
+      <strong>🧾 Journaux</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="../../site/public/images/copilot.webp" alt="Copilot" /><br />
-      <strong>🤖 Copilot</strong>
+      <img src="../../assets/marketting/settings_readme_asset.png" alt="Paramètres" /><br />
+      <strong>⚙️ Paramètres</strong>
     </td>
-    <td align="center">
-      <img src="../../site/public/images/batch_queue_mux.webp" alt="File de mux" /><br />
-      <strong>🎬 File de mux</strong>
-    </td>
+    <td align="center"></td>
   </tr>
 </table>
 

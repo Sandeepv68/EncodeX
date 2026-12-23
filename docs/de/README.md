@@ -99,50 +99,57 @@ Eine vollständige Aufschlüsselung der Funktionen, unterstützten Formate und C
 ## 📸 Screenshots
 
 <div align="center">
-  <img src="../../site/public/images/home_dashboard.webp" alt="Home-Dashboard" width="800" />
+  <img src="../../assets/marketting/dashboard_readme_asset.png" alt="Home-Dashboard" width="800" />
   <p><strong>🏠 Home-Dashboard</strong></p>
 </div>
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/convert.webp" alt="Medienkonvertierung" /><br />
-      <strong>🔄 Medienkonvertierung</strong>
+    <td align="center">
+      <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
+      <strong>🤖 Copilot</strong>
     </td>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/extract_audio.webp" alt="Audioextraktion" /><br />
+    <td align="center">
+      <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="Batch-Warteschlange" /><br />
+      <strong>📋 Batch-Warteschlange</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/cut_video_readme_asset.png" alt="Videoschneiden" /><br />
+      <strong>✂️ Videoschneiden</strong>
+    </td>
+    <td align="center">
+      <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="Audioextraktion" /><br />
       <strong>🎵 Audioextraktion</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="../../site/public/images/cut_video.webp" alt="Videoschneiden" /><br />
-      <strong>✂️ Videoschneiden</strong>
+      <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
+      <strong>🔀 Remux</strong>
     </td>
     <td align="center">
-      <img src="../../site/public/images/image_compress.webp" alt="Bildkomprimierung" /><br />
-      <strong>🖼️ Bildkomprimierung</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="../../site/public/images/batch_process.webp" alt="Batch-Warteschlange" /><br />
-      <strong>📋 Batch-Warteschlange</strong>
-    </td>
-    <td align="center">
-      <img src="../../site/public/images/media_info.webp" alt="Medieninfo" /><br />
-      <strong>ℹ️ Medieninfo</strong>
+      <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
+      <strong>🧩 Demux</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="../../site/public/images/copilot.webp" alt="Copilot" /><br />
-      <strong>🤖 Copilot</strong>
-    </td>
-    <td align="center">
-      <img src="../../site/public/images/batch_queue_mux.webp" alt="Mux Queue" /><br />
+      <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="Mux-Warteschlange" /><br />
       <strong>🎬 Mux-Warteschlange</strong>
     </td>
+    <td align="center">
+      <img src="../../assets/marketting/logs_readme_asset.png" alt="Protokolle" /><br />
+      <strong>🧾 Protokolle</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/settings_readme_asset.png" alt="Einstellungen" /><br />
+      <strong>⚙️ Einstellungen</strong>
+    </td>
+    <td align="center"></td>
   </tr>
 </table>
 

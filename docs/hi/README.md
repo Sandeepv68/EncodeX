@@ -102,50 +102,57 @@ AI असिस्टेंट से काम करवाना चाहत�
 ## 📸 स्क्रीनशॉट
 
 <div align="center">
-  <img src="../../site/public/images/home_dashboard.webp" alt="होम डैशबोर्ड" width="800" />
+  <img src="../../assets/marketting/dashboard_readme_asset.png" alt="होम डैशबोर्ड" width="800" />
   <p><strong>🏠 होम डैशबोर्ड</strong></p>
 </div>
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/convert.webp" alt="मीडिया रूपांतरण" /><br />
-      <strong>🔄 मीडिया रूपांतरण</strong>
-    </td>
-    <td align="center" width="50%">
-      <img src="../../site/public/images/extract_audio.webp" alt="ऑडियो एक्सट्रैक्शन" /><br />
-      <strong>🎵 ऑडियो एक्सट्रैक्शन</strong>
-    </td>
-  </tr>
-  <tr>
     <td align="center">
-      <img src="../../site/public/images/cut_video.webp" alt="वीडियो कटिंग" /><br />
-      <strong>✂️ वीडियो कटिंग</strong>
-    </td>
-    <td align="center">
-      <img src="../../site/public/images/image_compress.webp" alt="इमेज कम्प्रेशन" /><br />
-      <strong>🖼️ इमेज कम्प्रेशन</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="../../site/public/images/batch_process.webp" alt="बैच क्यू" /><br />
-      <strong>📋 बैच क्यू</strong>
-    </td>
-    <td align="center">
-      <img src="../../site/public/images/media_info.webp" alt="मीडिया जानकारी" /><br />
-      <strong>ℹ️ मीडिया जानकारी</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="../../site/public/images/copilot.webp" alt="Copilot" /><br />
+      <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
       <strong>🤖 Copilot</strong>
     </td>
     <td align="center">
-      <img src="../../site/public/images/batch_queue_mux.webp" alt="मक्स क्यू" /><br />
-      <strong>🎬 मक्स क्यू</strong>
+      <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="बैच कतार" /><br />
+      <strong>📋 बैच कतार</strong>
     </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/cut_video_readme_asset.png" alt="वीडियो कटिंग" /><br />
+      <strong>✂️ वीडियो कटिंग</strong>
+    </td>
+    <td align="center">
+      <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="ऑडियो निष्कर्षण" /><br />
+      <strong>🎵 ऑडियो निष्कर्षण</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
+      <strong>🔀 Remux</strong>
+    </td>
+    <td align="center">
+      <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
+      <strong>🧩 Demux</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="Mux कतार" /><br />
+      <strong>🎬 Mux कतार</strong>
+    </td>
+    <td align="center">
+      <img src="../../assets/marketting/logs_readme_asset.png" alt="लॉग" /><br />
+      <strong>🧾 लॉग</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../../assets/marketting/settings_readme_asset.png" alt="सेटिंग्स" /><br />
+      <strong>⚙️ सेटिंग्स</strong>
+    </td>
+    <td align="center"></td>
   </tr>
 </table>
 
