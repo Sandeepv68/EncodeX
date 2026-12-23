@@ -107,50 +107,53 @@ See [docs/FEATURES.md](docs/FEATURES.md) for the full feature breakdown, support
 <table>
   <tr>
     <td align="center">
+      <img src="assets/marketting/convert_readme_asset.png" alt="Media Conversion" /><br />
+      <strong>🔄 Media Conversion</strong>
+    </td>
+    <td align="center">
       <img src="assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
       <strong>🤖 Copilot</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="assets/marketting/batch_queue_readme_asset.png" alt="Batch Queue" /><br />
       <strong>📋 Batch Queue</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="assets/marketting/cut_video_readme_asset.png" alt="Video Cutting" /><br />
       <strong>✂️ Video Cutting</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="assets/marketting/extract_audio_readme_asset.png" alt="Audio Extraction" /><br />
       <strong>🎵 Audio Extraction</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
       <strong>🔀 Remux</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
       <strong>🧩 Demux</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="assets/marketting/mux_queue_readme_asset.png" alt="Mux Queue" /><br />
       <strong>🎬 Mux Queue</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="assets/marketting/logs_readme_asset.png" alt="Logs" /><br />
       <strong>🧾 Logs</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="assets/marketting/settings_readme_asset.png" alt="Settings" /><br />
       <strong>⚙️ Settings</strong>
     </td>
-    <td align="center"></td>
   </tr>
 </table>
 

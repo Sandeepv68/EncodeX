@@ -106,50 +106,53 @@ Eine vollständige Aufschlüsselung der Funktionen, unterstützten Formate und C
 <table>
   <tr>
     <td align="center">
+      <img src="../../assets/marketting/convert_readme_asset.png" alt="Medienkonvertierung" /><br />
+      <strong>🔄 Medienkonvertierung</strong>
+    </td>
+    <td align="center">
       <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
       <strong>🤖 Copilot</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="Batch-Warteschlange" /><br />
       <strong>📋 Batch-Warteschlange</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/cut_video_readme_asset.png" alt="Videoschneiden" /><br />
       <strong>✂️ Videoschneiden</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="Audioextraktion" /><br />
       <strong>🎵 Audioextraktion</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
       <strong>🔀 Remux</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
       <strong>🧩 Demux</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="Mux-Warteschlange" /><br />
       <strong>🎬 Mux-Warteschlange</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/logs_readme_asset.png" alt="Protokolle" /><br />
       <strong>🧾 Protokolle</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/settings_readme_asset.png" alt="Einstellungen" /><br />
       <strong>⚙️ Einstellungen</strong>
     </td>
-    <td align="center"></td>
   </tr>
 </table>
 

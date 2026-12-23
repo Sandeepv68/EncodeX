@@ -109,50 +109,53 @@ EncodeX 是一款免费、开源的 FFmpeg 图形界面，将 FFmpeg 的全部�
 <table>
   <tr>
     <td align="center">
+      <img src="../../assets/marketting/convert_readme_asset.png" alt="媒体转换" /><br />
+      <strong>🔄 媒体转换</strong>
+    </td>
+    <td align="center">
       <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
       <strong>🤖 Copilot</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="批量队列" /><br />
       <strong>📋 批量队列</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/cut_video_readme_asset.png" alt="视频剪辑" /><br />
       <strong>✂️ 视频剪辑</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="音频提取" /><br />
       <strong>🎵 音频提取</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
       <strong>🔀 Remux</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
       <strong>🧩 Demux</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="Mux 队列" /><br />
       <strong>🎬 Mux 队列</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/logs_readme_asset.png" alt="日志" /><br />
       <strong>🧾 日志</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/settings_readme_asset.png" alt="设置" /><br />
       <strong>⚙️ 设置</strong>
     </td>
-    <td align="center"></td>
   </tr>
 </table>
 

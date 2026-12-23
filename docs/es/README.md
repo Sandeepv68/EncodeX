@@ -109,50 +109,53 @@ Consulta [Referencia de características](./features-reference.md) para conocer 
 <table>
   <tr>
     <td align="center">
+      <img src="../../assets/marketting/convert_readme_asset.png" alt="Conversión multimedia" /><br />
+      <strong>🔄 Conversión multimedia</strong>
+    </td>
+    <td align="center">
       <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
       <strong>🤖 Copilot</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="Cola por lotes" /><br />
       <strong>📋 Cola por lotes</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/cut_video_readme_asset.png" alt="Corte de vídeo" /><br />
       <strong>✂️ Corte de vídeo</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="Extracción de audio" /><br />
       <strong>🎵 Extracción de audio</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
       <strong>🔀 Remux</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
       <strong>🧩 Demux</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="Cola de multiplexación" /><br />
       <strong>🎬 Cola de multiplexación</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/logs_readme_asset.png" alt="Registros" /><br />
       <strong>🧾 Registros</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/settings_readme_asset.png" alt="Ajustes" /><br />
       <strong>⚙️ Ajustes</strong>
     </td>
-    <td align="center"></td>
   </tr>
 </table>
 

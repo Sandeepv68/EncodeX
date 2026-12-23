@@ -109,50 +109,53 @@ AI असिस्टेंट से काम करवाना चाहत�
 <table>
   <tr>
     <td align="center">
+      <img src="../../assets/marketting/convert_readme_asset.png" alt="मीडिया रूपांतरण" /><br />
+      <strong>🔄 मीडिया रूपांतरण</strong>
+    </td>
+    <td align="center">
       <img src="../../assets/marketting/copilot_readme_asset.png" alt="Copilot" /><br />
       <strong>🤖 Copilot</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/batch_queue_readme_asset.png" alt="बैच कतार" /><br />
       <strong>📋 बैच कतार</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/cut_video_readme_asset.png" alt="वीडियो कटिंग" /><br />
       <strong>✂️ वीडियो कटिंग</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/extract_audio_readme_asset.png" alt="ऑडियो निष्कर्षण" /><br />
       <strong>🎵 ऑडियो निष्कर्षण</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/remux_readme_asset.png" alt="Remux" /><br />
       <strong>🔀 Remux</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/demux_readme_asset.png" alt="Demux" /><br />
       <strong>🧩 Demux</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/mux_queue_readme_asset.png" alt="Mux कतार" /><br />
       <strong>🎬 Mux कतार</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="../../assets/marketting/logs_readme_asset.png" alt="लॉग" /><br />
       <strong>🧾 लॉग</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="../../assets/marketting/settings_readme_asset.png" alt="सेटिंग्स" /><br />
       <strong>⚙️ सेटिंग्स</strong>
     </td>
-    <td align="center"></td>
   </tr>
 </table>
 
