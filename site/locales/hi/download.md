@@ -19,7 +19,7 @@ EncodeX **Windows 10 और 11** के लिए Microsoft Store पर उप�
   <MicrosoftStoreBadge />
 </div>
 
-नवीनतम बिल्ड, पोर्टेबल इंस्टॉल या **Windows ARM64** चाहिए? सीधा डाउनलोड इस्तेमाल करें।
+नवीनतम बिल्ड, पोर्टेबल इंस्टॉल या **Windows ARM64** चाहिए? सीधा डाउनलोड इस्तेमाल करें। [SourceForge](https://sourceforge.net/projects/encodex-media-converter/) पर भी मिरर के रूप में उपलब्ध है।
 
 ### सीधा डाउनलोड
 

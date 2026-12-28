@@ -19,7 +19,7 @@ EncodeX 已在 **Microsoft Store** 上架，支持 Windows 10 和 11。通过商
   <MicrosoftStoreBadge />
 </div>
 
-需要最新版本、便携安装或 **Windows ARM64**？请使用直接下载。
+需要最新版本、便携安装或 **Windows ARM64**？请使用直接下载。 也可从 [SourceForge](https://sourceforge.net/projects/encodex-media-converter/) 镜像下载。
 
 ### 直接下载
 

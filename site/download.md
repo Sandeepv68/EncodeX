@@ -29,7 +29,7 @@ EncodeX is available in the **Microsoft Store** for Windows 10 and 11. Store ins
   <MicrosoftStoreBadge />
 </div>
 
-Prefer the newest build, a portable install, or need **Windows ARM64**? Use the direct downloads below — same app, delivered by us.
+Prefer the newest build, a portable install, or need **Windows ARM64**? Use the direct downloads below — same app, delivered by us. Also available as a mirror on [SourceForge](https://sourceforge.net/projects/encodex-media-converter/).
 
 ### Direct download
 
