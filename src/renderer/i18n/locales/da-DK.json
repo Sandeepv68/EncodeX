@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Systemmappen Videoer",
     "outputFolderBrowse": "Gennemse",
     "outputFolderReset": "Brug systemstandard",
-    "outputFolderDefault": "Standard: {{folder}}"
+    "outputFolderDefault": "Standard: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transkoderings-backends",
+      "hint": "Viser hvilke medie-enginer der er tilgængelige til transkodning. Hold markøren over en backend for at se dens status, og vælg den for at se, hvad den er, og hvor den blev fundet på dette system.",
+      "refresh": "Kontrollér igen",
+      "available": "Tilgængelig",
+      "unavailable": "Ikke tilgængelig",
+      "tooltipChecking": "Kontrollerer tilgængeligheden...",
+      "tooltipFailed": "Transkoderings-backends' tilgængelighed kunne ikke fastslås.",
+      "tooltipAvailable": "{{name}} er tilgængelig og klar til brug.",
+      "tooltipUnavailable": "{{name}} er ikke tilgængelig. Mangler: {{missing}}",
+      "location": "Placering",
+      "sourceBundled": "Leveres med EncodeX",
+      "sourcePath": "Fundet i systemets PATH",
+      "sourceMissing": "Ikke fundet",
+      "notFound": "Ikke fundet på dette system",
+      "missingLabel": "Manglende programmer",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF-framework"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX' standardmotor. Den styrer FFmpeg via fluent-ffmpeg-API'en, der leverer fremdrift og streamoplysninger direkte i stedet for at læse konsolens output.",
+        "fftool": "Kører de samme FFmpeg-binærfiler som en underproces og tolker deres output. Nyttig, når API-indpakningen opfører sig underligt på en bestemt fil.",
+        "bmf": "ByteLynx Media-frameworket. Det følger ikke med EncodeX: installér det separat, og sørg for at bmf_ffmpeg og bmf_ffprobe står i din PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Tastaturgenveje",
@@ -929,7 +956,7 @@
     "download": "Download",
     "downloading": "Downloader opdatering...",
     "cancelDownload": "Annuller download",
-    "readyToInstall": "Opdateringen er downloadet og klar til at blive installeret. Appen genstartes for at anvende opdateringen.",
+    "readyToInstall": "Opdatering v{{version}} er downloadet og klar. Installer og genstart nu, eller vælg at installere ved næste genstart.",
     "installRestart": "Installer og genstart",
     "later": "Senere",
     "cancel": "Annuller",
@@ -1829,7 +1856,7 @@
         "description": "Tjek revisionssporet for afsluttede operationer."
       },
       "downloadLogs": {
-        "title": "Download logs",
+        "title": "Hent logfiler",
         "description": "Gem de aktuelle logfiler som en tekstfil."
       },
       "checkVersion": {

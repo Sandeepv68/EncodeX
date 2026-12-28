@@ -163,6 +163,7 @@ Object.defineProperty(globalThis, 'electronAPI', {
     selectFiles: vi.fn().mockResolvedValue([]),
     selectFolderFiles: vi.fn().mockResolvedValue({ folder: null, files: [] }),
     getBmfStatus: vi.fn().mockResolvedValue({ available: true, missing: [] }),
+    getTranscoderStatus: vi.fn().mockResolvedValue([]),
     copilotPlan: vi.fn().mockResolvedValue({
       goal: '',
       actions: [],

@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Folder Video sistem",
     "outputFolderBrowse": "Telusuri",
     "outputFolderReset": "Gunakan default sistem",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolderDefault": "Default: {{folder}}",
+    "transcoderBackends": {
+      "title": "Backend transcoding",
+      "hint": "Menampilkan mesin media yang tersedia untuk transcoding. Arahkan kursor ke sebuah backend untuk melihat statusnya, lalu pilih untuk mengetahui apa itu dan di mana letaknya pada sistem ini.",
+      "refresh": "Periksa lagi",
+      "available": "Tersedia",
+      "unavailable": "Tidak tersedia",
+      "tooltipChecking": "Memeriksa ketersediaan...",
+      "tooltipFailed": "Ketersediaan backend transcoding tidak dapat ditentukan.",
+      "tooltipAvailable": "{{name}} tersedia dan siap digunakan.",
+      "tooltipUnavailable": "{{name}} tidak tersedia. Tidak ditemukan: {{missing}}",
+      "location": "Lokasi",
+      "sourceBundled": "Bundel bersama EncodeX",
+      "sourcePath": "Ditemukan di PATH sistem",
+      "sourceMissing": "Tidak ditemukan",
+      "notFound": "Tidak ditemukan pada sistem ini",
+      "missingLabel": "Executable yang hilang",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Kerangka BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "Mesin bawaan EncodeX. Menjalankan FFmpeg melalui API fluent-ffmpeg, yang melaporkan progres dan informasi stream secara langsung alih-alih memindai keluaran konsol.",
+        "fftool": "Menjalankan biner FFmpeg yang sama sebagai proses anak dan mengurai keluarannya. Berguna ketika pembungkus API berperilaku aneh pada berkas tertentu.",
+        "bmf": "Kerangka ByteLynx Media pihak ketiga. Tidak disertakan bersama EncodeX: pasang secara terpisah dan pastikan bmf_ffmpeg serta bmf_ffprobe ada di PATH Anda."
+      }
+    }
   },
   "shortcuts": {
     "title": "Pintasan Keyboard",
@@ -929,7 +956,7 @@
     "download": "Unduh",
     "downloading": "Mengunduh pembaruan...",
     "cancelDownload": "Batalkan unduhan",
-    "readyToInstall": "Pembaruan terunduh dan siap diinstal. Aplikasi akan dimulai ulang untuk menerapkan pembaruan.",
+    "readyToInstall": "Pembaruan v{{version}} telah diunduh dan siap. Instal dan mulai ulang sekarang, atau pilih instal saat mulai ulang berikutnya.",
     "installRestart": "Instal dan mulai ulang",
     "later": "Nanti",
     "cancel": "Batal",

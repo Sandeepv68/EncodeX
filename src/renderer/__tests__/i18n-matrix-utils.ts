@@ -18,6 +18,21 @@ export const LOCALES_DIR = path.resolve(process.cwd(), 'src/renderer/i18n/locale
 /** The reference locale; every other file must match its keys. */
 export const BASE_LOCALE = 'en-US';
 
+/**
+ * Locale values that are deliberately identical to the English source, keyed
+ * by dotted key. Each entry lists the locales where the English string is the
+ * intended translation: product names (`EncodeX`, `OpenAI`, `Remux`),
+ * acronyms (`CRF`, `MCP`, `AI`), and true cognates (`Video` in German,
+ * `Contact` in French, `Video` in Spanish Mexico).
+ *
+ * The file lives next to the locale tables (`scripts/locale-data`) and is the
+ * reviewed baseline for the "no English placeholder" guard: a locale may only
+ * keep the English string when the baseline records it.
+ */
+export const INTENTIONALLY_IDENTICAL: Record<string, string[]> = JSON.parse(
+  readFileSync(path.resolve(process.cwd(), 'scripts/locale-data/intentional-identical.json'), 'utf8'),
+) as Record<string, string[]>;
+
 export interface FlatEntry {
   key: string;
   value: string;

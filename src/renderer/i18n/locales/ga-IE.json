@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Fillteán Físeáin an chórais",
     "outputFolderBrowse": "Brabhsáil",
     "outputFolderReset": "Bain úsáid as réamhshocrú an chórais",
-    "outputFolderDefault": "Réamhshocrú: {{folder}}"
+    "outputFolderDefault": "Réamhshocrú: {{folder}}",
+    "transcoderBackends": {
+      "title": "Inneallóirí traschódaithe",
+      "hint": "Taispeánann sé na hinnillí méideá atá ar fáil le haghaidh traschódaithe. Cnosaigh inneallóir chun a stádas a fheiceáil, agus roghnaigh é chun a fháil amach cad é agus cá raideoch é i gcóras an chórais.",
+      "refresh": "Scrúdúil arís",
+      "available": "Ar fáil",
+      "unavailable": "Níl ar fáil",
+      "tooltipChecking": "Ag seiceáil na ha infhaighteachta...",
+      "tooltipFailed": "Níorbh fhéidir infhaighteacht na ninneallóirí traschódaithe a shonrú.",
+      "tooltipAvailable": "Tá {{name}} ar fáil agus réidh le húsáid.",
+      "tooltipUnavailable": "Níl {{name}} ar fáil. Ar iomarca: {{missing}}",
+      "location": "Suíomh",
+      "sourceBundled": "Pacáilte le EncodeX",
+      "sourcePath": "Aimaithe ar an gcosán PATH",
+      "sourceMissing": "Gan aimiú",
+      "notFound": "Gan aimiú ar an gcóras seo",
+      "missingLabel": "Ríomhshcruibhneá atá ar iomarca",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Creatléir BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "An t-inneall réamhshocraithe de EncodeX. Thiomáin sé FFmpeg tríd an API fluent-ffmpeg, a thuairiscíonn dul chun cinn agus faisnéis sruth go díreach seachas scrapeáil as an t-ascalbhur.",
+        "fftool": "Ritheann sé na binaries FFmpeg ceann go ceann mar phróiseas leanúnach agus parsálann sé a n-ascalbhur. Úsáideach nuair a bhíonn an fillteoir API áirithe ag súgradh ar fhaíl amháin.",
+        "bmf": "Creatléir ByteLynx Media trí pháirtí eile. Níl sé pacáilte le EncodeX: suiteáil é go ceann tosaithe agus déan cinnte go bhfuil bmf_ffmpeg agus bmf_ffprobe ar do PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Aicearraí Méarchláir",
@@ -929,7 +956,7 @@
     "download": "Íoslódáil",
     "downloading": "Ag íoslódáil nuashonraithe...",
     "cancelDownload": "Cuir íoslódáil ar ceal",
-    "readyToInstall": "Nuashonrú íoslódáilte agus réidh le suiteáil. Atosófar an aip chun an nuashonrú a chur i bhfeidhm.",
+    "readyToInstall": "Tá nuashonrú v{{version}} íoslódáilte agus réidh. Suiteáil agus atosaigh anois, nó roghnaigh é a shuiteáil ag an gcéad atosú eile.",
     "installRestart": "Suiteáil agus atosaigh",
     "later": "Níos déanaí",
     "cancel": "Cealaigh",

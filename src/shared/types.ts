@@ -779,6 +779,44 @@ export interface BmfStatus {
 }
 
 /**
+ * Where a transcoder backend's executable was found on the system.
+ *
+ * - `bundled`: shipped inside the EncodeX installation.
+ * - `path`: resolved from the system PATH (a user-installed build).
+ * - `missing`: not found at all.
+ * @typedef {string} BackendBinarySource
+ */
+export type BackendBinarySource = 'bundled' | 'path' | 'missing';
+
+/**
+ * One executable a transcoder backend needs in order to run.
+ * @interface BackendBinary
+ * @property {string} command - Executable name (e.g. `'ffmpeg'`, `'bmf_ffprobe'`).
+ * @property {string | null} path - Absolute path of the executable, or null when it was not found.
+ * @property {BackendBinarySource} source - Where the executable was found.
+ */
+export interface BackendBinary {
+  command: string;
+  path: string | null;
+  source: BackendBinarySource;
+}
+
+/**
+ * Availability and on-disk location of one transcoder backend.
+ * @interface TranscoderBackendStatus
+ * @property {TranscoderType} type - Backend identifier (`FFMPEG`, `FFTOOL`, `BMF`).
+ * @property {boolean} available - True when every executable the backend needs was found.
+ * @property {BackendBinary[]} binaries - The executables the backend needs and where they were found.
+ * @property {string[]} missing - Names of the executables that could not be found.
+ */
+export interface TranscoderBackendStatus {
+  type: TranscoderType;
+  available: boolean;
+  binaries: BackendBinary[];
+  missing: string[];
+}
+
+/**
  * Identifier of a shipped view, derived from {@link MCP_UI_VIEW_URIS}.
  * @typedef {keyof typeof MCP_UI_VIEW_URIS} McpUiViewId
  */

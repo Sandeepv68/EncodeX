@@ -21,6 +21,7 @@ import {
   LogEntry,
   EncoderCapabilities,
   BmfStatus,
+  TranscoderBackendStatus,
   WaveformData,
   ThumbnailStrip,
   ImageExifData,
@@ -194,6 +195,13 @@ export interface ElectronAPI {
    * @returns {Promise<BmfStatus>} Availability and any missing executables.
    */
   getBmfStatus(): Promise<BmfStatus>;
+  /**
+   * Reports whether each transcoder backend is usable and where its
+   * executables live over the `IPC.GET_TRANSCODER_STATUS`
+   * ('get-transcoder-status') channel.
+   * @returns {Promise<TranscoderBackendStatus[]>} One status entry per backend.
+   */
+  getTranscoderStatus(): Promise<TranscoderBackendStatus[]>;
   /**
    * Starts a single-file media conversion over the `IPC.CONVERT_FILE`
    * ('convert-file') channel. Progress is reported asynchronously through the

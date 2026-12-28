@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Kōpaki Ataata o te pūnaha",
     "outputFolderBrowse": "Tirotiro",
     "outputFolderReset": "Whakamahia te taunoa o te pūnaha",
-    "outputFolderDefault": "Taunoa: {{folder}}"
+    "outputFolderDefault": "Taunoa: {{folder}}",
+    "transcoderBackends": {
+      "title": "Ngā papatohi huriata",
+      "hint": "E whakaatu ana i ngā waka pāpāho e taea ana te whakamuri i te ata. Kaihoa i runga i tētahi papatohi kia kite ai i tōna āhua, ā muri atu whiriwhiri kia kite ai he aha tēnei, kei hea raua.",
+      "refresh": "Tirohia anō",
+      "available": "E taea ana",
+      "unavailable": "Kāore e taea ana",
+      "tooltipChecking": "Kei te tirohia te taea...",
+      "tooltipFailed": "Kāore i taea te kite i te taea o ngā papatohi huriata.",
+      "tooltipAvailable": "E taea ana {{name}}, ā kua rite ki te whakamahi.",
+      "tooltipUnavailable": "Kāore e taea ana {{name}}. Nā roto: {{missing}}",
+      "location": "Wāhi",
+      "sourceBundled": "Whakaratua ki EncodeX",
+      "sourcePath": "I roto i te PATH o te punaha",
+      "sourceMissing": "Kāore i kitea",
+      "notFound": "Kāore i kitea i tēnei punaha",
+      "missingLabel": "Ngā kōna kōrerere nā roto",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Anga BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "Te waka matua o EncodeX. E whakawarea ana i FFmpeg mā te API fluent-ffmpeg, e whakamohio ana i te ahunga me ngā mōhio pūnaha mai tonu, kaua ki te karakia i te puta mai i te pae whakatau.",
+        "fftool": "E whakahaere ana i ngā kōna FFmpeg rite ano hei tamarahi, ka whakamāori i a runga i o runga. E whai painga ina hua te kaiwhakaputa API ki runga i tētahi kōna.",
+        "bmf": "Anga ByteLynx Media a te rua. Kāore i te haere mā EncodeX: whakapahia ki te wāhanga, ka whakapono kei te PATH kōu a bmf_ffmpeg me bmf_ffprobe."
+      }
+    }
   },
   "shortcuts": {
     "title": "Ngā Poto Aratohu Papapātuhi",
@@ -929,7 +956,7 @@
     "download": "Tikiake",
     "downloading": "E tikiahia ana te whakahou...",
     "cancelDownload": "Whakakorehia te tikiake",
-    "readyToInstall": "Kua tikiake te whakahou kua ready te tuku. Ka tiimata anotia te tono hei whakatinana i te whakahou.",
+    "readyToInstall": "Kua tikiake te whakahou v{{version}} ā, kua rite. Tāutatia ka tīmata anō ināianei, ka kōwhiri rānei kia tāutatia i te tīmatanga anō e whai ake nei.",
     "installRestart": "Tukua me te tiimata anotia",
     "later": "Tonoa",
     "cancel": "Whakakorehia",

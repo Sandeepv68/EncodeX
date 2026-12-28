@@ -1314,6 +1314,33 @@
     "hardwareAccelerationHint": "Uses your GPU (NVIDIA NVENC, Intel QSV, AMD AMF) for video encoding and decoding. Turn off for software-only encoding.",
     "hwaccelModeHint": "Automatic: the GPU does both decoding and encoding (fastest, not always compatible). Encode only: the GPU encodes and the CPU decodes (safest).",
     "encoderTypeHint": "Filters the video codec list. Automatic shows all available encoders, Hardware shows GPU encoders only, Software shows CPU encoders only.",
+    "transcoderBackends": {
+      "title": "Transcoder backends",
+      "hint": "Shows which media engines are available for transcoding. Hover a backend for its status, and select it to see what it is and where it was found on this system.",
+      "refresh": "Check again",
+      "available": "Available",
+      "unavailable": "Not available",
+      "tooltipChecking": "Checking availability...",
+      "tooltipFailed": "The availability of the transcoder backends could not be determined.",
+      "tooltipAvailable": "{{name}} is available and ready to use.",
+      "tooltipUnavailable": "{{name}} is not available. Missing: {{missing}}",
+      "location": "Location",
+      "sourceBundled": "Bundled with EncodeX",
+      "sourcePath": "Found on the system PATH",
+      "sourceMissing": "Not found",
+      "notFound": "Not found on this system",
+      "missingLabel": "Missing executables",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF Framework"
+      },
+      "descriptions": {
+        "ffmpeg": "The default EncodeX engine. It drives FFmpeg through the fluent-ffmpeg API, which reports progress and stream information directly instead of scraping the console output.",
+        "fftool": "Runs the same FFmpeg binaries as a child process and parses their output. Useful when the API wrapper misbehaves on a particular file.",
+        "bmf": "The third-party ByteLynx Media Framework. It is not bundled with EncodeX: install it separately and make sure bmf_ffmpeg and bmf_ffprobe are on your PATH."
+      }
+    },
     "ai": {
       "title": "AI provider",
       "provider": "Provider",

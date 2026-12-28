@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Thư mục Video của hệ thống",
     "outputFolderBrowse": "Duyệt",
     "outputFolderReset": "Sử dụng mặc định của hệ thống",
-    "outputFolderDefault": "Mặc định: {{folder}}"
+    "outputFolderDefault": "Mặc định: {{folder}}",
+    "transcoderBackends": {
+      "title": "Backend chuyển mã",
+      "hint": "Hiển thị các engine media dùng được cho việc chuyển mã. Di chuột lên một backend để xem trạng thái, rồi chọn nó để biết đây là gì và được tìm thấy ở đâu trên hệ thống này.",
+      "refresh": "Kiểm tra lại",
+      "available": "Khả dụng",
+      "unavailable": "Không khả dụng",
+      "tooltipChecking": "Đang kiểm tra khả dụng...",
+      "tooltipFailed": "Không thể xác định khả dụng của các backend chuyển mã.",
+      "tooltipAvailable": "{{name}} khả dụng và sẵn sàng sử dụng.",
+      "tooltipUnavailable": "{{name}} không khả dụng. Thiếu: {{missing}}",
+      "location": "Vị trí",
+      "sourceBundled": "Đi kèm với EncodeX",
+      "sourcePath": "Tìm thấy trong PATH của hệ thống",
+      "sourceMissing": "Không tìm thấy",
+      "notFound": "Không tìm thấy trên hệ thống này",
+      "missingLabel": "Tệp thực thi còn thiếu",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Khung BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "Engine mặc định của EncodeX. Nó điều khiển FFmpeg qua API fluent-ffmpeg, báo cáo tiến trình và thông tin luồng trực tiếp thay vì phân tích kết quả bảng điều khiển.",
+        "fftool": "Chạy chính các tệp nhị phân FFmpeg đó như một tiến trình con và phân tích kết quả của chúng. Hữu ích khi bọc API lỗi với một tệp cụ thể.",
+        "bmf": "Khung ByteLynx Media của bên thứ ba. Nó không đi kèm EncodeX: hãy cài riêng và đảm bảo bmf_ffmpeg và bmf_ffprobe nằm trong PATH của bạn."
+      }
+    }
   },
   "shortcuts": {
     "title": "Phím tắt",
@@ -929,7 +956,7 @@
     "download": "Tải xuống",
     "downloading": "Đang tải cập nhật...",
     "cancelDownload": "Hủy tải xuống",
-    "readyToInstall": "Đã tải cập nhật và sẵn sàng cài đặt. Ứng dụng sẽ khởi động lại để áp dụng cập nhật.",
+    "readyToInstall": "Bản cập nhật v{{version}} đã tải xuống và sẵn sàng. Cài đặt và khởi động lại ngay bây giờ, hoặc chọn cài đặt ở lần khởi động lại tiếp theo.",
     "installRestart": "Cài đặt và khởi động lại",
     "later": "Sau",
     "cancel": "Hủy",

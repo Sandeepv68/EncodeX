@@ -5,7 +5,7 @@
  * media-task hooks (audio extraction, GIF creation, etc.).
  */
 
-import type { ConversionProgress } from '../../shared/types';
+import type { ConversionProgress, TranscoderBackendStatus } from '../../shared/types';
 
 /**
  * A selectable codec option grouped for display in the codec dropdowns.
@@ -100,4 +100,17 @@ export interface MuxQueueStatus {
   active: number;
   empty: boolean;
   paused: boolean;
+}
+
+/**
+ * Availability of the transcoder backends, as reported by the main process.
+ * @interface TranscoderBackendsState
+ * @property {TranscoderBackendStatus[]} statuses - One entry per backend.
+ * @property {boolean} failed - True when the probe could not be completed.
+ * @property {() => void} refresh - Re-runs the probe.
+ */
+export interface TranscoderBackendsState {
+  statuses: TranscoderBackendStatus[];
+  failed: boolean;
+  refresh: () => void;
 }

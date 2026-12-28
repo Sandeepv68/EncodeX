@@ -5,10 +5,9 @@
  * on Windows and `which` elsewhere, with no shell involved.
  */
 
-import { spawnSync } from 'child_process';
 import { Logger } from '../../shared/logger';
 import { TRANSCODER_COMMANDS } from '../../shared/transcoder-constants';
-import { CAPABILITY_PROBE_TIMEOUT_MS } from '../../shared/constants';
+import { resolveOnPath } from './path-lookup';
 import type { BmfStatus } from '../../shared/types';
 
 const log = new Logger('main/transcoders/bmf-availability');
@@ -19,13 +18,7 @@ const log = new Logger('main/transcoders/bmf-availability');
  * @returns {boolean} Whether the lookup command found it.
  */
 function isOnPath(command: string): boolean {
-  const lookup = process.platform === 'win32' ? 'where' : 'which';
-  const result = spawnSync(lookup, [command], {
-    encoding: 'utf-8',
-    timeout: CAPABILITY_PROBE_TIMEOUT_MS,
-    windowsHide: true,
-  });
-  return result.status === 0 && (result.stdout ?? '').trim().length > 0;
+  return resolveOnPath(command) !== null;
 }
 
 /**

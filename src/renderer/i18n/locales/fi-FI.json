@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Järjestelmän Videot-kansio",
     "outputFolderBrowse": "Selaa",
     "outputFolderReset": "Käytä järjestelmän oletuskansiota",
-    "outputFolderDefault": "Oletus: {{folder}}"
+    "outputFolderDefault": "Oletus: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transkoodausmoottorit",
+      "hint": "Näyttää, mitkä media-moottorit ovat transkoodauksen käytettävissä. Vie osoitin moottorin päälle nähdäksesi sen tilan ja valitse se, niin tiedät, mikä se on ja missä se löytyi tästä järjestelmästä.",
+      "refresh": "Tarkista uudelleen",
+      "available": "Käytettävissä",
+      "unavailable": "Ei käytettävissä",
+      "tooltipChecking": "Tarkistetaan saatavuutta...",
+      "tooltipFailed": "Transkoodausmoottoreiden saatavuutta ei voitu määrittää.",
+      "tooltipAvailable": "{{name}} on käytettävissä ja valmis käyttöön.",
+      "tooltipUnavailable": "{{name}} ei ole käytettävissä. Puuttuu: {{missing}}",
+      "location": "Sijainti",
+      "sourceBundled": "Toimitetaan EncodeX mukana",
+      "sourcePath": "Löytyi järjestelmän PATHista",
+      "sourceMissing": "Ei löytynyt",
+      "notFound": "Ei löytynyt tästä järjestelmästä",
+      "missingLabel": "Puuttuvat ohjelmat",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF-kehys"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeXin oletusmoottori. Se ohjaa FFmpegiä fluent-ffmpeg-API:n kautta, joka palauttaa edistymisen ja tietovirran tiedot suoraan sen sijaan, että konsolin ulostuloa kaivettaisiin.",
+        "fftool": "Suorittaa samat FFmpeg-binäärit aliprosessina ja tulkitsee niiden ulostulon. Hyödyllinen, kun API-rajatun toimii huonosti jonkin tietyn tiedoston kohdalla.",
+        "bmf": "ByteLynx Media -kehys. Sitä ei toimiteta EncodeXin mukana: asenna se erikseen ja varmista, että bmf_ffmpeg ja bmf_ffprobe ovat PATHissa."
+      }
+    }
   },
   "shortcuts": {
     "title": "Näppäimistöoikotiet",
@@ -929,7 +956,7 @@
     "download": "Lataa",
     "downloading": "Ladataan päivitystä...",
     "cancelDownload": "Peruuta lataus",
-    "readyToInstall": "Päivitys ladattu ja valmis asennettavaksi. Sovellus käynnistetään uudelleen päivityksen toteuttamiseksi.",
+    "readyToInstall": "Päivitys v{{version}} on ladattu ja valmis. Asenna ja käynnistä uudelleen nyt tai asenna seuraavan uudelleenkäynnistyksen yhteydessä.",
     "installRestart": "Asenna ja käynnistä uudelleen",
     "later": "Myöhemmin",
     "cancel": "Peruuta",

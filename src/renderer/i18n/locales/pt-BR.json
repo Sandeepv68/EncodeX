@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Pasta Vídeos do sistema",
     "outputFolderBrowse": "Procurar",
     "outputFolderReset": "Usar o padrão do sistema",
-    "outputFolderDefault": "Padrão: {{folder}}"
+    "outputFolderDefault": "Padrão: {{folder}}",
+    "transcoderBackends": {
+      "title": "Backends de transcodificação",
+      "hint": "Mostra quais mecanismos de mídia estão disponíveis para transcodificação. Passe o cursor sobre um backend para ver o status e selecione-o para saber o que é e onde foi encontrado neste sistema.",
+      "refresh": "Verificar novamente",
+      "available": "Disponível",
+      "unavailable": "Indisponível",
+      "tooltipChecking": "Verificando a disponibilidade...",
+      "tooltipFailed": "Não foi possível determinar a disponibilidade dos backends de transcodificação.",
+      "tooltipAvailable": "{{name}} está disponível e pronto para uso.",
+      "tooltipUnavailable": "{{name}} não está disponível. Faltando: {{missing}}",
+      "location": "Localização",
+      "sourceBundled": "Incluído com o EncodeX",
+      "sourcePath": "Encontrado no PATH do sistema",
+      "sourceMissing": "Não encontrado",
+      "notFound": "Não encontrado neste sistema",
+      "missingLabel": "Executáveis ausentes",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Framework BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "O mecanismo padrão do EncodeX. Ele controla o FFmpeg pela API fluent-ffmpeg, que informa o progresso e os dados dos streams diretamente, em vez de analisar a saída do console.",
+        "fftool": "Executa os mesmos binários do FFmpeg como processo filho e analisa a saída deles. Útil quando o wrapper da API se comporta mal em um arquivo específico.",
+        "bmf": "O framework ByteLynx Media. Não acompanha o EncodeX: instale-o separadamente e garanta que bmf_ffmpeg e bmf_ffprobe estejam no seu PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
@@ -929,7 +956,7 @@
     "download": "Baixar",
     "downloading": "Baixando atualização...",
     "cancelDownload": "Cancelar download",
-    "readyToInstall": "Atualização baixada e pronta para instalar. O aplicativo será reiniciado para aplicar a atualização.",
+    "readyToInstall": "A atualização v{{version}} foi baixada e está pronta. Instale e reinicie agora, ou escolha instalar na próxima reinicialização.",
     "installRestart": "Instalar e reiniciar",
     "later": "Mais tarde",
     "cancel": "Cancelar",

@@ -138,7 +138,7 @@ export default function Settings() {
         data-testid="settings-tabpanel-advanced"
         tabIndex={0}
       >
-        <AdvancedSettingsTab />
+        <AdvancedSettingsTab active={tab === 'advanced'} />
       </SettingsTabPanel>
       <SettingsTabPanel
         role="tabpanel"

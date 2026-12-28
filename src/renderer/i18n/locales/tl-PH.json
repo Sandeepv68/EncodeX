@@ -241,8 +241,8 @@
       "description": "Deskripsyon",
       "composer": "Kompositor",
       "performer": "Tagapagtanghal",
-      "publisher": "Publisher",
-      "track": "Track",
+      "publisher": "Tagapaglabas",
+      "track": "Pista",
       "disc": "Disk",
       "lyrics": "Titik",
       "language": "Wika",
@@ -251,7 +251,7 @@
       "location": "Lokasyon"
     },
     "dispositionFlags": {
-      "default": "Default",
+      "default": "Batayan",
       "dub": "Dubbed",
       "original": "Orihinal",
       "comment": "Komento",
@@ -271,7 +271,7 @@
     },
     "video": "Video",
     "audio": "Audio",
-    "subtitle": "Subtitle",
+    "subtitle": "Subkapsyon",
     "exifData": "Data ng EXIF",
     "noExif": "Walang nakitang EXIF data",
     "loading": "Naglo-load ang impormasyon ng media..."
@@ -658,12 +658,12 @@
     "launchAtLoginHint": "Awtomatikong sisimulan ang EncodeX kapag nag-sign in ka sa iyong computer.",
     "telemetry": "Data ng paggamit at pag-uulat ng error",
     "telemetryHint": "Tumutulong pagbutihin ang EncodeX sa pamamagitan ng pagpapadala ng mga anonymous na data ng paggamit at error report. Maaari itong i-off anumang oras.",
-    "mcpServer": "MCP server",
+    "mcpServer": "Server ng MCP",
     "mcpServerHint": "Hinahayaan ang mga panlabas na MCP client tulad ng Claude Desktop, VS Code, o Cursor na kontrolin ang EncodeX sa pamamagitan ng lokal na koneksyon. Nakikinig lamang ang server sa computer na ito.",
     "mcpAiUseCases": "Mga kaso ng paggamit ng AI",
     "mcpPort": "Port",
     "mcpPortHint": "Lokal na TCP port para sa MCP server (1024-65535). Ni-restart ng app ang server kapag nagbago ito.",
-    "mcpToken": "Access token",
+    "mcpToken": "Token ng pag-access",
     "mcpTokenHint": "Opsyonal. Kapag nakatakda, dapat ipadala ng mga MCP client ang token na ito bilang Bearer credential. Iwanang walang laman upang payagan ang anumang lokal na client.",
     "mcpEndpoint": "Endpoint ng MCP",
     "mcpEndpointHint": "Ang URL na kinauugnayan ng mga MCP client. Idagdag ang address na ito sa iyong MCP client bilang URL ng server.",
@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Folder na Videos ng system",
     "outputFolderBrowse": "Mag-browse",
     "outputFolderReset": "Gamitin ang default ng system",
-    "outputFolderDefault": "Default: {{folder}}"
+    "outputFolderDefault": "Default: {{folder}}",
+    "transcoderBackends": {
+      "title": "Mga backend ng transcoding",
+      "hint": "Ipinapakita ang mga media engine na maaaring gamitin para sa transcoding. Itapon ang mouse sa isang backend upang makita ang kalagayan nito, at piliin ito upang malaman kung ano ito at saan ito natagpuan sa system na ito.",
+      "refresh": "Suriin muli",
+      "available": "Mayroon",
+      "unavailable": "Wala",
+      "tooltipChecking": "Sinusuri ang availability...",
+      "tooltipFailed": "Hindi matukoy ang availability ng mga backend ng transcoding.",
+      "tooltipAvailable": "Available ang {{name}} at handa nang gamitin.",
+      "tooltipUnavailable": "Hindi available ang {{name}}. Kulang: {{missing}}",
+      "location": "Lokasyon",
+      "sourceBundled": "Kasama sa EncodeX",
+      "sourcePath": "Nakita sa PATH ng sistema",
+      "sourceMissing": "Hindi nakita",
+      "notFound": "Hindi nakita sa sistemang ito",
+      "missingLabel": "Muling kulang na executable",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF na balangkas"
+      },
+      "descriptions": {
+        "ffmpeg": "Ang default na engine ng EncodeX. Ginagabihan nito ang FFmpeg sa pamamagitan ng fluent-ffmpeg API, na direktang nag-uulat ng progreso at impormasyon ng stream sa halip na mag-scrape ng console output.",
+        "fftool": "Pinapatakbo ang parehong FFmpeg binaries bilang child process at sinusuri ang kanilang output. Kapaki-pakinabang kapag may hindi gandang pag-uugali ang API wrapper sa isang partikular na file.",
+        "bmf": "Ang ByteLynx Media na balangkas ng third-party. Hindi ito kasama sa EncodeX: i-install ito nang hiwalay at tiyaking nasa PATH mo ang bmf_ffmpeg at bmf_ffprobe."
+      }
+    }
   },
   "shortcuts": {
     "title": "Mga Keyboard Shortcut",
@@ -921,7 +948,7 @@
     "lastUpdated": "Epektibo mula: {{date}}"
   },
   "update": {
-    "title": "Update",
+    "title": "Pag-update",
     "checking": "Siniting ang mga update...",
     "upToDate": "Nasa latest ka na!",
     "newVersionAvailable": "May bagong bersyon na available:",
@@ -929,7 +956,7 @@
     "download": "I-download",
     "downloading": "Dina-download ang update...",
     "cancelDownload": "Kanselahin ang download",
-    "readyToInstall": "Na-download na ang update at handa nang i-install. Restart ang app para ma-apply ang update.",
+    "readyToInstall": "Na-download na at handa na ang update v{{version}}. I-install at i-restart ngayon, o piliing i-install sa susunod na restart.",
     "installRestart": "I-install at i-restart",
     "later": "Mamaya",
     "cancel": "Kanselahin",
@@ -1301,7 +1328,7 @@
       "estimated": "tinantyang",
       "waiting": "Naghihintay ng plano mula sa host…",
       "hardware": "Hardware",
-      "hardwareAvailable": "available",
+      "hardwareAvailable": "mayroon",
       "hardwareSoftware": "software lamang",
       "copy": "kopyahin"
     },
@@ -1887,14 +1914,14 @@
       "videoCut": "Pinutol ang video",
       "remux": "Remux",
       "demux": "Demux",
-      "batch": "Batch queue",
-      "workflow": "Workflow",
+      "batch": "Pila ng batch",
+      "workflow": "Daloy ng trabaho",
       "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Interface",
       "mcp": "MCP",
-      "workflow": "Workflow"
+      "workflow": "Daloy ng trabaho"
     }
   },
   "telemetryConsent": {

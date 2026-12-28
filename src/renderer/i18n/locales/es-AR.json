@@ -511,7 +511,7 @@
     "search": "Buscar en los registros",
     "searchPlaceholder": "Buscar en los registros...",
     "clearSearch": "Limpiar búsqueda",
-    "levelAll": "TODO",
+    "levelAll": "TODOS",
     "levelDebug": "DEPURACIÓN",
     "levelInfo": "INFO",
     "levelWarn": "ADVERTENCIA",
@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Carpeta Videos del sistema",
     "outputFolderBrowse": "Examinar",
     "outputFolderReset": "Usar la predeterminada del sistema",
-    "outputFolderDefault": "Predeterminada: {{folder}}"
+    "outputFolderDefault": "Predeterminada: {{folder}}",
+    "transcoderBackends": {
+      "title": "Motores de transcodificación",
+      "hint": "Muestra qué motores multimedia están disponibles para la transcodificación. Pase el cursor sobre un motor para ver su estado y selecciónelo para saber qué es y dónde se encontró en este sistema.",
+      "refresh": "Comprobar de nuevo",
+      "available": "Disponible",
+      "unavailable": "No disponible",
+      "tooltipChecking": "Comprobando la disponibilidad...",
+      "tooltipFailed": "No se pudo determinar la disponibilidad de los motores de transcodificación.",
+      "tooltipAvailable": "{{name}} está disponible y listo para usar.",
+      "tooltipUnavailable": "{{name}} no está disponible. Falta: {{missing}}",
+      "location": "Ubicación",
+      "sourceBundled": "Incluido con EncodeX",
+      "sourcePath": "Encontrado en el PATH del sistema",
+      "sourceMissing": "No encontrado",
+      "notFound": "No encontrado en este sistema",
+      "missingLabel": "Ejecutables que faltan",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Marco BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "El motor predeterminado de EncodeX. Controla FFmpeg mediante la API de fluent-ffmpeg, que informa del progreso y de los flujos directamente en lugar de analizar la salida de la consola.",
+        "fftool": "Ejecuta los mismos binarios de FFmpeg como proceso hijo y analiza su salida. Útil cuando el envoltorio de la API da problemas con un archivo concreto.",
+        "bmf": "El marco de trabajo ByteLynx Media. No viene incluido con EncodeX: instálelo por separado y asegúrese de que bmf_ffmpeg y bmf_ffprobe estén en su PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Atajos de teclado",
@@ -929,7 +956,7 @@
     "download": "Descargar",
     "downloading": "Descargando actualización...",
     "cancelDownload": "Cancelar descarga",
-    "readyToInstall": "Actualización descargada y lista para instalar. La aplicación se reiniciará para aplicar la actualización.",
+    "readyToInstall": "La actualización v{{version}} se descargó y está lista. Instalá y reiniciá ahora, o elegí instalar en el próximo reinicio.",
     "installRestart": "Instalar y reiniciar",
     "later": "Más tarde",
     "cancel": "Cancelar",

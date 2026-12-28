@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Pasta Vídeos do sistema",
     "outputFolderBrowse": "Procurar",
     "outputFolderReset": "Utilizar a predefinição do sistema",
-    "outputFolderDefault": "Predefinição: {{folder}}"
+    "outputFolderDefault": "Predefinição: {{folder}}",
+    "transcoderBackends": {
+      "title": "Backends de transcodificação",
+      "hint": "Mostra quais motores multimédia estão disponíveis para a transcodificação. Passe o rato sobre um backend para ver o estado e selecione-o para saber o que é e onde foi encontrado neste sistema.",
+      "refresh": "Verificar novamente",
+      "available": "Disponível",
+      "unavailable": "Indisponível",
+      "tooltipChecking": "A verificar a disponibilidade...",
+      "tooltipFailed": "Não foi possível determinar a disponibilidade dos backends de transcodificação.",
+      "tooltipAvailable": "{{name}} está disponível e pronto a usar.",
+      "tooltipUnavailable": "{{name}} não está disponível. Em falta: {{missing}}",
+      "location": "Localização",
+      "sourceBundled": "Incluído com o EncodeX",
+      "sourcePath": "Encontrado no PATH do sistema",
+      "sourceMissing": "Não encontrado",
+      "notFound": "Não encontrado neste sistema",
+      "missingLabel": "Executáveis em falta",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Framework BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "O motor predefinido do EncodeX. Controla o FFmpeg através da API fluent-ffmpeg, que fornece o progresso e a informação dos fluxos diretamente, em vez de analisar a saída da consola.",
+        "fftool": "Executa os mesmos binários do FFmpeg como processo filho e analisa a sua saída. Útil quando a camada da API se comporta mal num ficheiro específico.",
+        "bmf": "A framework ByteLynx Media. Não acompanha o EncodeX: instale-o separadamente e certifique-se de que bmf_ffmpeg e bmf_ffprobe estão no seu PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
@@ -929,7 +956,7 @@
     "download": "Transferir",
     "downloading": "A transferir atualização...",
     "cancelDownload": "Cancelar transferência",
-    "readyToInstall": "Atualização transferida e pronta a instalar. A aplicação será reiniciada para aplicar a atualização.",
+    "readyToInstall": "A atualização v{{version}} foi transferida e está pronta. Instale e reinicie agora, ou opte por instalar no próximo reinício.",
     "installRestart": "Instalar e reiniciar",
     "later": "Mais tarde",
     "cancel": "Cancelar",

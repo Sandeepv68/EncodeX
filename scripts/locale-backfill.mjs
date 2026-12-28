@@ -77,7 +77,9 @@ const { groups = {} } = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 function loadTables() {
   const tables = {};
   for (const file of readdirSync(DATA_DIR)) {
-    if (!file.endsWith('.json') || file === 'manifest.json') continue;
+    // intentional-identical.json is the manifest of deliberately English
+    // values, not a translation table.
+    if (!file.endsWith('.json') || file === 'manifest.json' || file === 'intentional-identical.json') continue;
     tables[file.replace('.json', '')] = JSON.parse(readFileSync(join(DATA_DIR, file), 'utf8'));
   }
   return tables;
@@ -85,6 +87,25 @@ function loadTables() {
 
 const en = JSON.parse(readFileSync(join(LOCALES_DIR, 'en-US.json'), 'utf8'));
 const enFlat = flat(en);
+
+/**
+ * Locale values that are deliberately identical to the English source, keyed by
+ * dotted key. The list is generated from the shipped locale files and records
+ * the strings that are product names, acronyms or true cognates in that
+ * language ("Video" in German, "Contact" in French, "EncodeX" everywhere).
+ * @type {Record<string, string[]>}
+ */
+const intentionalIdentical = JSON.parse(readFileSync(join(DATA_DIR, 'intentional-identical.json'), 'utf8'));
+
+/**
+ * Returns whether a key is intentionally English in the given locale.
+ * @param {string} key - Dotted translation key.
+ * @param {string} locale - Locale code (e.g. 'de-DE').
+ * @returns {boolean} True when the English value is the intended translation.
+ */
+function isIntentionalIdentical(key, locale) {
+  return (intentionalIdentical[key] ?? []).includes(locale);
+}
 
 /**
  * Collects the `{{placeholder}}` names used in a string.
@@ -156,7 +177,14 @@ function auditTables(tables, enFlat) {
       const got = placeholdersOf(table[k]).join(',');
       return want !== got;
     });
-    const identical = keys.filter((k) => inTableIdentical(k, table, enFlat) && !allowIdentical.has(k));
+    const identical = keys.filter(
+      (k) =>
+        inTableIdentical(k, table, enFlat) &&
+        !allowIdentical.has(k) &&
+        // A value that is intentionally English in every locale of this table
+        // is a cognate or a product name, not an untranslated placeholder.
+        !(groups[name] ?? []).every((locale) => isIntentionalIdentical(k, locale)),
+    );
     const notStrings = keys.filter((k) => typeof table[k] !== 'string');
     const empty = keys.filter((k) => !String(table[k]).trim());
     // Unintended leading/trailing whitespace renders as a visible gap in the UI.
@@ -238,12 +266,11 @@ for (const file of files) {
 
   if (!checkOnly && applied > 0) writeFileSync(filePath, JSON.stringify(data2, null, 2) + '\n', 'utf8');
 
-  // recount remaining English after applying. A table entry whose translation is
-  // intentionally identical to the source (product names like "Remux", log level
-  // names like "ERROR") counts as covered, not as untranslated work.
+  // Recount the untranslated strings after applying. A value that is still the
+  // English source counts as work only when it is not an intentional cognate
+  // or product name for that locale (see intentional-identical.json).
   const flatAfter = flat(JSON.parse(readFileSync(filePath, 'utf8')));
-  const covered = new Set(table ? Object.keys(table) : []);
-  const remaining = Object.keys(enFlat).filter((k) => flatAfter[k] === enFlat[k] && !covered.has(k)).length;
+  const remaining = Object.keys(enFlat).filter((k) => flatAfter[k] === enFlat[k] && !isIntentionalIdentical(k, locale)).length;
   perLocale.push({ locale, applied, remaining, hasTable: !!table });
 }
 

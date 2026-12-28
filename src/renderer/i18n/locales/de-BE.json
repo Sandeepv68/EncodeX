@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Systemordner „Videos“",
     "outputFolderBrowse": "Durchsuchen",
     "outputFolderReset": "Systemstandard verwenden",
-    "outputFolderDefault": "Standard: {{folder}}"
+    "outputFolderDefault": "Standard: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transcoding-Backends",
+      "hint": "Zeigt, welche Medien-Engines für das Transcoding verfügbar sind. Zeigen Sie auf ein Backend, um dessen Status zu sehen, und wählen Sie es aus, um zu erfahren, was es ist und wo es auf diesem System gefunden wurde.",
+      "refresh": "Erneut prüfen",
+      "available": "Verfügbar",
+      "unavailable": "Nicht verfügbar",
+      "tooltipChecking": "Verfügbarkeit wird geprüft...",
+      "tooltipFailed": "Die Verfügbarkeit der Transcoding-Backends konnte nicht ermittelt werden.",
+      "tooltipAvailable": "{{name}} ist verfügbar und sofort einsatzbereit.",
+      "tooltipUnavailable": "{{name}} ist nicht verfügbar. Fehlt: {{missing}}",
+      "location": "Speicherort",
+      "sourceBundled": "Mit EncodeX mitgeliefert",
+      "sourcePath": "Im System-PATH gefunden",
+      "sourceMissing": "Nicht gefunden",
+      "notFound": "Auf diesem System nicht gefunden",
+      "missingLabel": "Fehlende Programme",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF-Framework"
+      },
+      "descriptions": {
+        "ffmpeg": "Die Standard-Engine von EncodeX. Sie steuert FFmpeg über die fluent-ffmpeg-API und liefert Fortschritt sowie Stream-Informationen direkt, statt die Konsolenausgabe auszuwerten.",
+        "fftool": "Führt dieselben FFmpeg-Binärdateien als Kindprozess aus und wertet deren Ausgabe aus. Nützlich, wenn die API-Hülle bei einer bestimmten Datei Probleme macht.",
+        "bmf": "Das ByteLynx Media Framework. Es ist nicht in EncodeX enthalten: Installieren Sie es separat und achten Sie darauf, dass bmf_ffmpeg und bmf_ffprobe in Ihrem PATH liegen."
+      }
+    }
   },
   "shortcuts": {
     "title": "Tastenkombinationen",
@@ -929,7 +956,7 @@
     "download": "Herunterladen",
     "downloading": "Update wird heruntergeladen...",
     "cancelDownload": "Download abbrechen",
-    "readyToInstall": "Update heruntergeladen und bereit zur Installation. Die App wird neu gestartet, um das Update anzuwenden.",
+    "readyToInstall": "Update v{{version}} wurde heruntergeladen und ist bereit. Jetzt installieren und neu starten oder beim nächsten Neustart installieren.",
     "installRestart": "Installieren und neu starten",
     "later": "Später",
     "cancel": "Abbrechen",

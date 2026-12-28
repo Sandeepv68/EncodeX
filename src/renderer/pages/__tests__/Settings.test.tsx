@@ -397,9 +397,11 @@ describe('Settings', () => {
   it('keeps the hardware acceleration tooltip when disabled but hides the others', () => {
     renderSettingsOn('advanced');
     const advancedPanel = screen.getByTestId('settings-tabpanel-advanced');
-    expect(within(advancedPanel).getAllByTestId('info-tooltip')).toHaveLength(4);
+    // Four row tooltips (hardware acceleration, mode, encoder type, telemetry)
+    // plus the transcoder backends section's own tooltip.
+    expect(within(advancedPanel).getAllByTestId('info-tooltip')).toHaveLength(5);
     fireEvent.click(hwaccelSwitch());
-    expect(within(advancedPanel).getAllByTestId('info-tooltip')).toHaveLength(2);
+    expect(within(advancedPanel).getAllByTestId('info-tooltip')).toHaveLength(3);
   });
 
   it('renders the error-reporting row and toggles consent via the main process', async () => {
