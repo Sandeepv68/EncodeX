@@ -6,6 +6,7 @@
 
 **AI & Workflow**
 * [[MCP]]
+* [[Workflows]]
 
 **Internals**
 * [[Architecture]]

@@ -1,8 +1,16 @@
 # ✨ Features
 
-EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, hardware acceleration, conversion profiles, CLI mode, an MCP server for AI assistants, and full internationalization.
+EncodeX is a cross-platform multimedia conversion tool that brings the power of FFmpeg to a modern, intuitive desktop interface. Built with Electron, React, and TypeScript, it lets you convert media between formats, extract audio, cut videos, and compress images — all through a clean, responsive UI with a batch queue, a visual workflow editor, hardware acceleration, conversion profiles, CLI mode, an MCP server for AI assistants, and full internationalization.
 
 > **Version:** the app is currently at `1.0.0-beta.12`, in the 1.0 production-readiness phase (release hardening, blocking audit gate, per-file coverage ratchet, mutation ratchet). The embedded MCP server and the local-model/STT/translation runtimes are opt-in.
+
+## 🆕 New in 1.0.0-beta.13
+
+- **Workflows** — the Automations feature is renamed and rebuilt as a visual pipeline editor: a node canvas with eight node kinds, per-node property forms that mirror the standalone pages, a run console with per-node progress, and a saved-definition library with import/export. See [[Workflows]].
+- **Workflows everywhere** — Remux, Demux, Cut, Transcode and Extract Audio now also live as workflow nodes, and the nodes carry the same defaults and helpers as their pages.
+- **PostHog-only observability** — the Sentry and Aptabase backends are removed. Error capture, feature flags, AI Observability and application logs all run through PostHog, and the Logs page gained search, an audit panel and an OpenTelemetry export.
+- **Dashboard refresh** — the dashboard gets credit-card *getting started* bubbles and a rotating welcome greeting.
+- **Shortcut help polish** — the in-app shortcuts dialog now shows a per-section icon.
 
 ## 🆕 New in 1.0.0-beta.12
 
@@ -38,7 +46,7 @@ EncodeX is a cross-platform multimedia conversion tool that brings the power of 
 
 ### Media Conversion
 
-Convert between video/audio formats with granular controls over codec selection (51 video codecs across software and hardware encoder families, 27 audio codecs), bitrate, output resolution (with optional aspect-ratio preservation), pixel format (56 formats grouped by bit depth), quality scale (qscale), audio track inclusion, and transcoder core selection. Multiple files can be queued through the Batch Queue (see below). <!-- drift: video-codecs=51 --> <!-- drift: audio-codecs=27 --> <!-- drift: pixel-formats=56 -->
+Convert between video/audio formats with granular controls over codec selection (51 video codecs across software and hardware encoder families, 27 audio codecs), bitrate, output resolution (with optional aspect-ratio preservation), pixel format (56 formats grouped by bit depth), quality scale (qscale), audio track inclusion, and transcoder core selection. Multiple files can be queued through the Batch Queue (see below). <!-- drift:video-codecs=51 --> <!-- drift:audio-codecs=27 --> <!-- drift:pixel-formats=56 -->
 
 ![Convert page](images/convert.webp)
 
@@ -48,7 +56,7 @@ Rotate videos and images by 90°, 180°, or 270° clockwise and mirror them (hor
 
 ### Conversion Profiles
 
-Choose from 115 built-in conversion presets organized into 8 categories to instantly configure codec, bitrate, quality, resolution, and container settings — no manual tweaking required. <!-- drift: builtin-profiles=115 --> <!-- drift: profile-categories=8 --> Categories include:
+Choose from 115 built-in conversion presets organized into 8 categories to instantly configure codec, bitrate, quality, resolution, and container settings — no manual tweaking required. <!-- drift:builtin-profiles=115 --> <!-- drift:profile-categories=8 --> Categories include:
 
 - **Web & Social** — optimized presets for YouTube, Instagram, TikTok, Facebook, and X (Twitter)
 - **Devices** — Apple (iPhone, iPad, Apple TV), Android, gaming consoles (PlayStation, Xbox, Nintendo Switch)
@@ -84,13 +92,15 @@ Stream-copy video or audio tracks without re-encoding (`-c copy`). Useful for fa
 - **Remux** — change the container while stream-copying the selected tracks. You can add external subtitle and audio tracks, embed cover art, import or drop chapters, and apply sync offsets without re-encoding. The one exception is a video filter chain, which forces a re-encode of the video stream.
 - **Demux** — split a file into per-stream outputs (video, audio, subtitles), with optional per-kind conversion: re-encode video into another container, re-encode audio with a chosen encoder, or convert text subtitles to another format. Stream-copied video targets ignore video filters and report a warning.
 
+Both pages — and **Audio Extraction** — open a side-by-side `MediaPlayer` preview panel once an input is selected. The panel has drag and resize handles, a close/show toggle and a header layout reset.
+
 ![Remux page](images/remux.webp)
 
 ![Demux page](images/demux.webp)
 
 ### Video Filters
 
-Apply up to 8 curated filter presets or a custom FFmpeg filter chain (200 characters per entry) during conversion. <!-- drift: video-filter-presets=8 --> The presets are crop, framerate, deinterlace, denoise, sharpen, color, grayscale, and blur; custom `videoFilters` expressions run after scale and rotation. Filters require re-encoding and cannot be combined with stream copy.
+Apply up to 8 curated filter presets or a custom FFmpeg filter chain (200 characters per entry) during conversion. <!-- drift:video-filter-presets=8 --> The presets are crop, framerate, deinterlace, denoise, sharpen, color, grayscale, and blur; custom `videoFilters` expressions run after scale and rotation. Filters require re-encoding and cannot be combined with stream copy.
 
 ### Hardware Acceleration
 
@@ -149,13 +159,31 @@ Remux and demux jobs use a dedicated **Mux Queue** tab alongside the batch queue
 
 ### Copilot (AI Assistant)
 
-The Copilot page turns a goal into a reviewable plan and can run it against the same media engine. It supports 13 operations: six queue-backed actions (convert, remux, demux, extract audio, compress image, cut) and seven read-only intelligence actions (analyze, transcribe, summarize, chapters, search transcript, translate, find similar). <!-- drift: copilot-operations=13 -->
+The Copilot page turns a goal into a reviewable plan and can run it against the same media engine. It supports 13 operations: six queue-backed actions (convert, remux, demux, extract audio, compress image, cut) and seven read-only intelligence actions (analyze, transcribe, summarize, chapters, search transcript, translate, find similar). <!-- drift:copilot-operations=13 -->
 
 AI providers are rules (the deterministic offline router and default), OpenAI, Anthropic, Gemini, and a local model runtime. OpenAI, Anthropic, and Gemini require an API key; the local provider runs on-device. Every plan is a proposal — nothing is queued until you confirm it.
 
 ![Copilot page](images/copilot.webp)
 
 ![Copilot job progress](images/copilot_progress.webp)
+
+### Workflows
+
+The **Workflows** page (`/workflows`) is a visual pipeline editor. Build a graph
+of media operations on a canvas and run it as a single job, with per-node
+progress. It replaces the former *Automations* feature, and the old *stage*
+concept is gone — a workflow is now a plain graph of nodes and edges.
+
+- **Canvas editor** — a React Flow canvas with a mini-map, zoom controls, drag-to-connect edges, and per-node run-status rings. The palette filters the operation kinds by the media kind detected from the current input.
+- **Eight node kinds** — `input`, `transcode`, `extractAudio`, `cut`, `remux`, `demux`, `compressImage`, `output`.
+- **Per-node property forms** — every operation node exposes controls that mirror its standalone page (Convert, Audio Extract, Video Cut, Remux, Demux, Image Compress), including a conversion-profile selector on the transcode node and a stream picker for remux/demux.
+- **Run console** — validation issues, live run history, a runtime input picker, a per-node event log and cancel/rerun.
+- **Validation** — 14 issue codes cover empty graphs, missing input/output, duplicate ids, cycles, disconnected nodes, media-kind mismatches, unavailable backends, bad references and missing options.
+- **Saved definitions** — definitions are stored in `workflows/definitions.json` (with a `.bak` sibling) and can be duplicated, deleted, imported and exported as portable JSON.
+- **Settings** — backend (`FFMPEG` / `FFTOOL` / `BMF`), temp directory mode (app data or system temp), conflict policy (overwrite / unique suffix / prompt) and *keep intermediate files*.
+- **Feature-flagged** — the page is gated by the `workflows_page` PostHog flag; the route, nav entry and dashboard cards all follow it.
+
+See the [[Workflows]] page for the full reference.
 
 ### Logs & Settings
 
@@ -175,8 +203,8 @@ Background jobs are recorded in the **Logs** page, which can be detached into it
 
 EncodeX ships a full [Model Context Protocol](https://modelcontextprotocol.io) server so AI assistants and custom agents can drive the same media engine. Two launch modes share one tool catalogue:
 
-- **Standalone (stdio)** — `encodex --mcp` or `node dist/mcp/index.js`: 36 model-visible tools (37 registrations including the app-only `commit_operation`). <!-- drift: mcp-tools=36 --> <!-- drift: mcp-registrations=37 -->
-- **Embedded (Streamable HTTP)** — toggle in **Settings → MCP Server**: the 37 registrations + 6 GUI-parity tools (live queue state, preview, timeline, system info, updates) = **43** total (42 model-visible), bound to `127.0.0.1:8765/mcp` by default with optional bearer-token auth. <!-- drift: mcp-gui-tools=6 -->
+- **Standalone (stdio)** — `encodex --mcp` or `node dist/mcp/index.js`: 36 model-visible tools (37 registrations including the app-only `commit_operation`). <!-- drift:mcp-tools=36 --> <!-- drift:mcp-registrations=37 -->
+- **Embedded (Streamable HTTP)** — toggle in **Settings → MCP Server**: the 37 registrations + 6 GUI-parity tools (live queue state, preview, timeline, system info, updates) = **43** total (42 model-visible), bound to `127.0.0.1:8765/mcp` by default with optional bearer-token auth. <!-- drift:mcp-gui-tools=6 -->
 
 See the [[MCP]] page for the full tool catalogue, client configuration, and security model.
 
@@ -224,7 +252,7 @@ Dedicated settings page for theme, hardware acceleration (enable/disable, mode, 
 
 ### Keyboard Shortcuts
 
-A central shortcut registry (`src/renderer/constants/shortcuts.ts`) defines 71 shortcuts across 11 sections (global, convert, media info, image compress, audio extract, video cut, remux, demux, batch queue, logs, dashboard). <!-- drift: shortcuts=71 --> <!-- drift: shortcut-sections=11 --> Highlights:
+A central shortcut registry (`src/renderer/constants/shortcuts.ts`) defines 71 shortcuts across 11 sections (global, convert, media info, image compress, audio extract, video cut, remux, demux, batch queue, logs, dashboard). <!-- drift:shortcuts=71 --> <!-- drift:shortcut-sections=11 --> Highlights:
 
 - `Ctrl+/` — open the shortcuts help dialog
 - `Alt+0`…`Alt+9` — jump directly to a page (Remux is `Alt+0`)
@@ -236,7 +264,7 @@ A central shortcut registry (`src/renderer/constants/shortcuts.ts`) defines 71 s
 - Video cut player: `Space` play/pause, `M` mute, arrow keys to seek, `U` duration toggle, `A` include audio
 - Dashboard: number keys `1`–`8` jump straight to the tools
 
-Chords are matched by `event.code`, so they work independently of keyboard layout. Tooltips derive their hint text from the same registry.
+Chords are matched by `event.code`, so they work independently of keyboard layout. Tooltips derive their hint text from the same registry, and the in-app help dialog groups the shortcuts by section with a per-section icon.
 
 ### Activity Blips & Job Popover
 
@@ -252,7 +280,7 @@ On first launch (and whenever the terms version changes), a Terms & Conditions d
 
 ### Dashboard
 
-A landing page with quick-action tiles for every tool (number keys `1`–`8` jump straight to them) and seasonal easter-egg branding (see below).
+A landing page with quick-action tiles for every tool (number keys `1`–`8` jump straight to them) and seasonal easter-egg branding (see below). The dashboard also carries credit-card *getting started* bubbles that walk a new user through the core tools, and a rotating welcome greeting that changes between visits.
 
 ### Easter Eggs
 
@@ -260,7 +288,7 @@ On festival dates the Dashboard swaps the default app logo for holiday artwork �
 
 ### Logs
 
-Live log viewer that aggregates console output from both the main and renderer processes over IPC. Supports level filtering (DEBUG/INFO/WARN/ERROR), clearing, and downloading the log as a `.txt` file. Every log line comes from a shared template constant (`log-constants.ts`) so strings stay consistent and searchable.
+Live log viewer that aggregates console output from both the main and renderer processes over IPC. Supports level filtering (DEBUG/INFO/WARN/ERROR), full-text search, clearing, and downloading the filtered log as a `.txt` file. Every log line comes from a shared template constant (`log-constants.ts`) so strings stay consistent and searchable. The page can be detached into its own window, which keeps streaming while the main window is busy, and it shows the most recent audit entries alongside the log stream. Entries are kept in memory only — a bounded ring of the 2000 most recent entries — and nothing is written to disk unless the user exports it. See the [[Monitoring]] page for details.
 
 ### Notifications
 
@@ -281,15 +309,15 @@ Right-to-left layout support for Arabic and Hebrew locales (`ar-SA`, `ar-AE`, `a
 
 ### Error Monitoring
 
-Provider-agnostic error monitoring (first adapter: Sentry) with user-controlled consent in Settings, main + renderer capture, native crash minidumps, CPU profiling, and `Logger.error()` bridging. On by default but fully toggleable; all events stream through the shared `MONITORING_*` IPC channels. See the [[Monitoring]] page for details.
+PostHog-backed error capture with user-controlled consent in Settings. Uncaught exceptions and unhandled rejections are captured in both processes, renderer errors relay over the `analytics-capture-exception` channel, and `Logger.error()` output is bridged into the same stream. The standalone Sentry backend was removed in `1.0.0-beta.13`. See the [[Monitoring]] page for details.
 
 ### Usage Analytics
 
-Provider-agnostic, categorical-only usage analytics (PostHog or Aptabase) driven by the same Settings consent switch as error monitoring. Events never contain media content, file names, paths, or sizes; a per-group emission gate (`ANALYTICS_GROUPS`) can silence noisy groups without a release. AI Observability is metadata-only unless `POSTHOG_AI_CAPTURE_CONTENT=true` is explicitly set. See the [[Analytics]] page for details.
+Provider-agnostic, categorical-only usage analytics (PostHog) driven by the same Settings consent switch as error capture. 138 events across 15 groups; events never contain media content, file names, paths, or sizes. A per-group emission gate (`ANALYTICS_GROUPS`) and the remote `analytics_group_gate` flag can silence noisy groups without a release. AI Observability is metadata-only unless `POSTHOG_AI_CAPTURE_CONTENT=true` is explicitly set. See the [[Analytics]] page for details.
 
 ### Internationalization
 
-56 locales (36 distinct base language subtags): <!-- drift: locales=56 --> <!-- drift: locale-subtags=36 -->
+56 locales (36 distinct base language subtags): <!-- drift:locales=56 --> <!-- drift:locale-subtags=36 -->
 
 | Language    | Locales                                    |
 | ----------- | ------------------------------------------ |

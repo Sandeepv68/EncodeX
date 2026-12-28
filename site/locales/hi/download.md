@@ -13,7 +13,7 @@ EncodeX **मुफ़्त और ओपन सोर्स** है और Wi
 
 ### Microsoft Store से इंस्टॉल करें
 
-EncodeX **Windows 10 और 11** के लिए Microsoft Store पर उपलब्ध है। Store से इंस्टॉल किए गए ऐप Microsoft द्वारा साइन और वितरित होते हैं, और अपडेट अपने आप Store से आते हैं। नीचे दी गई SmartScreen चेतावनी केवल सीधे डाउनलोड पर लागू होती है।
+EncodeX **Windows 10 और 11** के लिए **[Microsoft Store](https://apps.microsoft.com/detail/9NWL11S50L1F)** पर उपलब्ध है। Store से इंस्टॉल किए गए ऐप Microsoft द्वारा साइन और वितरित होते हैं, और अपडेट अपने आप Store से आते हैं। नीचे दी गई SmartScreen चेतावनी केवल सीधे डाउनलोड पर लागू होती है।
 
 <div class="download-store-badge-row">
   <MicrosoftStoreBadge />

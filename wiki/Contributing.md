@@ -29,7 +29,6 @@ npm run lint:inline-styles  # no inline styles: style/sx props, keyframes (all s
 npm run lint:types          # no local type declarations (types live in types.ts / *.types.ts)
 npm run lint:strings        # no hardcoded UI strings
 npm run lint:unused         # no unused declarations
-npm run lint:aptabase       # no direct @aptabase imports
 npm run lint:regex          # no super-linear backtracking regexes
 npm run lint:jsdoc          # JSDoc on newly added declarations (diff-aware)
 

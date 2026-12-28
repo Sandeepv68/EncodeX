@@ -14,6 +14,13 @@ EncodeX is a free app for your computer that fixes common file problems in a few
 
 It works on Windows, Mac, and Linux, it's completely free, and its interface is available in 56 locales.
 
+## New in 1.0.0-beta.13
+
+- **Visual workflows** — the Automations feature is now a pipeline editor: drop nodes on a canvas, wire them together, and run the whole graph as one job with per-node progress. Remux, Demux, Cut, Transcode and Extract Audio are all available as nodes.
+- **One analytics backend** — the Sentry and Aptabase integrations are gone. Error reports, feature flags, AI observability and application logs now all run through PostHog, and the Logs page gained full-text search, an audit panel and an OpenTelemetry export.
+- **A friendlier dashboard** — credit-card *getting started* bubbles walk new users through the core tools, and a rotating welcome greeting greets you in one of five random locales before settling on your own language.
+- **Small polish** — the in-app shortcuts dialog (`Ctrl+/`) now shows an icon for each section.
+
 ## New in 1.0.0-beta.12
 
 - **One output folder for everything** — choose where EncodeX saves converted videos, extracted audio, compressed images, remuxed files, and batch results in Settings → General. Defaults are `Videos\EncodeX` on Windows and Linux, or `Movies/EncodeX` on macOS.
@@ -68,7 +75,7 @@ If you find yourself using the same custom settings over and over, save them as 
 
 Found a lecture, podcast, interview, or concert video and only want the sound? Drop the video in, choose MP3 (or another audio type), and you'll get a music file you can listen to anywhere — even with the screen off.
 
-If a video has several audio tracks (like different languages), you can pick which one to keep.
+If a video has several audio tracks (like different languages), you can pick which one to keep. Pick an input and a `MediaPlayer` preview opens beside the form, so you can scrub through the clip while you pick the track.
 
 ## Trim Videos
 
@@ -115,11 +122,22 @@ Need a different container, not a different encoding? **Remux** copies the exist
 
 Set up a remux or demux and **Add to Queue** instead of starting it right away. Your job waits in the **Mux Queue** tab next to the batch queue, where you can see the progress of every remux and demux at once, reorder them, and start them together when you're ready. The Remux and Demux pages always show you what's already queued, so you can queue a second variant of the same file without losing the first one.
 
+Both pages open a side-by-side `MediaPlayer` preview once you select an input — drag and resize it, collapse it, or reset the header layout to get out of the way.
+
 <ThemeImage light="/images/remux.webp" dark="/images/remux_dark.webp" alt="Remux page" />
 
 <ThemeImage light="/images/demux.webp" dark="/images/demux_dark.webp" alt="Demux page" />
 
 <ThemeImage light="/images/batch_queue_mux.webp" dark="/images/batch_queue_mux_dark.webp" alt="Mux Queue with queued remux and demux jobs" />
+
+## Build Pipelines Visually
+
+Some jobs are more than one step: extract the audio, cut a highlight, then re-encode it for the web. The **Workflows** page lets you build that as a graph — drag an input node, the operations you need, and an output node onto the canvas, connect them, and configure each step with the same controls you know from the standalone pages.
+
+- **Eight node types** — input, transcode, extract audio, cut, remux, demux, compress image, output
+- **Per-step settings** — each node exposes the options of its own page, including conversion profiles for transcoding and a stream picker for remux and demux
+- **A live run console** — validation issues, per-node progress, run history, and cancel or re-run at any time
+- **Saved definitions** — keep your pipelines in a library you can duplicate, delete, import and export as portable JSON
 
 ## Ask Copilot
 
@@ -163,12 +181,12 @@ On computers with a supported GPU, EncodeX detects the hardware encoders availab
 
 - **Light or dark look** — follows your system, or switch manually
 - **56 locales** — including Spanish, French, German, Hindi, Chinese, Japanese, Arabic, and Hebrew (with proper right-to-left layout)
-- **Keyboard shortcuts** — for those who prefer not to touch the mouse
+- **Keyboard shortcuts** — for those who prefer not to touch the mouse, with a per-section cheat sheet at `Ctrl+/`
 - **Keeps you up to date** — EncodeX checks GitHub Releases and tells you when a new version is ready. You choose to download and install it, or install on the next restart. Updates are not installed automatically.
 
 ## Logs and Settings
 
-Every job is recorded in the **Logs** window, which you can detach into its own window to keep an eye on background work. **Settings** covers general behavior, AI providers, and advanced options — including hardware acceleration, updates, and the embedded MCP server.
+Every job is recorded in the **Logs** window, which you can detach into its own window to keep an eye on background work. Filter by level (DEBUG/INFO/WARN/ERROR), search the text, and download what you're looking at as a `.txt` file — the entries are kept in memory only, never written to disk unless you export them. The page also shows the most recent audit trail next to the log stream. **Settings** covers general behavior, AI providers, and advanced options — including hardware acceleration, updates, and the embedded MCP server.
 
 <ThemeImage light="/images/logs.webp" dark="/images/logs_dark.webp" alt="Logs window" />
 
@@ -183,6 +201,8 @@ Every job is recorded in the **Logs** window, which you can detach into its own 
 ## Private by Design
 
 Everything runs on your own computer, and your files never leave it. There are no accounts and no uploads. Error reporting and usage analytics are on by default, use anonymous categorical events, and can be turned off in Settings.
+
+PostHog is the only backend behind them — the old Sentry and Aptabase integrations were removed. 138 product events across 15 groups are tracked, and they never contain media content, file names, paths, or sizes.
 
 ## For the Curious: Under the Hood
 

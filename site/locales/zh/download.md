@@ -13,7 +13,7 @@ EncodeX **免费且开源**，支持 Windows、Mac 和 Linux。一款开源 FFmp
 
 ### 从 Microsoft Store 安装
 
-EncodeX 已在 **Microsoft Store** 上架，支持 Windows 10 和 11。通过商店安装的版本由 Microsoft 签名和分发，更新会自动通过商店送达。下方的 SmartScreen 提示仅适用于直接下载。
+EncodeX 已在 **[Microsoft Store](https://apps.microsoft.com/detail/9NWL11S50L1F)** 上架，支持 Windows 10 和 11。通过商店安装的版本由 Microsoft 签名和分发，更新会自动通过商店送达。下方的 SmartScreen 提示仅适用于直接下载。
 
 <div class="download-store-badge-row">
   <MicrosoftStoreBadge />
@@ -82,10 +82,10 @@ chmod +x EncodeX-*.AppImage
 没什么特别要求——只要电脑是近几年买的就没问题：
 
 - **操作系统：** Windows 10+、macOS 11+ 或较新的 Linux
-- **磁盘空间：** 约 400 MB（应用自带全部依赖——无需额外下载）
+- **磁盘空间：** 足够容纳应用和您转换出来的文件
 - **内存：** 正常配置即可
 
-> **为什么 EncodeX 约 400 MB？**
+> **为什么 EncodeX 体积这么大？**
 > EncodeX 内置 FFmpeg 引擎和全部受支持的组件，因此你无需单独安装 FFmpeg、编解码器或任何其他内容——以后也不用额外下载。没有任何文件被上传，也没有云端运行：[所有转换都在你的电脑上本地进行](/zh/features)。
 
 ## 文件保存位置

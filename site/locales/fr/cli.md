@@ -65,6 +65,8 @@ encodex convert vacation.mkv vacation.mp4 --video-codec libx264 --audio-codec aa
 
 ## Commandes de la CLI
 
+La CLI propose **8 sous-commandes** : <!-- drift: cli-subcommands=8 -->
+
 | Commande          | Ce qu'elle fait                                          |
 | ----------------- | -------------------------------------------------------- |
 | `encodex convert`  | Convertit un seul fichier entre deux formats            |

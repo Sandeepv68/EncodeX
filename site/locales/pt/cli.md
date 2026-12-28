@@ -66,14 +66,18 @@ encodex convert vacation.mkv vacation.mp4 --profile iphone-1080p
 
 ## Comandos da CLI
 
+A CLI oferece **8 subcomandos**: <!-- drift: cli-subcommands=8 -->
+
 | Comando            | O que faz                                               |
 | ------------------ | ------------------------------------------------------- |
 | `encodex convert`  | Converte um único arquivo entre dois formatos            |
 | `encodex batch`    | Converte muitos arquivos com padrões glob, em paralelo   |
-| `encodex compress`  | Comprime um arquivo de vídeo ou imagem                   |
+| `encodex compress`  | Comprime um arquivo de imagem                            |
 | `encodex extract-audio` | Extrai a faixa de áudio de um vídeo                |
+| `encodex remux`    | Copia os fluxos para outro contêiner sem recodificar     |
+| `encodex demux`    | Extrai cada fluxo para um arquivo separado                |
 | `encodex info`     | Analisa um arquivo e imprime seus detalhes técnicos      |
-| `encodex capabilities` | Lista formatos e codificadores suportados           |
+| `encodex capabilities` | Lista os codificadores disponíveis e os métodos de aceleração por hardware |
 
 ## Obtenha a CLI
 

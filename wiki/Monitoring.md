@@ -1,83 +1,146 @@
-# 🛡️ Error Monitoring (Sentry, swappable)
+# 🛡️ Observability & Logs (PostHog)
 
-EncodeX integrates error/performance monitoring through a **provider-agnostic
-monitoring layer**. Application code only ever talks to the shared facade;
-Sentry is just the first adapter behind it.
+EncodeX has a **single** observability backend: [PostHog](https://posthog.com).
+Error capture, product analytics, feature flags, AI Observability and
+application logs all flow through the same consent-gated pipeline.
+
+> **Note:** the standalone Sentry error-monitoring layer was removed in
+> `1.0.0-beta.13` (commit `chore: remove sentry and aptabase integrations`).
+> There is no `SENTRY_DSN`, no `MONITORING_PROVIDER`, no
+> `src/*/monitoring/` directory and no `userData/monitoring-consent.json`
+> any more. Error reporting now rides on PostHog's `captureException`.
 
 ## Architecture
 
 ```
-App code ──► shared/monitoring facade (initMonitoring / captureException / ...)
-                  │ MonitorProvider interface
+App code ──► shared/analytics facade (AnalyticsService)
+                  │ AnalyticsProvider interface
                   ▲
-   SentryMainProvider      SentryRendererProvider     NoopProvider
-   (main process)          (renderer)                 (default)
+    PostHogMainProvider        NoopProvider
+    (main process, posthog-node) (default / consent off)
+                  ▲
+    PostHogRendererProvider
+    (renderer → IPC → main; no token in the renderer bundle)
+
+Console output ──► log hub (main) ──► Logs page + detached window
+                              └───► OpenTelemetry OTLP export → PostHog
 ```
 
-- `src/shared/monitoring/types.ts` — the provider contract ("port").
-- `src/shared/monitoring/MonitoringService.ts` — facade singleton; never throws,
+- `src/shared/analytics/AnalyticsService.ts` — facade singleton; never throws,
   no-ops before init and while consent is off.
-- `src/main/monitoring/sentryMainProvider.ts` — full-feature Sentry adapter for
-  the main process (errors, native crash minidumps, tracing, CPU profiling,
-  renderer event-loop block (ANR) detection, release-health sessions,
-  screenshots).
-- `src/renderer/monitoring/sentryRendererProvider.ts` — renderer adapter; events
-  travel to main over the SDK's own IPC so **the DSN never enters the renderer
+- `src/main/analytics/posthogMainProvider.ts` — the **only** module that
+  constructs the PostHog client; also owns exception capture, AI Observability
+  generations, and the log-export observer.
+- `src/renderer/analytics/posthogRendererProvider.ts` — renderer adapter;
+  events travel over IPC so **the project token never enters the renderer
   bundle**.
-- `noopProvider.ts` — safe fallback used when unconfigured or consent is off.
+- `src/main/logs/log-hub.ts` — the in-memory broadcast hub shared by both
+  processes.
+- `src/renderer/pages/Logs.tsx` — the in-app log viewer.
+
+## What gets reported
+
+| Signal | How it reaches PostHog |
+| ------ | ---------------------- |
+| Uncaught exceptions / unhandled rejections (main) | `posthog-node` `enableExceptionAutocapture` |
+| Renderer exceptions | `posthog-js` exception autocapture + the `analytics-capture-exception` IPC relay |
+| Errors logged via `Logger.error(...)` | The log hub exports ERROR-level entries as OpenTelemetry log records |
+| AI generations & spans | `$ai_generation` / `$ai_span` (metadata only by default) |
+| Product events | `capture()` with categorical payloads — see [[Analytics]] |
+| Page views | `$pageview` + `$screen`, one per route change |
+| All log output | OpenTelemetry OTLP log export (`POSTHOG_LOGS_ENABLED`, default on) |
+
+Plain `console.log` output is **not** reported as an error, but it *is* visible
+in the Logs page and in the OTLP log stream.
+
+### OpenTelemetry log export
+
+The main process exports the log hub's entries to PostHog as OTel log
+records. Records are posted to `<POSTHOG_HOST>/i/v1/logs` with a bearer token
+and carry the attributes `app.version`, `app.channel`, `app.environment`,
+`posthogDistinctId`, `sessionId`, `log.source`, `log.seq` and
+`log.timestamp`. Bodies are flattened and sanitized, and truncated at 4000
+characters.
 
 ## Configuration
 
 | Variable | Purpose |
 | -------- | ------- |
-| `SENTRY_DSN` | Enables Sentry when present (main process only). Loaded from the repo-root `.env` via dotenv (real environment variables win) or the shell. For packaged releases it is baked in at build time via `npm run gen:sentry-config` (runs automatically on `npm install` and as part of `npm run build`). The generated file (`src/main/generated/sentryBuildConfig.ts`) is git-ignored, so the DSN never enters version control. |
-| `SENTRY_ENVIRONMENT` | Environment label (defaults from `NODE_ENV`). |
-| `MONITORING_PROVIDER` | Optional override: `sentry` \| `noop`; otherwise auto-detected from DSN. |
-| `SENTRY_AUTH_TOKEN` / `SENTRY_ORG` / `SENTRY_PROJECT` | CI-only: production sourcemap upload via `@sentry/vite-plugin`. |
+| `POSTHOG_PROJECT_TOKEN` | Enables PostHog when present (main process only; public project token). Baked by `npm run gen:posthog-config`; the runtime env wins. |
+| `POSTHOG_HOST` | Ingestion host (for example `https://us.i.posthog.com`); required when PostHog is active. |
+| `POSTHOG_ENVIRONMENT` | Environment label used for the release marker and OTel attributes. |
+| `POSTHOG_LOGS_ENABLED` | Set to `false` to stop the OpenTelemetry log export. Default `true`. |
+| `POSTHOG_SURVEYS_ENABLED` | Set to `true` to enable in-app surveys. Default `false`. |
+| `POSTHOG_AI_CAPTURE_CONTENT` | Set to `true` to send AI prompt/completion content. Default is metadata only. |
+| `LOG_LEVEL` | Minimum level for the shared `Logger` (`DEBUG` \| `INFO` \| `WARN` \| `ERROR`). Default `DEBUG`. |
+| `ANALYTICS_PROVIDER` | Optional override: `posthog` \| `noop`. |
 
-Release identifier: `encodex@<app version>`.
+## The Logs page
 
-### Native CPU profiler
+The Logs page (`/logs`) is the local diagnostic surface:
 
-The profiler ships with Node-ABI prebuilds that do **not** load inside
-Electron. When the binding is unavailable the provider logs a warning and
-continues with tracing only — error capture is unaffected. To enable CPU
-profiling in a packaged build, rebuild the binding against Electron first:
+- **Levels** — filter by `DEBUG`, `INFO`, `WARN`, `ERROR`, or show everything.
+- **Search** — free-text over timestamp, level, source and text.
+- **Clear** — empties the shared hub and every window at once.
+- **Export** — downloads the *filtered* entries as
+  `encodex-logs-<timestamp>.txt`, one line per entry.
+- **Detach** — opens the Logs page in its own window, which keeps streaming
+  while the main window is busy.
+- **Audit panel** — the most recent mutating operations, side by side with
+  the log stream.
+- **Hotkeys** — `Ctrl+L` clear, `Ctrl+Shift+D` download, `F` focus search.
 
-```
-npx @electron/rebuild -f -w @sentry/node-cpu-profiler
-```
+Log entries are `{ timestamp, level, text, source: 'main' | 'renderer', seq }`.
+The hub keeps a bounded ring of the **2000** most recent entries and the
+renderer store keeps the same cap, truncating text at 2000 characters.
+**Nothing is written to disk** — logs are in-memory only, and the only
+persisted export is the `.txt` file the user downloads. The only on-disk
+analytics artifacts are `analytics-consent.json`, `analytics-flags.json`,
+`analytics-release-marker.json` and `analytics-install-id.txt`.
 
-## What gets reported
+### IPC channels
 
-- Uncaught exceptions and unhandled rejections (both processes).
-- Renderer crashes (`render-process-gone`) as native crash/minidump events.
-- React errors caught by the app's `ErrorBoundary`.
-- **Errors logged through the shared `Logger.error(...)`** in either process:
-  the facade bridges ERROR-level log records into real issue events (tagged
-  `handler: logger-error`), so anything printed as `[ERROR]` in the app
-  console appears in the backend's issue feed.
-- Plain `console.log`/`info`/`warn` output is _not_ reported.
-- Set `SENTRY_DEBUG=1` to watch SDK capture/delivery in local dev.
+| Channel | Direction | Purpose |
+| ------- | --------- | ------- |
+| `log-message` | main → renderer | Push a live log entry |
+| `logs-history` | renderer → main | Fetch the buffered history |
+| `logs-publish` | renderer → main | Publish a renderer entry to the hub |
+| `logs-clear` | renderer → main | Clear the shared history |
+| `logs-cleared` | main → renderer | Notify every window the history was cleared |
+| `logs-window-open` | renderer → main | Open the detached Logs window |
+| `logs-window-state` | main → renderer | Push the detached window's id (or `null`) |
 
 ## Privacy & consent
 
 - Reporting is **on by default** but fully user-controllable via _Settings →
   Usage data & error reporting_. The toggle persists to
-  `userData/monitoring-consent.json` (and the sibling
-  `userData/analytics-consent.json` used by the usage-analytics layer, which
-  is seeded from it); both GUI and CLI honor them at boot.
+  `userData/analytics-consent.json` and is honored by both the GUI and the CLI.
+- Store-managed builds default to **off** until the user answers.
 - Turning it off closes the backend at runtime; nothing is captured afterwards.
-- No PII is sent by default (`sendDefaultPii: false`); user identity is only set
-  if the app explicitly provides it.
-- Usage analytics live on a **separate layer** since 1.0.0-beta.4 — see
-  [[Analytics]]. Product events no longer travel through Sentry breadcrumbs.
+- **Privacy contract:** payloads are categorical-only — no media content, file
+  names, folder paths, file sizes, or personal identifiers. Durations and
+  counts are bucketed. PostHog uses a random anonymous installation id
+  persisted in `userData`; it is not derived from hardware or accounts.
 
-## Swapping backends later
+## Feature flags
 
-1. Add an adapter implementing `MonitorProvider` (main and/or renderer side).
+Flags are evaluated **only in the main process** (with a 2-second timeout),
+cached to `userData/analytics-flags.json`, and resolved to the renderer over
+IPC. The app evaluates exactly two flags:
+
+| Flag | Default | Owner | Purpose |
+| ---- | ------- | ----- | ------- |
+| `workflows_page` | on in development builds | `workflows` | Gates the Workflows page, its nav entry, and the dashboard cards that link to it |
+| `analytics_group_gate` | `true` | `analytics` | Remote-config payload listing analytics groups to suppress |
+
+## Adding another backend later
+
+The `AnalyticsProvider` interface is still a port, so a new backend is a
+contained change:
+
+1. Add an adapter implementing `AnalyticsProvider` (main and renderer side).
 2. Register it in the respective `providerFactory.ts`.
-3. Set `MONITORING_PROVIDER=<new>` (and provide its config/env).
-4. Remove the Sentry adapters + package once confident.
+3. Set `ANALYTICS_PROVIDER=<new>`.
+4. Remove the adapters + package for any backend you no longer ship.
 
 No application code, IPC surface, or consent logic changes.

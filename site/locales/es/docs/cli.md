@@ -1,6 +1,6 @@
 # Uso de la CLI
 
-<!-- drift: cli-subcommands=8 -->
+<!-- drift:cli-subcommands=8 -->
 
 Compila primero y luego invoca la CLI compilada mediante el comando `encodex` (el lanzador `bin/encodex.js` envuelve el binario de Electron). El modo CLI se activa explícitamente con `--cli`, `-h`/`--help` o cualquier nombre de subcomando o alias, o automáticamente cuando se pasan al menos dos argumentos posicionales que no sean flags (entrada + salida):
 
@@ -92,7 +92,7 @@ Las opciones globales pueden ir antes o después del nombre del subcomando.
 | `--hwaccel-mode <auto\|encode>` | Modo de aceleración por hardware (predeterminado: `auto`)             |
 | `--filters <chain>`         | Cadena de filtros de vídeo (separada por comas)                           |
 | `--preset <preset_id>`      | Preajuste de filtro de vídeo curado (repetible)                       |
-| `--info`                    | Imprime la información multimedia de la entrada y sale                        |
+| `--info`                    | Imprime la información multimedia de la entrada y sale (requiere modo CLI, p. ej. `--cli`) |
 
 ## Opciones de compress
 

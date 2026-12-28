@@ -11,6 +11,13 @@ Es läuft auf Windows, Mac und Linux, ist vollständig kostenlos und seine Oberf
 
 ---
 
+## Neu in 1.0.0-beta.13
+
+- **Visuelle Workflows** — die Automations-Funktion ist jetzt ein Pipeline-Editor: Knoten auf die Arbeitsfläche ziehen, sie verbinden und den ganzen Graphen als einen Job ausführen — mit Fortschritt pro Knoten. Remux, Demux, Schneiden, Transcodieren und Audioextrahieren sind jetzt ebenfalls Knoten.
+- **Ein einziges Analytics-Backend** — die Sentry- und Aptabase-Anbindungen sind entfernt. Fehlerberichte, Feature-Flags, AI-Observability und Anwendungslogs laufen nun alle über PostHog, und die Logs-Seite hat Volltextsuche, ein Audit-Panel und einen OpenTelemetry-Export erhalten.
+- **Ein freundlicheres Dashboard** — Credit-Card-*Erste-Schritte*-Blasen führen neue Nutzer durch die wichtigsten Werkzeuge, und eine rotierende Begrüßung spricht dich in einer von fünf zufälligen Sprachen an, bevor sie in deiner Sprache landet.
+- **Kleine Politur** — der Shortcut-Dialog (`Ctrl+/`) zeigt jetzt für jeden Bereich ein Symbol.
+
 ## Neu in 1.0.0-beta.12
 
 - **Ein Ausgabeordner für alles** — legen Sie unter Einstellungen → Allgemein fest, wo EncodeX konvertierte Videos, extrahierte Audiodateien, komprimierte Bilder, remuxte Dateien und Batch-Ergebnisse speichert. Standardmäßig sind dies `Videos\EncodeX` unter Windows und Linux bzw. `Movies/EncodeX` unter macOS.
@@ -110,6 +117,17 @@ Im Stream-Copy-Modus wird die Drehung bei MP4-, MOV- oder MKV-Dateien als verlus
 
 Sie brauchen einen anderen Container, nicht eine andere Kodierung? **Remux** kopiert die vorhandenen Streams in einen neuen Container (zum Beispiel MP4 zu MKV) und kann Untertitel, zusätzliche Audiospuren, Coverbilder oder Kapitel hinzufügen. **Demux** geht den umgekehrten Weg: Es zieht einzelne Video-, Audio- oder Untertitel-Streams aus einer Datei heraus, mit optionaler Konvertierung für jeden einzelnen.
 
+Sobald eine Eingabe gewählt ist, öffnen beide Seiten eine nebeneinander liegende `MediaPlayer`-Vorschau — zum Ziehen und Skalieren, mit einer Schließen-/Anzeigen-Umschaltung und einem Zurücksetzen des Kopfbereichs.
+
+## Pipelines visuell bauen
+
+Manche Aufgaben brauchen mehr als einen Schritt: Audio extrahieren, eine Passage schneiden, dann für das Web neu kodieren. Die **Workflows**-Seite bildet das als Graph ab — Eingabeknoten, die benötigten Operationen und einen Ausgabeknoten auf die Arbeitsfläche ziehen, verbinden und jeden Schritt mit denselben Einstellungen konfigurieren wie auf der jeweiligen Seite.
+
+- **Acht Knotentypen** — Eingabe, Transcodieren, Audio extrahieren, Schneiden, Remux, Demux, Bild komprimieren, Ausgabe
+- **Einstellungen pro Schritt** — jeder Knoten bietet die Optionen seiner eigenen Seite, inklusive Konvertierungsprofilen beim Transcodieren und einer Stream-Auswahl bei Remux und Demux
+- **Eine Live-Run-Konsole** — Validierungshinweise, Fortschritt pro Knoten, Laufhistorie sowie Abbruch und erneutes Ausführen jederzeit
+- **Gespeicherte Definitionen** — Pipelines in einer Bibliothek ablegen, die du duplizieren, löschen, importieren und als portables JSON exportieren kannst
+
 ## Copilot fragen
 
 Die integrierte **Copilot**-Seite nimmt eine Anfrage in einfacher Sprache und macht daraus EncodeX-Aufgaben. Sie kann Konvertierungen, Remux, Demux, Audioextraktion, Bildkomprimierung und Videoschnitt einreihen und Medien analysieren, zusammenfassen oder übersetzen. Standardmäßig arbeitet sie offline mit einem eingebauten Regel-Router. Optional können Sie OpenAI, Anthropic, Gemini oder ein lokales Modell verbinden.
@@ -154,6 +172,8 @@ Auf Computern mit einer unterstützten GPU erkennt EncodeX die verfügbaren Hard
 ## Privat von Grund auf
 
 Alles läuft auf Ihrem eigenen Computer, und Ihre Dateien verlassen ihn nie. Es gibt keine Konten und keine Uploads. Fehlerberichte und Nutzungsanalysen sind standardmäßig aktiv, verwenden anonyme, kategoriale Ereignisse und lassen sich in den Einstellungen abschalten.
+
+Dahinter steht nur noch PostHog — die alten Sentry- und Aptabase-Anbindungen wurden entfernt. Erfasst werden 138 Produktereignisse in 15 Gruppen, und sie enthalten niemals Medieninhalte, Dateinamen, Pfade oder Größen.
 
 ---
 

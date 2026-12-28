@@ -16,6 +16,13 @@ Il fonctionne sur Windows, Mac et Linux, est entièrement gratuit, et son interf
 
 ---
 
+## Nouveautés de 1.0.0-beta.13
+
+- **Flux de travail visuels** — la fonctionnalité Automatisations devient un éditeur de pipelines : glissez des nœuds sur le canevas, reliez-les et exécutez tout le graphe comme une seule tâche, avec la progression par nœud. Remux, Démux, Découpe, Transcodage et Extraction audio sont aussi disponibles comme nœuds.
+- **Un seul backend analytique** — les intégrations Sentry et Aptabase ont disparu. La remontée d'erreurs, les feature flags, l'observabilité IA et les journaux de l'application passent désormais tous par PostHog, et la page Journaux a gagné une recherche plein texte, un panneau d'audit et une exportation OpenTelemetry.
+- **Un tableau de bord plus accueillant** — des bulles *premiers pas* façon carte de crédit guident les nouveaux utilisateurs à travers les outils essentiels, et un message de bienvenue rotatif vous parle dans l'une de cinq locales aléatoires avant de se stabiliser sur votre langue.
+- **Une petite touche** — le dialogue de raccourcis de l'application (`Ctrl+/`) affiche maintenant une icône par section.
+
 ## Nouveautés de 1.0.0-beta.12
 
 - **Un dossier de sortie pour tout** — choisissez où EncodeX enregistre les vidéos converties, l'audio extrait, les images compressées, les fichiers remuxés et les résultats des traitements par lots dans Paramètres → Général. Les valeurs par défaut sont `Videos\EncodeX` sous Windows et Linux, ou `Movies/EncodeX` sous macOS.
@@ -70,7 +77,7 @@ Si vous utilisez les mêmes paramètres en boucle, enregistrez-les comme profil 
 
 Un cours, un podcast, une interview ou un concert filmé — et vous ne voulez que le son ? Glissez la vidéo, choisissez MP3 (ou un autre format audio) et récupérez un fichier musical à écouter partout.
 
-Si une vidéo contient plusieurs pistes audio (plusieurs langues, par exemple), vous pouvez choisir laquelle garder.
+Si une vidéo contient plusieurs pistes audio (plusieurs langues, par exemple), vous pouvez choisir laquelle garder. Dès l'entrée sélectionnée, un aperçu `MediaPlayer` s'ouvre à côté du formulaire pour vérifier le clip pendant votre choix.
 
 ## Couper des vidéos
 
@@ -115,6 +122,17 @@ Cinquante vidéos ? Ne les convertissez pas une par une. Glissez-les toutes dans
 
 Besoin d'un autre conteneur, sans changer l'encodage ? **Remux** copie les flux existants dans un nouveau conteneur (par exemple MP4 vers MKV) et peut ajouter des sous-titres, des pistes audio supplémentaires, une jaquette ou des chapitres. **Démux** fait l'inverse : il extrait les flux vidéo, audio ou de sous-titres d'un fichier, avec une conversion facultative pour chacun.
 
+Dès qu'une entrée est sélectionnée, ces deux pages ouvrent un aperçu `MediaPlayer` côte à côte — à redimensionner et déplacer, avec un bouton masquer/afficher et une réinitialisation de la mise en page de l'en-tête.
+
+## Construire des pipelines visuellement
+
+Certains travaux comportent plusieurs étapes : extraire l'audio, couper un passage, puis réencoder pour le web. La page **Workflows** permet de construire cela comme un graphe — glissez un nœud d'entrée, les opérations nécessaires et un nœud de sortie sur le canevas, reliez-les et configurez chaque étape avec les mêmes contrôles que vous connaissez sur les pages dédiées.
+
+- **Huit types de nœuds** — entrée, transcodage, extraction audio, découpe, remux, démux, compression d'image, sortie
+- **Réglages par étape** — chaque nœud expose les options de sa propre page, y compris les profils de conversion pour le transcodage et un sélecteur de flux pour le remux et le démux
+- **Une console d'exécution en direct** — problèmes de validation, progression par nœud, historique des exécutions, et annulation ou relance à tout moment
+- **Définitions enregistrées** — conservez vos pipelines dans une bibliothèque que vous pouvez dupliquer, supprimer, importer et exporter en JSON portable
+
 ## Demander à Copilot
 
 La page **Copilot** intégrée transforme une demande en langage courant en tâches EncodeX. Elle peut lancer des conversions, remuxer, démuxer, extraire l'audio, compresser des images et couper des vidéos, et elle peut analyser, résumer ou traduire des médias. Elle fonctionne hors ligne par défaut grâce à un moteur de règles intégré. Vous pouvez aussi connecter OpenAI, Anthropic, Gemini ou un modèle local.
@@ -153,12 +171,14 @@ Sur les ordinateurs dotés d'un GPU compatible, EncodeX détecte les encodeurs m
 
 - **Mode clair ou sombre** — il suit votre système ou se change manuellement
 - **56 locales** — français, espagnol, hindi, chinois, japonais, arabe et hébreu (avec interface de droite à gauche)
-- **Raccourcis clavier** — pour ceux qui préfèrent éviter la souris
+- **Raccourcis clavier** — pour ceux qui préfèrent éviter la souris, avec un aide-mémoire par section via `Ctrl+/`
 - **Restez à jour** — EncodeX consulte GitHub Releases et vous signale les nouvelles versions. Vous choisissez de les télécharger et de les installer, ou de les installer au prochain redémarrage. Les mises à jour ne sont jamais installées automatiquement.
 
 ## Privé dès la conception
 
 Tout se passe sur votre propre ordinateur, et vos fichiers n'en sortent jamais. Pas de compte, pas de téléversement. La remontée d'erreurs et les statistiques d'usage anonymes, de type catégoriel, sont activées par défaut et peuvent être désactivées dans les Réglages.
+
+Derrière, il ne reste que PostHog : les anciennes intégrations Sentry et Aptabase ont été supprimées. 138 événements produit répartis en 15 groupes sont mesurés, et ils ne contiennent jamais de contenu média, de noms de fichiers, de chemins ni de tailles.
 
 ---
 

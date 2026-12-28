@@ -1,13 +1,13 @@
 ---
 layout: home
 title: "EncodeX — Conversor de vídeo gratuito com FFmpeg para Windows, Mac e Linux"
-description: "O EncodeX é uma interface gráfica FFmpeg gratuita e de código aberto para Windows, macOS e Linux. Converta vídeo e áudio, comprima arquivos, corte clipes e extraia música — tudo no seu computador, sem linha de comando. Inclui um servidor MCP integrado para assistentes de IA. Também disponível como download direto ou na Microsoft Store."
+description: "O EncodeX é uma interface gráfica FFmpeg gratuita e de código aberto para Windows, macOS e Linux. Converta vídeo e áudio, comprima arquivos, corte clipes e extraia música — tudo no seu computador, sem linha de comando. Inclui um editor visual de fluxos de trabalho e um servidor MCP integrado para assistentes de IA. Também disponível como download direto ou na Microsoft Store."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:
   name: EncodeX<br>Grátis e de código aberto · Windows · macOS · Linux
   text: O poder do FFmpeg. Sem a linha de comando.
-  tagline: Um conversor multimídia inteligente gratuito e de código aberto para Windows, macOS e Linux. Converta vídeos, extraia áudio, corte clipes e reduza arquivos — tudo roda no seu computador e nada sai dele. Agora com MCP, assistentes de IA como Claude, Cursor ou VS Code podem controlar o mesmo motor em linguagem natural.
+  tagline: Um conversor multimídia inteligente gratuito e de código aberto para Windows, macOS e Linux. Converta vídeos, extraia áudio, corte clipes e reduza arquivos — tudo roda no seu computador e nada sai dele. Encadeie várias etapas no editor visual de fluxos de trabalho e deixe assistentes de IA como Claude, Cursor ou VS Code controlarem o mesmo motor em linguagem natural.
   image:
     src: /images/home_dashboard.webp
     alt: Dashboard do EncodeX com um vídeo carregado e o perfil YouTube 1080p selecionado
@@ -56,7 +56,7 @@ Os assistentes de IA agora podem operar seu kit de mídia local. Peça ao Claude
   <div class="card">
     <span class="card-emoji">⚙️</span>
     <p class="card-head">Automação de verdade</p>
-    <p>36 ferramentas cobrem conversões, extração de áudio, compressão de imagens, informações de mídia, tarefas em lote, prévias e atualizações — para os agentes encadearem trabalho real.</p>
+    <p>36 ferramentas no servidor autônomo (42 no servidor integrado) cobrem conversões, extração de áudio, compressão de imagens, informações de mídia, tarefas em lote e muito mais — para os agentes encadearem trabalho real.</p>
   </div>
 </div>
 
@@ -95,6 +95,12 @@ Diga ao EncodeX o que você quer fazer, e ele cuida da parte técnica.
     <span class="card-emoji">🗂️</span>
     <p class="card-head">Cuide de uma pasta inteira de uma vez</p>
     <p>Jogue 50 arquivos e vá embora. O EncodeX processa tudo — pode até desligar o PC ao terminar.</p>
+    <p><a href="/pt/features">Todos os recursos →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">Encadeie etapas em um pipeline</p>
+    <p>Arraste nós para uma tela — transcodifique, remuxe, demuxe, corte, extraia áudio — conecte-os e execute o grafo inteiro como um único trabalho, com progresso em cada nó.</p>
     <p><a href="/pt/features">Todos os recursos →</a></p>
   </div>
   <div class="card">
@@ -148,7 +154,7 @@ Nada para aprender. Quatro passos, do início ao fim:
 
 ## Escolha uma meta, não um codec
 
-Mais de 140 perfis integrados fazem a configuração. Você só diz o que quer.
+115 perfis integrados fazem a configuração. Você só diz o que quer.
 
 <div class="card-grid three-col">
   <div class="card">
@@ -246,7 +252,7 @@ O EncodeX é **completamente grátis, para sempre** — sem contas, sem assinatu
   </div>
   <div class="card">
     <span class="card-emoji">🌎</span>
-    <p class="card-head">Mais de 56 idiomas</p>
+    <p class="card-head">56 idiomas</p>
     <p>Incluindo escritas da direita para a esquerda, como árabe e hebraico — toda tela traduzida.</p>
   </div>
   <div class="card">
@@ -263,7 +269,7 @@ O EncodeX é **completamente grátis, para sempre** — sem contas, sem assinatu
 
 ## Simples para todos. Poderoso para desenvolvedores.
 
-O EncodeX tem três faces. Use a **interface de arrastar e soltar** para tarefas do dia a dia, entre no **modo headless** para scripts, ou conecte um **assistente de IA** por meio do servidor MCP integrado.
+O EncodeX tem várias faces. Use a **interface de arrastar e soltar** para tarefas do dia a dia, entre no **modo headless** para scripts, conecte um **assistente de IA** por meio do servidor MCP integrado, descreva um trabalho ao **Copilot** integrado ou encadeie várias etapas no **editor visual de fluxos de trabalho**.
 
 <div class="card-grid three-col">
   <div class="card">
@@ -280,6 +286,11 @@ O EncodeX tem três faces. Use a **interface de arrastar e soltar** para tarefas
     <span class="card-emoji">🤖</span>
     <p class="card-head">O servidor MCP</p>
     <p>Peça → Automatize → Integre. Deixe o Claude, o Cursor, o VS Code e agentes personalizados controlarem o mesmo motor. <a href="/pt/docs/cli#mcp-server-mode">Explorar o MCP →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">O editor de fluxos de trabalho</p>
+    <p>Ligar → Encadear → Executar. Monte um pipeline de operações de mídia em uma tela de nós e execute o grafo inteiro como um único trabalho. <a href="/pt/features">Veja como funciona →</a></p>
   </div>
 </div>
 
@@ -298,6 +309,11 @@ O EncodeX tem três faces. Use a **interface de arrastar e soltar** para tarefas
     <span class="card-emoji">🌀</span>
     <p class="card-head">Gire e corrija clipes tortos</p>
     <p>90°, 180° ou 270°, além de espelhamento — sem perda quando MP4/MOV/MKV é mantido.</p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">💬</span>
+    <p class="card-head">Copilot</p>
+    <p>Descreva o que você quer na página do Copilot. Ele direciona o trabalho para a ferramenta certa, funciona offline por padrão e pode usar um provedor de IA que você configurar.</p>
   </div>
 </div>
 

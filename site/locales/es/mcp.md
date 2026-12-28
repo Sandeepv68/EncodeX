@@ -35,7 +35,7 @@ Tú permaneces en tu app de IA favorita. EncodeX hace el trabajo pesado en segun
 
 ## ¿Qué puede hacer un asistente mediante MCP?
 
-El servidor stdio independiente expone **36 herramientas visibles para el modelo, 3 recursos y 4 prompts** (37 registros, incluida una herramienta exclusiva de la app). El servidor integrado añade **6 herramientas de GUI** para un total de **42 herramientas**:
+El servidor stdio independiente expone **36 herramientas visibles para el modelo, 3 recursos y 4 prompts** (37 registros, incluida una herramienta exclusiva de la app). El servidor integrado añade **6 herramientas de GUI** para un total de **42 herramientas**: <!-- drift: mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
 - **Convertir** video y audio entre formatos
 - **Extraer** audio de archivos de video
@@ -44,7 +44,7 @@ El servidor stdio independiente expone **36 herramientas visibles para el modelo
 - **Remux y demux** — cambiar contenedores o dividir flujos
 - **Ejecutar y supervisar trabajos por lotes asíncronos** — encolar trabajo, consultar el estado, obtener resultados
 
-El catálogo completo de herramientas está en la [referencia de funciones](/docs/features-reference#mcp-server).
+El catálogo completo de herramientas está en la [referencia de funciones](/es/docs/features-reference#mcp-server).
 
 ## Dos formas de conectarse
 

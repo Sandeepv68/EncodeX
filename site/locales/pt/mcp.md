@@ -35,15 +35,16 @@ Você permanece no seu app de IA favorito. O EncodeX faz o trabalho pesado em se
 
 ## O que um assistente pode fazer via MCP?
 
-O servidor MCP expõe **36 ferramentas, 3 recursos e 4 prompts**:
+O servidor stdio expõe **36 ferramentas visíveis para o modelo, 3 recursos e 4 prompts** (37 registros, incluindo uma ferramenta exclusiva do app). O servidor integrado acrescenta **6 ferramentas de GUI**, para um total de **42 ferramentas**: <!-- drift: mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
 - **Converter** vídeo e áudio entre formatos
 - **Extrair** áudio de arquivos de vídeo
 - **Comprimir** vídeos e imagens para tamanhos menores
 - **Cortar** e aparar clipes
+- **Remuxar e demuxar** — trocar contêineres ou separar fluxos
 - **Executar e acompanhar trabalhos em lote assíncronos** — enfileirar, verificar status, obter resultados
 
-O catálogo completo de ferramentas está na [referência de recursos](/docs/features-reference#mcp-server).
+O catálogo completo de ferramentas está na [referência de recursos](/pt/docs/features-reference#mcp-server).
 
 ## Duas formas de conectar
 
@@ -65,7 +66,7 @@ Já tem o EncodeX aberto? Ative **Configurações → Servidor MCP** e aponte se
 http://127.0.0.1:8765/mcp
 ```
 
-Esse modo adiciona ferramentas de **fila**, **pré-visualização**, **linha do tempo**, **sistema** e **atualizações** ao vivo, sobre o mesmo núcleo.
+Esse modo adiciona **6 ferramentas de GUI** sobre o mesmo núcleo: estado da fila ao vivo, cancelar todos os jobs, linha do tempo, pré-visualização, informações do sistema e verificação de atualizações.
 
 ## Conecte com um único colar
 

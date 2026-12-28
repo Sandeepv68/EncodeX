@@ -35,7 +35,7 @@ Vous restez dans votre application IA préférée. EncodeX fait le gros du trava
 
 ## Que peut faire un assistant via MCP ?
 
-Le serveur MCP autonome expose **36 outils visibles par le modèle, 3 ressources et 4 prompts** (37 enregistrements, dont un outil réservé à l'application). Le serveur intégré ajoute **6 outils de l'interface graphique**, soit **42 outils** au total :
+Le serveur MCP autonome expose **36 outils visibles par le modèle, 3 ressources et 4 prompts** (37 enregistrements, dont un outil réservé à l'application). Le serveur intégré ajoute **6 outils de l'interface graphique**, soit **42 outils** au total : <!-- drift: mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
 - **Convertir** vidéo et audio entre les formats
 - **Extraire** l'audio des fichiers vidéo
@@ -44,7 +44,7 @@ Le serveur MCP autonome expose **36 outils visibles par le modèle, 3 ressources
 - **Remuxer et démuxer** — changer de conteneur ou séparer les flux
 - **Exécuter et suivre des travaux par lots asynchrones** — mettre en file, vérifier l'état, obtenir les résultats
 
-Le catalogue complet d'outils est dans la [référence des fonctionnalités](/docs/features-reference#mcp-server).
+Le catalogue complet d'outils est dans la [référence des fonctionnalités](/fr/docs/features-reference#mcp-server).
 
 ## Deux façons de se connecter
 

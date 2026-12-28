@@ -1,13 +1,13 @@
 ---
 layout: home
 title: "EncodeX — 免费 FFmpeg 视频转换器，适用于 Windows、Mac 和 Linux"
-description: "EncodeX 是一款适用于 Windows、macOS 和 Linux 的免费开源 FFmpeg 图形界面。您可以转换视频和音频、压缩文件、裁剪片段、提取音乐——全程在您的电脑上完成，无需命令行。内置 MCP 服务器，专为 AI 助手打造。也可直接下载，或从 Microsoft Store 安装。"
+description: "EncodeX 是一款适用于 Windows、macOS 和 Linux 的免费开源 FFmpeg 图形界面。您可以转换视频和音频、压缩文件、裁剪片段、提取音乐——全程在您的电脑上完成，无需命令行。内置可视化工作流编辑器和 MCP 服务器，专为 AI 助手打造。也可直接下载，或从 Microsoft Store 安装。"
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:
   name: EncodeX<br>免费开源 · Windows · macOS · Linux
   text: FFmpeg 的强大能力。无需命令行。
-  tagline: 一款免费、开源的智能多媒体转换器，适用于 Windows、macOS 和 Linux。转换视频、提取音频、剪辑片段、压缩文件——一切都在本地完成，文件不会离开您的电脑。现在，通过 MCP，Claude、Cursor 或 VS Code 等 AI 助手可以用自然语言驱动同一引擎。
+  tagline: 一款免费、开源的智能多媒体转换器，适用于 Windows、macOS 和 Linux。转换视频、提取音频、剪辑片段、压缩文件——一切都在本地完成，文件不会离开您的电脑。在可视化工作流编辑器中把多个步骤串起来，并让 Claude、Cursor 或 VS Code 等 AI 助手用自然语言驱动同一引擎。
   image:
     src: /images/home_dashboard.webp
     alt: EncodeX 主界面，已加载视频并选中 YouTube 1080p 配置文件
@@ -56,7 +56,7 @@ AI 助手现在可以操作您的本地媒体工具箱。让 Claude、Cursor 或
   <div class="card">
     <span class="card-emoji">⚙️</span>
     <p class="card-head">真正的自动化</p>
-    <p>36 个工具覆盖转换、音频提取、图片压缩、媒体信息、批量任务、预览和更新——让 Agent 可以串联起真正的工作。</p>
+    <p>独立服务器提供 <strong>36 个工具</strong>（内置服务器为 <strong>42 个</strong>），覆盖转换、音频提取、图片压缩、媒体信息、批量任务等——让 Agent 可以串联起真正的工作。</p>
   </div>
 </div>
 
@@ -95,6 +95,12 @@ AI 助手现在可以操作您的本地媒体工具箱。让 Claude、Cursor 或
     <span class="card-emoji">🗂️</span>
     <p class="card-head">整个文件夹一次搞定</p>
     <p>丢进 50 个文件就走人。EncodeX 逐个处理——完成后还能自动关机。</p>
+    <p><a href="/zh/features">全部功能 →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">把步骤串成流水线</p>
+    <p>把节点拖到画布上——转码、重封装、解封装、剪辑、提取音频——把它们连起来，把整个图作为一个任务运行，每个节点都有进度。</p>
     <p><a href="/zh/features">全部功能 →</a></p>
   </div>
   <div class="card">
@@ -246,7 +252,7 @@ EncodeX **永远完全免费**——无需账号、无需订阅，也没有藏�
   </div>
   <div class="card">
     <span class="card-emoji">🌎</span>
-    <p class="card-head">35+ 种语言</p>
+    <p class="card-head">56 种语言</p>
     <p>包括阿拉伯语、希伯来语等从右到左的书写系统——每个界面都有翻译。</p>
   </div>
   <div class="card">
@@ -263,7 +269,7 @@ EncodeX **永远完全免费**——无需账号、无需订阅，也没有藏�
 
 ## 新手友好，开发者强大。
 
-EncodeX 有三重身份。日常任务用**拖放式界面**，需要脚本时用**命令行模式**进行脚本化与自动化，或者通过内置的 MCP 服务器连接 **AI 助手**。
+EncodeX 有多种身份。日常任务用**拖放式界面**，需要脚本时用**命令行模式**进行脚本化与自动化，通过内置的 MCP 服务器连接 **AI 助手**，用内置的 **Copilot** 描述任务，或者在可视化**工作流编辑器**中把多个步骤串起来。
 
 <div class="card-grid three-col">
   <div class="card">
@@ -280,6 +286,11 @@ EncodeX 有三重身份。日常任务用**拖放式界面**，需要脚本时�
     <span class="card-emoji">🤖</span>
     <p class="card-head">MCP 服务器</p>
     <p>提问 → 自动化 → 集成。让 Claude、Cursor、VS Code 和自定义 Agent 驱动同一个引擎。 <a href="/zh/docs/cli#mcp-server-mode">探索 MCP →</a></p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">🔀</span>
+    <p class="card-head">工作流编辑器</p>
+    <p>连接 → 串联 → 运行。在节点画布上搭建媒体操作流水线，把整个图作为一个任务运行。 <a href="/zh/features">看看它怎么用 →</a></p>
   </div>
 </div>
 
@@ -298,6 +309,11 @@ EncodeX 有三重身份。日常任务用**拖放式界面**，需要脚本时�
     <span class="card-emoji">🌀</span>
     <p class="card-head">旋转并修正侧拍画面</p>
     <p>90°、180° 或 270°，外加镜像——只要保持 MP4/MOV/MKV 就无损。</p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">💬</span>
+    <p class="card-head">Copilot</p>
+    <p>在 Copilot 页面描述你想要什么。它会把任务路由到合适的工具，默认离线工作，也可以使用你配置的 AI 提供方。</p>
   </div>
 </div>
 

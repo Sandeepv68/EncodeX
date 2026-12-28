@@ -65,6 +65,8 @@ encodex convert vacation.mkv vacation.mp4 --video-codec libx264 --audio-codec aa
 
 ## CLI कमांड
 
+CLI में **8 सबकमांड** होते हैं: <!-- drift: cli-subcommands=8 -->
+
 | कमांड              | क्या करता है                                              |
 | ------------------ | --------------------------------------------------------- |
 | `encodex convert`  | एक फ़ाइल को दो प्रारूपों के बीच कन्वर्ट करता है           |

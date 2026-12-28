@@ -13,7 +13,7 @@ Instale o aplicativo, arraste um vídeo ou uma imagem para a janela, escolha um 
 
 ### Instalar pela Microsoft Store
 
-O EncodeX está disponível na **Microsoft Store** para Windows 10 e 11. As instalações pela Store são assinadas e distribuídas pela Microsoft, e as atualizações chegam automaticamente. O aviso do SmartScreen abaixo vale apenas para downloads diretos.
+O EncodeX está disponível na **[Microsoft Store](https://apps.microsoft.com/detail/9NWL11S50L1F)** para Windows 10 e 11. As instalações pela Store são assinadas e distribuídas pela Microsoft, e as atualizações chegam automaticamente. O aviso do SmartScreen abaixo vale apenas para downloads diretos.
 
 <div class="download-store-badge-row">
   <MicrosoftStoreBadge />
@@ -82,10 +82,10 @@ chmod +x EncodeX-*.AppImage
 Nada de especial — se o computador tiver alguns anos no máximo, está tudo bem:
 
 - **Sistema:** Windows 10+, macOS 11+ ou um Linux moderno
-- **Disco:** cerca de 400 MB (o app já vem completo — nada extra para baixar)
+- **Disco:** espaço suficiente para o app e seus arquivos convertidos
 - **Memória:** qualquer quantidade normal serve
 
-> **Por que o EncodeX tem cerca de 400 MB?**
+> **Por que o EncodeX é tão grande?**
 > O EncodeX já vem com o motor FFmpeg e todos os componentes compatíveis, então você nunca instala FFmpeg, codecs ou qualquer outra coisa separadamente — e também nunca baixa extras depois. Nada é enviado e nada roda na nuvem: cada conversão acontece [localmente no seu computador](/pt/features).
 
 ## Para onde vão seus arquivos

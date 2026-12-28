@@ -16,6 +16,13 @@ Funciona en Windows, Mac y Linux, es completamente gratis y su interfaz está di
 
 ---
 
+## Novedades en 1.0.0-beta.13
+
+- **Flujos de trabajo visuales** — la función Automatizaciones ahora es un editor de pipelines: arrastra nodos al lienzo, conéctalos y ejecuta todo el grafo como un único trabajo, con progreso por nodo. Remux, Demux, Corte, Transcodificar y Extraer audio también están disponibles como nodos.
+- **Un único backend de analítica** — las integraciones de Sentry y Aptabase han desaparecido. Los informes de errores, las banderas de funciones, la observabilidad de IA y los registros de la aplicación pasan ahora todos por PostHog, y la página de Logs ganó búsqueda de texto completo, un panel de auditoría y una exportación OpenTelemetry.
+- **Un panel más acogedor** — las burbujas de *primeros pasos* estilo tarjeta de crédito guían a los nuevos usuarios por las herramientas principales, y un saludo rotatorio te recibe en una de cinco ubicaciones aleatorias antes de fijarse en tu idioma.
+- **Un poco de pulido** — el diálogo de atajos de la aplicación (`Ctrl+/`) muestra ahora un icono por sección.
+
 ## Novedades en 1.0.0-beta.12
 
 - **Una carpeta de salida para todo** — elige en Configuración → General dónde guarda EncodeX los vídeos convertidos, el audio extraído, las imágenes comprimidas, los archivos remultiplexados y los resultados por lotes. Las ubicaciones predeterminadas son `Videos\EncodeX` en Windows y Linux, o `Movies/EncodeX` en macOS.
@@ -70,7 +77,7 @@ Si usas los mismos ajustes una y otra vez, guárdalos como tu propio perfil. Pue
 
 ¿Encontraste una clase, un podcast, una entrevista o un concierto en vídeo y solo quieres el sonido? Arrastra el vídeo, elige MP3 (u otro formato de audio) y obtendrás un archivo de música para escuchar en cualquier lugar.
 
-Si un vídeo tiene varias pistas de audio (como idiomas distintos), puedes elegir cuál conservar.
+Si un vídeo tiene varias pistas de audio (como idiomas distintos), puedes elegir cuál conservar. Al elegir una entrada se abre una vista previa `MediaPlayer` en paralelo para que puedas revisar el clip mientras decides.
 
 ## Recortar vídeos
 
@@ -114,6 +121,17 @@ Además de la rotación, EncodeX incluye 8 preajustes de filtros de vídeo: reco
 ## Remux y demux
 
 ¿Necesitas otro contenedor, no otra codificación? **Remux** copia los flujos existentes a un contenedor nuevo (por ejemplo, de MP4 a MKV) y puede añadir subtítulos, pistas de audio extra, carátula o capítulos. **Demux** hace lo contrario: extrae flujos individuales de vídeo, audio o subtítulos de un archivo, con conversión opcional para cada uno.
+
+En cuanto eliges una entrada, ambas páginas abren una vista previa `MediaPlayer` en paralelo, con tiradores para arrastrar y redimensionar, un botón ocultar/mostrar y un restablecimiento del diseño de la cabecera.
+
+## Monta pipelines visualmente
+
+Algunos trabajos tienen más de un paso: extrae el audio, recorta un fragmento y luego recodifícalo para la web. La página **Workflows** te permite construir eso como un grafo: arrastra un nodo de entrada, las operaciones que necesites y un nodo de salida al lienzo, conéctalos y configura cada paso con los mismos controles que ya conoces de cada página.
+
+- **Ocho tipos de nodo** — entrada, transcodificar, extraer audio, cortar, remux, demux, comprimir imagen, salida
+- **Ajustes por paso** — cada nodo expone las opciones de su propia página, incluidos perfiles de conversión para transcodificar y un selector de flujos para remux y demux
+- **Una consola de ejecución en vivo** — problemas de validación, progreso por nodo, historial de ejecuciones y la posibilidad de cancelar o repetir en cualquier momento
+- **Definiciones guardadas** — guarda tus pipelines en una biblioteca que puedes duplicar, borrar, importar y exportar como JSON portátil
 
 ## Pregunta a Copilot
 
@@ -159,6 +177,8 @@ En computadoras con una GPU compatible, EncodeX detecta los codificadores de har
 ## Privado por diseño
 
 Todo ocurre en tu propia computadora y tus archivos nunca salen de ella. No hay cuentas ni subidas. Los informes de errores y los datos de uso están activados de forma predeterminada, usan eventos anónimos y categóricos, y se pueden desactivar en Ajustes.
+
+Detrás de ellos solo queda PostHog: las antiguas integraciones de Sentry y Aptabase se eliminaron. Se registran 138 eventos de producto en 15 grupos, y nunca contienen contenido multimedia, nombres de archivo, rutas ni tamaños.
 
 ---
 

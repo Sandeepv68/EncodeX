@@ -49,6 +49,8 @@
 
 EncodeX brings the full power of **FFmpeg** to a modern, intuitive desktop app — no command line required. Convert video and audio between formats, extract music from videos, trim clips, compress images, and batch-process whole folders. Developer? The same engine is available headless through the **EncodeX CLI**.
 
+Want to chain several operations together? The built-in **Workflows** editor lets you build a visual pipeline on a node canvas — transcode, remux, demux, cut, extract audio — and run the whole chain as one job.
+
 Want an AI assistant to do the work? EncodeX also ships a built-in **MCP server**, so tools like Claude Desktop, Cursor, VS Code, and custom agents can convert and manage your media for you over the [Model Context Protocol](https://modelcontextprotocol.io) — still entirely on your own machine.
 
 Conversion runs **locally on your computer** — no accounts, no media uploads, no watermarks, no subscriptions. The Copilot assistant contacts a cloud AI provider only if you configure one.
@@ -63,6 +65,7 @@ Conversion runs **locally on your computer** — no accounts, no media uploads, 
 - ✅ **FFmpeg powered** — 51 video codecs, 27 audio codecs, 56 pixel formats
 - ✅ **Hardware acceleration** — NVIDIA, Intel, AMD, Apple Silicon for fast encodes
 - ✅ **Batch processing** — convert whole folders at once
+- ✅ **Visual workflows** — chain media operations on a node canvas and run them as one job
 - ✅ **AI-ready MCP server** — drive EncodeX from Claude, Cursor, VS Code, and custom agents
 - ✅ **Cross-platform** — Windows, macOS, and Linux (x64 and arm64)
 - ✅ **56 locales** with RTL support
@@ -70,6 +73,7 @@ Conversion runs **locally on your computer** — no accounts, no media uploads, 
 ## ✨ Features
 
 - **🔄 Media Conversion** — 51 video codecs, 27 audio codecs, 56 pixel formats with codec/bitrate/scale/quality controls
+- **🔀 Workflows** — visual pipeline editor: a node canvas with 8 node kinds (input, transcode, extract audio, cut, remux, demux, compress image, output), per-node property forms that mirror the standalone pages, per-node progress in a run console, and a saved-definition library with JSON import/export
 - **🌀 Rotation & Mirror** — Rotate videos and images 90°, 180°, or 270° clockwise and flip them horizontally or vertically; in stream-copy mode, MP4/MOV/MKV outputs store rotation as lossless metadata
 - **🎛️ Conversion Profiles** — 115 pre-configured presets across 8 categories (YouTube, Instagram, TikTok, Apple, Android, ProRes, HLS, and more) with custom profile creation and recently-used tracking
 - **⚡ Hardware Acceleration** — NVIDIA NVENC, Intel QSV, AMD AMF, VAAPI, Apple VideoToolbox, Media Foundation, auto-detected
@@ -80,6 +84,7 @@ Conversion runs **locally on your computer** — no accounts, no media uploads, 
 - **🧭 Getting Started** — dashboard card with six goals: Ask Copilot, Convert, Compress, Extract audio, Trim, Remux
 - **📜 Terms & Conditions** — a first-run terms dialog gates the app
 - **📋 Batch Queue** — Parallel processing (up to 4 concurrent jobs, default 1) with real-time progress, per-job errors, pause/resume, drag-and-drop reordering, job option editing, status filters, JSON export/import, and when-done power actions (shutdown/sleep/hibernate)
+- **🧾 Logs** — In-app log viewer for both processes with level filtering, full-text search, an audit panel, `.txt` export, and a detach-into-own-window mode
 - **Desktop notifications** - Opt-in OS/taskbar alerts for batch and mux queue completion/failure when the app is in the background, with click-to-focus and queue navigation.
 - **🖼️ Image Compression** — JPEG/PNG/WebP/BMP/GIF/TIFF with quality/scale, EXIF viewer, RGB/luma histograms
 - **🎵 Audio Extraction** — Any of 27 audio codecs from any video file
@@ -88,12 +93,14 @@ Conversion runs **locally on your computer** — no accounts, no media uploads, 
 - **🤖 MCP Server** — Built-in [Model Context Protocol](https://modelcontextprotocol.io) server: 36 model-visible tools, 3 resources, and 4 prompts over stdio (`encodex --mcp`), plus an optional embedded localhost HTTP endpoint (off by default) that adds 6 GUI-parity tools (live queue, preview, timeline, system info, updates, cancel all jobs) for 42 model-visible tools in total. Run one-off conversions or manage async jobs from Claude Desktop, Claude Code, Cursor, VS Code, or any MCP client
 - **⚙️ 3 Transcoder Cores** — FFmpeg API (fluent-ffmpeg), FFmpeg CLI (child_process), BMF Framework
 - **🌍 56 Locales** — with RTL support (Arabic, Hebrew)
-- **⌨️ Keyboard Shortcuts** — 71 shortcuts in 11 help sections, with an in-app help dialog (`Ctrl+/`)
+- **⌨️ Keyboard Shortcuts** — 71 shortcuts in 11 help sections, with an in-app help dialog (`Ctrl+/`) that groups them by section
 - **🔄 In-App Updates** — Checks GitHub Releases, downloads the platform installer when you ask (never installed automatically), real-time progress
 - **🛡️ Error Handling** — 29 typed error codes, global snackbar, inline banners, React error boundaries
 - **🌗 Dark/Light Theme** — System-aware with manual toggle, persistent preferences
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the full feature breakdown, supported formats, and codec lists.
+
+> **New in `1.0.0-beta.13`:** the **Workflows** editor — a visual node canvas that chains transcode, remux, demux, cut, extract-audio and compress-image operations into one run, with per-node property forms, per-node progress, and saved definitions you can import and export. The Sentry and Aptabase backends are also gone: error capture, feature flags, AI Observability and application logs now all run through PostHog. For `1.0.0-beta.12` and earlier, see `1.0.0-beta.12`, `1.0.0-beta.10` and `1.0.0-beta.9`.
 
 > **New in `1.0.0-beta.12`:** set one default output folder for all operations in Settings → General. It defaults to `Videos\EncodeX` on Windows and Linux, or `Movies/EncodeX` on macOS, with per-job overrides still available. For the beta.10 updater fix and earlier changes, see `1.0.0-beta.10` and `1.0.0-beta.9`.
 
@@ -275,7 +282,7 @@ npm run dist
 ## 🧪 Testing
 
 ```bash
-npm test           # Run unit tests (375 test/spec files under src/)
+npm test           # Run unit tests (419 test/spec files under src/)
 npm run test:watch
 npm run test:coverage
 npm run test:unit
@@ -304,6 +311,7 @@ See [docs/TESTING.md](docs/TESTING.md) for the full test suite breakdown, test s
 | [docs/ARCHITECTURE_PROCESSES.md](docs/ARCHITECTURE_PROCESSES.md) | Process model, build system, startup sequence, CLI mode |
 | [docs/ARCHITECTURE_TRANSCODERS.md](docs/ARCHITECTURE_TRANSCODERS.md) | Transcoder abstraction, FFmpeg/BMF cores, hardware acceleration |
 | [docs/ARCHITECTURE_RENDERER.md](docs/ARCHITECTURE_RENDERER.md) | Render tree, pages, stores, queue, player, i18n, theming |
+| [docs/ANALYTICS.md](docs/ANALYTICS.md) | Usage analytics, event taxonomy, feature flags, consent |
 | [docs/UPDATE_MANAGER.md](docs/UPDATE_MANAGER.md) | In-app update manager implementation details |
 | [Wiki](https://github.com/Sandeepv68/EncodeX/wiki) | Community wiki (mirrors the docs in a browsable form) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
