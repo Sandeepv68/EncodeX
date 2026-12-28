@@ -22,6 +22,8 @@ import {
   BackendBinaryName,
   BackendBinaryPath,
   BackendBinaryRow,
+  BackendBinaryList,
+  BackendMissingList,
   BackendButton,
   BackendDetailCard,
   BackendDetailDescription,
@@ -30,6 +32,7 @@ import {
   BackendDetailTitle,
   BackendLogoBox,
   BackendName,
+  BackendSeparator,
   BackendSourceBadge,
   BackendsHeader,
   BackendsRow,
@@ -134,7 +137,8 @@ export default function TranscoderBackendsSection({ active }: TranscoderBackends
               <BackendLogoBox>
                 <TranscoderBackendLogo type={type} />
               </BackendLogoBox>
-              <BackendName variant="body2">{t(`settings.transcoderBackends.names.${backendKey(type)}`)}</BackendName>
+              <BackendSeparator aria-hidden="true" />
+              <BackendName>{t(`settings.transcoderBackends.names.${backendKey(type)}`)}</BackendName>
               <StatusBeacon $state={beaconFor(type)} data-testid={`settings-backend-${type}-beacon`} />
             </BackendButton>
           </Tooltip>
@@ -166,18 +170,22 @@ export default function TranscoderBackendsSection({ active }: TranscoderBackends
           {selectedStatus && (
             <>
               <BackendDetailLabel variant="body2">{t('settings.transcoderBackends.location')}</BackendDetailLabel>
-              {selectedStatus.binaries.map((binary) => (
-                <BackendBinaryRow key={binary.command}>
-                  <BackendBinaryName variant="body2">{binary.command}</BackendBinaryName>
-                  <BackendSourceBadge $available={binary.source !== 'missing'}>{sourceLabel(binary)}</BackendSourceBadge>
-                  <BackendBinaryPath variant="body2">{binary.path ?? t('settings.transcoderBackends.notFound')}</BackendBinaryPath>
-                </BackendBinaryRow>
-              ))}
+              <BackendBinaryList>
+                {selectedStatus.binaries.map((binary) => (
+                  <BackendBinaryRow key={binary.command}>
+                    <BackendBinaryName variant="body2">{binary.command}</BackendBinaryName>
+                    <BackendSourceBadge $available={binary.source !== 'missing'}>{sourceLabel(binary)}</BackendSourceBadge>
+                    <BackendBinaryPath variant="body2" title={binary.path ?? undefined}>
+                      {binary.path ?? t('settings.transcoderBackends.notFound')}
+                    </BackendBinaryPath>
+                  </BackendBinaryRow>
+                ))}
+              </BackendBinaryList>
 
               {selectedStatus.missing.length > 0 && (
                 <>
                   <BackendDetailLabel variant="body2">{t('settings.transcoderBackends.missingLabel')}</BackendDetailLabel>
-                  <BackendBinaryPath variant="body2">{selectedStatus.missing.join(', ')}</BackendBinaryPath>
+                  <BackendMissingList variant="body2">{selectedStatus.missing.join(', ')}</BackendMissingList>
                 </>
               )}
             </>

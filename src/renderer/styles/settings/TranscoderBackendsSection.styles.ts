@@ -1,6 +1,7 @@
 import { styled } from '@mui/material/styles';
 import { Box, Typography } from '@mui/material';
 import { keyframes } from '@emotion/react';
+import { ProviderButton, ProviderGrid, ProviderName, ProviderSeparator } from './AiProviderSettingsSection.styles';
 
 /**
  * Slow pulse used by the availability beacon of a ready backend, so the
@@ -20,60 +21,42 @@ export const BackendsHeader = styled(Box)(({ theme }) => ({
   gap: theme.spacing(1),
 }));
 
-/** Row that lays the backend buttons out. @const BackendsRow */
-export const BackendsRow = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: theme.spacing(1.5),
+/**
+ * Row that lays the backend tiles out. It reuses the AI-provider grid so the
+ * backend tiles sit in the same rhythm as the provider buttons, but the row is
+ * capped at half the section width so the tiles stay half as wide as the
+ * provider buttons.
+ * @const BackendsRow
+ */
+export const BackendsRow = styled(ProviderGrid)(({ theme }) => ({
+  width: '100%',
+  maxWidth: '50%',
+  gridTemplateColumns: `repeat(auto-fit, minmax(${theme.spacing(12)}, 1fr))`,
 }));
 
 /**
- * Button-like tile representing one transcoder backend.
+ * Tile representing one transcoder backend. It reuses the AI-provider button
+ * so both sections show the same control.
  * @const BackendButton
  */
-export const BackendButton = styled('button', {
-  shouldForwardProp: (prop) => prop !== '$selected',
-})<{ $selected: boolean }>(({ theme, $selected }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.spacing(1),
-  padding: theme.spacing(1, 1.5),
-  minWidth: theme.typography.pxToRem(170),
-  cursor: 'pointer',
-  textAlign: 'left',
-  font: 'inherit',
-  color: theme.palette.text.primary,
-  backgroundColor: theme.palette.background.paper,
-  border: `${theme.typography.pxToRem(1)} solid ${$selected ? theme.palette.primary.main : theme.palette.divider}`,
-  borderRadius: theme.shape.borderRadius,
-  transition: theme.transitions.create(['border-color', 'background-color'], {
-    duration: theme.transitions.duration.short,
-  }),
-  '&:hover': {
-    borderColor: theme.palette.primary.main,
-  },
-  '&:focus-visible': {
-    outline: `${theme.typography.pxToRem(2)} solid ${theme.palette.primary.main}`,
-    outlineOffset: theme.typography.pxToRem(2),
-  },
-}));
+export const BackendButton = styled(ProviderButton)({});
+
+/** Vertical rule separating the mark from the name. @const BackendSeparator */
+export const BackendSeparator = styled(ProviderSeparator)({});
 
 /** Square slot holding the backend mark. @const BackendLogoBox */
 export const BackendLogoBox = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: theme.typography.pxToRem(26),
-  height: theme.typography.pxToRem(26),
+  width: theme.spacing(6),
+  height: theme.spacing(6),
   flexShrink: 0,
-  color: theme.palette.text.primary,
+  color: 'inherit',
 }));
 
 /** Name of the backend shown next to its mark. @const BackendName */
-export const BackendName = styled(Typography)({
-  fontWeight: 600,
-  flexGrow: 1,
-});
+export const BackendName = styled(ProviderName)({});
 
 /**
  * Round beacon that lights up when the backend is available.
@@ -134,11 +117,25 @@ export const BackendDetailLabel = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }));
 
-/** One executable entry (command, source and path). @const BackendBinaryRow */
-export const BackendBinaryRow = styled(Box)(({ theme }) => ({
+/** List of executables found for the selected backend. @const BackendBinaryList */
+export const BackendBinaryList = styled(Box)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.spacing(0.25),
+  gap: theme.spacing(0.75),
+}));
+
+/**
+ * One executable entry. The command, its source badge and the resolved path
+ * share a single line, so the location details read as one compact row
+ * instead of three stacked lines.
+ * @const BackendBinaryRow
+ */
+export const BackendBinaryRow = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  minWidth: 0,
 }));
 
 /** Name of an executable. @const BackendBinaryName */
@@ -146,12 +143,26 @@ export const BackendBinaryName = styled(Typography)(({ theme }) => ({
   fontFamily: 'monospace',
   fontSize: theme.typography.pxToRem(13),
   fontWeight: 600,
+  flexShrink: 0,
 }));
 
 /** Absolute path (or the source description) of an executable. @const BackendBinaryPath */
 export const BackendBinaryPath = styled(Typography)(({ theme }) => ({
   fontSize: theme.typography.pxToRem(12),
   color: theme.palette.text.secondary,
+  flexGrow: 1,
+  minWidth: 0,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  direction: 'ltr',
+  textAlign: 'left',
+}));
+
+/** List of the executables that could not be found. @const BackendMissingList */
+export const BackendMissingList = styled(Typography)(({ theme }) => ({
+  fontSize: theme.typography.pxToRem(12),
+  color: theme.palette.error.main,
   wordBreak: 'break-all',
 }));
 
