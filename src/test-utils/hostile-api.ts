@@ -68,6 +68,7 @@ const API_TABLE: Record<string, MethodEntry> = {
   getVideoPreview: { kind: 'invoke', params: ['filePath'] },
   getCapabilities: { kind: 'invoke', params: [] },
   getBmfStatus: { kind: 'invoke', params: [] },
+  getTranscoderStatus: { kind: 'invoke', params: [] },
   convertFile: { kind: 'invoke', params: ['input', 'output', 'options', 'transcoderType', 'context'] },
   historyList: { kind: 'invoke', params: [] },
   historyGetThumbnail: { kind: 'invoke', params: ['id'] },
