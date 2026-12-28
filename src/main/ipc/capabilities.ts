@@ -13,6 +13,7 @@ import { Logger } from '../../shared/logger';
 import { IPC } from '../../shared/ipc-channels';
 import { getEncoderCapabilities } from '../capabilities';
 import { checkBmfAvailable } from '../transcoders/bmf-availability';
+import { getTranscoderBackendStatuses } from '../transcoders/backend-status';
 import { LOG_IPC_GET_CAPABILITIES_CALLED } from '../../shared/log-constants';
 
 const log = new Logger('main/ipc/capabilities');
@@ -39,4 +40,14 @@ export function registerCapabilityHandlers(): void {
     log.debug(LOG_IPC_GET_CAPABILITIES_CALLED);
     return getEncoderCapabilities();
   });
+
+  /**
+   * Handles the IPC.GET_TRANSCODER_STATUS channel (get-transcoder-status).
+   * No payload is expected. Returns, for every transcoder backend, whether it
+   * is usable and where its executables were found (bundled with the app, on
+   * the system PATH, or missing).
+   *
+   * @returns {TranscoderBackendStatus[]} One status entry per backend.
+   */
+  ipcMain.handle(IPC.GET_TRANSCODER_STATUS, () => getTranscoderBackendStatuses());
 }

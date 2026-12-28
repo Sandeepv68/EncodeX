@@ -32,7 +32,7 @@
     "demux": "Demux",
     "copilot": "Copilot",
     "workflows": "Nammineersinnaasut",
-    "history": "null"
+    "history": "Ongartoq"
   },
   "dashboard": {
     "welcome": "EncodeX-imut tikilluaritsi",
@@ -70,7 +70,7 @@
       "favourites": "Kissaateqartut",
       "ungrouped": "Atortorissaarutit tamarmik"
     },
-    "descHistory": "null"
+    "descHistory": "Takusuk sutigut, allanngit aamma taamaattumik nalunarneq"
   },
   "gettingStarted": {
     "hint": "Nutaaq?",
@@ -365,7 +365,7 @@
     "validationRequired": "Video filiussaq toqqaruk."
   },
   "videoTimeline": {
-    "zoomIn": "Zoom in",
+    "zoomIn": "Zoom ind",
     "zoomOut": "Zoom out",
     "videoTrack": "Video-track",
     "audioTrack": "Nipilersorneq track",
@@ -423,7 +423,7 @@
     "paused": "Unartoq",
     "dragHandle": "Drag-immik allanngortit",
     "badgeCount": "{{count}} suliassat ikiuttut",
-    "operationTranscode": "Transcode",
+    "operationTranscode": "Transkooderit",
     "operationExtractAudio": "Nipilersorneq nuiaatit",
     "operationCompressImage": "Assersuut qitornaqqusaat",
     "outputDirPlaceholder": "Aniffik folder (toqqaartumik)",
@@ -458,7 +458,7 @@
     "optionQscale": "Pissaaserususeq (qscale)",
     "optionScale": "Qafforissaq",
     "optionPixelFormat": "Pixel-format",
-    "optionTrim": "Trim",
+    "optionTrim": "Kattaarpik",
     "optionDuration": "Sivisussuseq",
     "optionCopy": "Stream copy",
     "optionAudio": "Nipilersorneq",
@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Systemip Videos-mappia",
     "outputFolderBrowse": "Sallugu",
     "outputFolderReset": "Systemip default-aa atorlugu",
-    "outputFolderDefault": "Default-aavoq: {{folder}}"
+    "outputFolderDefault": "Default-aavoq: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transkoderit backend-it",
+      "hint": "Kinaatsut, hvilke mediainjinngit tassaasut transkoderinngu-ut. Talu naaqerneq backend-imik kisianni kisianni aamma naggorik backend-imik, asuunarlugu paarisunngortut.",
+      "refresh": "Check-igissut",
+      "available": "Tassaasoq",
+      "unavailable": "Tassaasinngitsoq",
+      "tooltipChecking": "Tassaasarnerit kisianni...",
+      "tooltipFailed": "Transkoderit backend-it tassaasarnerit takunnarleqsinik.",
+      "tooltipAvailable": "{{name}} tassaasoq aamma attoo'minneq.",
+      "tooltipUnavailable": "{{name}} tassaasinngitsoq. Missing-ut: {{missing}}",
+      "location": "Sumessuut",
+      "sourceBundled": "EncodeX-imik tunngajugssuuteq",
+      "sourcePath": "System-it PATH-imi kisianni",
+      "sourceMissing": "Kisianngitsoq",
+      "notFound": "System-imi kisianngitsoq",
+      "missingLabel": "Missing-ut executable-it",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF framework-it"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX-ip siorna engine-it. FFmpeg fluent-ffmpeg API-kut igarpajuit, progress aamma stream-imi paassunrilugit kiisivut console-nerilersut nugaaasersut atserlarluinnartoq.",
+        "fftool": "FFmpeg binary-it taakku barni- process-inut ikiut aamma output-lua maliutteq. Naammatigut API wrapper-it nusatassusut siornatigut file-imi.",
+        "bmf": "ByteLynx Media framework-it. EncodeX-imik tunngajugssuuteq: nammineq install-erugut aamma bmf_ffmpeg bmf_ffprobe PATH-imi tassaasut."
+      }
+    }
   },
   "shortcuts": {
     "title": "Tastaturimi aaliangersagat",
@@ -929,7 +956,7 @@
     "download": "Downloaad",
     "downloading": "Oppdateringer downloaad...",
     "cancelDownload": "Download ajuffissit",
-    "readyToInstall": "Oppdateringen er downloaditulerlutik illitillugu appi taarnerpaat. Appi niqinerpat updatingmik.",
+    "readyToInstall": "Nutarterineq v{{version}} aaneqarsimavoq pissarsiarneqarpoq. Maanna ikkuguk aallartillutillu, imaluunniit kingusinnerusukkut aallartinnermi ikkuguk.",
     "installRestart": "Installerlugtilliuguappoorsinnaatigut",
     "later": "Siammarpassusa",
     "cancel": "Ajuffissit",
@@ -959,7 +986,7 @@
       "colorHint": "Qaamasoq, contrast, saturation aamma gamma eq-mik (eq) naligiikkaasa.",
       "grayscale": "Grayscale",
       "grayscaleHint": "Qalipaaneq tikinneqarpaa, qaqartuup-takornusaasunik inuiaatut anneralugu.",
-      "blur": "Blur",
+      "blur": "Nunatsineq",
       "blurHint": "Box-blur atatseq, takussannginnerusumik isigininiarluni."
     },
     "params": {
@@ -988,8 +1015,8 @@
       },
       "color": {
         "brightness": "Qaamasoq",
-        "contrast": "Contrast",
-        "saturation": "Saturation",
+        "contrast": "Kontrast",
+        "saturation": "Satura",
         "gamma": "Gamma"
       },
       "blur": {
@@ -1182,7 +1209,7 @@
     "goal": "EncodeX suna suliaqarfiginiaruk nalunaarutiguk, kingorna filit imaluunniit mappa ilanngukkit.",
     "placeholder": "Misisarit: video web-imut nittingusissagaanni, nipi MP3-mut annaassagaanni, allaggallu nutserlugit...",
     "inputAria": "Copilot-mut nalunaarsuut nassiuk",
-    "advanced": "Advanced",
+    "advanced": "Soqqortorik",
     "advancedTitle": "Toqqagassat qaffasissat",
     "bridgeTimeout": "EncodeX piffissami nassuiaanngilaq. Misileqqikkit.",
     "planFailed": "Copilot taassuma anguniakkamut pilaanerulersitsinavianngilaq.",
@@ -1847,26 +1874,26 @@
     }
   },
   "history": {
-    "title": "null",
+    "title": "Nalunarneq",
     "search": "Ujarlerit",
     "empty": "set\" is a keyword. It's a summary of \"set",
-    "clearConfirm": "null",
-    "refresh": "null",
+    "clearConfirm": "Ongarnermi nalunarpai innuttaasut?",
+    "refresh": "Nalunaqqiutigut",
     "clear": "Toqqagassanut",
     "remove": "Ataatsimiinerit pisussat piikit",
-    "details": "null",
+    "details": "Paarisut",
     "count": "{{count}} ingerlatsinerit",
-    "filteredCount": "null",
+    "filteredCount": "{{count}} of {{total}} nalunarneq",
     "status": "Qanuilinganinga",
-    "family": "null",
-    "source": "null",
-    "started": "null",
-    "duration": "null",
+    "family": "Nalunarneq",
+    "source": "Killinneq",
+    "started": "Nalunarpait",
+    "duration": "Takornanga",
     "input": "Naammangittuq Iliniku.",
-    "outputs": "null",
+    "outputs": "Nalunarpait",
     "error": "DVD ajutoorpoq",
-    "metadata": "null",
-    "sort": "null",
+    "metadata": "Paarisut",
+    "sort": "Nalunarpait nunguttissusarnermik",
     "allStatuses": "Inuit",
     "allFamilies": "Inuit",
     "allSources": "Inuit",
@@ -1874,27 +1901,27 @@
     "sortOldest": "Siulliq Ateq",
     "sortLongest": "Siulliq Ateq",
     "sortShortest": "Siulliq Ateq",
-    "sortName": "null",
+    "sortName": "A-lliut A-Z",
     "statusLabels": {
       "succeeded": "Nalunairli tusarnaagaq.",
       "failed": "Nalunairli itigaqtuq.",
-      "cancelled": "null"
+      "cancelled": "Taamaattumik nalunarneq"
     },
     "familyLabels": {
-      "convert": "null",
-      "audioExtract": "null",
+      "convert": "Nalunarpait",
+      "audioExtract": "Immikkoq nikinneq",
       "imageCompress": "Background image mode.",
       "videoCut": "Tarrijaassaq",
-      "remux": "null",
-      "demux": "null",
-      "batch": "null",
-      "workflow": "null",
-      "mcp": "null"
+      "remux": "Remux",
+      "demux": "Demux",
+      "batch": "Batch",
+      "workflow": "Ingerlallugu",
+      "mcp": "MCP"
     },
     "sourceLabels": {
       "gui": "Assiliartalimmik menutalik anillaffigilerpat taavalu Text-itut allaffissaq aallartillugu",
-      "mcp": "null",
-      "workflow": "null"
+      "mcp": "MCP",
+      "workflow": "Ingerlallugu"
     }
   },
   "telemetryConsent": {

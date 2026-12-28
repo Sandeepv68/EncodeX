@@ -1,12 +1,12 @@
 # Renderer, estado & subsistemas
 
-<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=104 error-codes=29 -->
+<!-- drift:audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=106 error-codes=29 -->
 
 ## Arquitetura do renderer
 
 ### Árvore de renderização
 
-As quinze páginas são divididas com uma `import()` dinâmico e carregadas sob uma `ErrorBoundary` por página. Enquanto o chunk da página carrega, a rota mostra o esqueleto de carregamento dessa própria página: <!-- drift: renderer-pages=15 -->
+As quinze páginas são divididas com uma `import()` dinâmico e carregadas sob uma `ErrorBoundary` por página. Enquanto o chunk da página carrega, a rota mostra o esqueleto de carregamento dessa própria página: <!-- drift:renderer-pages=15 -->
 
 | Página          | Rota           | Objetivo                                                       |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -113,7 +113,7 @@ A *compressão de imagens em si* é apenas uma conversão: a página Image Compr
 
 ## Tratamento de erros
 
-O sistema de erros (`src/shared/errors.ts`) define 29 códigos tipados <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — cada um com uma mensagem padrão voltada ao usuário.
+O sistema de erros (`src/shared/errors.ts`) define 29 códigos tipados <!-- drift:error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — cada um com uma mensagem padrão voltada ao usuário.
 
 O fluxo é sempre o mesmo:
 

@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Системийн Видео хавтас",
     "outputFolderBrowse": "Хайх",
     "outputFolderReset": "Системийн анхдагч утгыг ашиглах",
-    "outputFolderDefault": "Анхдагч: {{folder}}"
+    "outputFolderDefault": "Анхдагч: {{folder}}",
+    "transcoderBackends": {
+      "title": "Транскодлогийн backend-ууд",
+      "hint": "Транскодлоход ашиглаж болох медиа хөдөлгүүрүүдийг харуулна. Backend-ийн төлөвийг харахын тулд түүний дээр хулздаж, юу болох болон энэ системд хаана олдсныг үзэхэд дарна.",
+      "refresh": "Дахин шалгах",
+      "available": "Боломжтой",
+      "unavailable": "Боломжгүй",
+      "tooltipChecking": "Боломжтой байгааг шалгаж байна...",
+      "tooltipFailed": "Транскодлогийн backend-ууд боломжтой эсэхийг тогтоож чадсангүй.",
+      "tooltipAvailable": "{{name}} боломжтой бөгөөд ашиглахад бэлэн байна.",
+      "tooltipUnavailable": "{{name}} боломжгүй. дутуу: {{missing}}",
+      "location": "Байршил",
+      "sourceBundled": "EncodeX-тэй хамт ирсэн",
+      "sourcePath": "Системийн PATH дотор олдсон",
+      "sourceMissing": "Олдсонгүй",
+      "notFound": "Энэ системд олдсонгүй",
+      "missingLabel": "Дутуу байгаа гүйцэтгэвчүүд",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF framework"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX-ийн стандарт хөдөлгүүр. Энэ нь fluent-ffmpeg API-аар FFmpeg-ийг удирдаж, консолын гаргалтыг хувилахын оронд ахицлыг болон урсгалын мэдээллийг шууд мэдэгдэнэ.",
+        "fftool": "Адил FFmpeg хоёртын файлыг хүү процесс болгон ажиллуулж, гаргалтыг нь задлан хувиргана. API хүрэвч тодорхой файлын хувьд буруу ажиллаж байвал хэрэгтэй.",
+        "bmf": "Гадаадын ByteLynx Media framework. Энэ нь EncodeX-тэй хамт ирдэггүй: тусгаарлан суулгаж, bmf_ffmpeg болон bmf_ffprobe таны PATH дотор байгааг нягтлаарай."
+      }
+    }
   },
   "shortcuts": {
     "title": "Гарны товчлолууд",
@@ -929,7 +956,7 @@
     "download": "Татаж авах",
     "downloading": "Шинэчлэлтийг татаж байна...",
     "cancelDownload": "Таталтыг цуцлах",
-    "readyToInstall": "Шинэчлэлтийг татаж авч суулгахад бэлэн боллоо. Шинэчлэлтийг хэрэглэхийн тулд программыг дахин асаана.",
+    "readyToInstall": "v{{version}} шинэчлэлт татагдаж бэлэн боллоо. Одоо суулгаад дахин эхлүүлнэ үү, эсвэл дараагийн удаа дахин эхлүүлэхэд суулгахаар сонгоно уу.",
     "installRestart": "Суулгаж, дахин асаах",
     "later": "Дараа",
     "cancel": "Цуцлах",

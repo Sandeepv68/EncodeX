@@ -1,8 +1,9 @@
 /**
  * @fileoverview Advanced tab of the Settings page.
  *
- * Holds hardware acceleration (with its conditional mode and encoder selects)
- * and the usage data / error reporting switch.
+ * Holds hardware acceleration (with its conditional mode and encoder selects),
+ * the usage data / error reporting switch, and the transcoder backend
+ * availability section.
  */
 
 import { useTranslation } from 'react-i18next';
@@ -15,7 +16,9 @@ import type { HwAccelMode, EncoderType } from '../../../shared/types';
 import { SettingsSection, ModeSettingsSection, ModeSelect } from '../../styles/Settings.styles';
 import { ToggleRow } from '../../styles/form.styles';
 import { encoderTypeLabel } from '../../utils/encoding-option-utils';
+import type { AdvancedSettingsTabProps } from '../types';
 import SettingLabel from './SettingLabel';
+import TranscoderBackendsSection from './TranscoderBackendsSection';
 
 /**
  * Maps each hardware-acceleration mode value to the translation key of its
@@ -32,10 +35,13 @@ const hwaccelModeLabel: Record<HwAccelMode, string> = {
  *
  * The mode and encoder selects appear only while hardware acceleration is
  * enabled, matching the previous page behavior. The usage-data switch stays
- * bound to `monitoringEnabled` / `setTelemetryEnabled`.
+ * bound to `monitoringEnabled` / `setTelemetryEnabled`. The transcoder backend
+ * section only probes the system while the tab is the visible one.
+ * @param {AdvancedSettingsTabProps} props - Component props.
+ * @param {boolean} props.active - True when the Advanced tab is the selected one.
  * @returns {JSX.Element} The Advanced tab content.
  */
-export default function AdvancedSettingsTab() {
+export default function AdvancedSettingsTab({ active }: AdvancedSettingsTabProps) {
   const { t } = useTranslation();
   const hardwareAcceleration = useSettingsStore((s) => s.hardwareAcceleration);
   const hwaccelMode = useSettingsStore((s) => s.hwaccelMode);
@@ -113,6 +119,7 @@ export default function AdvancedSettingsTab() {
           <SettingLabel text={t('settings.telemetry')} hint={t('settings.telemetryHint')} />
         </ToggleRow>
       </SettingsSection>
+      <TranscoderBackendsSection active={active} />
     </>
   );
 }

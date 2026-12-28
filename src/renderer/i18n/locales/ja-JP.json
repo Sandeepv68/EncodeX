@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "システムの「ビデオ」フォルダー",
     "outputFolderBrowse": "参照",
     "outputFolderReset": "システムの既定値を使用",
-    "outputFolderDefault": "既定: {{folder}}"
+    "outputFolderDefault": "既定: {{folder}}",
+    "transcoderBackends": {
+      "title": "トランスコードバックエンド",
+      "hint": "トランスコードに使えるメディアエンジンを表示します。バックエンドにカーソを合わせると状態が表示され、選択するとその内容とこのシステム上の保存場所を確認できます。",
+      "refresh": "再チェック",
+      "available": "利用可能",
+      "unavailable": "利用不可",
+      "tooltipChecking": "可用性を確認しています...",
+      "tooltipFailed": "トランスコードバックエンドの可用性を確認できませんでした。",
+      "tooltipAvailable": "{{name}} は利用可能で、すぐに使用できます。",
+      "tooltipUnavailable": "{{name}} は利用できません。不足: {{missing}}",
+      "location": "場所",
+      "sourceBundled": "EncodeX に同梱",
+      "sourcePath": "システム PATH で見つかりました",
+      "sourceMissing": "見つかりません",
+      "notFound": "このシステムには見つかりません",
+      "missingLabel": "不足している実行ファイル",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF フレームワーク"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX の標準エンジンです。fluent-ffmpeg API 経由で FFmpeg を操作し、コンソール出力を解析する代わりに進捗とストリーム情報を直接取得します。",
+        "fftool": "同じ FFmpeg バイナリを子プロセスとして実行し、その出力を解析します。特定のファイルで API ラッパーが動作しないときに役立ちます。",
+        "bmf": "第三者の ByteLynx Media フレームワークです。EncodeX には同梱されていないため別途インストールし、bmf_ffmpeg と bmf_ffprobe が PATH にあることを確認してください。"
+      }
+    }
   },
   "shortcuts": {
     "title": "キーボードショートカット",
@@ -929,7 +956,7 @@
     "download": "ダウンロード",
     "downloading": "アップデートをダウンロード中...",
     "cancelDownload": "ダウンロードをキャンセル",
-    "readyToInstall": "アップデートのダウンロードが完了し、インストール準備ができました。アップデートを適用するためにアプリが再起動します。",
+    "readyToInstall": "アップデート v{{version}} のダウンロードが完了し、インストールできます。今すぐインストールして再起動するか、次回の再起動時にインストールするかを選択できます。",
     "installRestart": "インストールして再起動",
     "later": "後で",
     "cancel": "キャンセル",

@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Systeemmap Video's",
     "outputFolderBrowse": "Bladeren",
     "outputFolderReset": "Systeemstandaard gebruiken",
-    "outputFolderDefault": "Standaard: {{folder}}"
+    "outputFolderDefault": "Standaard: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transcodeer-backends",
+      "hint": "Toont welke media-engines beschikbaar zijn voor transcodering. Beweeg over een backend om de status te zien en selecteer hem om te weten wat het is en waar hij op dit systeem is gevonden.",
+      "refresh": "Opnieuw controleren",
+      "available": "Beschikbaar",
+      "unavailable": "Niet beschikbaar",
+      "tooltipChecking": "Beschikbaarheid controleren...",
+      "tooltipFailed": "De beschikbaarheid van de transcodeer-backends kon niet worden bepaald.",
+      "tooltipAvailable": "{{name}} is beschikbaar en direct klaar voor gebruik.",
+      "tooltipUnavailable": "{{name}} is niet beschikbaar. Ontbreekt: {{missing}}",
+      "location": "Locatie",
+      "sourceBundled": "Meegeleverd met EncodeX",
+      "sourcePath": "Gevonden in het systeempad (PATH)",
+      "sourceMissing": "Niet gevonden",
+      "notFound": "Niet gevonden op dit systeem",
+      "missingLabel": "Ontbrekende programma's",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF-framework"
+      },
+      "descriptions": {
+        "ffmpeg": "De standaardengine van EncodeX. Hij bestuurt FFmpeg via de fluent-ffmpeg-API, die voortgang en streaminformatie rechtstreeks doorgeeft in plaats van de console-uitvoer te doorzoeken.",
+        "fftool": "Voert dezelfde FFmpeg-binaries uit als een childproces en verwerkt hun uitvoer. Handig wanneer de API-wrapper zich misbegeert bij een bepaald bestand.",
+        "bmf": "Het ByteLynx Media Framework. Het wordt niet met EncodeX meegeleverd: installeer het apart en zorg dat bmf_ffmpeg en bmf_ffprobe in je PATH staan."
+      }
+    }
   },
   "shortcuts": {
     "title": "Sneltoetsen",
@@ -929,7 +956,7 @@
     "download": "Downloaden",
     "downloading": "Update downloaden...",
     "cancelDownload": "Download annuleren",
-    "readyToInstall": "Update gedownload en gereed om te installeren. De app wordt opnieuw gestart om de update toe te passen.",
+    "readyToInstall": "Update v{{version}} is gedownload en klaar. Nu installeren en herstarten, of kies om bij de volgende herstart te installeren.",
     "installRestart": "Installeren en opnieuw starten",
     "later": "Later",
     "cancel": "Annuleren",

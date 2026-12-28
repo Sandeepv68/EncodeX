@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Stelsel se Video's-vouer",
     "outputFolderBrowse": "Blaai",
     "outputFolderReset": "Gebruik stelselverstek",
-    "outputFolderDefault": "Verstek: {{folder}}"
+    "outputFolderDefault": "Verstek: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transkodeer-backends",
+      "hint": "Wys welke media-engines beskikbaar is vir transkodering. Beweeg oor 'n backend om sy status te sien en kies dit om te weet wat dit is en waar dit op hierdie stelsel gevind is.",
+      "refresh": "Nogmaals kontroleer",
+      "available": "Beskikbaar",
+      "unavailable": "Nie beskikbaar nie",
+      "tooltipChecking": "Beskikbaarheid word nagegaan...",
+      "tooltipFailed": "Die beskikbaarheid van die transkodeer-backends kon nie bepaal word nie.",
+      "tooltipAvailable": "{{name}} is beskikbaar en gereed om gebruik te word.",
+      "tooltipUnavailable": "{{name}} is nie beskikbaar nie. Ontbreek: {{missing}}",
+      "location": "Ligging",
+      "sourceBundled": "Saam met EncodeX gebundel",
+      "sourcePath": "In die stelsel se PATH gevind",
+      "sourceMissing": "Nie gevind nie",
+      "notFound": "Nie op hierdie stelsel gevind nie",
+      "missingLabel": "Ontbreekende programme",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF-raamwerk"
+      },
+      "descriptions": {
+        "ffmpeg": "Die standaard-enjin van EncodeX. Dit bestuur FFmpeg deur die fluent-ffmpeg-API, wat voortgang en stroominligting direk rapporteer eerder as om die konsooluitset te skraap.",
+        "fftool": "Dezelfde FFmpeg-binaries as 'n kindproses uitvoer en hul uitvoer ontleed. Nuttig wanneer die API-verpakking vreemd optree vir 'n sekere lêer.",
+        "bmf": "Die ByteLynx Media-raamwerk van 'n derde party. Dit is nie saam met EncodeX gebundel nie: installeer dit afsonderlik en maak seker dat bmf_ffmpeg en bmf_ffprobe in jou PATH is."
+      }
+    }
   },
   "shortcuts": {
     "title": "Sleutelbordkortpaaie",
@@ -929,7 +956,7 @@
     "download": "Aflaai",
     "downloading": "Aflaai van opdatering...",
     "cancelDownload": "Kanselleer aflaai",
-    "readyToInstall": "Opdatering afgelaai en gereed om te installeer. Die toepassing sal herbegin om die opdatering toe te pas.",
+    "readyToInstall": "Opdatering v{{version}} is afgelaai en gereed. Installeer en herbegin nou, of kies om met die volgende herbegin te installeer.",
     "installRestart": "Installeer en herbegin",
     "later": "Later",
     "cancel": "Kanselleer",

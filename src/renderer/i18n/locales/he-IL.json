@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "תיקיית „סרטונים” של המערכת",
     "outputFolderBrowse": "עיון",
     "outputFolderReset": "שימוש בברירת המחדל של המערכת",
-    "outputFolderDefault": "ברירת מחדל: {{folder}}"
+    "outputFolderDefault": "ברירת מחדל: {{folder}}",
+    "transcoderBackends": {
+      "title": "מנועי טרנסקוד",
+      "hint": "מציג אילו מנועי מדיה זמינים לטרנסקוד. מעבר עם העכבר מציג את הסטטוס של המנוע, ובחירתו מציגה מהו הוא והיכן נמצא במערכת הזו.",
+      "refresh": "בדוק שוב",
+      "available": "זמין",
+      "unavailable": "לא זמין",
+      "tooltipChecking": "בודקים זמינות...",
+      "tooltipFailed": "לא ניתן לקבוע את זמינות מנועי הטרנסקוד.",
+      "tooltipAvailable": "{{name}} זמין ומוכן לשימוש.",
+      "tooltipUnavailable": "{{name}} אינו זמין. חסר: {{missing}}",
+      "location": "מיקום",
+      "sourceBundled": "נכלל עם EncodeX",
+      "sourcePath": "נמצא ב-PATH של המערכת",
+      "sourceMissing": "לא נמצא",
+      "notFound": "לא נמצא במערכת הזו",
+      "missingLabel": "קובצי הרצה חסרים",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "תשתית BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "מנוע ברירת המחדל של EncodeX. הוא מפעיל את FFmpeg דרך ממשק fluent-ffmpeg, שמדווח על ההתקדמות ועל מידע הזרימים ישירות במקום לקרוא את הפלט מהקונסולה.",
+        "fftool": "מריץ את אותם קובצי ההרצה של FFmpeg כתהליך בן ומנתח את הפלט שלהם. שימושי כאשר מעטפת הממשק מתנהגת באופן שגוי עם קובץ מסוים.",
+        "bmf": "תשתית ByteLynx Media של צד שלישי. היא אינה נכללת עם EncodeX: התקינו אותה בנפרד וודאו ש-bmf_ffmpeg ו-bmf_ffprobe נמצאים ב-PATH שלכם."
+      }
+    }
   },
   "shortcuts": {
     "title": "קיצורי מקלדת",
@@ -929,7 +956,7 @@
     "download": "הורדה",
     "downloading": "מוריד עדכון...",
     "cancelDownload": "ביטול הורדה",
-    "readyToInstall": "העדכון הורד ומוכן להתקנה. האפליקציה תופעל מחדש כדי להחיל את העדכון.",
+    "readyToInstall": "העדכון v{{version}} הורד ומוכן. התקן והפעל מחדש עכשיו, או בחר להתקין בהפעלה מחדש הבאה.",
     "installRestart": "התקן והפעל מחדש",
     "later": "מאוחר יותר",
     "cancel": "ביטול",

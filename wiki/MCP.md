@@ -1,6 +1,6 @@
 # 🔌 MCP Integration
 
-<!-- drift: mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
+<!-- drift:mcp-tools=36 mcp-registrations=37 mcp-gui-tools=6 -->
 
 EncodeX ships a full [Model Context Protocol](https://modelcontextprotocol.io) server so MCP hosts — Claude Desktop, Claude Code, VS Code, Cursor, and custom/headless agents — can probe and analyze media, convert, compress, extract audio, cut, remux, demux, batch-process, and (opt-in) read live GUI state. It runs over the same media engine as the CLI, so behavior is identical across surfaces.
 

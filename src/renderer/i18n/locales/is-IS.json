@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Myndbönd-mappa kerfisins",
     "outputFolderBrowse": "Vafra",
     "outputFolderReset": "Nota sjálfgefið gildi kerfisins",
-    "outputFolderDefault": "Sjálfgefið: {{folder}}"
+    "outputFolderDefault": "Sjálfgefið: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transkóðunarbakkar",
+      "hint": "Sýnir hvaða miðlunnar eru tiltæk til transkóðunar. Haltu bendlinum yfir bakka til að sjá stöðu hans og veldu hann til að sjá hvað hann er og hvar hann fannst á þessu kerfi.",
+      "refresh": "Athuga aftur",
+      "available": "Tiltækt",
+      "unavailable": "Ekki tiltækt",
+      "tooltipChecking": "Athuga tiltæki...",
+      "tooltipFailed": "Ekki tókst að reikna út tiltæki transkóðunarbakka.",
+      "tooltipAvailable": "{{name}} er tiltækt og tilbúið til notkunar.",
+      "tooltipUnavailable": "{{name}} er ekki tiltækt. Það vantar: {{missing}}",
+      "location": "Staðsetning",
+      "sourceBundled": "Fylgir með EncodeX",
+      "sourcePath": "Fannst í PATH kerfisins",
+      "sourceMissing": "Fannst ekki",
+      "notFound": "Fannst ekki á þessu kerfi",
+      "missingLabel": "Vantar forrit",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF-rammi"
+      },
+      "descriptions": {
+        "ffmpeg": "Sjálfgefið hliðarhjól EncodeX. Það keyrir FFmpeg í gegnum fluent-ffmpeg API, sem tilkynnti framvindu og streumupplýsingar beint í stað þess að tina úr framstöðu á stjórnborðinu.",
+        "fftool": "Keyrir sömu FFmpeg skrár sem barniðferli og túlkar út output þeirra. Nyttigt þegar API-umbúðingin hegðar sér illa á ákveðinni skrá.",
+        "bmf": "BMF-rammi ByteLynx Media frá þriðja aðila. Hann fylgir ekki með EncodeX: settu upp sérstaklega og gakktu úr skugga um að bmf_ffmpeg og bmf_ffprobe séu á PATH þínu."
+      }
+    }
   },
   "shortcuts": {
     "title": "Flýtilyklar",
@@ -929,7 +956,7 @@
     "download": "Hala niður",
     "downloading": "Hala niður uppfærslu...",
     "cancelDownload": "Hætta við niðurhal",
-    "readyToInstall": "Uppfærsla hefur verið halað niður og er tilbúin til uppsetningar. Forritið endurræst til að beita uppfærslunni.",
+    "readyToInstall": "Uppfærsla v{{version}} hefur verið sótt og er tilbúin. Settu upp og endurræstu núna, eða veldu að setja upp við næstu endurræsingu.",
     "installRestart": "Setja upp og endurræsa",
     "later": "Seinna",
     "cancel": "Hætta við",

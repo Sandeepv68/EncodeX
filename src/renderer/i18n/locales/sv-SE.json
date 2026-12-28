@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Systemmappen Videor",
     "outputFolderBrowse": "Bläddra",
     "outputFolderReset": "Använd systemstandard",
-    "outputFolderDefault": "Standard: {{folder}}"
+    "outputFolderDefault": "Standard: {{folder}}",
+    "transcoderBackends": {
+      "title": "Transkodingsbackends",
+      "hint": "Visar vilka motorer som är tillgängliga för transkodning. Håll pekaren över en backend för att se dess status och markera den för att veta vad den är och var den hittades på det här systemet.",
+      "refresh": "Kontrollera igen",
+      "available": "Tillgänglig",
+      "unavailable": "Inte tillgänglig",
+      "tooltipChecking": "Kontrollerar tillgängligheten...",
+      "tooltipFailed": "Det gick inte att fastställa transkodingsbackends tillgänglighet.",
+      "tooltipAvailable": "{{name}} är tillgänglig och klar att användas.",
+      "tooltipUnavailable": "{{name}} är inte tillgänglig. Saknas: {{missing}}",
+      "location": "Plats",
+      "sourceBundled": "Levereras med EncodeX",
+      "sourcePath": "Hittad i systemets PATH",
+      "sourceMissing": "Hittades inte",
+      "notFound": "Hittades inte på det här systemet",
+      "missingLabel": "Saknade program",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF-ramverk"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX standardmotor. Den driver FFmpeg via fluent-ffmpeg-API:t, som rapporterar förlopp och ströminformation direkt i stället för att tolka konsolens utdata.",
+        "fftool": "Kör samma FFmpeg-binärfiler som en underprocess och tolkar deras utdata. Användbart när API-omslaget beter sig konstigt för en viss fil.",
+        "bmf": "ByteLynx Media-ramverket. Det levereras inte med EncodeX: installera det separat och se till att bmf_ffmpeg och bmf_ffprobe finns i din PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Kortkommandon",
@@ -929,7 +956,7 @@
     "download": "Ladda ner",
     "downloading": "Laddar ner uppdatering...",
     "cancelDownload": "Avbryt nedladdning",
-    "readyToInstall": "Uppdateringen har laddats ner och är klar att installera. Appen startas om för att tillämpa uppdateringen.",
+    "readyToInstall": "Uppdatering v{{version}} har laddats ned och är klar. Installera och starta om nu, eller välj att installera vid nästa omstart.",
     "installRestart": "Installera och starta om",
     "later": "Senare",
     "cancel": "Avbryt",

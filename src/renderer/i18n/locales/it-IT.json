@@ -445,9 +445,9 @@
     "expandDetails": "Mostra dettagli",
     "collapseDetails": "Nascondi dettagli",
     "detailsError": "Dettagli errore",
-    "detailsOutput": "Output",
+    "detailsOutput": "Uscita",
     "detailsOptions": "Opzioni",
-    "detailsTranscoder": "Transcoder",
+    "detailsTranscoder": "Transcodificatore",
     "detailsCreatedAt": "Aggiunto",
     "yes": "Sì",
     "no": "No",
@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Cartella Video di sistema",
     "outputFolderBrowse": "Sfoglia",
     "outputFolderReset": "Usa la cartella predefinita di sistema",
-    "outputFolderDefault": "Predefinita: {{folder}}"
+    "outputFolderDefault": "Predefinita: {{folder}}",
+    "transcoderBackends": {
+      "title": "Motori di transcodifica",
+      "hint": "Mostra quali motori multimediali sono disponibili per la transcodifica. Passa il mouse su un motore per vederne lo stato e selezionalo per sapere cos'è e dove è stato trovato su questo sistema.",
+      "refresh": "Controlla di nuovo",
+      "available": "Disponibile",
+      "unavailable": "Non disponibile",
+      "tooltipChecking": "Controllo della disponibilità...",
+      "tooltipFailed": "Impossibile determinare la disponibilità dei motori di transcodifica.",
+      "tooltipAvailable": "{{name}} è disponibile e pronto all'uso.",
+      "tooltipUnavailable": "{{name}} non è disponibile. Mancano: {{missing}}",
+      "location": "Posizione",
+      "sourceBundled": "Incluso in EncodeX",
+      "sourcePath": "Trovato nel PATH di sistema",
+      "sourceMissing": "Non trovato",
+      "notFound": "Non trovato su questo sistema",
+      "missingLabel": "Eseguibili mancanti",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Framework BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "Il motore predefinito di EncodeX. Controlla FFmpeg tramite l'API fluent-ffmpeg, che fornisce direttamente avanzamento e informazioni sui flussi invece di analizzare l'output della console.",
+        "fftool": "Esegue gli stessi binari FFmpeg come processo figlio e ne analizza l'output. Utile quando il wrapper dell'API si comporta male su un file specifico.",
+        "bmf": "Il framework ByteLynx Media. Non è incluso in EncodeX: installalo separatamente e assicurati che bmf_ffmpeg e bmf_ffprobe siano nel tuo PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Scorciatoie da tastiera",
@@ -929,7 +956,7 @@
     "download": "Scarica",
     "downloading": "Download aggiornamento...",
     "cancelDownload": "Annulla download",
-    "readyToInstall": "Aggiornamento scaricato e pronto per l'installazione. L'app verrà riavviata per applicare l'aggiornamento.",
+    "readyToInstall": "L'aggiornamento v{{version}} è stato scaricato ed è pronto. Installa e riavvia ora, oppure scegli di installarlo al prossimo riavvio.",
     "installRestart": "Installa e riavvia",
     "later": "Più tardi",
     "cancel": "Annulla",
@@ -1072,7 +1099,7 @@
     "streamsHint": "Scegli quali flussi estrarre. Ogni flusso selezionato diventa un proprio file di output; quelli non selezionati vengono ignorati.",
     "extractStreams": "Flussi da estrarre",
     "streamGroup": "Flussi {{kind}}",
-    "suggestedOutput": "Output",
+    "suggestedOutput": "Uscita",
     "selectStream": "Seleziona il flusso {{kind}} n. {{index}} da estrarre",
     "videoContainer": "Destinazione video",
     "videoContainerHint": "Come vengono scritti i flussi video. «Copia» li estrae senza perdita e senza ricodifica; scegliendo un contenitore il video viene ricodificato in quel formato.",
@@ -1329,7 +1356,7 @@
     "batch": {
       "title": "Conferma batch",
       "run": "Esegui batch",
-      "dashboard": "Batch",
+      "dashboard": "Lotto",
       "waiting": "In attesa di una conferma batch dall'host…",
       "needsReapproval": "Questo batch è cambiato e richiede una nuova approvazione."
     },
@@ -1386,7 +1413,7 @@
     "targets": "{{count}} output",
     "outputDir": "Cartella di output",
     "noOutputs": "Nessun output",
-    "detailsTargets": "Output",
+    "detailsTargets": "Uscita",
     "detailsCreatedAt": "Aggiunto",
     "viewQueue": "Visualizza la coda",
     "addToQueue": "Aggiungi alla coda",

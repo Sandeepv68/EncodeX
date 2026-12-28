@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "시스템 비디오 폴더",
     "outputFolderBrowse": "찾아보기",
     "outputFolderReset": "시스템 기본값 사용",
-    "outputFolderDefault": "기본값: {{folder}}"
+    "outputFolderDefault": "기본값: {{folder}}",
+    "transcoderBackends": {
+      "title": "트랜스코딩 백엔드",
+      "hint": "트랜스코딩에 사용할 수 있는 미디어 엔진을 표시합니다. 백엔드에 마우스를 올리면 상태를 보고, 선택하면 무엇인지와 이 시스템에서 어디에 있는지와 함께 확인할 수 있습니다.",
+      "refresh": "다시 확인",
+      "available": "사용 가능",
+      "unavailable": "사용할 수 없음",
+      "tooltipChecking": "사용 가능 여부를 확인하는 중...",
+      "tooltipFailed": "트랜스코딩 백엔드의 사용 가능 여부를 확인할 수 없습니다.",
+      "tooltipAvailable": "{{name}}을(를) 사용할 수 있으며 바로 사용할 준비가 되었습니다.",
+      "tooltipUnavailable": "{{name}}을(를) 사용할 수 없습니다. 누락됨: {{missing}}",
+      "location": "위치",
+      "sourceBundled": "EncodeX와 함께 번들로 제공됨",
+      "sourcePath": "시스템 PATH에서 찾음",
+      "sourceMissing": "찾을 수 없음",
+      "notFound": "이 시스템에서 찾을 수 없음",
+      "missingLabel": "누락된 실행 파일",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF 프레임워크"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX의 기본 엔진입니다. 콘솔 출력을 긁어내는 대신 진행률과 스트림 정보를 직접 제공하는 fluent-ffmpeg API를 통해 FFmpeg을 구동합니다.",
+        "fftool": "동일한 FFmpeg 바이너리를 자식 프로세스로 실행하고 출력을 해석합니다. 특정 파일에서 API 래퍼가 오작동할 때 유용합니다.",
+        "bmf": "제3자 ByteLynx Media 프레임워크입니다. EncodeX와 함께 번들로 제공되지 않으므로 별도로 설치하고 bmf_ffmpeg과 bmf_ffprobe가 PATH에 있는지 확인하세요."
+      }
+    }
   },
   "shortcuts": {
     "title": "키보드 단축키",
@@ -929,7 +956,7 @@
     "download": "다운로드",
     "downloading": "업데이트 다운로드 중...",
     "cancelDownload": "다운로드 취소",
-    "readyToInstall": "업데이트가 다운로드되어 설치 준비가 완료되었습니다. 업데이트를 적용하려면 앱이 다시 시작됩니다.",
+    "readyToInstall": "업데이트 v{{version}}이 다운로드되어 준비되었습니다. 지금 설치하고 다시 시작하거나 다음 다시 시작 시 설치하도록 선택하세요.",
     "installRestart": "설치 및 다시 시작",
     "later": "나중에",
     "cancel": "취소",

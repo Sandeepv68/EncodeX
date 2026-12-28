@@ -45,6 +45,7 @@ import { useLanguageDirection } from '../useLanguageDirection';
 import {
   assertLocaleIntegrity,
   baseLocale,
+  INTENTIONALLY_IDENTICAL,
   loadLocale,
   LOCALES_DIR,
   BASE_LOCALE,
@@ -145,6 +146,33 @@ describe('5.1 locale matrix', () => {
   it('knows every route by heart (harness guard so the loop cannot empty out)', () => {
     expect(PAGE_ROUTES).toHaveLength(15);
     expect(new Set(PAGE_ROUTES.map((r) => r.name)).size).toBe(15);
+  });
+
+  it('ships no untranslated English outside the recorded cognates and product names', () => {
+    // Every non-English locale must translate every string, with one
+    // documented exception: the strings that are genuinely the same word in
+    // that language, or a product name / acronym. Those are listed in
+    // `scripts/locale-data/intentional-identical.json`. A new English
+    // placeholder slipping into a locale fails here instead of shipping.
+    const enValues = new Map(baseLocale.entries.map((e) => [e.key, e.value]));
+    const problems: string[] = [];
+
+    for (const { code } of LOCALES) {
+      if (code.startsWith('en-')) continue;
+      const locale = loadLocale(`${code}.json`);
+      for (const { key, value } of locale.entries) {
+        if (value !== enValues.get(key)) continue;
+        if (INTENTIONALLY_IDENTICAL[key]?.includes(code)) continue;
+        problems.push(`${code}: ${key} = ${JSON.stringify(value)}`);
+      }
+    }
+
+    expect(
+      problems,
+      `these strings ship the English source in a non-English locale without being recorded as an intentional cognate or product name:\n - ${problems
+        .slice(0, 40)
+        .join('\n - ')}`,
+    ).toHaveLength(0);
   });
 
   it('reads real, non-English resources for a sample of locales', async () => {

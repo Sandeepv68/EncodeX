@@ -1,12 +1,12 @@
 # Renderer, state और सबसिस्टम
 
-<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=104 error-codes=29 -->
+<!-- drift:audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=106 error-codes=29 -->
 
 ## Renderer आर्किटेक्चर
 
 ### रेंडर ट्री
 
-सभी पंद्रह पेज डायनेमिक `import()` से code-split हैं और प्रति-पेज `ErrorBoundary` के अंतर्गत load होते हैं। पेज का chunk लोड होने तक रूट उसी पेज का लोडिंग स्केलेटन दिखाता है: <!-- drift: renderer-pages=15 -->
+सभी पंद्रह पेज डायनेमिक `import()` से code-split हैं और प्रति-पेज `ErrorBoundary` के अंतर्गत load होते हैं। पेज का chunk लोड होने तक रूट उसी पेज का लोडिंग स्केलेटन दिखाता है: <!-- drift:renderer-pages=15 -->
 
 | पेज             | Route          | उद्देश्य                                                       |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -124,7 +124,7 @@ Image *compression स्वयं* बस एक conversion है: Image Compr
 
 ## एरर हैंडलिंग
 
-Error system (`src/shared/errors.ts`) 29 typed codes define करता है <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — प्रत्येक default user-facing message के साथ।
+Error system (`src/shared/errors.ts`) 29 typed codes define करता है <!-- drift:error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — प्रत्येक default user-facing message के साथ।
 
 फ़्लो हमेशा same रहता है:
 

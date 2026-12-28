@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "مجلد «الفيديوهات» الخاص بالنظام",
     "outputFolderBrowse": "استعراض",
     "outputFolderReset": "استخدام الإعداد الافتراضي للنظام",
-    "outputFolderDefault": "الافتراضي: {{folder}}"
+    "outputFolderDefault": "الافتراضي: {{folder}}",
+    "transcoderBackends": {
+      "title": "واجهات الترميز",
+      "hint": "يعرض محركات الوسائط المتاحة للترميز. مرّر المؤشر فوق واجهة لعرض حالتها، وحدّدها لمعرفة ما هي وأين تم العثور عليها في هذا النظام.",
+      "refresh": "إعادة الفحص",
+      "available": "متاحة",
+      "unavailable": "غير متاحة",
+      "tooltipChecking": "جارٍ فحص التوفر...",
+      "tooltipFailed": "تعذر تحديد توفر واجهات الترميز.",
+      "tooltipAvailable": "{{name}} متاحة وجاهزة للاستخدام.",
+      "tooltipUnavailable": "{{name}} غير متاحة. مفقود: {{missing}}",
+      "location": "الموقع",
+      "sourceBundled": "مرفقة مع EncodeX",
+      "sourcePath": "تم العثور عليها في PATH النظام",
+      "sourceMissing": "غير موجود",
+      "notFound": "غير موجود في هذا النظام",
+      "missingLabel": "الملفات التنفيذية المفقودة",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "إطار BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "محرك EncodeX الافتراضي. يقود FFmpeg عبر واجهة fluent-ffmpeg التي تبلّغ عن التقدم ومعلومات المسارات مباشرة بدل تحليل مخرجات الطرفية.",
+        "fftool": "يشغّل ملفات FFmpeg الثنائية نفسها كعملية فرعية ويحلل مخرجاتها. مفيد عندما يتصرف غلاف الواجهة بشكل غير سليم مع ملف معين.",
+        "bmf": "إطار ByteLynx Media الخارجي. لا يأتي مع EncodeX: ثبّته بشكل منفصل وتأكد من وجود bmf_ffmpeg و bmf_ffprobe في PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "اختصارات لوحة المفاتيح",
@@ -929,7 +956,7 @@
     "download": "تنزيل",
     "downloading": "جارٍ تنزيل التحديث...",
     "cancelDownload": "إلغاء التنزيل",
-    "readyToInstall": "تم تنزيل التحديث وجاهز للتثبيت. سيتم إعادة تشغيل التطبيق لتطبيق التحديث.",
+    "readyToInstall": "تم تنزيل التحديث v{{version}} وهو جاهز. ثبّت وأعد التشغيل الآن، أو اختر التثبيت عند إعادة التشغيل التالية.",
     "installRestart": "تثبيت وإعادة التشغيل",
     "later": "لاحقاً",
     "cancel": "إلغاء",

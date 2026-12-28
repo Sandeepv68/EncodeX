@@ -61,16 +61,50 @@ function executableName(base: string): string {
  *   for the system-installed executable
  */
 export function getFfmpegPath(): string {
-  if (isPackaged()) {
-    const bundled = join((process as unknown as { resourcesPath: string }).resourcesPath, 'ffmpeg-static', executableName('ffmpeg'));
-    if (existsSync(bundled)) return bundled;
-    log.warn(LOG_FFMPEG_STATIC_NOT_FOUND_FALLING_BACK_TO_SYSTEM_FFMPEG);
-    return TRANSCODER_COMMANDS.FFMPEG;
-  }
-  const staticPath = ffmpegStatic ?? '';
-  if (staticPath && existsSync(staticPath)) return staticPath;
+  const bundled = resolveBundledFfmpeg();
+  if (bundled) return bundled;
   log.warn(LOG_FFMPEG_STATIC_NOT_FOUND_FALLING_BACK_TO_SYSTEM_FFMPEG);
   return TRANSCODER_COMMANDS.FFMPEG;
+}
+
+/**
+ * Resolves the bundled ffmpeg executable without falling back to the system
+ * command and without logging a warning.
+ *
+ * The backend status report needs to tell "shipped with the app" apart from
+ * "installed on this machine", so it asks for the bundled copy directly.
+ * @returns {string | null} Absolute path of the bundled binary, or null when
+ *   the app does not ship one.
+ */
+export function resolveBundledFfmpeg(): string | null {
+  if (isPackaged()) {
+    const bundled = join((process as unknown as { resourcesPath: string }).resourcesPath, 'ffmpeg-static', executableName('ffmpeg'));
+    return existsSync(bundled) ? bundled : null;
+  }
+  const staticPath = ffmpegStatic ?? '';
+  return staticPath && existsSync(staticPath) ? staticPath : null;
+}
+
+/**
+ * Resolves the bundled ffprobe executable without falling back to the system
+ * command and without logging a warning.
+ * @returns {string | null} Absolute path of the bundled binary, or null when
+ *   the app does not ship one.
+ */
+export function resolveBundledFfprobe(): string | null {
+  if (isPackaged()) {
+    const bundled = join(
+      (process as unknown as { resourcesPath: string }).resourcesPath,
+      'ffprobe-static',
+      'bin',
+      process.platform,
+      process.arch,
+      executableName('ffprobe'),
+    );
+    return existsSync(bundled) ? bundled : null;
+  }
+  if (ffprobeStaticPath && existsSync(ffprobeStaticPath)) return ffprobeStaticPath;
+  return null;
 }
 
 /**
@@ -84,20 +118,8 @@ export function getFfmpegPath(): string {
  *   for the system-installed executable
  */
 export function getFfprobePath(): string {
-  if (isPackaged()) {
-    const bundled = join(
-      (process as unknown as { resourcesPath: string }).resourcesPath,
-      'ffprobe-static',
-      'bin',
-      process.platform,
-      process.arch,
-      executableName('ffprobe'),
-    );
-    if (existsSync(bundled)) return bundled;
-    log.warn(LOG_FFPROBE_STATIC_NOT_FOUND_FALLING_BACK_TO_SYSTEM_FFPROBE);
-    return TRANSCODER_COMMANDS.FFPROBE;
-  }
-  if (ffprobeStaticPath && existsSync(ffprobeStaticPath)) return ffprobeStaticPath;
+  const bundled = resolveBundledFfprobe();
+  if (bundled) return bundled;
   log.warn(LOG_FFPROBE_STATIC_NOT_FOUND_FALLING_BACK_TO_SYSTEM_FFPROBE);
   return TRANSCODER_COMMANDS.FFPROBE;
 }

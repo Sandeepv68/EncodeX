@@ -1,6 +1,6 @@
 # 🔌 IPC Channels & electronAPI
 
-<!-- drift:ipc-channels=135 -->
+<!-- drift:ipc-channels=136 -->
 
 All channel names are centralized in `src/shared/ipc-channels.ts`.
 
@@ -24,6 +24,7 @@ All channel names are centralized in `src/shared/ipc-channels.ts`.
 | `get-video-preview`            | `filePath`                               | `string \| null` (data URL)                    |
 | `get-capabilities`             | —                                        | `EncoderCapabilities \| null`                  |
 | `get-bmf-status`               | —                                        | `BmfStatus`                                    |
+| `get-transcoder-status`        | —                                        | `TranscoderBackendStatus[]`                    |
 | `copilot-plan`                 | `CopilotPlanRequest`                     | `CopilotPlan`                                  |
 | `convert-file`                 | `input, output, options, transcoderType` | `void`                                         |
 | `cancel-conversion`            | —                                        | `void`                                         |

@@ -19,7 +19,7 @@ EncodeX 已在 **[Microsoft Store](https://apps.microsoft.com/detail/9NWL11S50L1
   <MicrosoftStoreBadge />
 </div>
 
-需要最新版本、便携安装或 **Windows ARM64**？请使用直接下载。
+需要最新版本、便携安装或 **Windows ARM64**？请使用直接下载。 也可从 [SourceForge](https://sourceforge.net/projects/encodex-media-converter/) 镜像下载。
 
 ### 直接下载
 

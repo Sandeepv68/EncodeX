@@ -86,6 +86,7 @@ import {
   LogEntry,
   EncoderCapabilities,
   BmfStatus,
+  TranscoderBackendStatus,
   WaveformData,
   ThumbnailStrip,
   WhenDoneAction,
@@ -538,6 +539,12 @@ const api = {
    * @returns {Promise<BmfStatus>} Availability plus the names of any missing executables.
    */
   getBmfStatus: () => ipcRenderer.invoke(IPC.GET_BMF_STATUS) as Promise<BmfStatus>,
+  /**
+   * Reports whether every transcoder backend is usable and where its
+   * executables live (bundled with the app, on the system PATH, or missing).
+   * @returns {Promise<TranscoderBackendStatus[]>} One status entry per backend.
+   */
+  getTranscoderStatus: () => ipcRenderer.invoke(IPC.GET_TRANSCODER_STATUS) as Promise<TranscoderBackendStatus[]>,
   workflowList: () => ipcRenderer.invoke(IPC.WORKFLOW_LIST) as Promise<WorkflowDefinition[]>,
   workflowGet: (id: string) => ipcRenderer.invoke(IPC.WORKFLOW_GET, id) as Promise<WorkflowDefinition | null>,
   workflowSave: (definition: WorkflowDefinition) => ipcRenderer.invoke(IPC.WORKFLOW_SAVE, definition) as Promise<WorkflowDefinition>,

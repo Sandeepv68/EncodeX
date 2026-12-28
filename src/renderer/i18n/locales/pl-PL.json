@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Systemowy folder Wideo",
     "outputFolderBrowse": "Przeglądaj",
     "outputFolderReset": "Użyj domyślnego folderu systemowego",
-    "outputFolderDefault": "Domyślny: {{folder}}"
+    "outputFolderDefault": "Domyślny: {{folder}}",
+    "transcoderBackends": {
+      "title": "Backendy transkodowania",
+      "hint": "Pokazuje, które silniki multimedialne są dostępne do transkodowania. Najedź myszą na backend, aby zobaczyć jego stan, i wybierz go, aby dowiedzieć się, czym jest i gdzie został znaleziony w tym systemie.",
+      "refresh": "Sprawdź ponownie",
+      "available": "Dostępny",
+      "unavailable": "Niedostępny",
+      "tooltipChecking": "Sprawdzanie dostępności...",
+      "tooltipFailed": "Nie udało się ustalić dostępności backendów transkodowania.",
+      "tooltipAvailable": "{{name}} jest dostępny i gotowy do pracy.",
+      "tooltipUnavailable": "{{name}} jest niedostępny. Brakuje: {{missing}}",
+      "location": "Lokalizacja",
+      "sourceBundled": "Dołączony do EncodeX",
+      "sourcePath": "Znaleziony w PATH systemu",
+      "sourceMissing": "Nie znaleziono",
+      "notFound": "Nie znaleziono w tym systemie",
+      "missingLabel": "Brakujące programy",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Framework BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "Domyślny silnik EncodeX. Steruje FFmpegem przez API fluent-ffmpeg, które bezpośrednio raportuje postęp i informacje o strumieniach zamiast przeszukiwać wyjście konsoli.",
+        "fftool": "Uruchamia te same pliki FFmpeg jako proces potomny i analizuje jego wyjście. Przydatne, gdy opakowanie API działa nieprawidłowo przy konkretnym pliku.",
+        "bmf": "Framework ByteLynx Media. Nie jest dołączony do EncodeX: zainstaluj go osobno i upewnij się, że bmf_ffmpeg i bmf_ffprobe znajdują się w PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Skróty klawiszowe",
@@ -929,7 +956,7 @@
     "download": "Pobierz",
     "downloading": "Pobieranie aktualizacji...",
     "cancelDownload": "Anuluj pobieranie",
-    "readyToInstall": "Aktualizacja pobrana i gotowa do instalacji. Aplikacja zostanie uruchomiona ponownie, aby zastosować aktualizację.",
+    "readyToInstall": "Aktualizacja v{{version}} została pobrana i jest gotowa. Zainstaluj i uruchom ponownie teraz albo wybierz instalację przy następnym uruchomieniu.",
     "installRestart": "Zainstaluj i uruchom ponownie",
     "later": "Później",
     "cancel": "Anuluj",

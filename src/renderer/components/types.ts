@@ -782,6 +782,26 @@ export interface AiConnectionStatusProps {
   elevated?: boolean;
 }
 
+/** Props for {@link TranscoderBackendLogo}. */
+export interface TranscoderBackendLogoProps {
+  /** Backend whose mark should be drawn. */
+  type: TranscoderType;
+  /** Square size of the mark in pixels. */
+  size?: number;
+}
+
+/** Props for {@link TranscoderBackendsSection}. */
+export interface TranscoderBackendsSectionProps {
+  /** True when the section is on the visible tab; the probe runs only then. */
+  active: boolean;
+}
+
+/** Props for {@link AdvancedSettingsTab}. */
+export interface AdvancedSettingsTabProps {
+  /** True when the Advanced tab is the selected one. */
+  active: boolean;
+}
+
 /* ------------------------------------------------------------------ *
  * GettingStartedCard
  * ------------------------------------------------------------------ */

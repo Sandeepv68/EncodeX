@@ -1,12 +1,12 @@
 # Renderer, estado y subsistemas
 
-<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=104 error-codes=29 -->
+<!-- drift:audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=106 error-codes=29 -->
 
 ## Arquitectura del renderer
 
 ### Árbol de renderizado
 
-Las quince páginas se dividen con una `import()` dinámica y se cargan bajo un `ErrorBoundary` por página. Mientras se carga el fragmento de una página, la ruta muestra el esqueleto de carga de esa misma página: <!-- drift: renderer-pages=15 -->
+Las quince páginas se dividen con una `import()` dinámica y se cargan bajo un `ErrorBoundary` por página. Mientras se carga el fragmento de una página, la ruta muestra el esqueleto de carga de esa misma página: <!-- drift:renderer-pages=15 -->
 
 | Página          | Ruta            | Propósito                                                        |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -124,7 +124,7 @@ La *compresión de imágenes en sí* es solo una conversión: la página Image C
 
 ## Manejo de errores
 
-El sistema de errores (`src/shared/errors.ts`) define 29 códigos tipados <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — cada uno con un mensaje predeterminado orientado al usuario.
+El sistema de errores (`src/shared/errors.ts`) define 29 códigos tipados <!-- drift:error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — cada uno con un mensaje predeterminado orientado al usuario.
 
 El flujo es siempre el mismo:
 

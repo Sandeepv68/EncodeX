@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "सिस्टम का Videos फ़ोल्डर",
     "outputFolderBrowse": "ब्राउज़ करें",
     "outputFolderReset": "सिस्टम डिफ़ॉल्ट का उपयोग करें",
-    "outputFolderDefault": "डिफ़ॉल्ट: {{folder}}"
+    "outputFolderDefault": "डिफ़ॉल्ट: {{folder}}",
+    "transcoderBackends": {
+      "title": "ट्रांसकोडिंग बैकएंड",
+      "hint": "दिखाता है कि ट्रांसकोडिंग के लिए कौन-से मीडिया इंजन उपलब्ध हैं। किसी बैकएंड पर माउस रखकर उसकी स्थिति देखें, और उसे चुनकर जानें कि वह क्या है और इस सिस्टम में कहाँ मिला।",
+      "refresh": "फिर से जाँचें",
+      "available": "उपलब्ध",
+      "unavailable": "अनुपलब्ध",
+      "tooltipChecking": "उपलब्धता जाँची जा रही है...",
+      "tooltipFailed": "ट्रांसकोडिंग बैकएंड की उपलब्धता निर्धारित नहीं की जा सकी।",
+      "tooltipAvailable": "{{name}} उपलब्ध है और उपयोग के लिए तैयार है।",
+      "tooltipUnavailable": "{{name}} अनुपलब्ध है। गुम: {{missing}}",
+      "location": "स्थान",
+      "sourceBundled": "EncodeX के साथ बंडल्ड",
+      "sourcePath": "सिस्टम PATH में मिला",
+      "sourceMissing": "नहीं मिला",
+      "notFound": "इस सिस्टम में नहीं मिला",
+      "missingLabel": "गायब निष्पादन योग्य फ़ाइलें",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF फ़्रेमवर्क"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX का डिफ़ॉल्ट इंजन। यह fluent-ffmpeg API के ज़रिए FFmpeg को चलाता है, जो कंसोल आउटपुट पढ़ने के बजाय प्रगति और स्ट्रीम जानकारी सीधे देता है।",
+        "fftool": "उन्हीं FFmpeg बाइनरी को चाइल्ड प्रोसेस के रूप में चलाकर उनका आउटपुट पढ़ता है। किसी विशेष फ़ाइल पर API रैपर बिगड़े तो उपयोगी है।",
+        "bmf": "तृतीय-पक्ष ByteLynx Media फ़्रेमवर्क। यह EncodeX के साथ नहीं आता: इसे अलग से इंस्टॉल करें और सुनिश्चित करें कि bmf_ffmpeg और bmf_ffprobe आपके PATH में हैं।"
+      }
+    }
   },
   "shortcuts": {
     "title": "कीबोर्ड शॉर्टकट",
@@ -929,7 +956,7 @@
     "download": "डाउनलोड",
     "downloading": "अपडेट डाउनलोड हो रहा है...",
     "cancelDownload": "डाउनलोड रद्द करें",
-    "readyToInstall": "अपडेट डाउनलोड हो गया है और इंस्टॉल के लिए तैयार है। अपडेट लागू करने के लिए ऐप रीस्टार्ट होगा।",
+    "readyToInstall": "अपडेट v{{version}} डाउनलोड हो गया है और तैयार है। अभी इंस्टॉल करके रीस्टार्ट करें, या अगली बार रीस्टार्ट पर इंस्टॉल करना चुनें।",
     "installRestart": "इंस्टॉल करें और रीस्टार्ट करें",
     "later": "बाद में",
     "cancel": "रद्द करें",

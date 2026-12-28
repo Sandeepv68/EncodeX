@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "系統「影片」資料夾",
     "outputFolderBrowse": "瀏覽",
     "outputFolderReset": "使用系統預設值",
-    "outputFolderDefault": "預設：{{folder}}"
+    "outputFolderDefault": "預設：{{folder}}",
+    "transcoderBackends": {
+      "title": "轉碼後端",
+      "hint": "顯示可用於轉碼的媒體引擎。將滑鼠停在後端上可查看狀態，點選後即可了解它是什麼以及在本系統中的位置。",
+      "refresh": "重新檢查",
+      "available": "可用",
+      "unavailable": "無法使用",
+      "tooltipChecking": "正在檢查可用性...",
+      "tooltipFailed": "無法判斷轉碼後端的可用性。",
+      "tooltipAvailable": "{{name}} 可用，可立即使用。",
+      "tooltipUnavailable": "{{name}} 無法使用。缺少：{{missing}}",
+      "location": "位置",
+      "sourceBundled": "隨 EncodeX 一起提供",
+      "sourcePath": "在系統 PATH 中找到",
+      "sourceMissing": "找不到",
+      "notFound": "在本系統中找不到",
+      "missingLabel": "缺少的執行檔",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "BMF 框架"
+      },
+      "descriptions": {
+        "ffmpeg": "EncodeX 的預設引擎。它透過 fluent-ffmpeg API 驅動 FFmpeg，直接回報進度與串流資訊，而不必解析主控台輸出。",
+        "fftool": "以子行程方式執行相同的 FFmpeg 執行檔並解析其輸出。當 API 包裝在特定檔案上出問題時相當有用。",
+        "bmf": "第三方的 ByteLynx Media 框架。它不隨 EncodeX 一起提供：請另行安裝，並確保 bmf_ffmpeg 與 bmf_ffprobe 位於 PATH 中。"
+      }
+    }
   },
   "shortcuts": {
     "title": "鍵盤快速鍵",
@@ -929,7 +956,7 @@
     "download": "下載",
     "downloading": "正在下載更新...",
     "cancelDownload": "取消下載",
-    "readyToInstall": "更新已下載並準備安裝。應用程式將重新啟動以套用更新。",
+    "readyToInstall": "更新 v{{version}} 已下載並準備就緒。立即安裝並重新啟動，或選擇在下次重新啟動時安裝。",
     "installRestart": "安裝並重新啟動",
     "later": "稍後",
     "cancel": "取消",

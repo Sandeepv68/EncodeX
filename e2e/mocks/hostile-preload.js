@@ -61,6 +61,7 @@ const API_TABLE = {
   getVideoPreview: { kind: 'invoke', channel: IPC.GET_VIDEO_PREVIEW, params: ['filePath'] },
   getCapabilities: { kind: 'invoke', channel: IPC.GET_CAPABILITIES, params: [] },
   getBmfStatus: { kind: 'invoke', channel: IPC.GET_BMF_STATUS, params: [] },
+  getTranscoderStatus: { kind: 'invoke', channel: IPC.GET_TRANSCODER_STATUS, params: [] },
   historyList: { kind: 'invoke', channel: IPC.HISTORY_LIST, params: [] },
   historyGetThumbnail: { kind: 'invoke', channel: IPC.HISTORY_GET_THUMBNAIL, params: ['id'] },
   historyClear: { kind: 'invoke', channel: IPC.HISTORY_CLEAR, params: [] },

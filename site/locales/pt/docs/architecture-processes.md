@@ -1,6 +1,6 @@
 # Processos, sistema de build & inicialização
 
-<!-- drift:video-codecs=51 audio-codecs=27 pixel-formats=56 log-constants=599 ipc-channels=135 -->
+<!-- drift:video-codecs=51 audio-codecs=27 pixel-formats=56 log-constants=599 ipc-channels=136 -->
 
 ## Modelo de processos
 

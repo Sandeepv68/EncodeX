@@ -1,12 +1,12 @@
 # 🖥️ Renderer, State & Subsystems
 
-<!-- drift: renderer-pages=15 renderer-stores=25 renderer-components=104 renderer-components-top=59 renderer-styles=84 error-codes=29 -->
+<!-- drift:renderer-pages=15 renderer-stores=25 renderer-components=106 renderer-components-top=59 renderer-styles=85 error-codes=29 -->
 
 ## 🌳 Renderer Architecture
 
 ### Render tree
 
-All fifteen pages are code-split with a dynamic `import()` and loaded under a per-page `ErrorBoundary`. While a page chunk is in flight, the route renders that page's own loading skeleton: <!-- drift: renderer-pages=15 -->
+All fifteen pages are code-split with a dynamic `import()` and loaded under a per-page `ErrorBoundary`. While a page chunk is in flight, the route renders that page's own loading skeleton: <!-- drift:renderer-pages=15 -->
 
 | Page            | Route          | Purpose                                                        |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -124,7 +124,7 @@ Image *compression itself* is just a conversion: the Image Compress page builds 
 
 ## 🛡️ Error Handling
 
-The error system (`src/shared/errors.ts`) defines 29 typed codes <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — each with a default user-facing message.
+The error system (`src/shared/errors.ts`) defines 29 typed codes <!-- drift:error-codes=29 --> — `FILE_NOT_FOUND`, `FFMPEG_NOT_FOUND`, `FFPROBE_NOT_FOUND`, `CONVERSION_FAILED`, `INVALID_FORMAT`, `PROBE_FAILED`, `QUEUE_ERROR`, `PLAYER_ERROR`, `CANCELLED`, `BMF_NOT_AVAILABLE`, `OUTPUT_NOT_SPECIFIED`, `INPUT_NOT_SPECIFIED`, `OUTPUT_EXISTS`, `INVALID_QUEUE_FILE`, `INVALID_WORKFLOW_FILE`, `FILTERS_REQUIRE_RE_ENCODE`, `INVALID_VIDEO_FILTERS`, `STREAM_NOT_FOUND`, `INCOMPATIBLE_CONTAINER`, `AUXILIARY_INPUT_NOT_FOUND`, `PERMISSION_DENIED`, `OPERATION_TIMED_OUT`, `UNSAFE_ARGUMENTS`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSLATION_UNAVAILABLE`, `AI_NOT_CONFIGURED`, `AI_CONNECTOR_FAILED`, `AI_RESPONSE_INVALID`, `UNKNOWN` — each with a default user-facing message.
 
 The flow is always the same:
 

@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Folder Video sistem",
     "outputFolderBrowse": "Semak imbas",
     "outputFolderReset": "Gunakan lalai sistem",
-    "outputFolderDefault": "Lalai: {{folder}}"
+    "outputFolderDefault": "Lalai: {{folder}}",
+    "transcoderBackends": {
+      "title": "Backend transkod",
+      "hint": "Memaparkan enjin media yang tersedia untuk transkod. Letakkan penuding pada satu backend untuk melihat statusnya, dan pilihnya untuk mengetahui apa itu serta di mana ia ditemui pada sistem ini.",
+      "refresh": "Semak semula",
+      "available": "Tersedia",
+      "unavailable": "Tidak tersedia",
+      "tooltipChecking": "Sedang menyemak ketersediaan...",
+      "tooltipFailed": "Ketersediaan backend transkod tidak dapat ditentukan.",
+      "tooltipAvailable": "{{name}} tersedia dan sedia digunakan.",
+      "tooltipUnavailable": "{{name}} tidak tersedia. Hilang: {{missing}}",
+      "location": "Lokasi",
+      "sourceBundled": "Disertakan bersama EncodeX",
+      "sourcePath": "Dijumpai dalam PATH sistem",
+      "sourceMissing": "Tidak dijumpai",
+      "notFound": "Tidak dijumpai pada sistem ini",
+      "missingLabel": "Fail boleh laksana yang hilang",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Rangka kerja BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "Enjin lalai EncodeX. Ia memandu FFmpeg melalui API fluent-ffmpeg, yang melaporkan kemajuan dan maklumat strim secara langsung dan bukannya mengimbas output konsol.",
+        "fftool": "Menjalankan binari FFmpeg yang sama sebagai proses anak dan menguraikan keluarannya. Berguna apabila pembalut API pelik pada fail tertentu.",
+        "bmf": "Rangka kerja ByteLynx Media pihak ketiga. Ia tidak disertakan bersama EncodeX: pasang sendiri dan pastikan bmf_ffmpeg serta bmf_ffprobe berada dalam PATH anda."
+      }
+    }
   },
   "shortcuts": {
     "title": "Pintasan Papan Kekunci",
@@ -929,7 +956,7 @@
     "download": "Muat turun",
     "downloading": "Memuat turun kemas kini...",
     "cancelDownload": "Batalkan muat turun",
-    "readyToInstall": "Kemas kini dimuat turun dan sedia dipasang. Apl akan dimulakan semula untuk menggunakan kemas kini.",
+    "readyToInstall": "Kemas kini v{{version}} telah dimuat turun dan sedia. Pasang & mulakan semula sekarang, atau pilih untuk memasang pada mula semula seterusnya.",
     "installRestart": "Pasang dan mulakan semula",
     "later": "Nanti",
     "cancel": "Batal",
@@ -1572,7 +1599,7 @@
     "detailTabsLabel": "Sifat dan konsol",
     "collapseLibrary": "Tutup pustaka",
     "expandLibrary": "Buka pustaka",
-    "libraryPanelTitle": "Library",
+    "libraryPanelTitle": "Pustaka",
     "libraryPanelLabel": "Pustaka nod aliran kerja",
     "nodeMissingPath": "Tiada laluan ditetapkan",
     "nodeMissingBackend": "Tiada enjin ditetapkan",

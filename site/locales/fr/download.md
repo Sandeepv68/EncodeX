@@ -19,7 +19,7 @@ EncodeX est disponible sur le **[Microsoft Store](https://apps.microsoft.com/det
   <MicrosoftStoreBadge />
 </div>
 
-Vous préférez la dernière version, une installation portable ou **Windows ARM64** ? Utilisez le téléchargement direct.
+Vous préférez la dernière version, une installation portable ou **Windows ARM64** ? Utilisez le téléchargement direct. Également disponible en miroir sur [SourceForge](https://sourceforge.net/projects/encodex-media-converter/).
 
 ### Téléchargement direct
 

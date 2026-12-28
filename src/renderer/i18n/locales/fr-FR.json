@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "Dossier Vidéos du système",
     "outputFolderBrowse": "Parcourir",
     "outputFolderReset": "Utiliser le dossier système par défaut",
-    "outputFolderDefault": "Par défaut : {{folder}}"
+    "outputFolderDefault": "Par défaut : {{folder}}",
+    "transcoderBackends": {
+      "title": "Moteurs de transcodage",
+      "hint": "Indique les moteurs multimédias disponibles pour le transcodage. Survolez un moteur pour connaître son état, puis sélectionnez-le pour savoir ce qu'il est et où il a été trouvé sur ce système.",
+      "refresh": "Vérifier à nouveau",
+      "available": "Disponible",
+      "unavailable": "Indisponible",
+      "tooltipChecking": "Vérification de la disponibilité...",
+      "tooltipFailed": "Impossible de déterminer la disponibilité des moteurs de transcodage.",
+      "tooltipAvailable": "{{name}} est disponible et prêt à l'emploi.",
+      "tooltipUnavailable": "{{name}} n'est pas disponible. Manquant : {{missing}}",
+      "location": "Emplacement",
+      "sourceBundled": "Fourni avec EncodeX",
+      "sourcePath": "Trouvé dans le PATH du système",
+      "sourceMissing": "Introuvable",
+      "notFound": "Introuvable sur ce système",
+      "missingLabel": "Exécutables manquants",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "Framework BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "Le moteur par défaut d'EncodeX. Il pilote FFmpeg via l'API fluent-ffmpeg, qui fournit directement la progression et les informations de flux au lieu d'analyser la sortie de la console.",
+        "fftool": "Exécute les mêmes binaires FFmpeg dans un processus enfant et analyse leur sortie. Utile lorsque l'API se comporte mal sur un fichier donné.",
+        "bmf": "Le framework ByteLynx Media. Il n'est pas fourni avec EncodeX : installez-le séparément et assurez-vous que bmf_ffmpeg et bmf_ffprobe figurent dans votre PATH."
+      }
+    }
   },
   "shortcuts": {
     "title": "Raccourcis clavier",
@@ -929,7 +956,7 @@
     "download": "Télécharger",
     "downloading": "Téléchargement de la mise à jour...",
     "cancelDownload": "Annuler le téléchargement",
-    "readyToInstall": "Mise à jour téléchargée et prête à installer. L'application redémarrera pour appliquer la mise à jour.",
+    "readyToInstall": "La mise à jour v{{version}} est téléchargée et prête. Installer et redémarrer maintenant, ou choisir de l’installer au prochain redémarrage.",
     "installRestart": "Installer et redémarrer",
     "later": "Plus tard",
     "cancel": "Annuler",

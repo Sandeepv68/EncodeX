@@ -284,6 +284,7 @@ const api = {
   getCapabilities: () => Promise.resolve(state.capabilitiesResult),
   compressImage: () => Promise.resolve(state.compressImageResult),
   getBmfStatus: () => Promise.resolve(cloneMockValue(state.workflowBmfStatus)),
+  getTranscoderStatus: () => Promise.resolve([]),
 
   workflowList: () => Promise.resolve(cloneMockValue(state.workflows)),
   workflowGet: (id) => Promise.resolve(cloneMockValue(state.workflows.find((item) => item.id === id)) || null),

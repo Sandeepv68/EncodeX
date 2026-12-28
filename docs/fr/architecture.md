@@ -1,6 +1,6 @@
 # Architecture
 
-<!-- drift: error-codes=29 mcp-tools=36 mcp-registrations=37 renderer-pages=15 renderer-stores=25 renderer-components=104 ipc-channels=135 test-files=419 e2e-specs=35 -->
+<!-- drift:error-codes=29 mcp-tools=36 mcp-registrations=37 renderer-pages=15 renderer-stores=25 renderer-components=106 ipc-channels=136 test-files=422 e2e-specs=35 -->
 
 EncodeX est un outil multimédia de conversion multiplateforme construit sur FFmpeg, React, TypeScript et Electron. Il s'adresse aux développeurs qui veulent comprendre comment les pièces s'emboîtent avant de contribuer.
 

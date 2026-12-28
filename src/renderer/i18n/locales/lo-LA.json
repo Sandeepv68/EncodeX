@@ -767,7 +767,34 @@
     "outputFolderPlaceholder": "ໂຟນເດີວິດີໂອຂອງລະບົບ",
     "outputFolderBrowse": "ຊອກຫາ",
     "outputFolderReset": "ໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ",
-    "outputFolderDefault": "ຄ່າເລີ່ມຕົ້ນ: {{folder}}"
+    "outputFolderDefault": "ຄ່າເລີ່ມຕົ້ນ: {{folder}}",
+    "transcoderBackends": {
+      "title": "ຫຼັງຫຼາຍດ້ວມສະຫັດວິດີໂອ",
+      "hint": "ສະແດງວ່າເຄື່ອງມີດາມີດີຫຼືໂຕໜ້າໃດໃຊ້ໄດ້ໃນການແປງສະຫັດວິດີໂອ. ວາງມືເທິງຫຼັງຫຼາຍເພື່ອເບິ່ງສະຖານະຂອງມັນ, ແລ້ວກົດເພື່ອເບິ່ງວ່າມັນແມ່ນຫຍັງແລະ ພົບຢູ່ໃສ່ລະບົບນີ້ບ່ອນໃດ.",
+      "refresh": "ກວດສອບອີກຄັ້ງ",
+      "available": "ໃຊ້ໄດ້",
+      "unavailable": "ໃຊ້ບໍ່ໄດ້",
+      "tooltipChecking": "ກຳລັງກວດສອບຄວາມພ້ອມ...",
+      "tooltipFailed": "ບໍ່ສາມາຖານຄວາມພ້ອມຂອງຫຼັງຫຼາຍໄດ້.",
+      "tooltipAvailable": "{{name}} ໃຊ້ໄດ້ ແລະ ພ້ອມພໍ້າເຮັດງານໄດ້.",
+      "tooltipUnavailable": "{{name}} ໃຊ້ບໍ່ໄດ້. ຂາດ: {{missing}}",
+      "location": "ຕຳແຫນ່",
+      "sourceBundled": "ລວມມາພ້ອມ EncodeX",
+      "sourcePath": "ພົບໃນ PATH ຂອງລະບົບ",
+      "sourceMissing": "ບໍ່ພົບ",
+      "notFound": "ບໍ່ພົບໃນລະບົບນີ້",
+      "missingLabel": "ໂປຣແກຣມທີ່ຂາດ",
+      "names": {
+        "ffmpeg": "FFmpeg (API)",
+        "fftool": "FFmpeg (CLI)",
+        "bmf": "ເຟຣມເວີກ BMF"
+      },
+      "descriptions": {
+        "ffmpeg": "ເຄື່ອງຫຼິກມາດຽວຂອງ EncodeX. ມັນຂັບ FFmpeg ຜ່ານ fluent-ffmpeg API ຊຶ່ງລາຍງານຄວາມຄືບໜ້າ ແລະຂໍ້ມູນສະຕະມເດັດ ດ້ວຍການລາຍງານໄດ້ຈົນແທນການຂູດຂໍ້ມູນຈາກຄອນໂຊນ.",
+        "fftool": "ລັງໄບນາຢູ່ FFmpeg ຊຸດດຽວກັນເປັນກະການຍ່ອຍ ແລະວິເຄະຜົນລັບຂອງມັນ. ມີປະໂຍນໃຊ້ເມື່ອ API ມີພຸດຕິດກັບໄຟລ໌ໜຶ່ງ.",
+        "bmf": "ເຟຣມເວີກ ByteLynx Media ຈາກບໍ່ປານຂອງສາມ. ມັນບໍ່ໄດ້ລວມມາພ້ອມ EncodeX: ຕິດຕັ້ງເປັນເອົາໆ ແລະ ກວດສອບວ່າ bmf_ffmpeg ແລະ bmf_ffprobe ຢູ່ໃນ PATH ຂອງທ່ານ."
+      }
+    }
   },
   "shortcuts": {
     "title": "ປຸ່ມລັດແປ້ນພິມ",
@@ -929,7 +956,7 @@
     "download": "ດາວໂຫຼດ",
     "downloading": "ກຳລັງດາວໂຫຼດການອັບເດດ...",
     "cancelDownload": "ຍົກເລີກການດາວໂຫຼດ",
-    "readyToInstall": "ດາວໂຫຼດການອັບເດດສຳເລັດແລ້ວ ແລະ ພ້ອມຕິດຕັ້ງ. ແອັບຈະຣີສະທາດເພື່ອນຳໃຊ້ການອັບເດດ.",
+    "readyToInstall": "ອັບເດດ v{{version}} ດາວໂຫລດແລ້ວ ແລະ ພ້ອມແລ້ວ. ຕິດຕັ້ງ ແລະ ຣີສະຕາດຕອນນີ້, ຫຼື ເລືອກຕິດຕັ້ງໃນການຣີສະຕາດຄັ້ງຕໍ່ໄປ.",
     "installRestart": "ຕິດຕັ້ງ ແລະ ຣີສະທາດ",
     "later": "ພາຍຫຼັງ",
     "cancel": "ຍົກເລີກ",

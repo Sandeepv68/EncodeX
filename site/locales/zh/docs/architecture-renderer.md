@@ -1,12 +1,12 @@
 # Renderer、状态与子系统
 
-<!-- drift: audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=104 error-codes=29 -->
+<!-- drift:audio-codecs=27 copilot-operations=13 locales=56 renderer-pages=15 renderer-stores=25 renderer-components=106 error-codes=29 -->
 
 ## Renderer 架构
 
 ### 渲染树
 
-全部十五个页面都通过动态 `import()` 进行代码分割，并在每页的 `ErrorBoundary` 下加载。页面代码块加载期间，路由会显示该页面自己的加载骨架： <!-- drift: renderer-pages=15 -->
+全部十五个页面都通过动态 `import()` 进行代码分割，并在每页的 `ErrorBoundary` 下加载。页面代码块加载期间，路由会显示该页面自己的加载骨架： <!-- drift:renderer-pages=15 -->
 
 | 页面            | 路由           | 用途                                                           |
 | --------------- | -------------- | -------------------------------------------------------------- |
@@ -124,7 +124,7 @@ renderer（`components/VideoTimeline.tsx`）将波形 + 拼图渲染为可缩放
 
 ## 错误处理
 
-错误系统（`src/shared/errors.ts`）定义了 29 个类型化代码 <!-- drift: error-codes=29 --> — `FILE_NOT_FOUND`、`FFMPEG_NOT_FOUND`、`FFPROBE_NOT_FOUND`、`CONVERSION_FAILED`、`INVALID_FORMAT`、`PROBE_FAILED`、`QUEUE_ERROR`、`PLAYER_ERROR`、`CANCELLED`、`BMF_NOT_AVAILABLE`、`OUTPUT_NOT_SPECIFIED`、`INPUT_NOT_SPECIFIED`、`OUTPUT_EXISTS`、`INVALID_QUEUE_FILE`、`INVALID_WORKFLOW_FILE`、`FILTERS_REQUIRE_RE_ENCODE`、`INVALID_VIDEO_FILTERS`、`STREAM_NOT_FOUND`、`INCOMPATIBLE_CONTAINER`、`AUXILIARY_INPUT_NOT_FOUND`、`PERMISSION_DENIED`、`OPERATION_TIMED_OUT`、`UNSAFE_ARGUMENTS`、`TRANSCRIPTION_UNAVAILABLE`、`TRANSLATION_UNAVAILABLE`、`AI_NOT_CONFIGURED`、`AI_CONNECTOR_FAILED`、`AI_RESPONSE_INVALID`、`UNKNOWN` — 每个都有默认的用户可见消息。
+错误系统（`src/shared/errors.ts`）定义了 29 个类型化代码 <!-- drift:error-codes=29 --> — `FILE_NOT_FOUND`、`FFMPEG_NOT_FOUND`、`FFPROBE_NOT_FOUND`、`CONVERSION_FAILED`、`INVALID_FORMAT`、`PROBE_FAILED`、`QUEUE_ERROR`、`PLAYER_ERROR`、`CANCELLED`、`BMF_NOT_AVAILABLE`、`OUTPUT_NOT_SPECIFIED`、`INPUT_NOT_SPECIFIED`、`OUTPUT_EXISTS`、`INVALID_QUEUE_FILE`、`INVALID_WORKFLOW_FILE`、`FILTERS_REQUIRE_RE_ENCODE`、`INVALID_VIDEO_FILTERS`、`STREAM_NOT_FOUND`、`INCOMPATIBLE_CONTAINER`、`AUXILIARY_INPUT_NOT_FOUND`、`PERMISSION_DENIED`、`OPERATION_TIMED_OUT`、`UNSAFE_ARGUMENTS`、`TRANSCRIPTION_UNAVAILABLE`、`TRANSLATION_UNAVAILABLE`、`AI_NOT_CONFIGURED`、`AI_CONNECTOR_FAILED`、`AI_RESPONSE_INVALID`、`UNKNOWN` — 每个都有默认的用户可见消息。
 
 流程始终相同：
 
