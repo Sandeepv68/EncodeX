@@ -54,7 +54,7 @@ jobs:
       - name: Blocking audit gate (new high/critical fails)
         run: npm run audit:gate
       - name: Check GitHub Actions workflow lint
-        uses: reviewdog/action-actionlint@48e36f54d8da326b83ab061aee2cc5e01b5ca46f # v1
+        uses: reviewdog/action-actionlint@d45c560fb3782db3d1dfa463ee1922f9ece3efa5 # v1
         with:
           actionlint_flags: -color
 
