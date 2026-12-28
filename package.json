@@ -163,7 +163,7 @@
     "posthog-node": "^5.61.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^17.1.4",
+    "react-i18next": "^18.0.5",
     "react-router-dom": "^7.18.5",
     "simple-icons": "^16.35.0",
     "stylis-plugin-rtl": "^2.1.1",
