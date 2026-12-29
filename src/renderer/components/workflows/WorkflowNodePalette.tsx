@@ -3,7 +3,8 @@
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleInfo, faGripVertical } from '@fortawesome/free-solid-svg-icons';
-import { WORKFLOW_NODE_KINDS, workflowOperationSupportsMedia, isExecutableWorkflowNodeKind } from '../../../shared/workflows/node-kinds';
+import { WORKFLOW_NODE_KINDS } from '../../../shared/workflows/node-kinds';
+import { workflowPaletteNodeKinds } from '../../../shared/workflows/next-kinds';
 import { WORKFLOW_KIND } from '../../../shared/workflows/types';
 import type { WorkflowMediaKind, WorkflowNodeKind } from '../../../shared/workflows/types';
 import { useWorkflowStore } from '../../stores/workflowStore';
@@ -31,15 +32,16 @@ export default function WorkflowNodePalette({ embedded = false, collapsed = fals
   const { t } = useTranslation();
   const isHorizontal = layout === 'horizontal';
   const activeDefinition = useWorkflowStore((state) => state.activeDefinition);
+  const selectedNodeId = useWorkflowStore((state) => state.selectedNodeId);
   const addNode = useWorkflowStore((state) => state.addNode);
-  const detectedMediaKind = useWorkflowStore((state) => state.detectedMediaKind) ?? 'unknown';
+  const rawDetectedMediaKind = useWorkflowStore((state) => state.detectedMediaKind);
+  const detectedMediaKind = rawDetectedMediaKind ?? 'unknown';
   const inputNode = activeDefinition?.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
   const inputMediaKind = inputNode?.data.kind === WORKFLOW_KIND.INPUT ? inputNode.data.mediaKind : undefined;
   const effectiveMediaKind: WorkflowMediaKind = detectedMediaKind !== 'unknown' ? detectedMediaKind : (inputMediaKind ?? 'unknown');
-  const isFiltered = effectiveMediaKind !== 'unknown';
-  const visibleKinds = WORKFLOW_NODE_KINDS.filter(
-    (kind) => !isExecutableWorkflowNodeKind(kind) || !isFiltered || workflowOperationSupportsMedia(kind, effectiveMediaKind),
-  );
+  const selectedNode = selectedNodeId ? activeDefinition?.graph.nodes.find((node) => node.id === selectedNodeId) : undefined;
+  const isFiltered = !selectedNode && effectiveMediaKind !== 'unknown';
+  const visibleKinds = workflowPaletteNodeKinds(activeDefinition, selectedNodeId, rawDetectedMediaKind);
 
   const handleDragStart = (event: DragEvent<HTMLButtonElement>, kind: string) => {
     event.dataTransfer.setData(WORKFLOW_DND_MIME, kind);
@@ -70,6 +72,11 @@ export default function WorkflowNodePalette({ embedded = false, collapsed = fals
         });
       }
       state.addEdge({ id: '', source: id, target: selected.id });
+      return;
+    }
+
+    if (kind === WORKFLOW_KIND.OUTPUT) {
+      state.addEdge({ id: '', source: selected.id, target: id });
       return;
     }
 

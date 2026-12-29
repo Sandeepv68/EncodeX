@@ -433,6 +433,75 @@ describe('workflow component branches', () => {
     expect(edges.some((edge) => edge.source === 'op-1' && edge.target === 'output-1')).toBe(false);
   });
 
+  it('appends a palette output after a selected operation without rewiring into another output', () => {
+    const definition = graphDefinition();
+    definition.graph.edges = [createWorkflowEdge('input-1', 'op-1', 'edge-1'), createWorkflowEdge('op-1', 'output-1', 'edge-2')];
+    resetStore(definition);
+    render(<WorkflowNodePalette />);
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'op-1' }));
+
+    fireEvent.click(screen.getByTestId('workflow-palette-output'));
+
+    const state = useWorkflowStore.getState();
+    const created = state.activeDefinition?.graph.nodes.at(-1);
+    const edges = state.activeDefinition?.graph.edges ?? [];
+    expect(created?.kind).toBe('output');
+    expect(edges.some((edge) => edge.source === 'op-1' && edge.target === created?.id)).toBe(true);
+    expect(edges.some((edge) => edge.source === created?.id && edge.target === 'output-1')).toBe(false);
+    expect(edges.some((edge) => edge.source === 'output-1' && edge.target === created?.id)).toBe(false);
+    expect(edges.some((edge) => edge.source === 'op-1' && edge.target === 'output-1')).toBe(true);
+  });
+
+  it('narrows palette entries to the successors of the selected node kind', () => {
+    const audioDef = graphDefinition();
+    audioDef.graph.nodes = [
+      createWorkflowNode(
+        'input-1',
+        WORKFLOW_KIND.INPUT,
+        { x: 0, y: 0 },
+        {
+          data: { kind: WORKFLOW_KIND.INPUT, path: '/in.mp4', mediaKind: 'video' },
+        },
+      ),
+      createWorkflowNode('ea', WORKFLOW_KIND.EXTRACT_AUDIO, { x: 1, y: 0 }, { data: { kind: WORKFLOW_KIND.EXTRACT_AUDIO, options: {} } }),
+      createWorkflowNode('output-1', WORKFLOW_KIND.OUTPUT, { x: 2, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.mp3' } }),
+    ];
+    audioDef.graph.edges = [createWorkflowEdge('input-1', 'ea', 'edge-1'), createWorkflowEdge('ea', 'output-1', 'edge-2')];
+    resetStore(audioDef);
+    render(<WorkflowNodePalette />);
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'ea' }));
+
+    expect(screen.getByTestId('workflow-palette-output')).toBeTruthy();
+    expect(screen.queryByTestId('workflow-palette-input')).toBeNull();
+    expect(screen.queryByTestId('workflow-palette-transcode')).toBeNull();
+    expect(screen.queryByTestId('workflow-palette-extractAudio')).toBeNull();
+    expect(screen.queryByTestId('workflow-palette-compressImage')).toBeNull();
+
+    const imageDef = graphDefinition();
+    imageDef.graph.nodes = [
+      createWorkflowNode(
+        'input-1',
+        WORKFLOW_KIND.INPUT,
+        { x: 0, y: 0 },
+        {
+          data: { kind: WORKFLOW_KIND.INPUT, path: '/in.png', mediaKind: 'image' },
+        },
+      ),
+      createWorkflowNode('ci', WORKFLOW_KIND.COMPRESS_IMAGE, { x: 1, y: 0 }, { data: { kind: WORKFLOW_KIND.COMPRESS_IMAGE, options: {} } }),
+      createWorkflowNode('output-1', WORKFLOW_KIND.OUTPUT, { x: 2, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.jpg' } }),
+    ];
+    imageDef.graph.edges = [createWorkflowEdge('input-1', 'ci', 'edge-1'), createWorkflowEdge('ci', 'output-1', 'edge-2')];
+    act(() => {
+      resetStore(imageDef);
+      useWorkflowStore.setState({ selectedNodeId: 'ci' });
+    });
+
+    expect(screen.getByTestId('workflow-palette-compressImage')).toBeTruthy();
+    expect(screen.getByTestId('workflow-palette-output')).toBeTruthy();
+    expect(screen.queryByTestId('workflow-palette-input')).toBeNull();
+    expect(screen.queryByTestId('workflow-palette-transcode')).toBeNull();
+  });
+
   it('holds the canvas in place during a drag and resyncs once the drag ends', () => {
     const definition = graphDefinition();
     resetStore(definition);
