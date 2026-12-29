@@ -52,8 +52,8 @@ export const WINDOW_SIZE = {
  * @property {number} HEIGHT - Splash window height in pixels.
  */
 export const SPLASH_SIZE = {
-  WIDTH: 1000,
-  HEIGHT: 322,
+  WIDTH: 1120,
+  HEIGHT: 400,
 } as const;
 
 /**
@@ -73,7 +73,7 @@ export const SPLASH_HTML = 'assets/splash.html';
  * Background color behind the splash image while the window is loading.
  * @const {string} SPLASH_BACKGROUND
  */
-export const SPLASH_BACKGROUND = '#EEF4F4';
+export const SPLASH_BACKGROUND = '#E6F4F5';
 
 /**
  * Path to the application icon, relative to the packaged resources directory.

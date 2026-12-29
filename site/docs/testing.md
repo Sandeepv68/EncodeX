@@ -3,7 +3,7 @@ title: 'Testing — Unit, Integration & E2E for EncodeX'
 description: 'EncodeX test suite: Vitest unit/integration tests, Electron E2E specs, performance suites, test setup, coverage, and CI integration.'
 ---
 
-<!-- drift:test-files=422 renderer-component-tests=64 -->
+<!-- drift:test-files=423 renderer-component-tests=64 -->
 
 # Testing
 
