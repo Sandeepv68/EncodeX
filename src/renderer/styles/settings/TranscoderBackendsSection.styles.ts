@@ -31,15 +31,21 @@ export const BackendsHeader = styled(Box)(({ theme }) => ({
 export const BackendsRow = styled(ProviderGrid)(({ theme }) => ({
   width: '100%',
   maxWidth: '50%',
-  gridTemplateColumns: `repeat(auto-fit, minmax(${theme.spacing(12)}, 1fr))`,
+  minWidth: 0,
+  gridTemplateColumns: `repeat(auto-fit, minmax(${theme.spacing(20)}, 1fr))`,
 }));
 
 /**
  * Tile representing one transcoder backend. It reuses the AI-provider button
- * so both sections show the same control.
+ * so both sections show the same control, while allowing the tile to shrink
+ * below its content's intrinsic width so the beacon stays inside it.
  * @const BackendButton
  */
-export const BackendButton = styled(ProviderButton)({});
+export const BackendButton = styled(ProviderButton)(({ theme }) => ({
+  minWidth: 0,
+  gap: theme.spacing(1),
+  padding: theme.spacing(1, 1.5),
+}));
 
 /** Vertical rule separating the mark from the name. @const BackendSeparator */
 export const BackendSeparator = styled(ProviderSeparator)({});
@@ -49,14 +55,20 @@ export const BackendLogoBox = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: theme.spacing(6),
-  height: theme.spacing(6),
+  width: theme.spacing(4),
+  height: theme.spacing(4),
   flexShrink: 0,
   color: 'inherit',
 }));
 
 /** Name of the backend shown next to its mark. @const BackendName */
-export const BackendName = styled(ProviderName)({});
+export const BackendName = styled(ProviderName)({
+  flex: 1,
+  minWidth: 0,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+});
 
 /**
  * Round beacon that lights up when the backend is available.
@@ -172,7 +184,12 @@ export const BackendSourceBadge = styled('span', {
 })<{ $available: boolean }>(({ theme, $available }) => ({
   display: 'inline-flex',
   alignItems: 'center',
-  padding: theme.spacing(0.25, 0.75),
+  justifyContent: 'center',
+  alignSelf: 'center',
+  textAlign: 'center',
+  lineHeight: 1,
+  flexShrink: 0,
+  padding: theme.spacing(0.5, 0.75),
   borderRadius: theme.shape.borderRadius,
   fontSize: theme.typography.pxToRem(11),
   fontWeight: 600,
