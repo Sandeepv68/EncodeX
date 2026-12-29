@@ -16,7 +16,7 @@ import { workflowOperationChain } from './input-source';
 import { WORKFLOW_NODE_KINDS, isExecutableWorkflowNodeKind, workflowOperationSupportsMedia } from './node-kinds';
 import { WORKFLOW_KIND } from './types';
 import type { WorkflowDefinition, WorkflowMediaKind, WorkflowNode, WorkflowNodeKind } from './types';
-import type { WorkflowFlowState } from './next-kinds.types';
+import type { ExecutableWorkflowNode, WorkflowFlowState } from './next-kinds.types';
 
 /** FFmpeg video encoders that still produce a still image rather than a video stream. */
 const IMAGE_OUTPUT_CODECS = new Set<string>([...Object.values(IMAGE_CODEC_MAP), 'libwebp_anim', 'apng']);
@@ -339,7 +339,7 @@ function demuxFlow(options: ConversionOptions, incoming: WorkflowFlowState): Wor
  * @param {WorkflowFlowState} incoming - Flow entering the node.
  * @returns {WorkflowFlowState} Flow leaving the node.
  */
-function flowAfterNode(node: WorkflowNode, incoming: WorkflowFlowState): WorkflowFlowState {
+function flowAfterNode(node: ExecutableWorkflowNode, incoming: WorkflowFlowState): WorkflowFlowState {
   const options: ConversionOptions = 'options' in node.data ? node.data.options : {};
   switch (node.kind) {
     case WORKFLOW_KIND.TRANSCODE:
@@ -367,9 +367,16 @@ function flowAfterNode(node: WorkflowNode, incoming: WorkflowFlowState): Workflo
         hasSubtitle: false,
         chainBroken: incoming.chainBroken,
       };
-    default:
-      return incoming;
   }
+}
+
+/**
+ * Narrows a workflow node to one the runner can execute.
+ * @param {WorkflowNode} node - Node to inspect.
+ * @returns {boolean} True when the node's kind is executable.
+ */
+function isExecutableNode(node: WorkflowNode): node is ExecutableWorkflowNode {
+  return isExecutableWorkflowNodeKind(node.kind);
 }
 
 /**
@@ -386,7 +393,7 @@ function flowAfterChainNode(definition: WorkflowDefinition, targetId: string, ba
   let current = baseFlow;
   for (const id of chain) {
     const node = byId.get(id);
-    if (!node) continue;
+    if (!node || !isExecutableNode(node)) continue;
     current = flowAfterNode(node, current);
     if (id === targetId) return current;
   }
@@ -453,31 +460,25 @@ export function workflowPaletteNodeKinds(
     return legacyPaletteKinds(effectiveMediaKind);
   }
 
-  if (selected.kind === WORKFLOW_KIND.INPUT) {
-    return inputSuccessors(effectiveMediaKind);
-  }
-
-  const baseFlow = flowForInputMediaKind(effectiveMediaKind);
-
   if (selected.kind === WORKFLOW_KIND.OUTPUT) {
     const predecessor = insertionPredecessor(definition, selected);
     if (!predecessor || predecessor.kind === WORKFLOW_KIND.INPUT) {
       return inputSuccessors(effectiveMediaKind).filter((kind) => kind !== WORKFLOW_KIND.OUTPUT);
     }
-    const after = flowAfterChainNode(definition, predecessor.id, baseFlow);
+    const after = flowAfterChainNode(definition, predecessor.id, flowForInputMediaKind(effectiveMediaKind));
     return flowSuccessors(after, effectiveMediaKind).filter((kind) => kind !== WORKFLOW_KIND.OUTPUT);
   }
 
-  const after = flowAfterChainNode(definition, selected.id, baseFlow);
+  if (selected.kind === WORKFLOW_KIND.INPUT || !isExecutableWorkflowNodeKind(selected.kind)) {
+    return inputSuccessors(effectiveMediaKind);
+  }
+
+  const after = flowAfterChainNode(definition, selected.id, flowForInputMediaKind(effectiveMediaKind));
 
   if (selected.kind === WORKFLOW_KIND.COMPRESS_IMAGE) {
     if (after.chainBroken) return pickCanonical([WORKFLOW_KIND.OUTPUT]);
     return pickCanonical([WORKFLOW_KIND.COMPRESS_IMAGE, WORKFLOW_KIND.OUTPUT]);
   }
 
-  if (isExecutableWorkflowNodeKind(selected.kind)) {
-    return flowSuccessors(after, effectiveMediaKind);
-  }
-
-  return inputSuccessors(effectiveMediaKind);
+  return flowSuccessors(after, effectiveMediaKind);
 }

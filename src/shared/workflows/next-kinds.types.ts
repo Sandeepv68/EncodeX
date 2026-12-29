@@ -2,7 +2,13 @@
  * @fileoverview Types for selection-aware node palette filtering.
  */
 
-import type { WorkflowMediaKind } from './types';
+import type { EXECUTABLE_WORKFLOW_NODE_KINDS } from './node-kinds';
+import type { WorkflowMediaKind, WorkflowNode } from './types';
+
+/**
+ * A workflow node whose kind is executable by the runner.
+ */
+export type ExecutableWorkflowNode = WorkflowNode & { kind: (typeof EXECUTABLE_WORKFLOW_NODE_KINDS)[number] };
 
 /**
  * Describes the media streams and single-file continuity carried into or out
