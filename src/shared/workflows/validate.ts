@@ -5,10 +5,13 @@
  * process to re-check before execution. No filesystem or process access.
  */
 
-import type { WorkflowDefinition, WorkflowIssue, WorkflowNode, WorkflowRuntime } from './types';
+import { WORKFLOW_KIND } from './types';
+import type { WorkflowDefinition, WorkflowIssue, WorkflowMediaKind, WorkflowNode, WorkflowRuntime } from './types';
 import { WORKFLOW_NODE_KINDS, workflowOperationSupportsMedia, isExecutableWorkflowNodeKind } from './node-kinds';
 import { isValidWorkflowId, workflowReferences } from './references';
 import { WORKFLOW_BACKENDS } from './defaults';
+import { workflowFlowAfterNode, workflowFlowForInputMediaKind, workflowFlowSuccessors } from './flow';
+import type { ExecutableWorkflowNode, WorkflowFlowState } from './next-kinds.types';
 
 /** Characters that are unsafe in a path template (after a Windows drive prefix). */
 const UNSAFE_TEMPLATE_CHARS = /[<>"|?*\u0000-\u001f]/;
@@ -59,6 +62,73 @@ export function topologicalNodeOrder(definition: WorkflowDefinition): string[] {
     }
   }
   return order;
+}
+
+/** Human-readable description of the media produced at a chain position. */
+function describeFlowOutput(flow: WorkflowFlowState): string {
+  if (flow.unconstrained) return 'unspecified media output';
+  if (flow.mediaKind === 'image') return 'image output';
+  if (!flow.hasVideo && !flow.hasAudio) return flow.hasSubtitle ? 'subtitle-only output' : `${flow.mediaKind} output`;
+  if (!flow.hasVideo) return 'audio-only output';
+  return flow.hasAudio ? 'video with audio output' : 'video output';
+}
+
+/** Builds the validation message for an executable node fed by an incompatible flow. */
+function chainCompatibilityMessage(
+  node: WorkflowNode,
+  previous: WorkflowNode | undefined,
+  incoming: WorkflowFlowState,
+  inputMediaKind: WorkflowMediaKind,
+): string {
+  if (!previous) {
+    return `Node "${node.id}" (${node.kind}) does not support the ${inputMediaKind} input.`;
+  }
+  if (incoming.chainBroken) {
+    return `Node "${node.id}" (${node.kind}) cannot follow "${previous.id}" (${previous.kind}) because it does not produce a single intermediate file.`;
+  }
+  return `Node "${node.id}" (${node.kind}) does not support the ${describeFlowOutput(incoming)} produced by "${previous.id}" (${previous.kind}).`;
+}
+
+/**
+ * Validates that every executable node can consume the media flow produced by
+ * the node feeding it, starting from the effective workflow input media kind.
+ * @param {WorkflowDefinition} definition - Workflow definition to check.
+ * @param {WorkflowNode[]} nodes - Validated node list of the definition.
+ * @param {WorkflowRuntime} runtime - Runtime overrides supplied by the caller.
+ * @returns {WorkflowIssue[]} Compatibility issues, one per incompatible node.
+ */
+function chainCompatibilityIssues(definition: WorkflowDefinition, nodes: WorkflowNode[], runtime: WorkflowRuntime): WorkflowIssue[] {
+  const issues: WorkflowIssue[] = [];
+  const input = nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
+  const inputMediaKind: WorkflowMediaKind =
+    runtime.mediaKind && runtime.mediaKind !== 'unknown'
+      ? runtime.mediaKind
+      : input?.data.kind === WORKFLOW_KIND.INPUT
+        ? (input.data.mediaKind ?? 'unknown')
+        : 'unknown';
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  let incoming = workflowFlowForInputMediaKind(inputMediaKind);
+  let previous: WorkflowNode | undefined = input;
+
+  for (const id of topologicalNodeOrder(definition)) {
+    const node = byId.get(id);
+    if (!node || !isExecutableWorkflowNodeKind(node.kind)) continue;
+    const successors = workflowFlowSuccessors(incoming, inputMediaKind);
+    if (!successors.includes(node.kind)) {
+      const code =
+        runtime.mediaKind && runtime.mediaKind !== 'unknown' && !workflowOperationSupportsMedia(node.kind, runtime.mediaKind)
+          ? 'unsupported_operation_for_media_kind'
+          : 'incompatible_node_input';
+      issues.push({
+        code,
+        message: chainCompatibilityMessage(node, previous, incoming, inputMediaKind),
+        nodeId: node.id,
+      });
+    }
+    incoming = workflowFlowAfterNode(node as ExecutableWorkflowNode, incoming);
+    previous = node;
+  }
+  return issues;
 }
 
 /** Validates a definition plus optional runtime overrides. */
@@ -168,13 +238,6 @@ export function validateWorkflow(definition: WorkflowDefinition, runtime: Workfl
         nodeId: node.id,
       });
     }
-    if (runtime.mediaKind && runtime.mediaKind !== 'unknown' && !workflowOperationSupportsMedia(node.kind, runtime.mediaKind)) {
-      issues.push({
-        code: 'unsupported_operation_for_media_kind',
-        message: `Node "${node.id}" (${node.kind}) does not support ${runtime.mediaKind} input.`,
-        nodeId: node.id,
-      });
-    }
     const options = data.options ?? {};
     for (const ref of workflowReferences(options)) {
       if (!isValidWorkflowId(ref.nodeId) || (ref.path !== 'output' && !ref.path.startsWith('mediaInfo'))) {
@@ -202,6 +265,8 @@ export function validateWorkflow(definition: WorkflowDefinition, runtime: Workfl
       issues.push({ code: 'invalid_output_path_template', message: `Output node "${node.id}" has an unsafe path.`, nodeId: node.id });
     }
   }
+
+  issues.push(...chainCompatibilityIssues(definition, nodes, runtime));
 
   return issues;
 }

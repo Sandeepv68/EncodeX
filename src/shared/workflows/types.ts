@@ -49,6 +49,7 @@ export type WorkflowIssueCode =
   | 'cycle'
   | 'disconnected_node'
   | 'unsupported_operation_for_media_kind'
+  | 'incompatible_node_input'
   | 'backend_unavailable'
   | 'invalid_reference'
   | 'invalid_output_path_template'

@@ -212,7 +212,11 @@ export default function WorkflowNodeCard({ id, data, selected, children }: Workf
           }
           return detailChips;
         })()}
-        {data.issueCodes.length > 0 && <IssueCode>{data.issueCodes.join(', ')}</IssueCode>}
+        {data.issueCodes.length > 0 && (
+          <Tooltip title={data.issueMessages?.length ? data.issueMessages.join('\n') : data.issueCodes.join(', ')} placement="top" arrow>
+            <IssueCode data-testid="workflow-node-issue">{data.issueMessages?.[0] ?? data.issueCodes.join(', ')}</IssueCode>
+          </Tooltip>
+        )}
         {showProgress && (
           <NodeProgressRow>
             <NodeProgress
