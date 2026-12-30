@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Properti",
   "workflows.libraryPanelLabel": "Pustaka node dan tahap",
   "workflows.libraryTitle": "Otomatisasi tersimpan",
-  "workflows.libraryVersion": "Versi {{version}}",
+  "workflows.libraryUpdated": "Diperbarui {{time}}",
   "workflows.loadFailed": "Tidak dapat memuat otomatisasi",
   "workflows.mediaKind.audio": "Audio",
   "workflows.mediaKind.image": "Gambar",

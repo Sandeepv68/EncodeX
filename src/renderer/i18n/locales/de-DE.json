@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsole",
     "noIssues": "Keine Validierungsprobleme.",
     "libraryTitle": "Gespeicherte Automatisierungen",
-    "libraryVersion": "Version {{version}}",
     "fields": {
       "name": "Name der Automatisierung",
       "label": "Bezeichnung",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Kapiteldatei",
       "copyChapters": "Kapitel kopieren",
       "additionalInputs": "Zusätzliche Eingaben"
+    },
+    "settingsHints": {
+      "defaultBackend": "Engine für Operationsknoten, die keine eigene Engine festlegen.",
+      "tempDirectoryMode": "Ablageort für temporäre Dateien während der Ausführung einer Automatisierung.",
+      "conflictPolicy": "Umgang mit einer vorhandenen Datei am Ausgabepfad bei der Ausführung einer Automatisierung.",
+      "keepIntermediateFiles": "Zwischenergebnisse nach Abschluss der Ausführung zur Prüfung aufbewahren."
     },
     "node": {
       "input": "Eingabe",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Zu horizontalem Layout wechseln",
     "switchToVerticalLayout": "Zu vertikalem Layout wechseln",
     "minimizeDetails": "Details minimieren",
-    "restoreDetails": "Details wiederherstellen"
+    "restoreDetails": "Details wiederherstellen",
+    "confirmNewTitle": "Neue Automatisierung starten?",
+    "confirmNewMessage": "Dadurch wird die Arbeitsfläche zurückgesetzt und ungespeicherte Änderungen werden verworfen.",
+    "confirmNewConfirm": "Neue Automatisierung",
+    "libraryUpdated": "Aktualisiert {{time}}"
   },
   "quickLinks": {
     "title": "Schnellzugriff",

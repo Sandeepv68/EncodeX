@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Ominaisuudet",
   "workflows.libraryPanelLabel": "Solmu- ja vaihekirjasto",
   "workflows.libraryTitle": "Tallennetut automaatiot",
-  "workflows.libraryVersion": "Versio {{version}}",
+  "workflows.libraryUpdated": "Päivitetty {{time}}",
   "workflows.loadFailed": "Automaation lataaminen epäonnistui",
   "workflows.loadSuccess": "Ladattu {{name}}",
   "workflows.mediaKind.image": "Kuva",

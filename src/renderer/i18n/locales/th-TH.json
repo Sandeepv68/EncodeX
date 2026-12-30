@@ -1466,7 +1466,6 @@
     "runPanelTitle": "คอนโซล",
     "noIssues": "ไม่มีปัญหาการตรวจสอบ",
     "libraryTitle": "ระบบอัตโนมัติที่บันทึกไว้",
-    "libraryVersion": "เวอร์ชัน {{version}}",
     "fields": {
       "name": "ชื่อระบบอัตโนมัติ",
       "label": "ป้ายกำกับ",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "ไฟล์บท",
       "copyChapters": "คัดลอกบท",
       "additionalInputs": "อินพุตเพิ่มเติม"
+    },
+    "settingsHints": {
+      "defaultBackend": "เอนจินที่ใช้กับโหนดการดำเนินการที่ไม่ได้กำหนดเอนจินของตนเอง",
+      "tempDirectoryMode": "ตำแหน่งที่เขียนไฟล์ชั่วคราวขณะที่ระบบอัตโนมัติกำลังทำงาน",
+      "conflictPolicy": "วิธีจัดการไฟล์ที่มีอยู่แล้วในพาธผลลัพธ์เมื่อระบบอัตโนมัติกำลังทำงาน",
+      "keepIntermediateFiles": "เก็บไฟล์ที่สร้างระหว่างขั้นตอนไว้หลังการทำงานเสร็จสิ้นเพื่อตรวจสอบ"
     },
     "node": {
       "input": "อินพุต",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "สลับเป็นเค้าโครงแนวนอน",
     "switchToVerticalLayout": "สลับเป็นเค้าโครงแนวตั้ง",
     "minimizeDetails": "ย่อรายละเอียด",
-    "restoreDetails": "คืนรายละเอียด"
+    "restoreDetails": "คืนรายละเอียด",
+    "confirmNewTitle": "เริ่มระบบอัตโนมัติใหม่หรือไม่?",
+    "confirmNewMessage": "การนี้จะรีเซ็ตพื้นที่ทำงานและทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
+    "confirmNewConfirm": "ระบบอัตโนมัติใหม่",
+    "libraryUpdated": "อัปเดต {{time}}"
   },
   "quickLinks": {
     "title": "ลิงก์ด่วน",

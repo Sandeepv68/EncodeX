@@ -1466,7 +1466,6 @@
     "runPanelTitle": "ផ្ទាំងឯកសារ",
     "noIssues": "មិនមានបញ្ហាផ្ទៀងផ្ទាត់ទេ។",
     "libraryTitle": "ដំណើរការដែលបានរក្សាទុក",
-    "libraryVersion": "កំណែ {{version}}",
     "fields": {
       "name": "ឈ្មោះដំណើរការ",
       "label": "ស្លាក",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "ឯកសារជំពូក",
       "copyChapters": "ចម្លងជំពូក",
       "additionalInputs": "ធាតុបញ្ចូលបន្ថែម"
+    },
+    "settingsHints": {
+      "defaultBackend": "ម៉ាស៊ីនដែលប្រើសម្រាប់ថ្នាំងប្រតិបត្តិការដែលមិនបានកំណត់ម៉ាស៊ីនផ្ទាល់ខ្លួន។",
+      "tempDirectoryMode": "ទីកន្លែងដែលឯកសារបណ្ដោះអាសន្នត្រូវសរសេរ ពេលដំណើរការកំពុងដំណើរការ។",
+      "conflictPolicy": "វិធីដោះស្រាយឯកសារដែលមានស្រាប់នៅផ្លូវលទ្ធផល ពេលដំណើរការកំពុងដំណើរការ។",
+      "keepIntermediateFiles": "រក្សាឯកសារដែលបង្កើតរវាងជំហាន បន្ទាប់ពីការដំណើរការបញ្ចប់ ដើម្បីពិនិត្យ។"
     },
     "node": {
       "input": "បញ្ចូល",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "ប្ដូរទៅប្រព័ន្ធផ្ដេក",
     "switchToVerticalLayout": "ប្ដូរទៅប្រព័ន្ធបញ្ឈរ",
     "minimizeDetails": "បង្រួមព័ត៌មាត្រុង",
-    "restoreDetails": "ស្ដារព័ត៌មាត្រុង"
+    "restoreDetails": "ស្ដារព័ត៌មាត្រុង",
+    "confirmNewTitle": "ចាប់ផ្តើមដំណើរការថ្មីមែនទេ?",
+    "confirmNewMessage": "នេះនឹងកំណត់ក្រង់ឡើងវិញ ហើយលុបចោលការផ្លាស់ប្តូរដែលមិនទាន់រក្សាទុក។",
+    "confirmNewConfirm": "ដំណើរការថ្មី",
+    "libraryUpdated": "បានផ្លាស់ប្តូរ {{time}}"
   },
   "quickLinks": {
     "title": "តំណភ្ជាប់រហ័ស",

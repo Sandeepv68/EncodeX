@@ -1466,7 +1466,6 @@
     "runPanelTitle": "הרצה",
     "noIssues": "לא נמצאו בעיות.",
     "libraryTitle": "ספרייה",
-    "libraryVersion": "גרסה {{version}}",
     "fields": {
       "name": "שם",
       "label": "תווית",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "קובץ פרקים",
       "copyChapters": "העתק פרקים",
       "additionalInputs": "קלטים נוספים"
+    },
+    "settingsHints": {
+      "defaultBackend": "המנוע שבו משתמשים צמתי פעולה שאינם מגדירים מנוע משלהם.",
+      "tempDirectoryMode": "היכן נכתבים קבצים זמניים בזמן שזרימת עבודה פועלת.",
+      "conflictPolicy": "איך לטפל בקובץ קיים בנתיב הפלט כשזרימת עבודה פועלת.",
+      "keepIntermediateFiles": "לשמור קבצים שנוצרו בין השלבים לאחר סיום ההרצה לבדיקה."
     },
     "node": {
       "input": "קלט",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "מעבר לפריסה אופקית",
     "switchToVerticalLayout": "מעבר לפריסה אנכית",
     "minimizeDetails": "מזעור הפרטים",
-    "restoreDetails": "שחזור הפרטים"
+    "restoreDetails": "שחזור הפרטים",
+    "confirmNewTitle": "להתחיל זרימת עבודה חדשה?",
+    "confirmNewMessage": "פעולה זו תאפס את הקנבס ותמחק שינויים שלא נשמרו.",
+    "confirmNewConfirm": "זרימת עבודה חדשה",
+    "libraryUpdated": "עודכן {{time}}"
   },
   "quickLinks": {
     "title": "קישורים מהירים",

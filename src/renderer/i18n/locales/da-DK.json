@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsol",
     "noIssues": "Ingen valideringsproblemer.",
     "libraryTitle": "Gemte automatiseringer",
-    "libraryVersion": "Version {{version}}",
     "fields": {
       "name": "Automatiseringsnavn",
       "label": "Etiket",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Kapitelfil",
       "copyChapters": "Kopiér kapitler",
       "additionalInputs": "Yderligere input"
+    },
+    "settingsHints": {
+      "defaultBackend": "Motor, der bruges til driftsnoder, som ikke angiver deres egen motor.",
+      "tempDirectoryMode": "Hvor midlertidige filer skrives, mens en automatisering kører.",
+      "conflictPolicy": "Hvordan en eksisterende fil på udgangsstien håndteres, når en automatisering kører.",
+      "keepIntermediateFiles": "Behold filer, der opstår mellem trin, efter kørslen er færdig, så de kan undersøges."
     },
     "node": {
       "input": "Input",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Skift til vandret layout",
     "switchToVerticalLayout": "Skift til lodret layout",
     "minimizeDetails": "Minimer detaljer",
-    "restoreDetails": "Gendan detaljer"
+    "restoreDetails": "Gendan detaljer",
+    "confirmNewTitle": "Starte en ny automatisering?",
+    "confirmNewMessage": "Dette nulstiller lærredet og kasserer ulagrede ændringer.",
+    "confirmNewConfirm": "Ny automatisering",
+    "libraryUpdated": "Opdateret {{time}}"
   },
   "quickLinks": {
     "title": "Hurtige links",

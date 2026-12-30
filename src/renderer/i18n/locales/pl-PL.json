@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsola",
     "noIssues": "Brak problemów z walidacją.",
     "libraryTitle": "Zapisane automatyzacje",
-    "libraryVersion": "Wersja {{version}}",
     "fields": {
       "name": "Nazwa automatyzacji",
       "label": "Etykieta",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Plik rozdziałów",
       "copyChapters": "Kopiuj rozdziały",
       "additionalInputs": "Dodatkowe wejścia"
+    },
+    "settingsHints": {
+      "defaultBackend": "Silnik używany przez węzły operacji, które nie określają własnego silnika.",
+      "tempDirectoryMode": "Miejsce zapisywania plików tymczasowych podczas uruchamiania automatyzacji.",
+      "conflictPolicy": "Sposób postępowania z istniejącym plikiem w ścieżce wyjściowej przy uruchamianiu automatyzacji.",
+      "keepIntermediateFiles": "Zachowaj pliki powstające między krokami po zakończeniu uruchomienia do wglądu."
     },
     "node": {
       "input": "Wejście",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Przełącz na układ poziomy",
     "switchToVerticalLayout": "Przełącz na układ pionowy",
     "minimizeDetails": "Minimalizuj szczegóły",
-    "restoreDetails": "Przywróć szczegóły"
+    "restoreDetails": "Przywróć szczegóły",
+    "confirmNewTitle": "Rozpocząć nową automatyzację?",
+    "confirmNewMessage": "Spowoduje to zresetowanie płótna i odrzucenie niezapisanych zmian.",
+    "confirmNewConfirm": "Nowa automatyzacja",
+    "libraryUpdated": "Zaktualizowano {{time}}"
   },
   "quickLinks": {
     "title": "Szybkie linki",

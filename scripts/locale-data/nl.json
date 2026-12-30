@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Eigenschappen",
   "workflows.libraryPanelLabel": "Bibliotheek voor knooppunten en fasen",
   "workflows.libraryTitle": "Opgeslagen automatiseringen",
-  "workflows.libraryVersion": "Versie {{version}}",
+  "workflows.libraryUpdated": "Bijgewerkt {{time}}",
   "workflows.loadFailed": "Kon de automatisering niet laden",
   "workflows.mediaKind.audio": "Audio",
   "workflows.mediaKind.image": "Afbeelding",

@@ -63,7 +63,7 @@
   "workflows.mediaKind.audio": "音訊",
   "workflows.loadSuccess": "已載入 {{name}}",
   "workflows.loadFailed": "無法載入自動化",
-  "workflows.libraryVersion": "版本 {{version}}",
+  "workflows.libraryUpdated": "更新於 {{time}}",
   "workflows.libraryTitle": "已儲存的自動化",
   "workflows.libraryPanelLabel": "節點與階段資料庫",
   "workflows.issueCount": "{{count}} 個問題",

@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCopy,
   faDownload,
+  faFileCirclePlus,
   faFloppyDisk,
   faFolder,
   faFolderOpen,
@@ -70,7 +71,7 @@ export default function WorkflowToolbar({
           onClick={onSaveAs}
           disabled={!hasDefinition}
         >
-          <FontAwesomeIcon icon={faFloppyDisk} />
+          <FontAwesomeIcon icon={faFileCirclePlus} />
         </ToolbarIconButton>
       </TooltipIfEnabled>
       <TooltipIfEnabled title={t('workflows.duplicate')} placement="bottom">

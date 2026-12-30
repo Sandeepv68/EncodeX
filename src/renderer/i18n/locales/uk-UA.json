@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Консоль",
     "noIssues": "Проблем перевірки немає.",
     "libraryTitle": "Збережені автоматизації",
-    "libraryVersion": "Версія {{version}}",
     "fields": {
       "name": "Назва автоматизації",
       "label": "Мітка",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Файл розділів",
       "copyChapters": "Копіювати розділи",
       "additionalInputs": "Додаткові входи"
+    },
+    "settingsHints": {
+      "defaultBackend": "Двигун для вузлів операцій, у яких не вказано власний двигун.",
+      "tempDirectoryMode": "Місце запису тимчасових файлів під час виконання автоматизації.",
+      "conflictPolicy": "Спосіб обробки наявного файлу за шляхом виведення під час виконання автоматизації.",
+      "keepIntermediateFiles": "Зберегти файли, створені між кроками після завершення запуску, для перевірки."
     },
     "node": {
       "input": "Вхід",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Перемкнути на горизонтальне розташування",
     "switchToVerticalLayout": "Перемкнути на вертикальне розташування",
     "minimizeDetails": "Згорнути подробиці",
-    "restoreDetails": "Розгорнути подробиці"
+    "restoreDetails": "Розгорнути подробиці",
+    "confirmNewTitle": "Розпочати нову автоматизацію?",
+    "confirmNewMessage": "Це скине полотно та видалить незбережені зміни.",
+    "confirmNewConfirm": "Нова автоматизація",
+    "libraryUpdated": "Оновлено {{time}}"
   },
   "quickLinks": {
     "title": "Швидкі посилання",

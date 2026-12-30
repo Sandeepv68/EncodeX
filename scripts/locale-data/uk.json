@@ -63,7 +63,7 @@
   "workflows.mediaKind.audio": "Аудіо",
   "workflows.loadSuccess": "Завантажено {{name}}",
   "workflows.loadFailed": "Не вдалося завантажити автоматизацію",
-  "workflows.libraryVersion": "Версія {{version}}",
+  "workflows.libraryUpdated": "Оновлено {{time}}",
   "workflows.libraryTitle": "Збережені автоматизації",
   "workflows.libraryPanelLabel": "Бібліотека вузлів та етапів",
   "workflows.issueCount": "{{count}} проблем",

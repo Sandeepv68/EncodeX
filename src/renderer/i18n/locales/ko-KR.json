@@ -1466,7 +1466,6 @@
     "runPanelTitle": "콘솔",
     "noIssues": "검증 문제가 없습니다.",
     "libraryTitle": "저장된 자동화",
-    "libraryVersion": "버전 {{version}}",
     "fields": {
       "name": "자동화 이름",
       "label": "레이블",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "챕터 파일",
       "copyChapters": "챕터 복사",
       "additionalInputs": "추가 입력"
+    },
+    "settingsHints": {
+      "defaultBackend": "자체 백엔드를 지정하지 않은 작업 노드에 사용되는 엔진입니다.",
+      "tempDirectoryMode": "자동화가 실행되는 동안 임시 파일이 기록되는 위치입니다.",
+      "conflictPolicy": "자동화 실행 시 출력 경로에 기존 파일이 있을 때 처리하는 방법입니다.",
+      "keepIntermediateFiles": "실행이 끝난 뒤 점검할 수 있도록 단계 사이에 생성된 파일을 보관합니다."
     },
     "node": {
       "input": "입력",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "가로 레이아웃으로 전환",
     "switchToVerticalLayout": "세로 레이아웃으로 전환",
     "minimizeDetails": "세부 정보 최소화",
-    "restoreDetails": "세부 정보 복원"
+    "restoreDetails": "세부 정보 복원",
+    "confirmNewTitle": "새 자동화를 시작할까요?",
+    "confirmNewMessage": "캔버스가 초기화되고 저장하지 않은 변경 사항이 삭제됩니다.",
+    "confirmNewConfirm": "새 자동화",
+    "libraryUpdated": "업데이트 {{time}}"
   },
   "quickLinks": {
     "title": "빠른 링크",

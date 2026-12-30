@@ -61,7 +61,7 @@
   "workflows.mediaKind.audio": "ශ්‍රව්‍ය",
   "workflows.loadSuccess": "{{name}} පූරණය කරන ලදී",
   "workflows.loadFailed": "ස්වයංක්‍රීයකරණය පූරණය කිරීමට නොහැකි විය",
-  "workflows.libraryVersion": "අනුවාදය {{version}}",
+  "workflows.libraryUpdated": "යාවත්කාලීන {{time}}",
   "workflows.libraryTitle": "සුරකින ලද ස්වයංක්‍රීයකරණ",
   "workflows.libraryPanelLabel": "නෝඩ සහ අදියර පුස්තකාලය",
   "workflows.issueCount": "ගැටලු {{count}}",

@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Proprietà",
   "workflows.libraryPanelLabel": "Libreria di nodi e fasi",
   "workflows.libraryTitle": "Automazioni salvate",
-  "workflows.libraryVersion": "Versione {{version}}",
+  "workflows.libraryUpdated": "Aggiornato {{time}}",
   "workflows.loadFailed": "Impossibile caricare l'automazione",
   "workflows.mediaKind.audio": "Audio",
   "workflows.mediaKind.image": "Immagine",

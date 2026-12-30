@@ -237,10 +237,42 @@ describe('Workflows page', () => {
 
     fireEvent.click(screen.getByTestId('workflow-settings'));
     const dialog = await screen.findByTestId('workflow-settings-dialog');
+    expect(within(dialog).getByText('workflows.settingsHints.defaultBackend')).toBeInTheDocument();
+    expect(within(dialog).getByText('workflows.settingsHints.tempDirectoryMode')).toBeInTheDocument();
+    expect(within(dialog).getByText('workflows.settingsHints.conflictPolicy')).toBeInTheDocument();
+    expect(within(dialog).getByText('workflows.settingsHints.keepIntermediateFiles')).toBeInTheDocument();
     fireEvent.click(within(dialog).getByTestId('workflow-settings-keep-intermediate'));
 
     expect(useWorkflowStore.getState().activeDefinition?.settings.keepIntermediateFiles).toBe(true);
     expect(useWorkflowStore.getState().isDirty).toBe(true);
+  });
+
+  it('asks for confirmation before resetting a dirty canvas with the New button', async () => {
+    const active = definition('a', 'Alpha');
+    useWorkflowStore.setState({ activeDefinition: active, isDirty: true });
+    renderPage('Workflows');
+
+    fireEvent.click(screen.getByTestId('workflow-new'));
+    const dialog = await screen.findByTestId('confirm-dialog');
+    expect(useWorkflowStore.getState().activeDefinition?.id).toBe('a');
+
+    fireEvent.click(within(dialog).getByTestId('confirm-cancel'));
+    await waitFor(() => expect(screen.queryByTestId('confirm-dialog')).not.toBeInTheDocument());
+    expect(useWorkflowStore.getState().activeDefinition?.id).toBe('a');
+
+    fireEvent.click(screen.getByTestId('workflow-new'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('confirm-confirm'));
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition?.id).not.toBe('a'));
+  });
+
+  it('creates a blank workflow without confirmation when the canvas is clean', async () => {
+    const active = definition('a', 'Alpha');
+    useWorkflowStore.setState({ activeDefinition: active, isDirty: false });
+    renderPage('Workflows');
+
+    fireEvent.click(screen.getByTestId('workflow-new'));
+    await waitFor(() => expect(useWorkflowStore.getState().activeDefinition?.id).not.toBe('a'));
+    expect(screen.queryByTestId('confirm-dialog')).not.toBeInTheDocument();
   });
 
   it('applies the backend, temp mode, and conflict policy selected in the settings dialog', async () => {
@@ -454,6 +486,45 @@ describe('Workflows page', () => {
     expect(screen.getByRole('button', { name: 'workflows.node.input' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'workflows.node.compressImage' })).not.toBeInTheDocument();
     expect(screen.getByText('workflows.paletteFilteredHint')).toBeInTheDocument();
+  });
+
+  it('shows all palette nodes again after deleting the input node', async () => {
+    useWorkflowStore.setState({ activeDefinition: runnableDefinition(), detectedMediaKind: 'audio', selectedNodeId: null });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
+
+    expect(screen.queryByTestId('workflow-palette-compressImage')).not.toBeInTheDocument();
+    expect(screen.getByTestId('workflow-palette-filtered-hint')).toBeInTheDocument();
+
+    act(() => useWorkflowStore.setState({ selectedNodeId: 'n1' }));
+    fireEvent.click(screen.getByTestId('workflow-delete-node'));
+
+    expect(useWorkflowStore.getState().detectedMediaKind).toBeNull();
+    expect(screen.getByTestId('workflow-palette-compressImage')).toBeInTheDocument();
+    expect(screen.getByTestId('workflow-palette-extractAudio')).toBeInTheDocument();
+    expect(screen.queryByTestId('workflow-palette-filtered-hint')).not.toBeInTheDocument();
+  });
+
+  it('shows all palette nodes again after clearing the canvas with the New button', async () => {
+    useWorkflowStore.setState({
+      activeDefinition: runnableDefinition(),
+      detectedMediaKind: 'audio',
+      runtimeInputPath: '/clip.mp3',
+      isDirty: true,
+    });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
+
+    expect(screen.queryByTestId('workflow-palette-compressImage')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('workflow-new'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('confirm-confirm'));
+
+    expect(useWorkflowStore.getState().detectedMediaKind).toBeNull();
+    expect(useWorkflowStore.getState().runtimeInputPath).toBeNull();
+    expect(screen.getByTestId('workflow-palette-compressImage')).toBeInTheDocument();
+    expect(screen.getByTestId('workflow-palette-extractAudio')).toBeInTheDocument();
+    expect(screen.queryByTestId('workflow-palette-filtered-hint')).not.toBeInTheDocument();
   });
 
   it('deletes a definition from the library', async () => {

@@ -1,19 +1,34 @@
 /** Drawer listing locally saved workflow definitions. */
 
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Drawer, IconButton, List, ListItemButton, ListItemText, Typography } from '@mui/material';
+import { Button, IconButton, ListItemButton, ListItemText, Tooltip } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCopy, faDownload, faFileExport, faFileImport, faPlus, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faCopy, faDownload, faFileExport, faFileImport, faFloppyDisk, faPlus, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useWorkflows } from '../../hooks/useWorkflows';
-import { DrawerActions, DrawerHeader, LibraryActions, LibraryRow } from '../../styles/Workflows.styles';
+import { formatTimeAgo } from '../../utils/relative-time';
+import ConfirmDialog from '../ConfirmDialog';
+import {
+  DrawerActions,
+  DrawerBody,
+  DrawerHeader,
+  DrawerTitle,
+  LibraryActions,
+  LibraryDrawer,
+  LibraryList,
+  LibraryRow,
+} from '../../styles/Workflows.styles';
 import type { WorkflowLibraryDrawerProps } from './Workflow.types';
 
 /** Shows saved workflows and exposes library actions. */
 export default function WorkflowLibraryDrawer({ open, onClose }: WorkflowLibraryDrawerProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const now = Date.now();
+  const [confirmNewOpen, setConfirmNewOpen] = useState(false);
   const {
     definitions,
     activeDefinition,
+    isDirty,
     newWorkflow,
     saveWorkflow,
     loadWorkflow,
@@ -23,29 +38,36 @@ export default function WorkflowLibraryDrawer({ open, onClose }: WorkflowLibrary
     exportWorkflow,
   } = useWorkflows();
 
+  const handleNew = () => {
+    if (isDirty) {
+      setConfirmNewOpen(true);
+      return;
+    }
+    newWorkflow();
+    onClose();
+  };
+
   return (
-    <Drawer anchor="right" open={open} onClose={onClose} aria-label={t('workflows.libraryTitle')}>
+    <LibraryDrawer anchor="right" open={open} onClose={onClose} aria-label={t('workflows.libraryTitle')}>
       <DrawerHeader>
-        <Typography component="h2" variant="subtitle1">
+        <DrawerTitle component="h2" variant="h6">
           {t('workflows.libraryTitle')}
-        </Typography>
+        </DrawerTitle>
         <IconButton size="small" onClick={onClose} aria-label={t('workflows.close')}>
           <FontAwesomeIcon icon={faXmark} />
         </IconButton>
       </DrawerHeader>
       <DrawerActions>
+        <Button size="small" variant="outlined" startIcon={<FontAwesomeIcon icon={faPlus} />} onClick={handleNew}>
+          {t('workflows.new')}
+        </Button>
         <Button
           size="small"
           variant="outlined"
-          startIcon={<FontAwesomeIcon icon={faPlus} />}
-          onClick={() => {
-            newWorkflow();
-            onClose();
-          }}
+          startIcon={<FontAwesomeIcon icon={faFloppyDisk} />}
+          onClick={() => void saveWorkflow()}
+          disabled={!activeDefinition}
         >
-          {t('workflows.new')}
-        </Button>
-        <Button size="small" variant="contained" onClick={() => void saveWorkflow()} disabled={!activeDefinition}>
           {t('workflows.save')}
         </Button>
         <Button size="small" variant="outlined" startIcon={<FontAwesomeIcon icon={faFileImport} />} onClick={() => void importWorkflow()}>
@@ -61,36 +83,59 @@ export default function WorkflowLibraryDrawer({ open, onClose }: WorkflowLibrary
           {t('workflows.export')}
         </Button>
       </DrawerActions>
-      <List>
-        {definitions.map((definition) => (
-          <LibraryRow key={definition.id} data-testid={`workflow-library-${definition.id}`}>
-            <ListItemButton
-              data-testid={`workflow-library-open-${definition.id}`}
-              onClick={() => {
-                void loadWorkflow(definition.id);
-                onClose();
-              }}
-            >
-              <ListItemText primary={definition.name} secondary={t('workflows.libraryVersion', { version: definition.version })} />
-            </ListItemButton>
-            <LibraryActions>
-              <IconButton size="small" aria-label={t('workflows.duplicate')} onClick={() => void duplicateWorkflow(definition.id)}>
-                <FontAwesomeIcon icon={faCopy} />
-              </IconButton>
-              <IconButton size="small" aria-label={t('workflows.delete')} onClick={() => void deleteWorkflow(definition.id)}>
-                <FontAwesomeIcon icon={faTrash} />
-              </IconButton>
-              <IconButton
-                size="small"
-                aria-label={t('workflows.exportDefinition', { name: definition.name })}
-                onClick={() => void exportWorkflow(definition.id)}
+      <DrawerBody>
+        <LibraryList>
+          {definitions.map((definition) => (
+            <LibraryRow key={definition.id} data-testid={`workflow-library-${definition.id}`}>
+              <ListItemButton
+                data-testid={`workflow-library-open-${definition.id}`}
+                onClick={() => {
+                  void loadWorkflow(definition.id);
+                  onClose();
+                }}
               >
-                <FontAwesomeIcon icon={faDownload} />
-              </IconButton>
-            </LibraryActions>
-          </LibraryRow>
-        ))}
-      </List>
-    </Drawer>
+                <ListItemText
+                  slotProps={{ primary: { noWrap: true } }}
+                  primary={
+                    <Tooltip title={definition.name}>
+                      <span>{definition.name}</span>
+                    </Tooltip>
+                  }
+                  secondary={t('workflows.libraryUpdated', { time: formatTimeAgo(definition.updatedAt, now, i18n.language) })}
+                />
+              </ListItemButton>
+              <LibraryActions>
+                <IconButton size="small" aria-label={t('workflows.duplicate')} onClick={() => void duplicateWorkflow(definition.id)}>
+                  <FontAwesomeIcon icon={faCopy} />
+                </IconButton>
+                <IconButton size="small" aria-label={t('workflows.delete')} onClick={() => void deleteWorkflow(definition.id)}>
+                  <FontAwesomeIcon icon={faTrash} />
+                </IconButton>
+                <IconButton
+                  size="small"
+                  aria-label={t('workflows.exportDefinition', { name: definition.name })}
+                  onClick={() => void exportWorkflow(definition.id)}
+                >
+                  <FontAwesomeIcon icon={faDownload} />
+                </IconButton>
+              </LibraryActions>
+            </LibraryRow>
+          ))}
+        </LibraryList>
+      </DrawerBody>
+      <ConfirmDialog
+        open={confirmNewOpen}
+        title={t('workflows.confirmNewTitle')}
+        message={t('workflows.confirmNewMessage')}
+        confirmLabel={t('workflows.confirmNewConfirm')}
+        cancelLabel={t('workflows.cancel')}
+        onClose={() => setConfirmNewOpen(false)}
+        onConfirm={() => {
+          newWorkflow();
+          setConfirmNewOpen(false);
+          onClose();
+        }}
+      />
+    </LibraryDrawer>
   );
 }

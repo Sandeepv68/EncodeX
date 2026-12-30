@@ -814,7 +814,7 @@
   "workflows.inspectorTitle": "Propriedades",
   "workflows.libraryPanelLabel": "Biblioteca de nós e etapas",
   "workflows.libraryTitle": "Automações salvas",
-  "workflows.libraryVersion": "Versão {{version}}",
+  "workflows.libraryUpdated": "Atualizado {{time}}",
   "workflows.loadFailed": "Não foi possível carregar a automação",
   "workflows.mediaKind.image": "Imagem",
   "workflows.mediaKind.unknown": "Desconhecido",

@@ -1587,6 +1587,9 @@
   "workflows": {
     "title": "Workflows",
     "new": "New",
+    "confirmNewTitle": "Start new workflow?",
+    "confirmNewMessage": "This will reset the canvas and discard unsaved changes.",
+    "confirmNewConfirm": "New workflow",
     "save": "Save",
     "saveTitle": "Save workflow",
     "saveAs": "Save as",
@@ -1686,7 +1689,7 @@
     "canvasHandleLabel": "Handle",
     "noIssues": "No validation issues.",
     "libraryTitle": "Saved workflows",
-    "libraryVersion": "Version {{version}}",
+    "libraryUpdated": "Updated {{time}}",
     "fields": {
       "name": "Workflow name",
       "label": "Label",
@@ -1724,6 +1727,12 @@
       "tempDirectoryMode": "Temporary files",
       "keepIntermediateFiles": "Keep intermediate files",
       "conflictPolicy": "When the output exists"
+    },
+    "settingsHints": {
+      "defaultBackend": "Engine used for operation nodes that do not set their own backend.",
+      "tempDirectoryMode": "Where temporary files are written while a workflow runs.",
+      "conflictPolicy": "How to handle an existing file at the output path when a workflow runs.",
+      "keepIntermediateFiles": "Keep files produced between steps after the run finishes for inspection."
     },
     "tempDirectoryOption": {
       "appData": "Application data folder",

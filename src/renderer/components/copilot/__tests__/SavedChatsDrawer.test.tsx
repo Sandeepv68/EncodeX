@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
-import SavedChatsDrawer, { formatTimeAgo } from '../SavedChatsDrawer';
+import SavedChatsDrawer from '../SavedChatsDrawer';
 import type { SavedCopilotChat } from '../../../stores/copilotChats';
 
 function chat(overrides: Partial<SavedCopilotChat> = {}): SavedCopilotChat {
@@ -20,22 +20,6 @@ function renderDrawer(chats: SavedCopilotChat[]) {
   const result = render(<SavedChatsDrawer open chats={chats} onClose={onClose} onOpen={onOpen} onDelete={onDelete} />);
   return { result, onClose, onOpen, onDelete };
 }
-
-describe('formatTimeAgo', () => {
-  const now = 1_700_000_000_000;
-  it.each([
-    [now - 5_000, /5 sec\. ago/],
-    [now - 5 * 60_000, /5 min\. ago/],
-    [now - 3 * 3_600_000, /3 hr\. ago/],
-    [now - 2 * 86_400_000, /2 days ago/],
-  ])('formats elapsed time %#', (timestamp, expected) => {
-    expect(formatTimeAgo(timestamp, now, 'en-US')).toMatch(expected);
-  });
-
-  it('treats future timestamps as just now', () => {
-    expect(formatTimeAgo(now + 10_000, now, 'en-US')).toMatch(/0 sec\. ago/);
-  });
-});
 
 describe('SavedChatsDrawer', () => {
   it('shows the empty state when there are no saved chats', () => {

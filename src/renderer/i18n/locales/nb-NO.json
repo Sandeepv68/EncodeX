@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsoll",
     "noIssues": "Ingen valideringsproblemer.",
     "libraryTitle": "Lagrede automatiseringer",
-    "libraryVersion": "Versjon {{version}}",
     "fields": {
       "name": "Navn på automatisering",
       "label": "Etikett",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Kapittelfil",
       "copyChapters": "Kopier kapitler",
       "additionalInputs": "Ekstra inndata"
+    },
+    "settingsHints": {
+      "defaultBackend": "Motor som brukes av driftsnoder som ikke angir sin egen motor.",
+      "tempDirectoryMode": "Hvor midlertidige filer skrives mens en automatisering kjører.",
+      "conflictPolicy": "Hvordan en eksisterende fil på utgangsstien håndteres når en automatisering kjører.",
+      "keepIntermediateFiles": "Behold filer som oppstår mellom trinn etter at kjøringen er ferdig, for inspeksjon."
     },
     "node": {
       "input": "Inndata",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Bytt til vannrett oppsett",
     "switchToVerticalLayout": "Bytt til loddrett oppsett",
     "minimizeDetails": "Minimer detaljer",
-    "restoreDetails": "Gjenopprett detaljer"
+    "restoreDetails": "Gjenopprett detaljer",
+    "confirmNewTitle": "Starte en ny automatisering?",
+    "confirmNewMessage": "Dette tilbakestiller lerretet og kaster ulagrede endringer.",
+    "confirmNewConfirm": "Ny automatisering",
+    "libraryUpdated": "Oppdatert {{time}}"
   },
   "quickLinks": {
     "title": "Hurtiglenker",

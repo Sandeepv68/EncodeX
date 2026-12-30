@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Console",
     "noIssues": "Sem problemas de validação.",
     "libraryTitle": "Automações salvas",
-    "libraryVersion": "Versão {{version}}",
     "fields": {
       "name": "Nome da automação",
       "label": "Rótulo",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Arquivo de capítulos",
       "copyChapters": "Copiar capítulos",
       "additionalInputs": "Entradas adicionais"
+    },
+    "settingsHints": {
+      "defaultBackend": "Motor usado pelos nós de operação que não definem o próprio motor.",
+      "tempDirectoryMode": "Onde os arquivos temporários são gravados enquanto uma automação é executada.",
+      "conflictPolicy": "Como tratar um arquivo existente no caminho de saída quando uma automação é executada.",
+      "keepIntermediateFiles": "Manter os arquivos gerados entre as etapas após a conclusão da execução para inspeção."
     },
     "node": {
       "input": "Entrada",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Mudar para o layout horizontal",
     "switchToVerticalLayout": "Mudar para o layout vertical",
     "minimizeDetails": "Minimizar detalhes",
-    "restoreDetails": "Restaurar detalhes"
+    "restoreDetails": "Restaurar detalhes",
+    "confirmNewTitle": "Iniciar uma nova automação?",
+    "confirmNewMessage": "Isso redefinirá a tela e descartará as alterações não salvas.",
+    "confirmNewConfirm": "Nova automação",
+    "libraryUpdated": "Atualizado {{time}}"
   },
   "quickLinks": {
     "title": "Links rápidos",

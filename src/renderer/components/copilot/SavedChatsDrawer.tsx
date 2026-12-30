@@ -12,6 +12,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faComments, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
 import { deriveCopilotChatProvider } from '../../stores/copilotChats';
+import { formatTimeAgo } from '../../utils/relative-time';
 import type { SavedChatsDrawerProps } from './types';
 import ProviderIcon from './ProviderIcon';
 import {
@@ -31,37 +32,6 @@ import {
   SavedChatProvider,
   SavedChatTitle,
 } from '../../styles/copilot/SavedChatsDrawer.styles';
-
-/** Seconds per unit, largest first, used by {@link formatTimeAgo}. */
-const TIME_UNITS: ReadonlyArray<readonly [Intl.RelativeTimeFormatUnit, number]> = [
-  ['year', 365 * 24 * 60 * 60],
-  ['month', 30 * 24 * 60 * 60],
-  ['day', 24 * 60 * 60],
-  ['hour', 60 * 60],
-  ['minute', 60],
-  ['second', 1],
-];
-
-/**
- * Formats an elapsed time as a relative phrase such as "5 min. ago" or
- * "3 days ago", using the active locale.
- * @param {number} timestamp - Epoch milliseconds of the event.
- * @param {number} now - Epoch milliseconds of the reference time.
- * @param {string} locale - BCP 47 locale used for the wording.
- * @returns {string} The relative time phrase.
- */
-export function formatTimeAgo(timestamp: number, now: number, locale: string): string {
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'always', style: 'short' });
-  const elapsedSeconds = Math.max(0, Math.floor((now - timestamp) / 1000));
-  for (const [unit, size] of TIME_UNITS) {
-    if (elapsedSeconds >= size) {
-      return rtf.format(-Math.floor(elapsedSeconds / size), unit);
-    }
-  }
-  // Only a sub-second (or future) elapsed time reaches this point. Keep the
-  // value negative so `numeric: 'always'` renders "0 sec. ago" not "in 0 sec.".
-  return rtf.format(-elapsedSeconds, 'second');
-}
 
 /**
  * Renders the saved-conversations panel as an overlay that slides over the

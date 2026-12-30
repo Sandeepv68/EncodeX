@@ -1466,7 +1466,6 @@
     "runPanelTitle": "التشغيل",
     "noIssues": "لم يتم العثور على مشكلات.",
     "libraryTitle": "المكتبة",
-    "libraryVersion": "الإصدار {{version}}",
     "fields": {
       "name": "الاسم",
       "label": "التسمية",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "ملف الفصول",
       "copyChapters": "نسخ الفصول",
       "additionalInputs": "مدخلات إضافية"
+    },
+    "settingsHints": {
+      "defaultBackend": "المحرك المستخدم لعقد العمليات التي لا تحدد محركها الخاص.",
+      "tempDirectoryMode": "مكان كتابة الملفات المؤقتة أثناء تشغيل سير العمل.",
+      "conflictPolicy": "طريقة التعامل مع ملف موجود في مسار الإخراج عند تشغيل سير العمل.",
+      "keepIntermediateFiles": "الاحتفاظ بالملفات المنتجة بين الخطوات بعد انتهاء التشغيل للفحص."
     },
     "node": {
       "input": "إدخال",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "التبديل إلى التخطيط الأفقي",
     "switchToVerticalLayout": "التبديل إلى التخطيط العمودي",
     "minimizeDetails": "تصغير التفاصيل",
-    "restoreDetails": "استعادة التفاصيل"
+    "restoreDetails": "استعادة التفاصيل",
+    "confirmNewTitle": "بدء سير عمل جديد؟",
+    "confirmNewMessage": "سيؤدي هذا إلى إعادة ضبط اللوحة والتخلص من التغييرات غير المحفوظة.",
+    "confirmNewConfirm": "سير عمل جديد",
+    "libraryUpdated": "تم التحديث {{time}}"
   },
   "quickLinks": {
     "title": "روابط سريعة",

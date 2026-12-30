@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Bảng điều khiển",
     "noIssues": "Không có vấn đề xác thực nào.",
     "libraryTitle": "Tự động hóa đã lưu",
-    "libraryVersion": "Phiên bản {{version}}",
     "fields": {
       "name": "Tên tự động hóa",
       "label": "Nhãn",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Tệp chương",
       "copyChapters": "Sao chép chương",
       "additionalInputs": "Đầu vào bổ sung"
+    },
+    "settingsHints": {
+      "defaultBackend": "Công cụ được dùng cho các nút thao tác không tự đặt công cụ riêng.",
+      "tempDirectoryMode": "Nơi các tệp tạm được ghi trong khi tự động hóa đang chạy.",
+      "conflictPolicy": "Cách xử lý tệp đã tồn tại ở đường dẫn đầu ra khi tự động hóa chạy.",
+      "keepIntermediateFiles": "Giữ các tệp được tạo giữa các bước sau khi chạy xong để kiểm tra."
     },
     "node": {
       "input": "Đầu vào",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Chuyển sang bố cục ngang",
     "switchToVerticalLayout": "Chuyển sang bố cục dọc",
     "minimizeDetails": "Thu gọn chi tiết",
-    "restoreDetails": "Khôi phục chi tiết"
+    "restoreDetails": "Khôi phục chi tiết",
+    "confirmNewTitle": "Bắt đầu một tự động hóa mới?",
+    "confirmNewMessage": "Thao tác này sẽ đặt lại khung vẽ và xóa các thay đổi chưa được lưu.",
+    "confirmNewConfirm": "Tự động hóa mới",
+    "libraryUpdated": "Đã cập nhật {{time}}"
   },
   "quickLinks": {
     "title": "Liên kết nhanh",

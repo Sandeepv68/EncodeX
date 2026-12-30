@@ -1466,7 +1466,6 @@
     "runPanelTitle": "कंसोल",
     "noIssues": "कोई सत्यापन समस्या नहीं।",
     "libraryTitle": "सहेजे गए ऑटोमेशन",
-    "libraryVersion": "संस्करण {{version}}",
     "fields": {
       "name": "ऑटोमेशन नाम",
       "label": "लेबल",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "अध्याय फ़ाइल",
       "copyChapters": "अध्याय कॉपी करें",
       "additionalInputs": "अतिरिक्त इनपुट"
+    },
+    "settingsHints": {
+      "defaultBackend": "ऑपरेशन नोड्स के लिए उपयोग किया जाने वाला इंजन जिनका अपना इंजन निर्धारित नहीं है।",
+      "tempDirectoryMode": "ऑटोमेशन चलने के दौरान अस्थायी फ़ाइलें कहाँ लिखी जाती हैं।",
+      "conflictPolicy": "ऑटोमेशन चलने पर आउटपुट पथ पर मौजूद फ़ाइल को कैसे संभालें।",
+      "keepIntermediateFiles": "रन समाप्त होने के बाद निरीक्षण के लिए चरणों के बीच बनाई गई फ़ाइलें रखें।"
     },
     "node": {
       "input": "इनपुट",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "क्षैतिज लेआउट पर जाएँ",
     "switchToVerticalLayout": "लंबवत लेआउट पर जाएँ",
     "minimizeDetails": "विवरण संक्षिप्त करें",
-    "restoreDetails": "विवरण पुनर्स्थापित करें"
+    "restoreDetails": "विवरण पुनर्स्थापित करें",
+    "confirmNewTitle": "नया ऑटोमेशन शुरू करें?",
+    "confirmNewMessage": "इससे कैनवास रीसेट हो जाएगा और असहेजे गए परिवर्तन हट जाएँगे।",
+    "confirmNewConfirm": "नया ऑटोमेशन",
+    "libraryUpdated": "अद्यतन {{time}}"
   },
   "quickLinks": {
     "title": "त्वरित लिंक",

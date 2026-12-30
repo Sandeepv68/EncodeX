@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Consola",
     "noIssues": "Sin problemas de validación.",
     "libraryTitle": "Automatizaciones guardadas",
-    "libraryVersion": "Versión {{version}}",
     "fields": {
       "name": "Nombre de la automatización",
       "label": "Etiqueta",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Archivo de capítulos",
       "copyChapters": "Copiar los capítulos",
       "additionalInputs": "Entradas adicionales"
+    },
+    "settingsHints": {
+      "defaultBackend": "Motor utilizado por los nodos de operación que no definen su propio motor.",
+      "tempDirectoryMode": "Dónde se escriben los archivos temporales mientras se ejecuta una automatización.",
+      "conflictPolicy": "Cómo tratar un archivo existente en la ruta de salida cuando se ejecuta una automatización.",
+      "keepIntermediateFiles": "Conservar los archivos generados entre pasos tras finalizar la ejecución para su revisión."
     },
     "node": {
       "input": "Entrada",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Cambiar al diseño horizontal",
     "switchToVerticalLayout": "Cambiar al diseño vertical",
     "minimizeDetails": "Minimizar los detalles",
-    "restoreDetails": "Restaurar los detalles"
+    "restoreDetails": "Restaurar los detalles",
+    "confirmNewTitle": "¿Iniciar una nueva automatización?",
+    "confirmNewMessage": "Esto restablecerá el lienzo y descartará los cambios sin guardar.",
+    "confirmNewConfirm": "Nueva automatización",
+    "libraryUpdated": "Actualizado {{time}}"
   },
   "quickLinks": {
     "title": "Accesos rápidos",

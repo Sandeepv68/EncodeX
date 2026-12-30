@@ -1466,7 +1466,6 @@
     "runPanelTitle": "කොන්සෝලය",
     "noIssues": "වලංගුකරණ ගැටලු නැත.",
     "libraryTitle": "සුරකින ලද ස්වයංක්‍රීයකරණ",
-    "libraryVersion": "අනුවාදය {{version}}",
     "fields": {
       "name": "ස්වයංක්‍රීයකරණ නාමය",
       "label": "ලේබලය",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "පරිච්ඡේද ගොනු",
       "copyChapters": "පරිච්ඡේද පිටපත් කරන්න",
       "additionalInputs": "අමතර ආදාන"
+    },
+    "settingsHints": {
+      "defaultBackend": "තමන්ගේම එන්ජිනයක් නියම කර නැති මෙහෙයුම් නෝඩ සඳහා භාවිත කරන එන්ජිනය.",
+      "tempDirectoryMode": "ස්වයංක්‍රීයකරණය ක්‍රියාත්මක වන අතරතුර තාවකාලික ගොනු ලියැවෙන ස්ථානය.",
+      "conflictPolicy": "ස්වයංක්‍රීයකරණය ක්‍රියාත්මක වන විට ප්‍රතිදාය මාර්ගයේ ඇති ගොනුවක් හැසිරවූ ආකාරය.",
+      "keepIntermediateFiles": "ධාවනය අවසන් වූ පසු පරීක්ෂාව සඳහා පියවර අතර නිර්මාණය වූ ගොනු තබා ගන්න."
     },
     "node": {
       "input": "ආදානය",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "තිරස් පිරිසැලසුමට මාරු වන්න",
     "switchToVerticalLayout": "සිරස් පිරිසැලසුමට මාරු වන්න",
     "minimizeDetails": "විස්තර කුඩා කරන්න",
-    "restoreDetails": "විස්තර නැවත ස්ථාපනය කරන්න"
+    "restoreDetails": "විස්තර නැවත ස්ථාපනය කරන්න",
+    "confirmNewTitle": "නව ස්වයංක්‍රීයකරණයක් ආරම්භ කරන්නද?",
+    "confirmNewMessage": "මෙමඟින් කැන්වසය නැවත සකසා සුරකින් නැති වෙනස්කම් ඉවත් කරයි.",
+    "confirmNewConfirm": "නව ස්වයංක්‍රීයකරණය",
+    "libraryUpdated": "යාවත්කාලීන {{time}}"
   },
   "quickLinks": {
     "title": "ඉක්මන් සබැඳි",

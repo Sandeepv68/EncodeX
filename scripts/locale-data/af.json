@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Eienskappe",
   "workflows.libraryPanelLabel": "Knooppunt- en fasebibliotheek",
   "workflows.libraryTitle": "Gestoorde outomatiserings",
-  "workflows.libraryVersion": "Weergawe {{version}}",
+  "workflows.libraryUpdated": "Opgedateer {{time}}",
   "workflows.loadFailed": "Kon nie die outomatisering laai nie",
   "workflows.mediaKind.audio": "Oudio",
   "workflows.mediaKind.image": "Beeld",

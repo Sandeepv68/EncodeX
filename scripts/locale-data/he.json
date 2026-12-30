@@ -795,7 +795,7 @@
   "workflows.issueCount": "{{count}} בעיות",
   "workflows.libraryPanelLabel": "ספריית הצמתים והשלבים",
   "workflows.libraryTitle": "ספרייה",
-  "workflows.libraryVersion": "גרסה {{version}}",
+  "workflows.libraryUpdated": "עודכן {{time}}",
   "workflows.loadFailed": "טעינת זרימת העבודה נכשלה",
   "workflows.loadSuccess": "{{name}} נטען",
   "workflows.mediaKind.audio": "שמע",

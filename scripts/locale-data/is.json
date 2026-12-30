@@ -6,7 +6,7 @@
   "workflows.node.compressImage": "Þjappa mynd",
   "workflows.mediaKind.unknown": "Óþekkt",
   "workflows.loadSuccess": "{{name}} hlaðið inn",
-  "workflows.libraryVersion": "Útgáfa {{version}}",
+  "workflows.libraryUpdated": "Uppfært {{time}}",
   "workflows.issueCount": "{{count}} vandamál",
   "workflows.importSuccess": "{{name}} flutt inn",
   "workflows.fields.outputPath": "Úttaksslóð",

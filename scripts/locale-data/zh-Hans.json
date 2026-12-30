@@ -63,7 +63,7 @@
   "workflows.mediaKind.audio": "音频",
   "workflows.loadSuccess": "已加载 {{name}}",
   "workflows.loadFailed": "无法加载自动化",
-  "workflows.libraryVersion": "版本 {{version}}",
+  "workflows.libraryUpdated": "更新于 {{time}}",
   "workflows.libraryTitle": "已保存的自动化",
   "workflows.libraryPanelLabel": "节点和阶段库",
   "workflows.issueCount": "{{count}} 个问题",

@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Propiedades",
   "workflows.libraryPanelLabel": "Biblioteca de nodos y etapas",
   "workflows.libraryTitle": "Automatizaciones guardadas",
-  "workflows.libraryVersion": "Versión {{version}}",
+  "workflows.libraryUpdated": "Actualizado {{time}}",
   "workflows.loadFailed": "No se pudo cargar la automatización",
   "workflows.mediaKind.audio": "Audio",
   "workflows.mediaKind.image": "Imagen",

@@ -776,7 +776,7 @@
   "workflows.issueCount": "{{count}} បញ្ហា",
   "workflows.libraryPanelLabel": "បណ្ណមាត្រយូបនូវ និងដំណើង",
   "workflows.libraryTitle": "ដំណើរការដែលបានរក្សាទុក",
-  "workflows.libraryVersion": "កំណែ {{version}}",
+  "workflows.libraryUpdated": "បានផ្លាស់ប្តូរ {{time}}",
   "workflows.loadFailed": "មិនអាចផ្ទុកដំណើរការបាន",
   "workflows.loadSuccess": "បានផ្ទុក {{name}}",
   "workflows.mediaKind.audio": "អូដីយ៉ូ",

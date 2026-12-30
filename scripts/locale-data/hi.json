@@ -63,7 +63,7 @@
   "workflows.mediaKind.audio": "ऑडियो",
   "workflows.loadSuccess": "{{name}} लोड किया गया",
   "workflows.loadFailed": "ऑटोमेशन लोड नहीं किया जा सका",
-  "workflows.libraryVersion": "संस्करण {{version}}",
+  "workflows.libraryUpdated": "अद्यतन {{time}}",
   "workflows.libraryTitle": "सहेजे गए ऑटोमेशन",
   "workflows.libraryPanelLabel": "नोड और चरण लाइब्रेरी",
   "workflows.issueCount": "{{count}} समस्याएँ",

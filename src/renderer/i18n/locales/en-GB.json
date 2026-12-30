@@ -1444,6 +1444,9 @@
   "workflows": {
     "title": "Workflows",
     "new": "New",
+    "confirmNewTitle": "Start new workflow?",
+    "confirmNewMessage": "This will reset the canvas and discard unsaved changes.",
+    "confirmNewConfirm": "New workflow",
     "save": "Save",
     "close": "Close",
     "openLibrary": "Open library",
@@ -1466,7 +1469,6 @@
     "runPanelTitle": "Console",
     "noIssues": "No validation issues.",
     "libraryTitle": "Saved workflows",
-    "libraryVersion": "Version {{version}}",
     "fields": {
       "name": "Workflow name",
       "label": "Label",
@@ -1504,6 +1506,12 @@
       "chaptersFile": "Chapters file",
       "copyChapters": "Copy chapters",
       "additionalInputs": "Additional inputs"
+    },
+    "settingsHints": {
+      "defaultBackend": "Engine used for operation nodes that do not set their own backend.",
+      "tempDirectoryMode": "Where temporary files are written while a workflow runs.",
+      "conflictPolicy": "How to handle an existing file at the output path when a workflow runs.",
+      "keepIntermediateFiles": "Keep files produced between steps after the run finishes for inspection."
     },
     "node": {
       "input": "Input",
@@ -1613,7 +1621,8 @@
     "switchToHorizontalLayout": "Switch to horizontal layout",
     "switchToVerticalLayout": "Switch to vertical layout",
     "minimizeDetails": "Minimize details",
-    "restoreDetails": "Restore details"
+    "restoreDetails": "Restore details",
+    "libraryUpdated": "Updated {{time}}"
   },
   "quickLinks": {
     "title": "Quick Links",

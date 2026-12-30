@@ -814,7 +814,7 @@
   "workflows.inspectorTitle": "Airíonna",
   "workflows.libraryPanelLabel": "Leabharlann na nóid agus na céimeanna",
   "workflows.libraryTitle": "Uathoibríochtaí sábháilte",
-  "workflows.libraryVersion": "Leagan {{version}}",
+  "workflows.libraryUpdated": "Nuashonraithe {{time}}",
   "workflows.loadFailed": "Níorbh fhéidir an uathoibríocht a luchtú",
   "workflows.loadSuccess": "Luchtaíodh {{name}}",
   "workflows.mediaKind.audio": "Fuaim",

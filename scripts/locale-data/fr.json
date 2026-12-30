@@ -815,7 +815,7 @@
   "workflows.inspectorTitle": "Propriétés",
   "workflows.libraryPanelLabel": "Bibliothèque de nœuds et d’étapes",
   "workflows.libraryTitle": "Automatisations enregistrées",
-  "workflows.libraryVersion": "Version {{version}}",
+  "workflows.libraryUpdated": "Mis à jour {{time}}",
   "workflows.loadFailed": "Impossible de charger l'automatisation",
   "workflows.mediaKind.audio": "Audio",
   "workflows.mediaKind.image": "Image",

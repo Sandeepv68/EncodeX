@@ -813,7 +813,7 @@
   "workflows.libraryPanelLabel": "Library ng mga node at yugto",
   "workflows.libraryPanelTitle": "Aklatan",
   "workflows.libraryTitle": "Mga naka-save na awtomasyon",
-  "workflows.libraryVersion": "Bersyon {{version}}",
+  "workflows.libraryUpdated": "Na-update {{time}}",
   "workflows.loadFailed": "Hindi ma-load ang awtomasyon",
   "workflows.loadSuccess": "Na-load ang {{name}}",
   "workflows.mediaKind.audio": "Audio",

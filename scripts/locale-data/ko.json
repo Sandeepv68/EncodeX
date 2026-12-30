@@ -63,7 +63,7 @@
   "workflows.mediaKind.audio": "오디오",
   "workflows.loadSuccess": "{{name}}을(를) 불러왔습니다",
   "workflows.loadFailed": "자동화를 불러올 수 없습니다",
-  "workflows.libraryVersion": "버전 {{version}}",
+  "workflows.libraryUpdated": "업데이트 {{time}}",
   "workflows.libraryTitle": "저장된 자동화",
   "workflows.libraryPanelLabel": "노드 및 단계 라이브러리",
   "workflows.issueCount": "문제 {{count}}건",
