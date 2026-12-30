@@ -24,10 +24,7 @@ import type { ExecutableWorkflowNode, WorkflowFlowState } from './next-kinds.typ
 function legacyPaletteKinds(effectiveMediaKind: WorkflowMediaKind): WorkflowNodeKind[] {
   return WORKFLOW_NODE_KINDS.filter(
     (kind) =>
-      kind === 'input' ||
-      kind === 'output' ||
-      effectiveMediaKind === 'unknown' ||
-      workflowOperationSupportsMedia(kind, effectiveMediaKind),
+      kind === 'input' || kind === 'output' || effectiveMediaKind === 'unknown' || workflowOperationSupportsMedia(kind, effectiveMediaKind),
   );
 }
 
