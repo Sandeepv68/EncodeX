@@ -64,13 +64,15 @@ function match(html, re) {
   return m ? m[1] : null;
 }
 
-function decodeEntities(s) {
-  return s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+/**
+ * Counts the visible characters of an HTML-escaped string. Entities are
+ * counted as a single character instead of being decoded, so the value keeps
+ * its original form and is never unescaped twice.
+ * @param {string} value - HTML-escaped text.
+ * @returns {number} Visible character count.
+ */
+function textLength(value) {
+  return value.replace(/&(?:[a-z]+|#\d+|#x[0-9a-f]+);/gi, 'x').length;
 }
 
 /**
@@ -172,8 +174,8 @@ export function checkBuild(distDir) {
     if (!url) continue;
     builtUrls.add(url);
     const html = fs.readFileSync(file, 'utf8');
-    const title = decodeEntities(match(html, /<title>([\s\S]*?)<\/title>/i) ?? '');
-    const description = decodeEntities(match(html, /<meta\s+name="description"\s+content="([^"]*)"/i) ?? '');
+    const title = match(html, /<title>([\s\S]*?)<\/title>/i) ?? '';
+    const description = match(html, /<meta\s+name="description"\s+content="([^"]*)"/i) ?? '';
     const canonical = match(html, /<link\s+rel="canonical"\s+href="([^"]*)"/i);
     const robots = match(html, /<meta\s+name="robots"\s+content="([^"]*)"/i) ?? '';
     const isEn = !LOCALES.some((loc) => url === `/${loc}/` || url.startsWith(`/${loc}/`));
@@ -210,8 +212,10 @@ export function checkBuild(distDir) {
     if (!title) failures.push(`${url}: missing <title>`);
     if (/\|\s*EncodeX\s*\|\s*EncodeX/i.test(title)) failures.push(`${url}: duplicated brand suffix`);
     if (isEn) {
-      if (title.length > 65) failures.push(`${url}: title too long (${title.length})`);
-      if (description.length > 170) failures.push(`${url}: description too long (${description.length})`);
+      const titleLength = textLength(title);
+      const descriptionLength = textLength(description);
+      if (titleLength > 65) failures.push(`${url}: title too long (${titleLength})`);
+      if (descriptionLength > 170) failures.push(`${url}: description too long (${descriptionLength})`);
     }
     if (url !== '/404/') {
       if (!canonical) failures.push(`${url}: missing canonical`);

@@ -14,7 +14,6 @@
  */
 
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -27,60 +26,7 @@ const LOCALE_DOCS = /^\/(?:de|es|fr|hi|pt|zh)\/docs\//;
 const ASSET =
   /\.(xml|txt|json|webmanifest|ico|png|jpe?g|gif|webp|avif|svg|css|js|mjs|map|woff2?|ttf|otf|eot|pdf|zip|dmg|exe|deb|rpm|apk|yml|yaml)(\?|$)/i;
 
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.webp': 'image/webp',
-  '.png': 'image/png',
-  '.svg': 'image/svg+xml',
-  '.woff2': 'font/woff2',
-  '.xml': 'application/xml; charset=utf-8',
-  '.txt': 'text/plain; charset=utf-8',
-};
-
-function walk(dir) {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walk(full));
-    else out.push(full);
-  }
-  return out;
-}
-
-function resolveRequest(urlPath) {
-  const clean = decodeURIComponent(urlPath.split('?')[0]);
-  const trimmed = clean.replace(/\/+$/, '');
-  for (const candidate of [
-    path.join(DIST, clean),
-    path.join(DIST, clean, 'index.html'),
-    path.join(DIST, `${trimmed}.html`),
-    path.join(DIST, trimmed),
-  ]) {
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
-  }
-  return null;
-}
-
-function startServer() {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      const file = resolveRequest(req.url || '/');
-      if (!file) {
-        const notFound = path.join(DIST, '404.html');
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-        if (fs.existsSync(notFound)) fs.createReadStream(notFound).pipe(res);
-        else res.end('<html><head><title>404</title></head><body>Not found</body></html>');
-        return;
-      }
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
-      fs.createReadStream(file).pipe(res);
-    });
-    server.listen(0, '127.0.0.1', () => resolve(server));
-  });
-}
+const { buildSiteFileMap, startStaticServer, walk } = await import('./lib/site-files.mjs');
 
 function collectMetrics() {
   const meta = (selector) => document.querySelector(selector)?.getAttribute('content') ?? null;
@@ -115,8 +61,7 @@ async function main() {
   const routes = htmlFiles.map((f) => pageUrl(DIST, f)).filter(Boolean);
   const built = new Set(routes.map((r) => (r === '/404/' ? r : normalizeTarget(r))));
 
-  const server = await startServer();
-  const { port } = server.address();
+  const { server, port } = await startStaticServer({ distDir: DIST, fileMap: buildSiteFileMap(DIST) });
   const browser = await chromium.launch();
   const context = await browser.newContext();
 

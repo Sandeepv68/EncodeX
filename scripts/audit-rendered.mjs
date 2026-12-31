@@ -14,7 +14,6 @@
  */
 
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -51,44 +50,7 @@ const SAMPLE = [
   '/de/docs/cli/',
 ];
 
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.webp': 'image/webp',
-  '.png': 'image/png',
-  '.svg': 'image/svg+xml',
-  '.woff2': 'font/woff2',
-  '.xml': 'application/xml; charset=utf-8',
-  '.txt': 'text/plain; charset=utf-8',
-};
-
-function resolveRequest(urlPath) {
-  const clean = decodeURIComponent(urlPath.split('?')[0]);
-  const candidates = [path.join(DIST, clean), path.join(DIST, clean, 'index.html'), path.join(DIST, `${clean}.html`)];
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
-  }
-  return null;
-}
-
-function startServer() {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      const file = resolveRequest(req.url || '/');
-      if (!file) {
-        const notFound = path.join(DIST, '404.html');
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-        fs.createReadStream(fs.existsSync(notFound) ? notFound : path.join(DIST, 'index.html')).pipe(res);
-        return;
-      }
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
-      fs.createReadStream(file).pipe(res);
-    });
-    server.listen(0, '127.0.0.1', () => resolve(server));
-  });
-}
+const { buildSiteFileMap, startStaticServer } = await import('./lib/site-files.mjs');
 
 function collectMetrics() {
   return new Promise((resolve) => {
@@ -133,8 +95,7 @@ async function main() {
     return 2;
   }
 
-  const server = await startServer();
-  const { port } = server.address();
+  const { server, port } = await startStaticServer({ distDir: DIST, fileMap: buildSiteFileMap(DIST) });
   const browser = await chromium.launch();
   const context = await browser.newContext();
   const page = await context.newPage();

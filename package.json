@@ -223,10 +223,11 @@
   "overrides": {
     "@docsearch/react": "^3.9.0",
     "dompurify": "^3.5.1",
-    "tar": "^8.0.5",
+    "tar": "^8.1.5",
     "qs": "^6.17.1",
     "axios": "^1.23.0",
     "es-toolkit": "^1.54.0",
+    "js-yaml": "^4.3.3",
     "jsdom": {
       "parse5": "^8.1.1"
     },
