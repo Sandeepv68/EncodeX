@@ -40,9 +40,18 @@ EncodeX elige los códecs, la resolución y la tasa de bits por ti y admite **co
 
 <RelatedConversions slug="convert/m4v-to-mp4" />
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidad del contenedor** — La salida MP4 admite vídeo H.264, H.265, VP9, AV1, MPEG-4.
+- **Perfiles listos** — EncodeX incluye 51 perfiles de conversión integrados que generan MP4.
+- **Calidad** — EncodeX vuelve a codificar por defecto; una copia de flujo sin pérdida solo es posible cuando los códecs de origen ya encajan en el contenedor de destino.
+<!-- conversion-notes:end -->
+
 ## Empieza
 
 - [Descarga EncodeX gratis](/es/download)
 - [Convierte MOV a MP4](/es/convert/mov-to-mp4)
 - [Convierte WMV a MP4](/es/convert/wmv-to-mp4)
 - [Mira todas las conversiones y funciones](/es/features)
+- [Convierte cualquier formato de vídeo](/es/video-converter)

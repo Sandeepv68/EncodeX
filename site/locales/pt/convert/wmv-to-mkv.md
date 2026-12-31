@@ -46,9 +46,18 @@ O EncodeX cuida dos codecs, resolução e bitrate por você e oferece uma verdad
 
 <RelatedConversions slug="convert/wmv-to-mkv" />
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída MKV pode conter vídeo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Predefinições prontas** — O EncodeX inclui 8 perfis de conversão integrados que geram MKV.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## Comece
 
 - [Baixe o EncodeX grátis](/pt/download)
 - [Converta WMV para MP4](/pt/convert/wmv-to-mp4)
 - [Converta MKV para MP4](/pt/convert/mkv-to-mp4)
 - [Veja todas as conversões e funcionalidades](/pt/features)
+- [Converta qualquer formato de vídeo](/pt/video-converter)

@@ -36,6 +36,14 @@ EncodeX kümmert sich um Codecs, Auflösung und Bitrate und bietet echte **Stape
 - **Keine Wasserzeichen** und für immer kostenlos
 - Funktioniert auf **Windows, Mac und Linux**
 
+<!-- conversion-notes:start -->
+## Technische Hinweise
+
+- **Container-Support** — MKV-Ausgabe kann H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG-Video enthalten.
+- **Fertige Profile** — EncodeX bringt 8 integrierte Konvertierungsprofile mit, die MKV ausgeben.
+- **Qualität** — EncodeX kodiert standardmäßig neu; ein verlustfreier Stream-Kopiervorgang ist nur möglich, wenn die Quellcodecs bereits in den Zielcontainer passen.
+<!-- conversion-notes:end -->
+
 ## Häufig gestellte Fragen
 
 **Geht bei der Konvertierung von WMV zu MKV Qualität verloren?** EncodeX re-encodiert mit Einstellungen, die die Qualität hoch halten. Ein verlustfreier Stream-Copy ist nur möglich, wenn die Quell-Codecs in den MKV-Container passen.
@@ -52,3 +60,4 @@ EncodeX kümmert sich um Codecs, Auflösung und Bitrate und bietet echte **Stape
 - [WMV zu MP4 konvertieren](/de/convert/wmv-to-mp4)
 - [MKV zu MP4 konvertieren](/de/convert/mkv-to-mp4)
 - [Alle Konvertierungen und Funktionen ansehen](/de/features)
+- [Beliebige Videoformate konvertieren](/de/video-converter)

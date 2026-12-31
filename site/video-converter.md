@@ -56,8 +56,14 @@ EncodeX is available on every major operating system:
 
 **Does converting upload my videos to a server?** No. Everything runs offline on your own computer, so your files never leave your device.
 
+<RelatedConversions slug="video-converter" />
+
 ## Get Started
 
 - [Download EncodeX for free](/download)
 - [See all features](/features)
 - [Try popular conversions](/convert/mkv-to-mp4) — like MKV to MP4
+- [Convert MOV to MP4](/convert/mov-to-mp4)
+- [Convert AVI to MP4](/convert/avi-to-mp4)
+- [Shrink a video file](/video-compressor)
+- [Extract audio from video](/extract-audio-from-video)

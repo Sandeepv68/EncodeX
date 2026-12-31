@@ -1,6 +1,6 @@
 ---
 title: "How to Extract Audio from Video – Free MP3 Extraction | EncodeX"
-description: "Learn how to extract audio from video for free with EncodeX. Pull MP3, M4A, FLAC or WAV from any video on Windows, Mac, and Linux — offline, no uploads, no watermarks."
+description: "Extract audio from video for free with EncodeX. Pull MP3, M4A, FLAC, or WAV from any video on Windows, Mac, and Linux — offline, no uploads, no watermarks."
 ogImage: "https://encodex.in/images/extract_audio.webp"
 ---
 
@@ -47,8 +47,12 @@ Super simple. You can even **batch extract** an entire folder of videos into aud
 
 **Is extracting audio from video free?** Yes. Extraction is free, offline and watermark-free, and you can also batch extract a whole folder of videos at once.
 
+<RelatedConversions slug="extract-audio-from-video" />
+
 ## Ready to Try It?
 
 - [Download EncodeX for free](/download)
 - [See all features](/features)
 - [Need to convert audio between formats?](/audio-converter) — EncodeX handles that too
+- [Extract MP3 from video](/extract/mp3-from-video)
+- [Extract WAV from video](/extract/wav-from-video)

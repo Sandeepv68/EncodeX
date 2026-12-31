@@ -56,6 +56,8 @@ EncodeX está disponible en todos los sistemas operativos importantes:
 
 **¿La conversión sube mis videos a un servidor?** No. Todo se ejecuta sin conexión en tu propia computadora, así que tus archivos nunca salen de tu dispositivo.
 
+<RelatedConversions slug="video-converter" />
+
 ## Empieza
 
 - [Descarga EncodeX gratis](/es/download)

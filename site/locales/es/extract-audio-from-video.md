@@ -47,6 +47,8 @@ Muy sencillo. Incluso puedes **extraer por lotes** una carpeta entera de vídeos
 
 **¿Extraer audio de video es gratuito?** Sí. La extracción es gratuita, sin conexión y sin marcas de agua, y también puedes extraer en lote una carpeta entera de videos a la vez.
 
+<RelatedConversions slug="extract-audio-from-video" />
+
 ## ¿Listo para probarlo?
 
 - [Descarga EncodeX gratis](/es/download)

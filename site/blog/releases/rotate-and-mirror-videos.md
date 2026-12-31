@@ -1,7 +1,7 @@
 ---
 date: 2026-09-17
-title: "Rotate & Mirror Videos — Fix Sideways Clips Without Losing Quality"
-description: "EncodeX now lets you rotate videos and photos 90°, 180°, or 270° clockwise and mirror them horizontally or vertically. Keep MP4/MOV/MKV and the rotation is saved as lossless metadata — no re-encoding needed."
+title: "Rotate & Mirror Videos Without Re-Encoding"
+description: "Rotate videos and photos 90°, 180°, or 270° and mirror them horizontally or vertically. In MP4/MOV/MKV, rotation is saved as metadata — no re-encoding."
 tags:
   - feature
   - rotation

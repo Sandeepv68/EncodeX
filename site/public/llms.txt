@@ -6,6 +6,16 @@ A free, open-source desktop app for converting videos and audio, trimming clips,
 - [Features](https://encodex.in/features): Full tour of every tool: convert, trim, extract audio, compress images, and batch process.
 - [Download](https://encodex.in/download): Installers for Windows (NSIS), Mac (DMG), and Linux (AppImage).
 - [Blog](https://encodex.in/blog/): Release notes and announcements.
+
+## Converters and tools
+
+- [Video converter](https://encodex.in/video-converter): Convert MP4, MKV, MOV, AVI, WebM and more, in batches, offline.
+- [MKV to MP4](https://encodex.in/convert/mkv-to-mp4): Convert MKV to MP4 with container, codec and preset details.
+- [Video compressor](https://encodex.in/video-compressor): Shrink MP4, MKV and large video files with quality control.
+- [Extract audio from video](https://encodex.in/extract-audio-from-video): Pull MP3, M4A, FLAC or WAV out of any video.
+- [Audio converter](https://encodex.in/audio-converter): Convert between MP3, FLAC, WAV, M4A, AAC and more.
+- [EncodeX for Windows](https://encodex.in/platforms/windows): Windows 10/11 install, acceleration and features.
+- [CLI](https://encodex.in/cli): Drive conversions from the terminal; full reference under /docs/cli.
 - [Contributing](https://encodex.in/contributing): How to set up a development environment and submit contributions.
 - [Docs: Architecture Overview](https://encodex.in/docs/architecture): High-level architecture of the Electron app.
 - [Docs: Processes & Startup](https://encodex.in/docs/architecture-processes): Main and renderer process lifecycle.

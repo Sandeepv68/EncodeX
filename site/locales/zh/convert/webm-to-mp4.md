@@ -38,9 +38,18 @@ EncodeX 将你的 **WebM 转为 MP4**，同时保持**视频画质**高：
 
 <RelatedConversions slug="convert/webm-to-mp4" />
 
+<!-- conversion-notes:start -->
+## 技术说明
+
+- **容器支持** — MP4 输出可以承载 H.264, H.265, VP9, AV1, MPEG-4 视频。
+- **预设配置** — EncodeX 内置 51 个输出 MP4 的转换预设。
+- **画质** — EncodeX 默认重新编码；只有当源编码已经适配目标容器时，才可能进行无损流复制。
+<!-- conversion-notes:end -->
+
 ## 立即开始
 
 - [免费下载 EncodeX](/zh/download)
 - [将 MKV 转为 MP4](/zh/convert/mkv-to-mp4)
 - [将 FLV 转为 MP4](/zh/convert/flv-to-mp4)
 - [查看所有转换和功能](/zh/features)
+- [转换任意视频格式](/zh/video-converter)

@@ -1,5 +1,5 @@
 ---
-title: "Contributing to EncodeX — Help Build a Free Video Converter"
+title: "Contributing — Help Build EncodeX"
 description: "Contribute to EncodeX, an open-source video and audio converter. Report bugs, suggest features, translate, or submit code. Join the community."
 ---
 

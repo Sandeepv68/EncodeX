@@ -1,6 +1,6 @@
 ---
-title: "Security at EncodeX — Open Source, Checksums & Reporting"
-description: "How EncodeX keeps you safe: open-source code, SHA-256 checksums published with each release, a GitHub-digest check on updates, and how to report a vulnerability. Release builds are not code-signed or notarized."
+title: "Security — Open Source, Checksums & Reporting"
+description: "Open-source code, SHA-256 checksums with each release, a GitHub-digest update check, and vulnerability reporting. Release builds are not code-signed or notarized."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 ---
 

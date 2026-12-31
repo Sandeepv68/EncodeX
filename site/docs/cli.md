@@ -192,3 +192,9 @@ A second, opt-in surface is the **embedded HTTP server** inside the running GUI 
 | `3`  | `EXIT_CODES.CANCELLED`       | Operation cancelled by the user                |
 | `4`  | `EXIT_CODES.NOT_FOUND`       | Input file, FFmpeg, or FFprobe not found       |
 | `5`  | `EXIT_CODES.TIMEOUT`         | Conversion exceeded `--timeout`                |
+
+## Where to go next
+
+- [EncodeX CLI overview](/cli) — what the CLI is and how to get it.
+- [Download EncodeX for free](/download) — the CLI ships with every install.
+- [Feature reference](/docs/features-reference) — supported formats, codecs and validation tools.

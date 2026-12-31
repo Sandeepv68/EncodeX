@@ -38,9 +38,18 @@ Vous pouvez convertir un seul clip ou **convertir par lots** des dossiers entier
 
 <RelatedConversions slug="convert/mov-to-mp4" />
 
+<!-- conversion-notes:start -->
+## Notes techniques
+
+- **Prise en charge du conteneur** — La sortie MP4 peut contenir de la vidéo H.264, H.265, VP9, AV1, MPEG-4.
+- **Préréglages prêts** — EncodeX propose 51 profils de conversion intégrés qui produisent du MP4.
+- **Qualité** — EncodeX ré-encode par défaut ; une copie de flux sans perte n'est possible que si les codecs sources tiennent déjà dans le conteneur cible.
+<!-- conversion-notes:end -->
+
 ## Commencer
 
 - [Téléchargez EncodeX gratuitement](/fr/download)
 - [Convertissez MKV vers MP4](/fr/convert/mkv-to-mp4)
 - [Convertissez AVI vers MP4](/fr/convert/avi-to-mp4)
 - [Découvrez toutes les conversions et fonctionnalités](/fr/features)
+- [Convertissez n'importe quel format vidéo](/fr/video-converter)

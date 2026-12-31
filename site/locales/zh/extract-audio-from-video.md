@@ -47,6 +47,8 @@ EncodeX 可从几乎所有视频格式中提取声音——**MP4、MKV、MOV、A
 
 **从视频中提取音频免费吗？** 是的。提取免费、离线且无水印，您还可以一次批量提取整个文件夹的视频。
 
+<RelatedConversions slug="extract-audio-from-video" />
+
 ## 准备好试试了吗？
 
 - [免费下载 EncodeX](/zh/download)

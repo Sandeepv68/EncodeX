@@ -1,5 +1,5 @@
 ---
-title: "How to Compress Video Files Without Losing Quality"
+title: "How to Compress Video Files and Keep Quality High"
 description: "Shrink large video files for sharing using EncodeX — a free FFmpeg GUI with smart compression and hardware acceleration."
 date: 2026-09-07
 tags:
@@ -8,7 +8,7 @@ tags:
   - video
 ---
 
-# How to Compress Video Files Without Losing Quality
+# How to Compress Video Files and Keep Quality High
 
 Video files are heavy. A two-minute clip from a modern phone can easily be 500 MB or more — far too big to email, awkward to upload, slow to send over chat. The good news: you can usually shrink a video to a fraction of its size without a visible quality loss, and it takes about a minute with EncodeX.
 
@@ -29,7 +29,7 @@ Two numbers decide your file size: **resolution** and **bitrate**.
 - **Resolution** is how many pixels each frame has. A 4K upload to social media usually gets downscaled by the platform anyway, so encoding from 4K doesn't buy you anything extra.
 - **Bitrate** is how much data each second of video is allowed to use. High bitrate means a bigger file and better quality. The goal is the highest quality at the lowest bitrate that still looks great.
 
-Compression without losing quality is really a balancing act: keep the resolution you need, and let a modern codec at a sensible bitrate do the heavy lifting.
+Compression that keeps quality high is really a balancing act: keep the resolution you need, and let a modern codec at a sensible bitrate do the heavy lifting.
 
 ## How to Compress a Video with EncodeX
 

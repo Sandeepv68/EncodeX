@@ -56,3 +56,4 @@ Você pode escolher o **bitrate (128–320 kbps)** para o equilíbrio certo entr
 
 - [Baixe o EncodeX grátis](/pt/download)
 - [Veja todas as conversões e recursos](/pt/features)
+- [Converta qualquer formato de vídeo](/pt/video-converter)

@@ -1,6 +1,6 @@
 ---
-title: "EncodeX CLI – FFmpeg Command Line, Simplified | EncodeX"
-description: "The EncodeX CLI gives you FFmpeg command-line power with simple, readable commands. Convert, compress, extract audio, and batch-process from the terminal on Windows, Mac, and Linux."
+title: "EncodeX CLI – FFmpeg Command Line, Simplified"
+description: "Readable CLI commands for FFmpeg power: convert, compress, extract audio, and batch-process from the terminal on Windows, Mac, and Linux."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 ---
 
@@ -96,3 +96,4 @@ The CLI ships with **every EncodeX install** — download the app and you can ca
 - [See why EncodeX is the easiest FFmpeg GUI](/ffmpeg-gui)
 - [Learn what FFmpeg actually is](/learn/what-is-ffmpeg)
 - [See all conversion and features](/features)
+- [CLI command reference in the docs](/docs/cli) — full syntax and options

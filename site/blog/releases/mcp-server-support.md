@@ -1,7 +1,7 @@
 ---
 date: 2026-09-18
-title: "EncodeX Adds a Built-In MCP Server: Let AI Drive Your Media Conversions"
-description: "EncodeX now ships a Model Context Protocol (MCP) server, so Claude, Cursor, VS Code, and custom agents can convert, compress, trim, and batch-process your media — locally and safely."
+title: "Built-In MCP Server for AI Media Control"
+description: "EncodeX now ships a Model Context Protocol (MCP) server, so Claude, Cursor, VS Code, and custom agents can convert and batch-process media locally."
 tags:
   - release
   - mcp

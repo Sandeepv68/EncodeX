@@ -46,9 +46,18 @@ WebM é a escolha certa quando o tamanho importa mais que a compatibilidade com 
 
 <RelatedConversions slug="convert/mkv-to-webm" />
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída WebM pode conter vídeo VP8, VP9, AV1.
+- **Predefinições prontas** — O EncodeX inclui 5 perfis de conversão integrados que geram WebM.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## Comece agora
 
 - [Baixe o EncodeX gratuitamente](/pt/download)
 - [Converta MOV para MKV](/pt/convert/mov-to-mkv)
 - [Converta WebM para MKV](/pt/convert/webm-to-mkv)
 - [Veja todas as conversões e recursos](/pt/features)
+- [Converta qualquer formato de vídeo](/pt/video-converter)

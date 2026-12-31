@@ -25,6 +25,24 @@ const STRINGS: Record<string, { title: string }> = {
   hi: { title: "संबंधित रूपांतरण" },
 };
 
+const TOOL_STRINGS: Record<string, { title: string }> = {
+  en: { title: "Related tools" },
+  es: { title: "Herramientas relacionadas" },
+  fr: { title: "Outils associés" },
+  de: { title: "Verwandte Tools" },
+  pt: { title: "Ferramentas relacionadas" },
+  zh: { title: "相关工具" },
+  hi: { title: "संबंधित टूल" },
+};
+
+const HUB_SLUGS = new Set([
+  "video-converter",
+  "audio-converter",
+  "video-compressor",
+  "extract-audio-from-video",
+  "features",
+]);
+
 const CANON: Record<string, string> = { 'pt-BR': 'pt', 'zh-CN': 'zh' };
 
 const LOCALE_PREFIX: Record<string, string> = {
@@ -168,6 +186,39 @@ const REL: Record<string, string[]> = {
     "convert/mov-to-mp4",
     "convert/webm-to-mp4",
     "convert/wmv-to-mkv"
+  ],
+  "video-converter": [
+    "convert/mkv-to-mp4",
+    "convert/mov-to-mp4",
+    "convert/avi-to-mp4",
+    "convert/webm-to-mp4",
+    "compress/mp4",
+    "convert/mp4-to-mp3"
+  ],
+  "audio-converter": [
+    "convert/mp4-to-mp3",
+    "convert/mkv-to-mp3",
+    "convert/mov-to-mp3",
+    "extract/mp3-from-video",
+    "extract/wav-from-video"
+  ],
+  "video-compressor": [
+    "compress/mp4",
+    "compress/mkv",
+    "convert/mkv-to-mp4",
+    "convert/mov-to-mp4"
+  ],
+  "extract-audio-from-video": [
+    "extract/mp3-from-video",
+    "extract/wav-from-video",
+    "convert/mp4-to-mp3",
+    "convert/mkv-to-mp3"
+  ],
+  "features": [
+    "convert/mkv-to-mp4",
+    "compress/mp4",
+    "extract/mp3-from-video",
+    "convert/mp4-to-mp3"
   ]
 };
 
@@ -343,6 +394,69 @@ const TITLES: Record<string, Record<string, string>> = {
     "zh": "压缩 MP4 视频",
     "hi": "MP4 वीडियो कंप्रेस करें"
   },
+  "extract/mp3-from-video": {
+    "en": "Extract MP3 from Video",
+    "es": "Extraer MP3 de un vídeo",
+    "fr": "Extraire le MP3 d'une vidéo",
+    "de": "MP3 aus Video extrahieren",
+    "pt": "Extrair MP3 de vídeo",
+    "zh": "从视频提取 MP3",
+    "hi": "वीडियो से MP3 निकालें"
+  },
+  "extract/wav-from-video": {
+    "en": "Extract WAV from Video",
+    "es": "Extraer WAV de un vídeo",
+    "fr": "Extraire le WAV d'une vidéo",
+    "de": "WAV aus Video extrahieren",
+    "pt": "Extrair WAV de vídeo",
+    "zh": "从视频提取 WAV",
+    "hi": "वीडियो से WAV निकालें"
+  },
+  "video-converter": {
+    "en": "Video converter",
+    "es": "Convertidor de vídeo",
+    "fr": "Convertisseur vidéo",
+    "de": "Videokonverter",
+    "pt": "Conversor de vídeo",
+    "zh": "视频转换器",
+    "hi": "वीडियो कन्वर्टर"
+  },
+  "audio-converter": {
+    "en": "Audio converter",
+    "es": "Convertidor de audio",
+    "fr": "Convertisseur audio",
+    "de": "Audiokonverter",
+    "pt": "Conversor de áudio",
+    "zh": "音频转换器",
+    "hi": "ऑडियो कन्वर्टर"
+  },
+  "video-compressor": {
+    "en": "Video compressor",
+    "es": "Compresor de vídeo",
+    "fr": "Compresseur vidéo",
+    "de": "Videokompressor",
+    "pt": "Compressor de vídeo",
+    "zh": "视频压缩器",
+    "hi": "वीडियो कंप्रेसर"
+  },
+  "extract-audio-from-video": {
+    "en": "Extract audio from video",
+    "es": "Extraer audio de un vídeo",
+    "fr": "Extraire l'audio d'une vidéo",
+    "de": "Audio aus Video extrahieren",
+    "pt": "Extrair áudio de vídeo",
+    "zh": "从视频提取音频",
+    "hi": "वीडियो से ऑडियो निकालें"
+  },
+  "features": {
+    "en": "Features",
+    "es": "Funciones",
+    "fr": "Fonctionnalités",
+    "de": "Funktionen",
+    "pt": "Recursos",
+    "zh": "功能",
+    "hi": "विशेषताएँ"
+  },
   "compress/mkv": {
     "en": "Compress MKV Videos",
     "es": "Comprime vídeos MKV",
@@ -357,7 +471,7 @@ const TITLES: Record<string, Record<string, string>> = {
 const { lang } = useData();
 
 const localeKey = computed(() => CANON[lang.value] || lang.value);
-const t = computed(() => STRINGS[localeKey.value] || STRINGS.en);
+const t = computed(() => (HUB_SLUGS.has(props.slug) ? TOOL_STRINGS : STRINGS)[localeKey.value] || STRINGS.en);
 
 const related = computed(() => (REL[props.slug] || []).map((s) => ({
   slug: s,

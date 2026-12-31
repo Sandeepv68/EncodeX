@@ -35,6 +35,14 @@ You can convert a single clip or **batch-convert** whole folders of MOV files at
 - **No watermarks** and free forever
 - Works on **Windows, Mac, and Linux**
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MKV output can carry H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG video.
+- **Ready-made presets** — EncodeX ships 8 built-in conversion profiles that output MKV.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Why should I convert MOV to MKV?** MKV holds multiple audio tracks, embedded subtitles, and chapters — ideal for building a personal library on Plex, Kodi, or other open software.
@@ -51,3 +59,4 @@ You can convert a single clip or **batch-convert** whole folders of MOV files at
 - [Convert MKV to WebM](/convert/mkv-to-webm)
 - [Convert WebM to MKV](/convert/webm-to-mkv)
 - [See all conversion and features](/features)
+- [Convert any video format](/video-converter)

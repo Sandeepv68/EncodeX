@@ -36,6 +36,14 @@ WebM ist eine großartige Wahl, wenn die Größe wichtiger ist als die Kompatibi
 - **Keine Wasserzeichen** und kostenlos für immer
 - Funktioniert auf **Windows, Mac und Linux**
 
+<!-- conversion-notes:start -->
+## Technische Hinweise
+
+- **Container-Support** — WebM-Ausgabe kann VP8, VP9, AV1-Video enthalten.
+- **Fertige Profile** — EncodeX bringt 5 integrierte Konvertierungsprofile mit, die WebM ausgeben.
+- **Qualität** — EncodeX kodiert standardmäßig neu; ein verlustfreier Stream-Kopiervorgang ist nur möglich, wenn die Quellcodecs bereits in den Zielcontainer passen.
+<!-- conversion-notes:end -->
+
 ## Häufig gestellte Fragen
 
 **Sollte ich MP4 zu WebM konvertieren?** Wenn du für das Web veröffentlichst, gewinnt WebM in der Regel bei Dateigröße und Qualität pro Bit gegenüber MP4. Für maximale Kompatibilität mit älteren Playern, behalte MP4.
@@ -52,3 +60,4 @@ WebM ist eine großartige Wahl, wenn die Größe wichtiger ist als die Kompatibi
 - [Konvertiere WebM zu MP4](/de/convert/webm-to-mp4)
 - [Probiere AV1 für die kleinsten Dateien](/de/codecs/av1)
 - [Alle Konvertierungen und Funktionen ansehen](/de/features)
+- [Beliebige Videoformate konvertieren](/de/video-converter)

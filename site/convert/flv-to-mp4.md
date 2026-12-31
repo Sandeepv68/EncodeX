@@ -1,6 +1,6 @@
 ---
-title: "FLV to MP4 Converter – Convert FLV Videos Online Free | EncodeX"
-description: "Convert FLV to MP4 for free with EncodeX. A fast, offline FLV to MP4 converter for Windows, Mac, and Linux. Works with downloaded and recorded FLV files, with no watermarks."
+title: "FLV to MP4 Converter – Free Offline Tool | EncodeX"
+description: "Convert FLV to MP4 for free with EncodeX. A fast, offline converter for Windows, Mac, and Linux. Works with downloaded and recorded FLV files, with no watermarks."
 ogImage: "https://encodex.in/images/convert.webp"
 ---
 
@@ -38,9 +38,18 @@ EncodeX handles the codecs, resolution, and bitrate for you, so you get a clean,
 
 <RelatedConversions slug="convert/flv-to-mp4" />
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MP4 output can carry H.264, H.265, VP9, AV1, MPEG-4 video.
+- **Ready-made presets** — EncodeX ships 51 built-in conversion profiles that output MP4.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## Get Started
 
 - [Download EncodeX for free](/download)
 - [Convert WMV to MP4](/convert/wmv-to-mp4)
 - [Convert AVI to MP4](/convert/avi-to-mp4)
 - [See all conversion and features](/features)
+- [Convert any video format](/video-converter)

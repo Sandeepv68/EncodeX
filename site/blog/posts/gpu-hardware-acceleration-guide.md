@@ -1,5 +1,5 @@
 ---
-title: "What Is Hardware Acceleration and Why Your Videos Encode Faster With It"
+title: "What Is Hardware Acceleration for Video?"
 description: "Learn how GPU encoding (NVENC, QSV, AMF, VAAPI, VideoToolbox) works and how EncodeX uses it to make video conversion dramatically faster."
 date: 2026-09-11
 tags:

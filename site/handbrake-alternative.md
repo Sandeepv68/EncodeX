@@ -1,6 +1,6 @@
 ---
-title: "HandBrake Alternative – A Free, Modern Web-Enabled Converter | EncodeX"
-description: "Looking for a HandBrake alternative? EncodeX is a free, open-source FFmpeg GUI for Windows, Mac, and Linux — with a friendlier UI, more formats, hardware acceleration, and no command line."
+title: "HandBrake Alternative – Free Modern FFmpeg GUI"
+description: "Looking for a HandBrake alternative? EncodeX is a free, open-source FFmpeg GUI with more formats, hardware acceleration, and no command line."
 ogImage: "https://encodex.in/images/convert.webp"
 ---
 

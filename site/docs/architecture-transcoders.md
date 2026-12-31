@@ -1,5 +1,5 @@
 ---
-title: "Transcoder Abstraction & Conversion — EncodeX Architecture"
+title: "Transcoder Abstraction & Conversion — Architecture"
 description: "EncodeX transcoder interface: FfmpegCore, FFToolCore, BmfCore, hardware acceleration (NVENC, QSV, AMF, VAAPI), media probing, and conversion flow."
 ---
 

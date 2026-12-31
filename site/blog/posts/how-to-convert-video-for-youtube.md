@@ -1,6 +1,6 @@
 ---
-title: "How to Convert Video for YouTube: Settings That Actually Matter"
-description: "Preparing video for YouTube without a huge file or a quality cliff. A practical workflow for converting to MP4, choosing 1080p vs 4K, and getting H.264 benefits — all offline with EncodeX."
+title: "How to Convert Video for YouTube"
+description: "Prepare video for YouTube without a huge file or a quality cliff. Convert to MP4, choose 1080p or 4K, and get H.264 benefits — all offline with EncodeX."
 date: 2026-09-17
 tags:
   - guide

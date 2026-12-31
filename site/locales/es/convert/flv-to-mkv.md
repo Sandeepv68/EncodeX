@@ -36,6 +36,14 @@ EncodeX maneja los códecs, la resolución y la tasa de bits por ti, así obtien
 - **Sin marcas de agua** y gratis para siempre
 - Funciona en **Windows, Mac y Linux**
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidad del contenedor** — La salida MKV admite vídeo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Perfiles listos** — EncodeX incluye 8 perfiles de conversión integrados que generan MKV.
+- **Calidad** — EncodeX vuelve a codificar por defecto; una copia de flujo sin pérdida solo es posible cuando los códecs de origen ya encajan en el contenedor de destino.
+<!-- conversion-notes:end -->
+
 ## Preguntas frecuentes
 
 **¿Convertir FLV a MKV pierde calidad?** EncodeX recodifica tu FLV con ajustes que mantienen alta la calidad del vídeo. Una copia de flujos sin pérdida solo es posible cuando los códecs de origen son compatibles con el contenedor MKV.
@@ -52,3 +60,4 @@ EncodeX maneja los códecs, la resolución y la tasa de bits por ti, así obtien
 - [Convierte FLV a MP4](/es/convert/flv-to-mp4)
 - [Convierte MKV a MP4](/es/convert/mkv-to-mp4)
 - [Mira todas las conversiones y funciones](/es/features)
+- [Convierte cualquier formato de vídeo](/es/video-converter)

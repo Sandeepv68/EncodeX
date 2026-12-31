@@ -1,5 +1,5 @@
 ---
-title: "Feature Reference — Supported Formats, Codecs & Capabilities"
+title: "Feature Reference — Formats, Codecs & Capabilities"
 description: "Complete feature reference for EncodeX: supported media formats, codec tables, validation utilities, hardware acceleration, and conversion options."
 ---
 

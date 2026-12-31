@@ -1,6 +1,6 @@
 ---
-title: "Blog — EncodeX Updates, Releases & Guides"
-description: "Read the latest EncodeX blog posts: release announcements, feature guides, and updates about the free, open-source video converter."
+title: "Blog — EncodeX Neuigkeiten, Releases & Anleitungen"
+description: "Lies die neuesten EncodeX-Blogbeiträge: Release-Ankündigungen, Feature-Guides und Neuigkeiten zum kostenlosen, quelloffenen Video-Konverter."
 ---
 
 <script setup>

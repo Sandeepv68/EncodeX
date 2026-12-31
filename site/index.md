@@ -1,7 +1,7 @@
 ---
 layout: home
-title: "EncodeX — Free FFmpeg Video Converter for Windows, Mac & Linux"
-description: "EncodeX is a free, open-source FFmpeg GUI for Windows, macOS, and Linux. Convert video and audio, compress files, trim clips, and extract music — entirely on your computer, with no command line. Includes a visual workflow editor and a built-in MCP server for AI assistants. Download it directly or install it from the Microsoft Store."
+title: "Free FFmpeg Video Converter for Windows, Mac, Linux"
+description: "Free, open-source FFmpeg GUI for Windows, macOS, and Linux. Convert video and audio, compress files, trim clips, and extract music locally with no command line."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 
 hero:

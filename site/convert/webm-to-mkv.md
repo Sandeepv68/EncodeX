@@ -35,6 +35,14 @@ Because WebM and MKV both accept codecs like **VP9** and **AV1**, a stream copy 
 - **No watermarks** and free forever
 - Works on **Windows, Mac, and Linux**
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MKV output can carry H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG video.
+- **Ready-made presets** — EncodeX ships 8 built-in conversion profiles that output MKV.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Why should I convert WebM to MKV?** MKV supports subtitles, chapters, and multiple audio tracks, so it's a better home for building a personal movie or music library.
@@ -51,3 +59,4 @@ Because WebM and MKV both accept codecs like **VP9** and **AV1**, a stream copy 
 - [Convert MOV to MKV](/convert/mov-to-mkv)
 - [Convert MKV to WebM](/convert/mkv-to-webm)
 - [See all conversion and features](/features)
+- [Convert any video format](/video-converter)

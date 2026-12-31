@@ -36,6 +36,14 @@ WebM 基于 **VP9**（以及更新的 **AV1**）编解码器构建，设计上�
 - **无水印**，永久免费
 - 适用于 **Windows、Mac 和 Linux**
 
+<!-- conversion-notes:start -->
+## 技术说明
+
+- **容器支持** — WebM 输出可以承载 VP8, VP9, AV1 视频。
+- **预设配置** — EncodeX 内置 5 个输出 WebM 的转换预设。
+- **画质** — EncodeX 默认重新编码；只有当源编码已经适配目标容器时，才可能进行无损流复制。
+<!-- conversion-notes:end -->
+
 ## 常见问题
 
 **我应该将 MP4 转换为 WebM 吗？** 如果您要发布到网页，WebM 通常在文件大小和每比特质量上胜过 MP4。若追求与较旧播放器的最大兼容性，请保留 MP4。
@@ -52,3 +60,4 @@ WebM 基于 **VP9**（以及更新的 **AV1**）编解码器构建，设计上�
 - [将 WebM 转换为 MP4](/zh/convert/webm-to-mp4)
 - [尝试 AV1 以获得最小文件](/zh/codecs/av1)
 - [查看所有转换和功能](/zh/features)
+- [转换任意视频格式](/zh/video-converter)

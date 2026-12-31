@@ -1,6 +1,6 @@
 ---
-title: "Features — Video Conversion, Audio Extraction, Trimming & More"
-description: "Explore all EncodeX features: convert video and audio formats, extract MP3 from video, trim clips, compress images, batch process files, hardware-accelerated encoding, and a built-in MCP server for AI assistants."
+title: "Features — Convert, Extract, Trim & More"
+description: "Convert video and audio, extract MP3, trim clips, compress images, batch process files, use hardware acceleration, and drive jobs via a built-in MCP server."
 ---
 
 # What Can EncodeX Do?
@@ -219,3 +219,13 @@ Developers can dig into the [technical docs](/docs/architecture) or the source c
 - [Download EncodeX for free](/download) — available for Windows, Mac, and Linux
 - [Read the blog](/blog/) — release notes, tips, and guides
 - [Contribute to the project](/contributing) — report bugs, suggest features, or submit code
+
+## Explore the Tools
+
+- [Video converter](/video-converter) — convert between formats
+- [Video compressor](/video-compressor) — shrink file size with quality control
+- [Extract audio from video](/extract-audio-from-video) — pull out MP3, M4A, FLAC or WAV
+- [Audio converter](/audio-converter) — convert audio files between formats
+- [EncodeX CLI](/cli) — automate conversions from the terminal
+
+<RelatedConversions slug="features" />

@@ -45,9 +45,18 @@ Você pode converter um único clipe ou **converter pastas inteiras de arquivos 
 
 <RelatedConversions slug="convert/mov-to-mkv" />
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída MKV pode conter vídeo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Predefinições prontas** — O EncodeX inclui 8 perfis de conversão integrados que geram MKV.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## Comece agora
 
 - [Baixe o EncodeX gratuitamente](/pt/download)
 - [Converta MKV para WebM](/pt/convert/mkv-to-webm)
 - [Converta WebM para MKV](/pt/convert/webm-to-mkv)
 - [Veja todas as conversões e recursos](/pt/features)
+- [Converta qualquer formato de vídeo](/pt/video-converter)

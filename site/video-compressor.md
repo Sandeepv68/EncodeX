@@ -1,6 +1,6 @@
 ---
 title: "Video Compressor – Shrink Video File Size Free | EncodeX"
-description: "Compress video and reduce file size with a free, open-source video compressor for Windows, Mac, and Linux. Shrink MP4, MKV and large videos with control over quality."
+description: "Compress video and reduce file size with a free, open-source compressor for Windows, Mac, and Linux. Shrink MP4, MKV, and large videos with quality control."
 ogImage: "https://encodex.in/images/convert.webp"
 ---
 
@@ -49,8 +49,13 @@ EncodeX handles the technical details so you don't have to.
 
 **Does EncodeX compress videos offline?** Yes. Compression happens entirely on your computer with no uploads, so it is private and works even without internet.
 
+<RelatedConversions slug="video-compressor" />
+
 ## Get Started
 
 - [Download EncodeX for free](/download)
 - [Learn how compression works](/learn/what-is-ffmpeg) — containers, codecs & quality
 - [See every feature](/features)
+- [Compress MP4 files](/compress/mp4)
+- [Compress MKV files](/compress/mkv)
+- [Convert video between formats](/video-converter)

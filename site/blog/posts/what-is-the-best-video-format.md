@@ -1,6 +1,6 @@
 ---
-title: "What Is the Best Video Format? A Decision Framework (2026)"
-description: "MP4, MKV, MOV, WebM, H.264, H.265, AV1 — which format should you actually use? A plain-language decision framework for choosing the right format for your goal, not the one everyone says to use."
+title: "Best Video Format: A Decision Framework"
+description: "MP4, MKV, MOV, WebM, H.264, H.265, AV1 — a plain-language framework for choosing the right format for your goal, not the one everyone repeats."
 date: 2026-09-16
 tags:
   - guide

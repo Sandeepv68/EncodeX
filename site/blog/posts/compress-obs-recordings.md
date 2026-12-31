@@ -1,5 +1,5 @@
 ---
-title: "How to Compress OBS and ShadowPlay Recordings for Sharing"
+title: "Compress OBS & ShadowPlay Recordings"
 description: "Shrink large gameplay recordings from OBS or ShadowPlay to upload-friendly sizes using EncodeX — a free FFmpeg GUI with GPU acceleration."
 date: 2026-09-14
 tags:

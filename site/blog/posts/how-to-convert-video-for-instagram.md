@@ -1,6 +1,6 @@
 ---
-title: "How to Convert Video for Instagram: Reels, Stories & Posts Done Right"
-description: "Instagram is all about aspect ratio. Convert vertical Reels and Stories at 1080x1920, pick the right codec, and keep quality on mobile — a practical offline workflow with EncodeX."
+title: "How to Convert Video for Instagram"
+description: "Convert vertical Reels and Stories at 1080x1920, pick the right codec, and keep quality on mobile — a practical offline workflow with EncodeX."
 date: 2026-09-18
 tags:
   - guide

@@ -1,9 +1,29 @@
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 import { MermaidMarkdown } from 'vitepress-plugin-mermaid';
 import type { Plugin } from 'vite';
 import packageJson from '../../package.json';
 
+const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const SITE_DIR = fileURLToPath(new URL('../', import.meta.url));
+
 const SITE_URL = 'https://encodex.in';
+
+const SITE_DESCRIPTION =
+  'EncodeX is a free, open-source FFmpeg GUI for Windows, macOS, and Linux. Convert video and audio, compress files, trim clips, and extract music — entirely on your computer, with no command line.';
+
+const LOCALE_SITE_DESCRIPTIONS: Record<string, string> = {
+  es: 'Una app gratuita y fácil de usar para convertir vídeos y audio, recortar clips, extraer música de vídeos y reducir el tamaño de tus fotos. Incluye un servidor MCP integrado para asistentes de IA.',
+  fr: 'Une application gratuite et simple pour convertir vidéos et audio, couper des clips, extraire la musique d\u2019une vidéo et alléger vos photos. Inclut un serveur MCP intégré pour les assistants IA.',
+  de: 'Eine kostenlose, einfach zu bedienende App zum Konvertieren von Videos und Audio, Trimmen von Clips, Extrahieren von Musik aus Videos und Verkleinern von Fotos. Enthält einen integrierten MCP-Server für KI-Assistenten.',
+  pt: 'Um aplicativo gratuito e fácil de usar para converter vídeos e áudio, cortar clipes, extrair música de vídeos e reduzir o tamanho das fotos. Inclui um servidor MCP integrado para assistentes de IA.',
+  zh: '一款免费易用的应用：转换视频和音频、剪辑片段、从视频中提取音乐、压缩照片。支持 Windows、Mac 和 Linux。内置 MCP 服务器，可供 AI 助手调用。',
+  hi: 'वीडियो और ऑडियो बदलने, क्लिप ट्रिम करने, वीडियो से म्यूज़िक निकालने और फ़ोटो छोटी करने के लिए एक मुफ़्त, आसान ऐप। Windows, Mac और Linux पर उपलब्ध। AI सहायकों के लिए अंतर्निहित MCP सर्वर शामिल है।',
+};
 const SITE_HEATMAP_URLS = [`${SITE_URL}/`, `${SITE_URL}/download`, `${SITE_URL}/video-converter`];
 
 const SITE_VERSION: string = (packageJson as { version?: string }).version || '1.0.0-beta.12';
@@ -78,6 +98,150 @@ function detectLocalePrefix(relativePath: string): string {
     if (prefix && relativePath.startsWith(prefix + '/')) return prefix;
   }
   return '';
+}
+
+function getSiteLastmodMap(): Map<string, string> {
+  const result = new Map<string, string>();
+  try {
+    const output = execFileSync('git', ['log', '--pretty=format:%cI', '--name-only', '--', 'site'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    let date = '';
+    for (const rawLine of output.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(line)) {
+        date = line;
+      } else if (date && line.startsWith('site/')) {
+        const absolute = resolve(REPO_ROOT, line);
+        if (!result.has(absolute)) result.set(absolute, date);
+      }
+    }
+  } catch {}
+  return result;
+}
+
+function collectPageHeadings(): Map<string, string> {
+  const result = new Map<string, string>();
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === '.vitepress' || entry.name === 'public' || entry.name === 'node_modules') continue;
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (!entry.name.endsWith('.md')) continue;
+      let source = '';
+      try {
+        source = readFileSync(full, 'utf8');
+      } catch {
+        continue;
+      }
+      const body = source.replace(/^\uFEFF/, '').replace(/^---\r?\n[\s\S]*?\r?\n---/, '');
+      const heading = body.match(/^#\s+(.+)$/m);
+      if (!heading) continue;
+      const title = heading[1].replace(/\s*\{.*\}\s*$/, '').trim();
+      if (!title) continue;
+      const rel = relative(SITE_DIR, full).replace(/\\/g, '/');
+      result.set(rel, title);
+      if (rel.startsWith('locales/')) result.set(rel.slice('locales/'.length), title);
+    }
+  };
+  walk(SITE_DIR);
+  return result;
+}
+
+function collectPageBodyHashes(): Map<string, string> {
+  const result = new Map<string, string>();
+  const walk = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === '.vitepress' || entry.name === 'public' || entry.name === 'node_modules') continue;
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (!entry.name.endsWith('.md')) continue;
+      let source = '';
+      try {
+        source = readFileSync(full, 'utf8');
+      } catch {
+        continue;
+      }
+      const body = source
+        .replace(/^\uFEFF/, '')
+        .replace(/^---\r?\n[\s\S]*?\r?\n---/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const rel = relative(SITE_DIR, full).replace(/\\/g, '/');
+      const hash = createHash('sha1').update(body).digest('hex');
+      result.set(rel, hash);
+      if (rel.startsWith('locales/')) result.set(rel.slice('locales/'.length), hash);
+    }
+  };
+  walk(SITE_DIR);
+  return result;
+}
+
+let pageBodyHashesCache: Map<string, string> | undefined;
+
+function getPageBodyHash(relativePath: string): string | undefined {
+  if (!pageBodyHashesCache) pageBodyHashesCache = collectPageBodyHashes();
+  return pageBodyHashesCache.get(relativePath.replace(/\\/g, '/'));
+}
+
+/**
+ * Detects locale pages whose content is byte-identical to the English source
+ * (not translated yet). Those pages must not compete with the original in the
+ * index: they are de-indexed and canonicalized to the English page.
+ * @param {string} relativePath - Page path relative to the site directory.
+ * @returns {boolean} True when the locale page is an untranslated duplicate.
+ */
+function isUntranslatedLocalePage(relativePath: string): boolean {
+  const path = relativePath.replace(/\\/g, '/');
+  const localePrefix = detectLocalePrefix(path);
+  if (!localePrefix) return false;
+  const englishPath = path.slice(localePrefix.length + 1);
+  const localeHash = getPageBodyHash(path);
+  const englishHash = getPageBodyHash(englishPath);
+  if (!localeHash || !englishHash) return false;
+  return localeHash === englishHash;
+}
+
+/**
+ * Checks whether the locale counterpart of a page slug is an untranslated
+ * duplicate of the English page.
+ * @param {string} localePrefix - Locale directory prefix, e.g. `de`.
+ * @param {string} slug - Page slug relative to the locale root.
+ * @returns {boolean} True when the localized page duplicates the English one.
+ */
+function isUntranslatedLocaleSlug(localePrefix: string, slug: string): boolean {
+  if (!slug) return false;
+  return isUntranslatedLocalePage(`${localePrefix}/${slug}.md`) || isUntranslatedLocalePage(`${localePrefix}/${slug}/index.md`);
+}
+
+let pageHeadingsCache: Map<string, string> | undefined;
+
+function getPageHeading(relativePath: string): string {
+  if (!pageHeadingsCache) pageHeadingsCache = collectPageHeadings();
+  return pageHeadingsCache.get(relativePath.replace(/\\/g, '/')) || '';
+}
+
+function sitemapSourceLastmod(url: string, lastmodMap: Map<string, string>): string | undefined {
+  const clean = url.replace(/^\/+/, '').replace(/\/+$/, '');
+  const prefixMatch = clean.match(/^(de|es|fr|hi|pt|zh)(?:\/(.*))?$/);
+  const rel = prefixMatch
+    ? prefixMatch[2]
+      ? `locales/${prefixMatch[1]}/${prefixMatch[2]}`
+      : `locales/${prefixMatch[1]}/index`
+    : clean || 'index';
+  for (const candidate of [join(SITE_DIR, `${rel}.md`), join(SITE_DIR, rel, 'index.md')]) {
+    if (existsSync(candidate)) return lastmodMap.get(candidate);
+  }
+  return undefined;
 }
 
 function mermaidVirtualConfig(inlineOptions: Record<string, unknown> = {}): Plugin {
@@ -4949,10 +5113,27 @@ const seoFAQTranslations: Record<string, Record<string, { q: string; a: string }
   },
 };
 
+function withoutTrailingBrand(title: string): string {
+  return title.replace(/\s*\|\s*EncodeX\s*$/i, '').trim();
+}
+
+function buildFallbackDescription(title: string, siteDescription: string): string {
+  const base = (siteDescription || '').trim();
+  const heading = (title || '').trim();
+  if (!heading) return base;
+  if (!base) return heading;
+  const combined = `${heading} — ${base}`;
+  if (combined.length <= 160) return combined;
+  const room = Math.max(40, 160 - heading.length - 3);
+  const clipped = base.slice(0, room);
+  const cut = clipped.lastIndexOf(' ');
+  const tail = (cut > 40 ? clipped.slice(0, cut) : clipped).trim().replace(/[,\s;:-]+$/, '');
+  return `${heading} — ${tail}`;
+}
+
 export default defineConfig({
   title: 'EncodeX',
-  description:
-    'EncodeX is a free, open-source FFmpeg GUI for Windows, macOS, and Linux. Convert video and audio, compress files, trim clips, and extract music — entirely on your computer, with no command line.',
+  description: SITE_DESCRIPTION,
   base: '/',
   cleanUrls: true,
   srcExclude: ['**/README.md'],
@@ -4996,13 +5177,39 @@ export default defineConfig({
         if (!url || url.endsWith('/')) return url;
         return `${url}/`;
       };
+      const lastmodMap = getSiteLastmodMap();
+      const isUntranslatedUrl = (url: string) => {
+        const clean = url.replace(/^\/+/, '').replace(/\/+$/, '');
+        const match = clean.match(/^(de|es|fr|hi|pt|zh)\/(.*)$/);
+        if (!match) return false;
+        return isUntranslatedLocaleSlug(match[1], match[2]);
+      };
       return items
-        .filter((item) => item.url !== '404' && !noIndexLocaleDocs.test(item.url))
-        .map((item) => ({
-          ...item,
-          url: withTrailingSlash(item.url),
-          links: item.links?.filter((link) => !isNoIndexLocaleDoc(link.url)).map((link) => ({ ...link, url: withTrailingSlash(link.url) })),
-        }));
+        .filter((item) => item.url !== '404' && !noIndexLocaleDocs.test(item.url) && !isUntranslatedUrl(item.url))
+        .map((item) => {
+          const path = item.url.replace(/^\/+/, '').replace(/\/+$/, '');
+          const lastmod = sitemapSourceLastmod(path, lastmodMap);
+          const isDocs = path === 'docs' || path.startsWith('docs/');
+          const links = isDocs
+            ? []
+            : item.links
+                ?.filter((link) => !isNoIndexLocaleDoc(link.url))
+                .map((link) => ({ ...link, url: withTrailingSlash(link.url) }));
+          const enLink = links?.find((link) => link.lang === 'en' || link.hreflang === 'en');
+          if (
+            links &&
+            enLink &&
+            !links.some((link) => link.lang === 'x-default' || link.hreflang === 'x-default')
+          ) {
+            links.push({ ...enLink, url: withTrailingSlash(enLink.url), lang: 'x-default' });
+          }
+          return {
+            ...item,
+            url: withTrailingSlash(item.url),
+            ...(lastmod ? { lastmod } : {}),
+            links,
+          };
+        });
     },
   },
   head: [
@@ -5039,6 +5246,26 @@ gtag('config', 'G-SM28DL4DYR');`,
       : []),
     ...posthogWebAnalyticsHead,
   ],
+  transformPageData(pageData) {
+    const relativePath = (pageData.relativePath || '').replace(/\\/g, '/');
+    const frontmatter = pageData.frontmatter || {};
+    const patch: Record<string, unknown> = {};
+    if (!frontmatter.description && !pageData.description) {
+      const localePrefix = detectLocalePrefix(relativePath);
+      const siteDescription = localePrefix ? LOCALE_SITE_DESCRIPTIONS[localePrefix] || '' : SITE_DESCRIPTION;
+      const heading =
+        (typeof pageData.title === 'string' ? withoutTrailingBrand(pageData.title) : '') || getPageHeading(relativePath);
+      const description = buildFallbackDescription(heading, siteDescription);
+      if (description) {
+        pageData.frontmatter = { ...frontmatter, description };
+        patch.description = description;
+      }
+    }
+    if (typeof pageData.title === 'string') {
+      patch.title = withoutTrailingBrand(pageData.title);
+    }
+    return patch;
+  },
   transformHead: (context) => {
     const head: [string, Record<string, string | boolean>][] = [];
     const pagePath = context.pageData?.relativePath || '';
@@ -5061,28 +5288,23 @@ gtag('config', 'G-SM28DL4DYR');`,
 
     const localeBase = localePrefix ? `${localePrefix}/` : '';
     const canonicalUrl = pageSlug ? `${SITE_URL}/${localeBase}${pageSlug}/` : `${SITE_URL}/${localeBase}`;
+    const untranslated = localePrefix ? isUntranslatedLocalePage(pagePath) : false;
+    const canonicalTarget = untranslated ? (pageSlug ? `${SITE_URL}/${pageSlug}/` : `${SITE_URL}/`) : canonicalUrl;
 
     if (localePrefix && pageSlug.startsWith('docs/')) {
-      head.push(['meta', { name: 'robots', content: 'noindex' }]);
+      head.push(['meta', { name: 'robots', content: 'noindex, follow' }]);
     }
 
-    head.push(['link', { rel: 'canonical', href: canonicalUrl }]);
+    if (untranslated) {
+      head.push(['meta', { name: 'robots', content: 'noindex, follow' }]);
+    }
 
-    const siteTitle = context.siteConfig?.title || 'EncodeX';
+    head.push(['link', { rel: 'canonical', href: canonicalTarget }]);
+
     const siteDescription = context.siteData?.description || context.siteConfig?.description || '';
-    const fallbackTitleByLang: Record<string, string> = {
-      en: 'Free FFmpeg Video Converter for Windows, Mac & Linux',
-      es: 'Convertidor de video gratuito con FFmpeg para Windows, Mac y Linux',
-      fr: 'Convertisseur vidéo gratuit avec FFmpeg pour Windows, Mac et Linux',
-      de: 'Kostenloser Video-Konverter mit FFmpeg für Windows, Mac und Linux',
-      'pt-BR': 'Conversor de vídeo gratuito com FFmpeg para Windows, Mac e Linux',
-      'zh-CN': '免费 FFmpeg 视频转换器，适用于 Windows、Mac 和 Linux',
-      hi: 'Windows, Mac और Linux के लिए मुफ़्त FFmpeg वीडियो कनवर्टर',
-    };
-    const pageTitle = frontmatter.title
-      ? `${frontmatter.title} | ${siteTitle}`
-      : `${siteTitle} — ${fallbackTitleByLang[pageLang] || fallbackTitleByLang.en}`;
-    const pageDescription = frontmatter.description || siteDescription;
+    const pageTitle = context.title;
+    const plainTitle = withoutTrailingBrand(pageTitle || '') || getPageHeading(pagePath);
+    const pageDescription = frontmatter.description || buildFallbackDescription(plainTitle, siteDescription);
     const pageOgImage = frontmatter.ogImage || `${SITE_URL}/images/banner.webp`;
 
     head.push(['meta', { property: 'og:title', content: pageTitle }]);
@@ -5097,9 +5319,10 @@ gtag('config', 'G-SM28DL4DYR');`,
     head.push(['meta', { name: 'twitter:description', content: pageDescription }]);
     head.push(['meta', { name: 'twitter:image', content: pageOgImage }]);
 
-    if (!pageSlug.startsWith('docs/')) {
+    if (!pageSlug.startsWith('docs/') && !untranslated) {
       const localeEntries = Object.entries(localeLangMap);
       for (const [prefix, hreflang] of localeEntries) {
+        if (prefix && isUntranslatedLocaleSlug(prefix, pageSlug)) continue;
         const base = prefix ? `${prefix}/` : '';
         const href = pageSlug ? `${SITE_URL}/${base}${pageSlug}/` : `${SITE_URL}/${base}`;
         head.push(['link', { rel: 'alternate', hreflang, href }]);
@@ -5107,7 +5330,7 @@ gtag('config', 'G-SM28DL4DYR');`,
       head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: pageSlug ? `${SITE_URL}/${pageSlug}/` : `${SITE_URL}/` }]);
     }
 
-    if ((pageSlug === '' || pageSlug === 'index') && !localePrefix) {
+    if (pageSlug === '' || pageSlug === 'index') {
       const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
@@ -5134,6 +5357,27 @@ gtag('config', 'G-SM28DL4DYR');`,
         fileFormat: ['MP4', 'MKV', 'AVI', 'MOV', 'WebM', 'MP3', 'FLAC', 'WAV', 'PNG', 'JPG', 'WebP'],
       };
       head.push(['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)]);
+    }
+
+    if (pageSlug === 'download') {
+      head.push([
+        'script',
+        { type: 'application/ld+json' },
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'EncodeX',
+          description: pageDescription,
+          applicationCategory: 'MultimediaApplication',
+          operatingSystem: 'Windows 10+, macOS 11+, Linux',
+          url: canonicalUrl,
+          downloadUrl: `${SITE_URL}/download/`,
+          screenshot: `${SITE_URL}/images/home_dashboard.webp`,
+          license: 'https://opensource.org/licenses/MIT',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          softwareVersion: SITE_VERSION,
+        }),
+      ]);
     }
 
     if (pageSlug.startsWith('blog/releases/') && frontmatter.date) {
@@ -5165,6 +5409,30 @@ gtag('config', 'G-SM28DL4DYR');`,
         image: frontmatter.ogImage || `${SITE_URL}/images/banner.webp`,
       };
       head.push(['script', { type: 'application/ld+json' }, JSON.stringify(articleJsonLd)]);
+    }
+
+    if (pageSlug.startsWith('blog/posts/') && frontmatter.date) {
+      head.push([
+        'script',
+        { type: 'application/ld+json' },
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: frontmatter.title || pageTitle,
+          description: pageDescription,
+          datePublished: frontmatter.date,
+          dateModified: frontmatter.updated || frontmatter.date,
+          author: { '@type': 'Person', name: 'Sandeepv68', url: 'https://github.com/Sandeepv68' },
+          publisher: {
+            '@type': 'Organization',
+            name: 'EncodeX',
+            url: SITE_URL,
+            logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/icon.webp` },
+          },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+          image: frontmatter.ogImage || `${SITE_URL}/images/banner.webp`,
+        }),
+      ]);
     }
 
     const seoLandingPages: Record<string, string> = {
@@ -5208,6 +5476,11 @@ gtag('config', 'G-SM28DL4DYR');`,
       'platforms/linux': 'EncodeX for Linux',
       cli: 'EncodeX CLI',
       'handbrake-alternative': 'HandBrake Alternative',
+      download: 'Download',
+      features: 'Features',
+      security: 'Security',
+      contributing: 'Contributing',
+      blog: 'Blog',
       privacy: 'Privacy Policy',
       'use-cases': 'Use Cases',
       'learn/what-is-ffmpeg': 'What is FFmpeg',
@@ -5510,12 +5783,14 @@ gtag('config', 'G-SM28DL4DYR');`,
       hi: 'होम',
     };
 
-    const landingPagesSource = localePrefix ? seoLandingPagesTranslations[localePrefix] || seoLandingPages : seoLandingPages;
+    const landingPagesSource = localePrefix
+      ? { ...seoLandingPages, ...(seoLandingPagesTranslations[localePrefix] || {}) }
+      : seoLandingPages;
 
     if (landingPagesSource[pageSlug]) {
       const homeName = localePrefix ? homeNames[localePrefix] || 'Home' : 'Home';
       const crumbs = [
-        { '@type': 'ListItem', position: 1, name: homeName, item: SITE_URL },
+        { '@type': 'ListItem', position: 1, name: homeName, item: `${SITE_URL}/${localeBase}` },
         { '@type': 'ListItem', position: 2, name: landingPagesSource[pageSlug], item: canonicalUrl },
       ];
       const breadcrumbJsonLd = {
@@ -5523,12 +5798,35 @@ gtag('config', 'G-SM28DL4DYR');`,
         '@type': 'BreadcrumbList',
         itemListElement: crumbs,
       };
+      head.push(['script', { type: 'application/ld+json' }, JSON.stringify(breadcrumbJsonLd)]);
+    } else if (pageSlug.startsWith('docs/') && !localePrefix) {
+      const docTitle = frontmatter.title || pageTitle;
       head.push([
         'script',
-        {
-          type: 'application/ld+json',
-        },
-        JSON.stringify(breadcrumbJsonLd),
+        { type: 'application/ld+json' },
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Docs', item: `${SITE_URL}/docs/` },
+            { '@type': 'ListItem', position: 3, name: docTitle, item: canonicalUrl },
+          ],
+        }),
+      ]);
+    } else if (pageSlug.startsWith('blog/posts/') || pageSlug.startsWith('blog/releases/')) {
+      const homeName = localePrefix ? homeNames[localePrefix] || 'Home' : 'Home';
+      const blogName = landingPagesSource['blog'] || 'Blog';
+      const postName = frontmatter.title || pageTitle;
+      const crumbs = [
+        { '@type': 'ListItem', position: 1, name: homeName, item: `${SITE_URL}/${localeBase}` },
+        { '@type': 'ListItem', position: 2, name: blogName, item: `${SITE_URL}/${localeBase}blog/` },
+        { '@type': 'ListItem', position: 3, name: postName, item: canonicalUrl },
+      ];
+      head.push([
+        'script',
+        { type: 'application/ld+json' },
+        JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }),
       ]);
     }
 
@@ -5580,8 +5878,7 @@ gtag('config', 'G-SM28DL4DYR');`,
       lang: 'es',
       link: '/es/',
       title: 'EncodeX',
-      description:
-        'Una app gratuita y fácil de usar para convertir vídeos y audio, recortar clips, extraer música de vídeos y reducir el tamaño de tus fotos. Incluye un servidor MCP integrado para asistentes de IA.',
+      description: LOCALE_SITE_DESCRIPTIONS.es,
       themeConfig: {
         nav: localeNav('es'),
         sidebar: { '/es/docs/': docsSidebar('es') },
@@ -5592,8 +5889,7 @@ gtag('config', 'G-SM28DL4DYR');`,
       lang: 'fr',
       link: '/fr/',
       title: 'EncodeX',
-      description:
-        'Une application gratuite et simple pour convertir vidéos et audio, couper des clips, extraire la musique d\u2019une vidéo et alléger vos photos. Inclut un serveur MCP intégré pour les assistants IA.',
+      description: LOCALE_SITE_DESCRIPTIONS.fr,
       themeConfig: {
         nav: localeNav('fr'),
         sidebar: { '/fr/docs/': docsSidebar('fr') },
@@ -5604,8 +5900,7 @@ gtag('config', 'G-SM28DL4DYR');`,
       lang: 'de',
       link: '/de/',
       title: 'EncodeX',
-      description:
-        'Eine kostenlose, einfach zu bedienende App zum Konvertieren von Videos und Audio, Trimmen von Clips, Extrahieren von Musik aus Videos und Verkleinern von Fotos. Enthält einen integrierten MCP-Server für KI-Assistenten.',
+      description: LOCALE_SITE_DESCRIPTIONS.de,
       themeConfig: {
         nav: localeNav('de'),
         sidebar: { '/de/docs/': docsSidebar('de') },
@@ -5616,8 +5911,7 @@ gtag('config', 'G-SM28DL4DYR');`,
       lang: 'pt-BR',
       link: '/pt/',
       title: 'EncodeX',
-      description:
-        'Um aplicativo gratuito e fácil de usar para converter vídeos e áudio, cortar clipes, extrair música de vídeos e reduzir o tamanho das fotos. Inclui um servidor MCP integrado para assistentes de IA.',
+      description: LOCALE_SITE_DESCRIPTIONS.pt,
       themeConfig: {
         nav: localeNav('pt'),
         sidebar: { '/pt/docs/': docsSidebar('pt') },
@@ -5628,8 +5922,7 @@ gtag('config', 'G-SM28DL4DYR');`,
       lang: 'zh-CN',
       link: '/zh/',
       title: 'EncodeX',
-      description:
-        '一款免费易用的应用：转换视频和音频、剪辑片段、从视频中提取音乐、压缩照片。支持 Windows、Mac 和 Linux。内置 MCP 服务器，可供 AI 助手调用。',
+      description: LOCALE_SITE_DESCRIPTIONS.zh,
       themeConfig: {
         nav: localeNav('zh'),
         sidebar: { '/zh/docs/': docsSidebar('zh') },
@@ -5640,8 +5933,7 @@ gtag('config', 'G-SM28DL4DYR');`,
       lang: 'hi',
       link: '/hi/',
       title: 'EncodeX',
-      description:
-        'वीडियो और ऑडियो बदलने, क्लिप ट्रिम करने, वीडियो से म्यूज़िक निकालने और फ़ोटो छोटी करने के लिए एक मुफ़्त, आसान ऐप। Windows, Mac और Linux पर उपलब्ध। AI सहायकों के लिए अंतर्निहित MCP सर्वर शामिल है।',
+      description: LOCALE_SITE_DESCRIPTIONS.hi,
       themeConfig: {
         nav: localeNav('hi'),
         sidebar: { '/hi/docs/': docsSidebar('hi') },

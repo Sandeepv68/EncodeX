@@ -35,6 +35,14 @@ You can **batch-compress a whole folder** of MKV files at once, and hardware acc
 - **No watermarks** and free forever
 - Works on **Windows, Mac, and Linux**
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MKV output can carry H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG video.
+- **Ready-made presets** — EncodeX ships 8 built-in conversion profiles that output MKV.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Does compressing MKV lose quality?** EncodeX balances size and quality automatically — you choose how aggressive to be and can preview the result before saving.
@@ -51,3 +59,4 @@ You can **batch-compress a whole folder** of MKV files at once, and hardware acc
 - [Compress MP4 files](/compress/mp4)
 - [Try AV1 for the smallest files](/codecs/av1)
 - [See all conversion and features](/features)
+- [Compress video files](/video-compressor)

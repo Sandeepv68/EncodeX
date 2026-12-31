@@ -56,6 +56,8 @@ EncodeX est disponible sur chaque grand système d'exploitation :
 
 **La conversion envoie-t-elle mes vidéos sur un serveur ?** Non. Tout s\u2019exécute hors ligne sur votre ordinateur, vos fichiers ne quittent donc jamais votre appareil.
 
+<RelatedConversions slug="video-converter" />
+
 ## Commencer
 
 - [Téléchargez EncodeX gratuitement](/fr/download)

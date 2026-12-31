@@ -47,6 +47,8 @@ O EncodeX está disponível em todos os principais sistemas operacionais desktop
 
 **Posso converter uma pasta inteira de arquivos de áudio?** Sim. O EncodeX é um conversor de áudio em lote: arraste muitos arquivos e ele os processa automaticamente.
 
+<RelatedConversions slug="audio-converter" />
+
 ## Comece agora
 
 - [Baixe o EncodeX gratuitamente](/pt/download)

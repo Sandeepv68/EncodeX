@@ -36,6 +36,14 @@ MP4 est aussi une excellente cible si vous avez besoin d'une compatibilité maxi
 - **Sans filigrane** et gratuit pour toujours
 - Fonctionne sur **Windows, Mac et Linux**
 
+<!-- conversion-notes:start -->
+## Notes techniques
+
+- **Prise en charge du conteneur** — La sortie MKV peut contenir de la vidéo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Préréglages prêts** — EncodeX propose 8 profils de conversion intégrés qui produisent du MKV.
+- **Qualité** — EncodeX ré-encode par défaut ; une copie de flux sans perte n'est possible que si les codecs sources tiennent déjà dans le conteneur cible.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **La conversion d'AVI en MKV perd-elle de la qualité ?** EncodeX réencode avec des réglages qui gardent une qualité élevée. Une copie de flux sans perte n'est possible que si les codecs source sont compatibles avec le conteneur MKV.
@@ -52,3 +60,4 @@ MP4 est aussi une excellente cible si vous avez besoin d'une compatibilité maxi
 - [Convertissez AVI en MP4](/fr/convert/avi-to-mp4)
 - [Convertissez MKV en MP4](/fr/convert/mkv-to-mp4)
 - [Voir toutes les conversions et fonctionnalités](/fr/features)
+- [Convertissez n'importe quel format vidéo](/fr/video-converter)

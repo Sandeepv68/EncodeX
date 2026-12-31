@@ -36,6 +36,14 @@ Vous pouvez même **convertir par lots** un dossier entier de fichiers MP4 en MK
 - **Sans filigrane** et gratuit pour toujours
 - Fonctionne sur **Windows, Mac et Linux**
 
+<!-- conversion-notes:start -->
+## Notes techniques
+
+- **Prise en charge du conteneur** — La sortie MKV peut contenir de la vidéo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Préréglages prêts** — EncodeX propose 8 profils de conversion intégrés qui produisent du MKV.
+- **Qualité** — EncodeX ré-encode par défaut ; une copie de flux sans perte n'est possible que si les codecs sources tiennent déjà dans le conteneur cible.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **La conversion de MP4 en MKV perd-elle de la qualité ?** Cela dépend du mode. La copie de flux garde vidéo et audio identiques lorsque les codecs sont compatibles avec MKV ; un réencodage par défaut préserve une qualité élevée mais n'est pas identique à la source.
@@ -52,3 +60,4 @@ Vous pouvez même **convertir par lots** un dossier entier de fichiers MP4 en MK
 - [Convertissez MKV en MP4](/fr/convert/mkv-to-mp4)
 - [Comprimez les vidéos pour réduire la taille](/fr/video-compressor)
 - [Voir toutes les conversions et fonctionnalités](/fr/features)
+- [Convertissez n'importe quel format vidéo](/fr/video-converter)

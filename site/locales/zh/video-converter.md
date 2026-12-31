@@ -56,6 +56,8 @@ EncodeX 可在所有主流操作系统上使用：
 
 **转换会把我的视频上传到服务器吗？** 不会。一切都在您自己的电脑上离线运行，您的文件绝不会离开您的设备。
 
+<RelatedConversions slug="video-converter" />
+
 ## 立即开始
 
 - [免费下载 EncodeX](/zh/download)

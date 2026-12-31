@@ -47,8 +47,12 @@ EncodeX is available on every major desktop OS:
 
 **Can I convert a whole folder of audio files?** Yes. EncodeX is a batch audio converter, so you can drag in many files and it works through them automatically.
 
+<RelatedConversions slug="audio-converter" />
+
 ## Get Started
 
 - [Download EncodeX for free](/download)
 - [See all features](/features)
 - [Convert videos, too](/video-converter) — EncodeX handles both
+- [Convert MP4 to MP3](/convert/mp4-to-mp3)
+- [Convert MKV to MP3](/convert/mkv-to-mp3)

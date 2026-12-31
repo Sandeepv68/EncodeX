@@ -1,5 +1,5 @@
 ---
-title: "How to Use the EncodeX MCP Server With Claude Desktop and Claude Code"
+title: "Use EncodeX MCP With Claude Desktop & Code"
 description: "Connect EncodeX's built-in MCP server to Claude Desktop or Claude Code and convert, extract, compress, and batch-process media using natural language — entirely offline."
 date: 2026-09-21
 tags:

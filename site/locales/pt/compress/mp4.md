@@ -36,6 +36,14 @@ Quer um tamanho alvo específico — como "menos de 10 MB"? O EncodeX tem preset
 - **Sem limites de tamanho de arquivo**
 - Funciona no **Windows, Mac e Linux**
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída MP4 pode conter vídeo H.264, H.265, VP9, AV1, MPEG-4.
+- **Predefinições prontas** — O EncodeX inclui 51 perfis de conversão integrados que geram MP4.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Qual o menor tamanho que arquivos MP4 comprimidos podem ter?** Depende da origem e das configurações. O EncodeX busca manter a qualidade visual próxima à do original enquanto reduz o tamanho do arquivo.

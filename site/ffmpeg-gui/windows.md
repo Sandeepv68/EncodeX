@@ -1,6 +1,6 @@
 ---
-title: "FFmpeg GUI for Windows – Free Download | EncodeX"
-description: "Download a free FFmpeg GUI for Windows. Convert video and audio, compress files and trim clips with an easy-to-use frontend for FFmpeg. Windows 10 and newer."
+title: "FFmpeg GUI for Windows — A Simple Frontend"
+description: "A free, open-source FFmpeg GUI for Windows 10 and newer: convert video and audio, compress files and trim clips with an easy frontend for FFmpeg."
 ---
 
 # FFmpeg GUI for Windows
@@ -38,6 +38,7 @@ Looking for **ffmpeg frontend windows free** or **ffmpeg gui windows**? EncodeX 
 
 ## Get Started
 
-- [Download EncodeX for Windows](/download)
+- [Get the Windows installer](/download)
 - [See every feature](/features)
 - [Convert videos with EncodeX](/video-converter)
+- [EncodeX on Windows: install and features](/platforms/windows)

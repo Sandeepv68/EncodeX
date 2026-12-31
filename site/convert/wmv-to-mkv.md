@@ -36,6 +36,14 @@ EncodeX handles the codecs, resolution, and bitrate for you and offers true **ba
 - **No watermarks** and free forever
 - Works on **Windows, Mac, and Linux**
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MKV output can carry H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG video.
+- **Ready-made presets** — EncodeX ships 8 built-in conversion profiles that output MKV.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Will I lose quality converting WMV to MKV?** EncodeX re-encodes with settings that keep quality high. A lossless stream copy is possible only when the source codecs fit the MKV container.
@@ -52,3 +60,4 @@ EncodeX handles the codecs, resolution, and bitrate for you and offers true **ba
 - [Convert WMV to MP4](/convert/wmv-to-mp4)
 - [Convert MKV to MP4](/convert/mkv-to-mp4)
 - [See all conversion and features](/features)
+- [Convert any video format](/video-converter)

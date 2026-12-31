@@ -35,6 +35,14 @@ Vous pouvez convertir un seul clip ou **convertir par lots** des dossiers entier
 - **Sans filigrane** et gratuit pour toujours
 - Fonctionne sur **Windows, Mac et Linux**
 
+<!-- conversion-notes:start -->
+## Notes techniques
+
+- **Prise en charge du conteneur** — La sortie MKV peut contenir de la vidéo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Préréglages prêts** — EncodeX propose 8 profils de conversion intégrés qui produisent du MKV.
+- **Qualité** — EncodeX ré-encode par défaut ; une copie de flux sans perte n'est possible que si les codecs sources tiennent déjà dans le conteneur cible.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Pourquoi convertir MOV en MKV ?** MKV contient plusieurs pistes audio, des sous-titres intégrés et des chapitres — idéal pour bâtir une bibliothèque personnelle sur Plex, Kodi ou d'autres logiciels ouverts.
@@ -51,3 +59,4 @@ Vous pouvez convertir un seul clip ou **convertir par lots** des dossiers entier
 - [Convertissez MKV vers WebM](/fr/convert/mkv-to-webm)
 - [Convertissez WebM vers MKV](/fr/convert/webm-to-mkv)
 - [Découvrez toutes les conversions et fonctionnalités](/fr/features)
+- [Convertissez n'importe quel format vidéo](/fr/video-converter)

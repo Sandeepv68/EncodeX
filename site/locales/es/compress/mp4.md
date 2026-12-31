@@ -36,6 +36,14 @@ EncodeX re-codifica tu MP4 con opciones más inteligentes — un códec moderno 
 - **Sin límites de tamaño de archivo**
 - Funciona en **Windows, Mac y Linux**
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidad del contenedor** — La salida MP4 admite vídeo H.264, H.265, VP9, AV1, MPEG-4.
+- **Perfiles listos** — EncodeX incluye 51 perfiles de conversión integrados que generan MP4.
+- **Calidad** — EncodeX vuelve a codificar por defecto; una copia de flujo sin pérdida solo es posible cuando los códecs de origen ya encajan en el contenedor de destino.
+<!-- conversion-notes:end -->
+
 ## Preguntas frecuentes
 
 **¿Qué tan pequeños pueden llegar a ser los MP4 comprimidos?** Depende de la fuente y la configuración. EncodeX busca mantener una calidad visual cercana a la original mientras reduce el tamaño del archivo.

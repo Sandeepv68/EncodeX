@@ -49,6 +49,8 @@ EncodeX gère les détails techniques pour que vous n'ayez pas à vous en occupe
 
 **EncodeX compresse-t-il les vidéos hors ligne ?** Oui. La compression se fait entièrement sur votre ordinateur, sans envoi, donc c\u2019est privé et cela fonctionne même sans internet.
 
+<RelatedConversions slug="video-compressor" />
+
 ## Commencer
 
 - [Téléchargez EncodeX gratuitement](/fr/download)
