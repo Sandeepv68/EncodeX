@@ -35,6 +35,14 @@ Du kannst **einen ganzen Ordner mit MKV-Dateien auf einmal in Stapeln komprimier
 - **Keine Wasserzeichen** und für immer kostenlos
 - Funktioniert unter **Windows, Mac und Linux**
 
+<!-- conversion-notes:start -->
+## Technische Hinweise
+
+- **Container-Support** — MKV-Ausgabe kann H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG-Video enthalten.
+- **Fertige Profile** — EncodeX bringt 8 integrierte Konvertierungsprofile mit, die MKV ausgeben.
+- **Qualität** — EncodeX kodiert standardmäßig neu; ein verlustfreier Stream-Kopiervorgang ist nur möglich, wenn die Quellcodecs bereits in den Zielcontainer passen.
+<!-- conversion-notes:end -->
+
 ## Häufig gestellte Fragen
 
 **Geht beim Komprimieren von MKV Qualität verloren?** EncodeX gleicht Größe und Qualität automatisch aus – du bestimmst, wie aggressiv du sein willst, und kannst das Ergebnis vor dem Speichern in der Vorschau ansehen.
@@ -51,3 +59,4 @@ Du kannst **einen ganzen Ordner mit MKV-Dateien auf einmal in Stapeln komprimier
 - [MP4-Dateien komprimieren](/de/compress/mp4)
 - [Teste AV1 für die kleinsten Dateien](/de/codecs/av1)
 - [Alle Konvertierungen und Funktionen ansehen](/de/features)
+- [Videodateien komprimieren](/de/video-compressor)

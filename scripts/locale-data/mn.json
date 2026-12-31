@@ -61,7 +61,7 @@
   "workflows.mediaKind.audio": "Аудио",
   "workflows.loadSuccess": "{{name}} ачаалагдлаа",
   "workflows.loadFailed": "Автоматжуулалтыг ачаалж чадсангүй",
-  "workflows.libraryVersion": "Хувилбар {{version}}",
+  "workflows.libraryUpdated": "Шинэчлэгдсэн {{time}}",
   "workflows.libraryTitle": "Хадгалсан автоматжуулалтууд",
   "workflows.libraryPanelLabel": "Зангилаан ба Үе шатуудын санхүү",
   "workflows.issueCount": "{{count}} асуудал",

@@ -36,6 +36,14 @@ MP4 是安全且默认的预设——如果不确定，就选它。编解码器�
 - **无水印**且永久免费
 - 支持 **Windows、Mac 和 Linux**
 
+<!-- conversion-notes:start -->
+## 技术说明
+
+- **容器支持** — MP4 输出可以承载 H.264, H.265, VP9, AV1, MPEG-4 视频。
+- **预设配置** — EncodeX 内置 51 个输出 MP4 的转换预设。
+- **画质** — EncodeX 默认重新编码；只有当源编码已经适配目标容器时，才可能进行无损流复制。
+<!-- conversion-notes:end -->
+
 ## 常见问题
 
 **为什么要把 MKV 转成 MP4？** MKV 是灵活的格式，但并非所有设备或播放器都支持它。MP4 几乎可以在所有设备上播放：手机、电视、游戏机、编辑软件和浏览器。
@@ -52,3 +60,4 @@ MP4 是安全且默认的预设——如果不确定，就选它。编解码器�
 - [将 MOV 转为 MP4](/zh/convert/mov-to-mp4)
 - [将 AVI 转为 MP4](/zh/convert/avi-to-mp4)
 - [查看所有转换和功能](/zh/features)
+- [转换任意视频格式](/zh/video-converter)

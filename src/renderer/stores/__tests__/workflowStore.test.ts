@@ -185,6 +185,45 @@ describe('workflowStore', () => {
     expect(useWorkflowStore.getState().detectedMediaKind).toBeNull();
   });
 
+  it('clears detected media and runtime input when starting a new workflow', () => {
+    useWorkflowStore.getState().newWorkflow();
+    useWorkflowStore.getState().setRuntimeInputPath('/clip.png');
+    useWorkflowStore.getState().setDetectedMediaKind('image');
+    useWorkflowStore.getState().newWorkflow();
+    const state = useWorkflowStore.getState();
+    expect(state.detectedMediaKind).toBeNull();
+    expect(state.runtimeInputPath).toBeNull();
+    expect(state.validationIssues.map((issue) => issue.code)).toEqual(
+      expect.arrayContaining(['empty_graph', 'missing_input', 'missing_output']),
+    );
+  });
+
+  it('clears detected media when the input node is removed', () => {
+    useWorkflowStore.getState().newWorkflow();
+    const inputId = useWorkflowStore.getState().addNode(WORKFLOW_KIND.INPUT, { x: 0, y: 0 });
+    useWorkflowStore.getState().setDetectedMediaKind('image');
+    useWorkflowStore.getState().removeNode(inputId);
+    expect(useWorkflowStore.getState().detectedMediaKind).toBeNull();
+  });
+
+  it('clears detected media when the input node data is edited', () => {
+    useWorkflowStore.getState().newWorkflow();
+    const inputId = useWorkflowStore.getState().addNode(WORKFLOW_KIND.INPUT, { x: 0, y: 0 });
+    useWorkflowStore.getState().setDetectedMediaKind('image');
+    useWorkflowStore.getState().updateNode(inputId, { data: { kind: WORKFLOW_KIND.INPUT, path: '/clip.mp4' } });
+    expect(useWorkflowStore.getState().detectedMediaKind).toBeNull();
+  });
+
+  it('clears detected media and runtime input when activating another definition', async () => {
+    bridge().workflowGet = vi.fn().mockResolvedValue(definition('a', 'Remote Alpha'));
+    useWorkflowStore.getState().newWorkflow();
+    useWorkflowStore.getState().setRuntimeInputPath('/clip.png');
+    useWorkflowStore.getState().setDetectedMediaKind('image');
+    await useWorkflowStore.getState().loadWorkflow('a');
+    expect(useWorkflowStore.getState().detectedMediaKind).toBeNull();
+    expect(useWorkflowStore.getState().runtimeInputPath).toBeNull();
+  });
+
   it('initializes the library from the bridge', async () => {
     bridge().workflowList = vi.fn().mockResolvedValue([definition('a', 'Alpha'), definition('b', 'Beta')]);
     const definitions = await useWorkflowStore.getState().initialize();

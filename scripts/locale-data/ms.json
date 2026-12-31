@@ -814,7 +814,7 @@
   "workflows.libraryPanelLabel": "Pustaka nod dan peringkat",
   "workflows.libraryPanelTitle": "Pustaka",
   "workflows.libraryTitle": "Automasi tersimpan",
-  "workflows.libraryVersion": "Versi {{version}}",
+  "workflows.libraryUpdated": "Dikemas kini {{time}}",
   "workflows.loadFailed": "Tidak dapat memuatkan automasi",
   "workflows.mediaKind.audio": "Audio",
   "workflows.mediaKind.image": "Imej",

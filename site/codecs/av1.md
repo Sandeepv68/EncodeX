@@ -1,5 +1,5 @@
 ---
-title: "AV1 Encoder & Video Converter – Best Quality, Smallest Files | EncodeX"
+title: "AV1 Encoder & Converter – Best Quality, Smaller Files"
 description: "Convert video to AV1 with EncodeX, a free AV1 video converter for Windows, Mac, and Linux. The most efficient codec for the smallest files with great quality."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 ---

@@ -773,7 +773,7 @@
   "workflows.issueCount": "{{count}} ບົນບາດ",
   "workflows.libraryPanelLabel": "ຫ້ອງສະສາມຂອດ ແລະ ຂັ້ນຕອງ",
   "workflows.libraryTitle": "ຂະບົນຕົນນຳທີ່ບັນທຶກແລ້ວ",
-  "workflows.libraryVersion": "ເວີເຊັນ {{version}}",
+  "workflows.libraryUpdated": "ອັບເດດ {{time}}",
   "workflows.loadFailed": "ບໍ່ສາມາດໂຫຼດຂະບົນຕົນນຳໄດ້",
   "workflows.loadSuccess": "ໂຫຼດ {{name}} ແລ້ວ",
   "workflows.mediaKind.audio": "ສຽງ",

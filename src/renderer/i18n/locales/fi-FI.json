@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsoli",
     "noIssues": "Ei validointiongelmia.",
     "libraryTitle": "Tallennetut automaatiot",
-    "libraryVersion": "Versio {{version}}",
     "fields": {
       "name": "Automaation nimi",
       "label": "Nimike",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Lukutiedosto",
       "copyChapters": "Kopioi luvut",
       "additionalInputs": "Lisäsyötteet"
+    },
+    "settingsHints": {
+      "defaultBackend": "Moottori, jota käyttävät toimintosolmut, joilla ei ole omaa moottoria.",
+      "tempDirectoryMode": "Minne väliaikaiset tiedostot kirjoitetaan automaation ajon aikana.",
+      "conflictPolicy": "Kuinka kohdepolulla oleva olemassa oleva tiedosto käsitellään automaation ajon aikana.",
+      "keepIntermediateFiles": "Säilytä vaiheiden välillä syntyneet tiedostot ajon jälkeen tarkastelua varten."
     },
     "node": {
       "input": "Syöte",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Vaihda vaakasuuntaiseen asetteluun",
     "switchToVerticalLayout": "Vaihda pystysuuntaiseen asetteluun",
     "minimizeDetails": "Pienennä tiedot",
-    "restoreDetails": "Palauta tiedot"
+    "restoreDetails": "Palauta tiedot",
+    "confirmNewTitle": "Aloitetaanko uusi automaatio?",
+    "confirmNewMessage": "Tämä palauttaa työalueen ja hylkää tallentamattomat muutokset.",
+    "confirmNewConfirm": "Uusi automaatio",
+    "libraryUpdated": "Päivitetty {{time}}"
   },
   "quickLinks": {
     "title": "Pikalinkit",

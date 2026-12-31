@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { validateWorkflow, topologicalNodeOrder } from '../validate';
 import { createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../defaults';
-import type { WorkflowDefinition } from '../types';
+import type { ConversionOptions } from '../../types';
+import type { OperationNodeData, WorkflowDefinition, WorkflowMediaKind } from '../types';
 
 function validDefinition(): WorkflowDefinition {
   return createWorkflowDefinition('auto-1', 'Demo', 1, {
@@ -14,6 +15,25 @@ function validDefinition(): WorkflowDefinition {
       edges: [createWorkflowEdge('input-1', 'op-1'), createWorkflowEdge('op-1', 'output-1')],
     },
   });
+}
+
+interface ChainStep {
+  id: string;
+  kind: OperationNodeData['kind'];
+  options?: ConversionOptions;
+}
+
+function chainDefinition(steps: ChainStep[], mediaKind: WorkflowMediaKind = 'unknown', path = 'C:/source'): WorkflowDefinition {
+  const nodes = [
+    createWorkflowNode('input-1', 'input', { x: 0, y: 0 }, { data: { kind: 'input', path, mediaKind } }),
+    ...steps.map((step, index) =>
+      createWorkflowNode(step.id, step.kind, { x: index + 1, y: 0 }, { data: { kind: step.kind, options: step.options ?? {} } }),
+    ),
+    createWorkflowNode('output-1', 'output', { x: steps.length + 1, y: 0 }, { data: { kind: 'output', path: 'C:/out.mp4' } }),
+  ];
+  const ids = nodes.map((node) => node.id);
+  const edges = ids.slice(1).map((id, index) => createWorkflowEdge(ids[index], id));
+  return createWorkflowDefinition('chain', 'Chain', 1, { graph: { nodes, edges } });
 }
 
 describe('validateWorkflow', () => {
@@ -80,6 +100,25 @@ describe('validateWorkflow', () => {
     );
   });
 
+  it('reports the first executable node when it cannot consume the runtime media kind', () => {
+    const definition = createWorkflowDefinition('no-input', 'NoInput', 1, {
+      graph: {
+        nodes: [createWorkflowNode('op-1', 'compressImage', { x: 0, y: 0 }, { data: { kind: 'compressImage', options: {} } })],
+        edges: [],
+      },
+    });
+
+    const issue = validateWorkflow(definition, { mediaKind: 'video' }).find(
+      (entry) => entry.code === 'unsupported_operation_for_media_kind',
+    );
+    expect(issue).toEqual(
+      expect.objectContaining({
+        nodeId: 'op-1',
+        message: expect.stringContaining('does not support the video input'),
+      }),
+    );
+  });
+
   it('rejects invalid references and unsafe output templates', () => {
     const definition = validDefinition();
     definition.graph.nodes[1].data = {
@@ -96,5 +135,84 @@ describe('validateWorkflow', () => {
     const definition = validDefinition();
     definition.graph.nodes[2].data = { kind: 'output', path: '' };
     expect(validateWorkflow(definition).map((issue) => issue.code)).toContain('missing_required_option');
+  });
+
+  it('rejects a node that cannot consume image output from the previous node', () => {
+    const issues = validateWorkflow(chainDefinition([{ id: 'op-1', kind: 'cut' }], 'image'));
+    expect(issues).toEqual([
+      expect.objectContaining({
+        code: 'incompatible_node_input',
+        nodeId: 'op-1',
+        message: expect.stringContaining('image output produced by "input-1" (input)'),
+      }),
+    ]);
+  });
+
+  it('tracks image to video transcoding when validating downstream nodes', () => {
+    const definition = chainDefinition(
+      [
+        { id: 'op-1', kind: 'transcode', options: { videoCodec: 'libx264' } },
+        { id: 'op-2', kind: 'compressImage' },
+      ],
+      'image',
+    );
+    expect(validateWorkflow(definition)).toEqual([
+      expect.objectContaining({
+        code: 'incompatible_node_input',
+        nodeId: 'op-2',
+        message: expect.stringContaining('video output produced by "op-1" (transcode)'),
+      }),
+    ]);
+  });
+
+  it('accepts image-preserving transcode before compressImage', () => {
+    const definition = chainDefinition(
+      [
+        { id: 'op-1', kind: 'transcode', options: { copy: true } },
+        { id: 'op-2', kind: 'compressImage' },
+      ],
+      'image',
+    );
+    expect(validateWorkflow(definition)).toEqual([]);
+  });
+
+  it('rejects video operations after an audio-only extractAudio output', () => {
+    const definition = chainDefinition([
+      { id: 'op-1', kind: 'extractAudio' },
+      { id: 'op-2', kind: 'cut' },
+    ]);
+    expect(validateWorkflow(definition)).toEqual([
+      expect.objectContaining({
+        code: 'incompatible_node_input',
+        nodeId: 'op-2',
+        message: expect.stringContaining('audio-only output produced by "op-1" (extractAudio)'),
+      }),
+    ]);
+  });
+
+  it('rejects downstream operations when a previous step breaks the single-file chain', () => {
+    const definition = chainDefinition([
+      { id: 'op-1', kind: 'transcode', options: { video: false, audio: false } },
+      { id: 'op-2', kind: 'cut' },
+    ]);
+    expect(validateWorkflow(definition)).toEqual([
+      expect.objectContaining({
+        code: 'incompatible_node_input',
+        nodeId: 'op-2',
+        message: expect.stringContaining('does not produce a single intermediate file'),
+      }),
+    ]);
+  });
+
+  it('accepts compressImage when the input path and media kind are empty', () => {
+    const definition = chainDefinition([{ id: 'op-1', kind: 'compressImage' }], 'unknown', '');
+    expect(validateWorkflow(definition, { mediaKind: undefined })).toEqual([]);
+  });
+
+  it('emits only one runtime media-kind issue for an incompatible first operation', () => {
+    const definition = chainDefinition([{ id: 'op-1', kind: 'compressImage' }], 'audio');
+    const issues = validateWorkflow(definition, { mediaKind: 'audio' });
+    expect(issues.filter((issue) => issue.code === 'unsupported_operation_for_media_kind')).toHaveLength(1);
+    expect(issues.filter((issue) => issue.code === 'incompatible_node_input')).toHaveLength(0);
   });
 });

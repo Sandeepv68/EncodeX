@@ -1466,7 +1466,6 @@
     "runPanelTitle": "コンソール",
     "noIssues": "検証エラーはありません。",
     "libraryTitle": "保存済みのオートメーション",
-    "libraryVersion": "バージョン {{version}}",
     "fields": {
       "name": "オートメーション名",
       "label": "ラベル",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "チャプターファイル",
       "copyChapters": "チャプターをコピー",
       "additionalInputs": "追加入力"
+    },
+    "settingsHints": {
+      "defaultBackend": "個別にバックエンドを設定しない処理ノードで使用するエンジン。",
+      "tempDirectoryMode": "オートメーションの実行中に一時ファイルが書き込まれる場所。",
+      "conflictPolicy": "オートメーション実行時に出力パスに既存のファイルがある場合の扱い方。",
+      "keepIntermediateFiles": "実行完了後、確認のためにステップ間で生成されたファイルを保持します。"
     },
     "node": {
       "input": "入力",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "水平レイアウトに切り替え",
     "switchToVerticalLayout": "垂直レイアウトに切り替え",
     "minimizeDetails": "詳細を最小化",
-    "restoreDetails": "詳細を復元"
+    "restoreDetails": "詳細を復元",
+    "confirmNewTitle": "新しいオートメーションを開始しますか？",
+    "confirmNewMessage": "キャンバスがリセットされ、保存されていない変更は破棄されます。",
+    "confirmNewConfirm": "新しいオートメーション",
+    "libraryUpdated": "更新 {{time}}"
   },
   "quickLinks": {
     "title": "クイックリンク",

@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Console",
     "noIssues": "Geen validatieproblemen.",
     "libraryTitle": "Opgeslagen automatiseringen",
-    "libraryVersion": "Versie {{version}}",
     "fields": {
       "name": "Naam van automatisering",
       "label": "Label",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Hoofdstukkenbestand",
       "copyChapters": "Hoofdstukken kopiëren",
       "additionalInputs": "Extra invoer"
+    },
+    "settingsHints": {
+      "defaultBackend": "Engine voor bewerkingsknooppunten die geen eigen engine instellen.",
+      "tempDirectoryMode": "Waar tijdelijke bestanden worden geschreven terwijl een automatisering draait.",
+      "conflictPolicy": "Hoe een bestaand bestand op het uitvoerpad wordt behandeld wanneer een automatisering draait.",
+      "keepIntermediateFiles": "Bestanden die tussen stappen ontstaan na afloop bewaren voor inspectie."
     },
     "node": {
       "input": "Invoer",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Overschakelen naar horizontale indeling",
     "switchToVerticalLayout": "Overschakelen naar verticale indeling",
     "minimizeDetails": "Details minimaliseren",
-    "restoreDetails": "Details herstellen"
+    "restoreDetails": "Details herstellen",
+    "confirmNewTitle": "Een nieuwe automatisering starten?",
+    "confirmNewMessage": "Hiermee wordt het canvas gereset en worden niet-opgeslagen wijzigingen verworpen.",
+    "confirmNewConfirm": "Nieuwe automatisering",
+    "libraryUpdated": "Bijgewerkt {{time}}"
   },
   "quickLinks": {
     "title": "Snelkoppelingen",

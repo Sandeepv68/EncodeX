@@ -814,7 +814,7 @@
   "workflows.inspectorTitle": "Egenskaber",
   "workflows.libraryPanelLabel": "Node- og trinsbibliotek",
   "workflows.libraryTitle": "Gemte automatiseringer",
-  "workflows.libraryVersion": "Version {{version}}",
+  "workflows.libraryUpdated": "Opdateret {{time}}",
   "workflows.loadFailed": "Kunne ikke indlæse automatiseringen",
   "workflows.mediaKind.audio": "Lyd",
   "workflows.mediaKind.image": "Billede",

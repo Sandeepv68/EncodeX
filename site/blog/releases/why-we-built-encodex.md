@@ -1,6 +1,6 @@
 ---
 date: 2026-08-22
-title: "Why We Built EncodeX — A Free, Open-Source Video Converter"
+title: "Why We Built EncodeX"
 description: "The story behind EncodeX: why we built a free, open-source video and audio converter that works on Windows, Mac, and Linux without watermarks or subscriptions."
 tags:
   - behind the scenes

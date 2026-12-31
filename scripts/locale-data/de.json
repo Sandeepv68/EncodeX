@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Eigenschaften",
   "workflows.libraryPanelLabel": "Knoten- und Stufenbibliothek",
   "workflows.libraryTitle": "Gespeicherte Automatisierungen",
-  "workflows.libraryVersion": "Version {{version}}",
+  "workflows.libraryUpdated": "Aktualisiert {{time}}",
   "workflows.loadFailed": "Automatisierung konnte nicht geladen werden",
   "workflows.mediaKind.audio": "Audio",
   "workflows.mediaKind.image": "Bild",

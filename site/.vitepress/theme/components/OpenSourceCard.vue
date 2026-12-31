@@ -321,7 +321,7 @@ function onCta() {
   justify-content: center;
   padding: 11px 34px;
   border-radius: 10px;
-  background: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-contrast);
   color: #fff !important;
   font-size: 15px;
   font-weight: 600;
@@ -332,7 +332,7 @@ function onCta() {
 }
 
 .osc-cta:hover {
-  background: var(--vp-c-brand-2);
+  background: var(--vp-c-brand-contrast-hover);
   transform: translateY(-1px);
   box-shadow: 0 4px 16px rgba(3, 89, 173, 0.3);
 }

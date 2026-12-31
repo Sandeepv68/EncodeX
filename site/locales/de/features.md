@@ -186,3 +186,5 @@ EncodeX arbeitet mit [FFmpeg](https://ffmpeg.org), dem erprobten Motor hinter vi
 - Verlustfreies Stream-Copy zum Wechseln des Containers ohne Neukodierung
 
 Entwickler finden die [technische Dokumentation](/de/docs/architecture) und den Quellcode auf [GitHub](https://github.com/Sandeepv68/EncodeX).
+
+<RelatedConversions slug="features" />

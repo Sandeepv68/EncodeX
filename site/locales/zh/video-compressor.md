@@ -49,6 +49,8 @@ EncodeX 是一款**视频压缩软件**，可以利用你的显卡加快压缩�
 
 **EncodeX 可以离线压缩视频吗？** 可以。压缩完全在您的电脑上进行，无需上传，因此是私密的，即使没有网络也能工作。
 
+<RelatedConversions slug="video-compressor" />
+
 ## 立即开始
 
 - [免费下载 EncodeX](/zh/download)

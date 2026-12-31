@@ -36,6 +36,14 @@ MP4 es el valor predeterminado seguro, así que si alguna vez dudas, elígelo �
 - **Sin marcas de agua** y gratis para siempre
 - Funciona en **Windows, Mac y Linux**
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidad del contenedor** — La salida MP4 admite vídeo H.264, H.265, VP9, AV1, MPEG-4.
+- **Perfiles listos** — EncodeX incluye 51 perfiles de conversión integrados que generan MP4.
+- **Calidad** — EncodeX vuelve a codificar por defecto; una copia de flujo sin pérdida solo es posible cuando los códecs de origen ya encajan en el contenedor de destino.
+<!-- conversion-notes:end -->
+
 ## Preguntas frecuentes
 
 **¿Por qué debería convertir MKV a MP4?** MKV es un formato flexible, pero no todos los dispositivos o reproductores lo admiten. MP4 se reproduce en casi todo: teléfonos, televisores, consolas, software de edición y navegadores.
@@ -52,3 +60,4 @@ MP4 es el valor predeterminado seguro, así que si alguna vez dudas, elígelo �
 - [Convierte MOV a MP4](/es/convert/mov-to-mp4)
 - [Convierte AVI a MP4](/es/convert/avi-to-mp4)
 - [Mira todas las conversiones y funciones](/es/features)
+- [Convierte cualquier formato de vídeo](/es/video-converter)

@@ -800,7 +800,7 @@
   "workflows.issueCount": "{{count}} مشكلة",
   "workflows.libraryPanelLabel": "مكتبة العقد والمراحل",
   "workflows.libraryTitle": "المكتبة",
-  "workflows.libraryVersion": "الإصدار {{version}}",
+  "workflows.libraryUpdated": "تم التحديث {{time}}",
   "workflows.loadFailed": "فشل تحميل سير العمل",
   "workflows.loadSuccess": "تم تحميل {{name}}",
   "workflows.mediaKind.audio": "صوت",

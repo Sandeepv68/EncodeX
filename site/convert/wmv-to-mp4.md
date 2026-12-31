@@ -1,5 +1,5 @@
 ---
-title: "WMV to MP4 Converter – Convert WMV Videos Online Free | EncodeX"
+title: "WMV to MP4 Converter – Free Offline Tool | EncodeX"
 description: "Convert WMV to MP4 for free with EncodeX. A fast, offline WMV to MP4 converter for Windows, Mac, and Linux. No watermarks, no uploads."
 ogImage: "https://encodex.in/images/convert.webp"
 ---
@@ -38,9 +38,18 @@ EncodeX handles the codecs, resolution, and bitrate for you and offers true **ba
 
 <RelatedConversions slug="convert/wmv-to-mp4" />
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MP4 output can carry H.264, H.265, VP9, AV1, MPEG-4 video.
+- **Ready-made presets** — EncodeX ships 51 built-in conversion profiles that output MP4.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## Get Started
 
 - [Download EncodeX for free](/download)
 - [Convert FLV to MP4](/convert/flv-to-mp4)
 - [Convert M4V to MP4](/convert/m4v-to-mp4)
 - [See all conversion and features](/features)
+- [Convert any video format](/video-converter)

@@ -1,6 +1,6 @@
 ---
-title: "EncodeX MCP Server — Give AI Control of Your Local Media | EncodeX"
-description: "EncodeX ships a built-in MCP server (Model Context Protocol) — an FFmpeg MCP server that lets Claude Desktop, Claude Code, Cursor, or VS Code convert, extract, compress, or check batch jobs in plain language. Everything runs locally, on your own computer."
+title: "EncodeX MCP Server — Give AI Local Media Control"
+description: "Built-in MCP server lets Claude, Cursor, and VS Code convert, extract, compress, and inspect media in plain language. Everything runs locally on your computer."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 ---
 

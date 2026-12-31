@@ -825,7 +825,7 @@
   "workflows.inspectorTitle": "Thuộc tính",
   "workflows.libraryPanelLabel": "Thư viện node và giai đoạn",
   "workflows.libraryTitle": "Tự động hóa đã lưu",
-  "workflows.libraryVersion": "Phiên bản {{version}}",
+  "workflows.libraryUpdated": "Đã cập nhật {{time}}",
   "workflows.loadFailed": "Không thể tải tự động hóa",
   "workflows.mediaKind.image": "Hình ảnh",
   "workflows.mediaKind.unknown": "Không xác định",

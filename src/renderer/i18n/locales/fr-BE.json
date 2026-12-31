@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Console",
     "noIssues": "Aucun problème de validation.",
     "libraryTitle": "Automatisations enregistrées",
-    "libraryVersion": "Version {{version}}",
     "fields": {
       "name": "Nom de l'automatisation",
       "label": "Libellé",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Fichier de chapitres",
       "copyChapters": "Copier les chapitres",
       "additionalInputs": "Entrées supplémentaires"
+    },
+    "settingsHints": {
+      "defaultBackend": "Moteur utilisé par les nœuds d'opération qui ne définissent pas leur propre moteur.",
+      "tempDirectoryMode": "Emplacement d'écriture des fichiers temporaires pendant l'exécution d'une automatisation.",
+      "conflictPolicy": "Manière de traiter un fichier existant au chemin de sortie lors de l'exécution d'une automatisation.",
+      "keepIntermediateFiles": "Conserver les fichiers produits entre les étapes après la fin de l'exécution pour inspection."
     },
     "node": {
       "input": "Entrée",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Passer à la disposition horizontale",
     "switchToVerticalLayout": "Passer à la disposition verticale",
     "minimizeDetails": "Réduire les détails",
-    "restoreDetails": "Restaurer les détails"
+    "restoreDetails": "Restaurer les détails",
+    "confirmNewTitle": "Démarrer une nouvelle automatisation ?",
+    "confirmNewMessage": "Cela réinitialisera le canevas et supprimera les modifications non enregistrées.",
+    "confirmNewConfirm": "Nouvelle automatisation",
+    "libraryUpdated": "Mis à jour {{time}}"
   },
   "quickLinks": {
     "title": "Liens rapides",

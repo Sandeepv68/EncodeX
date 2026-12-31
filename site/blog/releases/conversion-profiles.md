@@ -1,7 +1,7 @@
 ---
 date: 2026-09-02
-title: "Introducing Conversion Profiles — 140+ Presets for One-Click Encoding"
-description: "EncodeX now ships with over 140 built-in conversion profiles across 8 categories. Pick a preset for YouTube, Instagram, TikTok, Apple devices, ProRes, HLS streaming, and more — all your settings fill in automatically."
+title: "Conversion Profiles: 140+ Presets"
+description: "EncodeX now ships with over 140 conversion profiles across 8 categories — YouTube, Instagram, TikTok, Apple devices, ProRes, HLS streaming, and more."
 tags:
   - feature
   - profiles

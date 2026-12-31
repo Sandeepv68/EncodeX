@@ -1466,7 +1466,6 @@
     "runPanelTitle": "控制台",
     "noIssues": "没有验证问题。",
     "libraryTitle": "已保存的自动化",
-    "libraryVersion": "版本 {{version}}",
     "fields": {
       "name": "自动化名称",
       "label": "标签",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "章节文件",
       "copyChapters": "复制章节",
       "additionalInputs": "附加输入"
+    },
+    "settingsHints": {
+      "defaultBackend": "供未单独设置后端的运算节点使用的引擎。",
+      "tempDirectoryMode": "自动化运行时临时文件的写入位置。",
+      "conflictPolicy": "自动化运行时如何处理输出路径中已存在的文件。",
+      "keepIntermediateFiles": "运行结束后保留各步骤之间生成的文件以便检查。"
     },
     "node": {
       "input": "输入",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "切换到水平布局",
     "switchToVerticalLayout": "切换到垂直布局",
     "minimizeDetails": "最小化详情",
-    "restoreDetails": "还原详情"
+    "restoreDetails": "还原详情",
+    "confirmNewTitle": "开始新建自动化？",
+    "confirmNewMessage": "这将重置画布并放弃未保存的更改。",
+    "confirmNewConfirm": "新建自动化",
+    "libraryUpdated": "更新于 {{time}}"
   },
   "quickLinks": {
     "title": "快捷链接",

@@ -75,10 +75,13 @@ function upsertDefinition(definitions: WorkflowDefinition[], definition: Workflo
 
 function activationPatch(state: WorkflowState, definition: WorkflowDefinition, dirty: boolean): Partial<WorkflowState> {
   const activeDefinition = cloneDefinition(definition);
+  const nextState: WorkflowState = { ...state, detectedMediaKind: null, runtimeInputPath: null };
   return {
     activeDefinition,
     selectedNodeId: null,
-    validationIssues: issuesForState(state, activeDefinition),
+    detectedMediaKind: null,
+    runtimeInputPath: null,
+    validationIssues: issuesForState(nextState, activeDefinition),
     isDirty: dirty,
   };
 }
@@ -197,13 +200,18 @@ function graphPatch(
   state: WorkflowState,
   graph: WorkflowGraph,
   selectedNodeId: string | null = state.selectedNodeId,
+  clearDetectedMediaKind = false,
 ): Partial<WorkflowState> {
   const activeDefinition = state.activeDefinition ? { ...state.activeDefinition, graph, updatedAt: Date.now() } : state.activeDefinition;
   if (!activeDefinition) return {};
+  const hasInput = graph.nodes.some((node) => node.kind === WORKFLOW_KIND.INPUT);
+  const detectedMediaKind = clearDetectedMediaKind || (!hasInput && !state.runtimeInputPath) ? null : state.detectedMediaKind;
+  const nextState: WorkflowState = { ...state, detectedMediaKind };
   return {
     activeDefinition,
     selectedNodeId,
-    validationIssues: issuesForState(state, activeDefinition),
+    detectedMediaKind,
+    validationIssues: issuesForState(nextState, activeDefinition),
     isDirty: true,
   };
 }
@@ -255,7 +263,15 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
   newWorkflow: () => {
     const activeDefinition = createWorkflowDefinition(newWorkflowId(), DEFAULT_WORKFLOW_NAME);
     log.info(activeDefinition.id);
-    set({ activeDefinition, selectedNodeId: null, validationIssues: issuesForState(get(), activeDefinition), isDirty: true });
+    const nextState: WorkflowState = { ...get(), detectedMediaKind: null, runtimeInputPath: null };
+    set({
+      activeDefinition,
+      selectedNodeId: null,
+      detectedMediaKind: null,
+      runtimeInputPath: null,
+      validationIssues: issuesForState(nextState, activeDefinition),
+      isDirty: true,
+    });
   },
 
   loadWorkflow: async (id) => {
@@ -363,11 +379,14 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
         const definitions = state.definitions.filter((definition) => definition.id !== id);
         if (state.activeDefinition?.id !== id) return { definitions };
         const activeDefinition = createWorkflowDefinition(newWorkflowId(), DEFAULT_WORKFLOW_NAME);
+        const nextState: WorkflowState = { ...state, detectedMediaKind: null, runtimeInputPath: null };
         return {
           definitions,
           activeDefinition,
           selectedNodeId: null,
-          validationIssues: issuesForState(state, activeDefinition),
+          detectedMediaKind: null,
+          runtimeInputPath: null,
+          validationIssues: issuesForState(nextState, activeDefinition),
           isDirty: true,
         };
       });
@@ -470,11 +489,13 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
   updateNode: (id, patch) => {
     const state = get();
     if (!state.activeDefinition) return;
+    const existing = state.activeDefinition.graph.nodes.find((node) => node.id === id);
     const graph = {
       ...state.activeDefinition.graph,
       nodes: state.activeDefinition.graph.nodes.map((node) => (node.id === id ? { ...node, ...patch, id: node.id } : node)),
     };
-    set(graphPatch(state, graph));
+    const inputDataChanged = existing?.kind === WORKFLOW_KIND.INPUT && patch.data !== undefined;
+    set(graphPatch(state, graph, state.selectedNodeId, inputDataChanged));
   },
 
   addEdge: (edge) => {

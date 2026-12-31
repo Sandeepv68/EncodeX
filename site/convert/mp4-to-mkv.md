@@ -36,6 +36,14 @@ You can even **batch-convert** a whole folder of MP4 files to MKV in one go.
 - **No watermarks** and free forever
 - Works on **Windows, Mac, and Linux**
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MKV output can carry H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG video.
+- **Ready-made presets** — EncodeX ships 8 built-in conversion profiles that output MKV.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Does converting MP4 to MKV lose quality?** It depends on the mode. Stream copy keeps the video and audio identical when the codecs fit MKV. A default re-encode keeps quality high but is not identical to the source.
@@ -52,3 +60,4 @@ You can even **batch-convert** a whole folder of MP4 files to MKV in one go.
 - [Convert MKV to MP4](/convert/mkv-to-mp4)
 - [Compress videos to shrink file size](/video-compressor)
 - [See all conversion and features](/features)
+- [Convert any video format](/video-converter)

@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsol",
     "noIssues": "Tiada isu pengesahan.",
     "libraryTitle": "Automasi tersimpan",
-    "libraryVersion": "Versi {{version}}",
     "fields": {
       "name": "Nama automasi",
       "label": "Label",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Fail bab",
       "copyChapters": "Salin bab",
       "additionalInputs": "Input tambahan"
+    },
+    "settingsHints": {
+      "defaultBackend": "Enjin yang digunakan oleh nod operasi yang tidak menetapkan enjin sendiri.",
+      "tempDirectoryMode": "Tempat fail sementara ditulis semasa automasi berjalan.",
+      "conflictPolicy": "Cara mengendalikan fail sedia ada pada laluan output semasa automasi berjalan.",
+      "keepIntermediateFiles": "Simpan fail yang dihasilkan antara langkah selepas larian tamat untuk pemeriksaan."
     },
     "node": {
       "input": "Input",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Tukar ke susun atur mendatar",
     "switchToVerticalLayout": "Tukar ke susun atur menegak",
     "minimizeDetails": "Kecilkan butiran",
-    "restoreDetails": "Pulihkan butiran"
+    "restoreDetails": "Pulihkan butiran",
+    "confirmNewTitle": "Mulakan automasi baharu?",
+    "confirmNewMessage": "Ini akan menetapkan semula kanvas dan membuang perubahan yang belum disimpan.",
+    "confirmNewConfirm": "Automasi baharu",
+    "libraryUpdated": "Dikemas kini {{time}}"
   },
   "quickLinks": {
     "title": "Pautan pantas",

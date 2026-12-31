@@ -36,6 +36,14 @@ Vous voulez une taille cible précise — par exemple « moins de 10 Mo » ? Enc
 - **Aucune limite de taille de fichier**
 - Fonctionne sur **Windows, Mac et Linux**
 
+<!-- conversion-notes:start -->
+## Notes techniques
+
+- **Prise en charge du conteneur** — La sortie MP4 peut contenir de la vidéo H.264, H.265, VP9, AV1, MPEG-4.
+- **Préréglages prêts** — EncodeX propose 51 profils de conversion intégrés qui produisent du MP4.
+- **Qualité** — EncodeX ré-encode par défaut ; une copie de flux sans perte n'est possible que si les codecs sources tiennent déjà dans le conteneur cible.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Quelle est la taille minimale possible pour un MP4 compressé ?** Cela dépend de la source et des réglages. EncodeX vise à garder une qualité visuelle proche de l'original tout en réduisant la taille du fichier.

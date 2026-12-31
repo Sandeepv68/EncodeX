@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Stjórnborð",
     "noIssues": "Engin gildisvandamál.",
     "libraryTitle": "Vistaðar sjálfvirknir",
-    "libraryVersion": "Útgáfa {{version}}",
     "fields": {
       "name": "Heiti sjálfvirkni",
       "label": "Merki",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Kafafiles",
       "copyChapters": "Afrita kafla",
       "additionalInputs": "Viðbótarinntök"
+    },
+    "settingsHints": {
+      "defaultBackend": "Vél sem notuð er af rekstrarhnútum sem ekki tilgreina eigin vél.",
+      "tempDirectoryMode": "Hvar tímabundnar skrár eru skrifaðar meðan sjálfvirkni keyrir.",
+      "conflictPolicy": "Hvernig meðhöndla skal skrá sem þegar er til á úttaksleiðinni þegar sjálfvirkni keyrir.",
+      "keepIntermediateFiles": "Geyma skrár sem myndast á milli skrefa eftir að keyrslu lýkur til skoðunar."
     },
     "node": {
       "input": "Inntak",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Skiptu yfir í lárétt skipulagi",
     "switchToVerticalLayout": "Skiptu yfir í lóðrétt skipulagi",
     "minimizeDetails": "Mínka nánari upplýsingar",
-    "restoreDetails": "Endurheimta nánari upplýsingar"
+    "restoreDetails": "Endurheimta nánari upplýsingar",
+    "confirmNewTitle": "Byrja nýja sjálfvirkni?",
+    "confirmNewMessage": "Þetta endurstillir vinnusvæðið og hendir óvistaðar breytingar.",
+    "confirmNewConfirm": "Ný sjálfvirkni",
+    "libraryUpdated": "Uppfært {{time}}"
   },
   "quickLinks": {
     "title": "Flýtileiðir",

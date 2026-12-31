@@ -49,6 +49,8 @@ EncodeX maneja los detalles técnicos para que no tengas que hacerlo.
 
 **¿EncodeX comprime videos sin conexión?** Sí. La compresión ocurre enteramente en tu computadora, sin subidas, por lo que es privada y funciona incluso sin internet.
 
+<RelatedConversions slug="video-compressor" />
+
 ## Empieza
 
 - [Descarga EncodeX gratis](/es/download)

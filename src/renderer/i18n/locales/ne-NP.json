@@ -1466,7 +1466,6 @@
     "runPanelTitle": "कन्सोल",
     "noIssues": "कुनै प्रमाणीकरण समस्या छैन।",
     "libraryTitle": "सुरक्षित गरिएका अटोमेशनहरू",
-    "libraryVersion": "संस्करण {{version}}",
     "fields": {
       "name": "अटोमेशन नाम",
       "label": "लेबल",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "अध्याय फाइल",
       "copyChapters": "अध्यायहरू प्रतिलिपि गर्नुहोस्",
       "additionalInputs": "अतिरिक्त इनपुटहरू"
+    },
+    "settingsHints": {
+      "defaultBackend": "आफ्नै ब्याकएन्ड नतोकेका सञ्चालन नोडहरूले प्रयोग गर्ने इन्जिन।",
+      "tempDirectoryMode": "अटोमेशन चलिरहेको बेला अस्थायी फाइलहरू लेखिने स्थान।",
+      "conflictPolicy": "अटोमेशन चल्दा आउटपुट पथमा रहेको विद्यमान फाइललाई कसरी ह्यान्डल गर्ने।",
+      "keepIntermediateFiles": "रन सकिएपछि निरीक्षणका लागि चरणबीच उत्पन्न फाइलहरू राख्नुहोस्।"
     },
     "node": {
       "input": "इनपुट",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "तेर्सो लेआउटमा जानुहोस्",
     "switchToVerticalLayout": "ठाडो लेआउटमा जानुहोस्",
     "minimizeDetails": "विवरणहरू संक्षिप्त गर्नुहोस्",
-    "restoreDetails": "विवरणहरू पुनर्स्थापना गर्नुहोस्"
+    "restoreDetails": "विवरणहरू पुनर्स्थापना गर्नुहोस्",
+    "confirmNewTitle": "नयाँ अटोमेशन सुरु गर्ने?",
+    "confirmNewMessage": "यसले क्यानभास रिसेट गर्ने र सुरक्षित नगरिएका परिवर्तनहरू हटाउनेछ।",
+    "confirmNewConfirm": "नयाँ अटोमेशन",
+    "libraryUpdated": "अद्यावधिक {{time}}"
   },
   "quickLinks": {
     "title": "द्रुत लिङ्कहरू",

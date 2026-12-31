@@ -63,7 +63,7 @@
   "workflows.mediaKind.audio": "เสียง",
   "workflows.loadSuccess": "โหลด {{name}} แล้ว",
   "workflows.loadFailed": "ไม่สามารถโหลดระบบอัตโนมัติได้",
-  "workflows.libraryVersion": "เวอร์ชัน {{version}}",
+  "workflows.libraryUpdated": "อัปเดต {{time}}",
   "workflows.libraryTitle": "ระบบอัตโนมัติที่บันทึกไว้",
   "workflows.libraryPanelLabel": "คลังโหนดและขั้นตอน",
   "workflows.issueCount": "{{count}} ปัญหา",

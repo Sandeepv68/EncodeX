@@ -56,3 +56,4 @@ Vous pouvez choisir le **débit binaire (128–320 kbps)** pour le bon équilibr
 
 - [Téléchargez EncodeX gratuitement](/fr/download)
 - [Découvrez toutes les conversions et fonctionnalités](/fr/features)
+- [Convertissez n'importe quel format vidéo](/fr/video-converter)

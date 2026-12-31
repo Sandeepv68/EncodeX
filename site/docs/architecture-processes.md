@@ -1,5 +1,5 @@
 ---
-title: "Processes, Build System & Startup — EncodeX Architecture"
+title: "Processes, Build System & Startup — Architecture"
 description: "How EncodeX manages Electron processes (main, preload, renderer), build system, binary resolution, CLI mode, workflow runtime, and startup sequence."
 ---
 

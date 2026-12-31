@@ -38,9 +38,18 @@ EncodeX kümmert sich um Codecs, Auflösung und Bitrate und bietet echte **Stape
 
 <RelatedConversions slug="convert/wmv-to-mp4" />
 
+<!-- conversion-notes:start -->
+## Technische Hinweise
+
+- **Container-Support** — MP4-Ausgabe kann H.264, H.265, VP9, AV1, MPEG-4-Video enthalten.
+- **Fertige Profile** — EncodeX bringt 51 integrierte Konvertierungsprofile mit, die MP4 ausgeben.
+- **Qualität** — EncodeX kodiert standardmäßig neu; ein verlustfreier Stream-Kopiervorgang ist nur möglich, wenn die Quellcodecs bereits in den Zielcontainer passen.
+<!-- conversion-notes:end -->
+
 ## Loslegen
 
 - [EncodeX kostenlos herunterladen](/de/download)
 - [FLV zu MP4 konvertieren](/de/convert/flv-to-mp4)
 - [M4V zu MP4 konvertieren](/de/convert/m4v-to-mp4)
 - [Alle Konvertierungen und Funktionen ansehen](/de/features)
+- [Beliebige Videoformate konvertieren](/de/video-converter)

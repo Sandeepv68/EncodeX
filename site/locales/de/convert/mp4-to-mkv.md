@@ -36,6 +36,14 @@ Du kannst sogar einen **ganzen Ordner** mit MP4-Dateien auf einmal zu MKV konver
 - **Keine Wasserzeichen** und kostenlos für immer
 - Funktioniert auf **Windows, Mac und Linux**
 
+<!-- conversion-notes:start -->
+## Technische Hinweise
+
+- **Container-Support** — MKV-Ausgabe kann H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG-Video enthalten.
+- **Fertige Profile** — EncodeX bringt 8 integrierte Konvertierungsprofile mit, die MKV ausgeben.
+- **Qualität** — EncodeX kodiert standardmäßig neu; ein verlustfreier Stream-Kopiervorgang ist nur möglich, wenn die Quellcodecs bereits in den Zielcontainer passen.
+<!-- conversion-notes:end -->
+
 ## Häufig gestellte Fragen
 
 **Geht bei der Konvertierung von MP4 zu MKV Qualität verloren?** Das hängt vom Modus ab. Stream-Copy hält Video und Audio identisch, wenn die Codecs zu MKV passen. Ein standardmäßiges Re-Encoding hält die Qualität hoch, ist aber nicht identisch mit der Quelle.
@@ -52,3 +60,4 @@ Du kannst sogar einen **ganzen Ordner** mit MP4-Dateien auf einmal zu MKV konver
 - [Konvertiere MKV zu MP4](/de/convert/mkv-to-mp4)
 - [Komprimiere Videos um Dateigröße zu reduzieren](/de/video-compressor)
 - [Alle Konvertierungen und Funktionen ansehen](/de/features)
+- [Beliebige Videoformate konvertieren](/de/video-converter)

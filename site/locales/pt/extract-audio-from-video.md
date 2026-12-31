@@ -47,6 +47,8 @@ Muito simples. Você pode até **extrair em lote** uma pasta inteira de vídeos 
 
 **Extrair áudio de vídeo é gratuito?** Sim. A extração é gratuita, offline e sem marcas d\u2019água, e você também pode extrair em lote uma pasta inteira de vídeos.
 
+<RelatedConversions slug="extract-audio-from-video" />
+
 ## Pronto para testar?
 
 - [Baixe o EncodeX gratuitamente](/pt/download)

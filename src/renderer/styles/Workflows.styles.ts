@@ -6,7 +6,22 @@
  */
 
 import { alpha, keyframes, styled } from '@mui/material/styles';
-import { Box, Button, Chip, Divider, IconButton, LinearProgress, Paper, Select, Stack, Tabs, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Chip,
+  Divider,
+  Drawer,
+  IconButton,
+  LinearProgress,
+  List,
+  Paper,
+  Select,
+  Stack,
+  Tabs,
+  TextField,
+  Typography,
+} from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import type { ElementType } from 'react';
 import type { WorkflowRunStatus } from '../../shared/workflows/types';
@@ -506,13 +521,42 @@ export const DrawerHeader = styled(Stack)(({ theme }) => ({
   justifyContent: 'space-between',
   gap: theme.spacing(2),
   padding: theme.spacing(2),
+  borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
 }));
+
+/** Drawer panel title matching modal dialog titles. */
+export const DrawerTitle = styled(Typography)({
+  fontWeight: 600,
+}) as typeof Typography;
 
 /** Drawer action row. */
 export const DrawerActions = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
+  flexWrap: 'wrap',
+  alignItems: 'center',
   gap: theme.spacing(1),
-  paddingInline: theme.spacing(2),
+  padding: theme.spacing(2),
+  borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+}));
+
+/** Scrollable body of the library drawer below the action bar. */
+export const DrawerBody = styled(Box)(({ theme }) => ({
+  flex: 1,
+  minHeight: 0,
+  overflowY: 'auto',
+  backgroundColor: theme.palette.background.default,
+}));
+
+/** Fixed width of the saved-workflows drawer, in pixels. */
+const LIBRARY_DRAWER_WIDTH_PX = 360;
+
+/** Right-hand drawer that lists the saved workflows. */
+export const LibraryDrawer = styled(Drawer)(({ theme }) => ({
+  '& .MuiDrawer-paper': {
+    width: theme.typography.pxToRem(LIBRARY_DRAWER_WIDTH_PX),
+    maxWidth: '100vw',
+    boxSizing: 'border-box',
+  },
 }));
 
 /** Card surface that groups the Workflows toolbar actions. */
@@ -1207,17 +1251,37 @@ export const IssueRow = styled(Stack)(({ theme }) => ({
   borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
 }));
 
-/** One saved workflow row in the library drawer. */
+/** Card list inside the library drawer body. */
+export const LibraryList = styled(List)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(1.5),
+  padding: theme.spacing(2),
+}));
+
+/** One saved workflow card in the library drawer. */
 export const LibraryRow = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
   alignItems: 'center',
   gap: theme.spacing(1),
-  paddingBlock: theme.spacing(0.5),
+  padding: theme.spacing(0.5),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.palette.background.paper,
+  boxShadow: softShadow(theme),
+  '& .MuiListItemButton-root': {
+    minWidth: 0,
+    padding: theme.spacing(1),
+    borderRadius: theme.shape.borderRadius,
+  },
+  '& .MuiListItemText-primary': {
+    minWidth: 0,
+  },
 }));
 
 export const LibraryActions = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
   alignItems: 'center',
+  flexShrink: 0,
   gap: theme.spacing(0.5),
 }));
 

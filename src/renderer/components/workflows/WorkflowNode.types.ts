@@ -21,6 +21,8 @@ export interface WorkflowFlowNodeData extends Record<string, unknown> {
   label: string;
   status?: WorkflowRunStatus;
   issueCodes: WorkflowIssueCode[];
+  /** Human-readable validation messages for the issues on this node. */
+  issueMessages?: string[];
   /** Progress of this node's own work, as a percentage of that node. */
   progress?: number;
   /** Backend the node runs on, resolved against the workflow default. */

@@ -61,7 +61,7 @@
   "workflows.mediaKind.audio": "オーディオ",
   "workflows.loadSuccess": "{{name}} を読み込みました",
   "workflows.loadFailed": "オートメーションを読み込めませんでした",
-  "workflows.libraryVersion": "バージョン {{version}}",
+  "workflows.libraryUpdated": "更新 {{time}}",
   "workflows.libraryTitle": "保存済みのオートメーション",
   "workflows.libraryPanelLabel": "ノードとステージのライブラリ",
   "workflows.issueCount": "{{count}} 件の問題",

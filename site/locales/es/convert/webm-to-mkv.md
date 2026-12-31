@@ -35,6 +35,14 @@ Como WebM y MKV aceptan códecs como **VP9** y **AV1**, una copia de flujos pued
 - **Sin marcas de agua** y gratis para siempre
 - Funciona en **Windows, Mac y Linux**
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidad del contenedor** — La salida MKV admite vídeo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Perfiles listos** — EncodeX incluye 8 perfiles de conversión integrados que generan MKV.
+- **Calidad** — EncodeX vuelve a codificar por defecto; una copia de flujo sin pérdida solo es posible cuando los códecs de origen ya encajan en el contenedor de destino.
+<!-- conversion-notes:end -->
+
 ## Preguntas frecuentes
 
 **¿Por qué debería convertir WebM a MKV?** MKV admite subtítulos, capítulos y múltiples pistas de audio, así que es un mejor hogar para construir una biblioteca personal de películas o música.
@@ -51,3 +59,4 @@ Como WebM y MKV aceptan códecs como **VP9** y **AV1**, una copia de flujos pued
 - [Convierte MOV a MKV](/es/convert/mov-to-mkv)
 - [Convierte MKV a WebM](/es/convert/mkv-to-webm)
 - [Mira todas las conversiones y funciones](/es/features)
+- [Convierte cualquier formato de vídeo](/es/video-converter)

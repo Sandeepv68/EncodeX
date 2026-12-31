@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Papatohu",
     "noIssues": "Kāore he take manatoko.",
     "libraryTitle": "Ngā haerenga kua tiakina",
-    "libraryVersion": "Putanga {{version}}",
     "fields": {
       "name": "Ingoa aunoatanga",
       "label": "Tapanga",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Kōpaki upoko",
       "copyChapters": "Tārua ngā upoko",
       "additionalInputs": "Ngā tāuru tāpiri"
+    },
+    "settingsHints": {
+      "defaultBackend": "Te mīhini e whakamahia ana e ngā pūkete mahi kāore i whakarite i ā rātou ake mīhini.",
+      "tempDirectoryMode": "Te wāhi e tuhia ai ngā kōnae rangitahi i te wā e rere ana te aunoatanga.",
+      "conflictPolicy": "Me pēhea te whakahaere i tētahi kōnae o mua i te ara putanga i te wā e rere ana te aunoatanga.",
+      "keepIntermediateFiles": "Puritia ngā kōnae i hangaia i waenga i ngā taahiraa i muri i te otinga o te rere kia tirohia."
     },
     "node": {
       "input": "Tāuru",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Huri ki te whakatakotoranga whakapae",
     "switchToVerticalLayout": "Huri ki te whakatakotoranga poutū",
     "minimizeDetails": "Whakaputa ngā taipara",
-    "restoreDetails": "Whakahoki ngā taipara"
+    "restoreDetails": "Whakahoki ngā taipara",
+    "confirmNewTitle": "Tīmatahia he aunoatanga hōu?",
+    "confirmNewMessage": "Ka tautuhi anō tēnei i te kēhi whakaahua, ka mukua hoki ngā panonitanga kāore i tiakina.",
+    "confirmNewConfirm": "Aunoatanga hōu",
+    "libraryUpdated": "Whakamōhio {{time}}"
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",

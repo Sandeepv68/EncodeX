@@ -36,6 +36,14 @@ Want a specific target size — like "under 10 MB"? EncodeX has presets for that
 - **No file-size limits**
 - Works on **Windows, Mac, and Linux**
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MP4 output can carry H.264, H.265, VP9, AV1, MPEG-4 video.
+- **Ready-made presets** — EncodeX ships 51 built-in conversion profiles that output MP4.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **How small can compressed MP4 files get?** It depends on the source and settings. EncodeX aims to keep visual quality close to the original while reducing file size.

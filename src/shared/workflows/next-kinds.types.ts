@@ -26,4 +26,6 @@ export interface WorkflowFlowState {
   hasSubtitle: boolean;
   /** True when the step does not produce a single intermediate file for downstream steps. */
   chainBroken: boolean;
+  /** True when the source media kind is not yet known, so any compatible operation may follow. */
+  unconstrained?: boolean;
 }

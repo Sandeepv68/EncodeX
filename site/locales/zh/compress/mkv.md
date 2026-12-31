@@ -35,6 +35,14 @@ EncodeX 使用现代编解码器（如 **H.265/HEVC 或 AV1**）以经过调校�
 - **无水印**且永久免费
 - 支持 **Windows、Mac 和 Linux**
 
+<!-- conversion-notes:start -->
+## 技术说明
+
+- **容器支持** — MKV 输出可以承载 H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG 视频。
+- **预设配置** — EncodeX 内置 8 个输出 MKV 的转换预设。
+- **画质** — EncodeX 默认重新编码；只有当源编码已经适配目标容器时，才可能进行无损流复制。
+<!-- conversion-notes:end -->
+
 ## 常见问题
 
 **压缩 MKV 会损失画质吗？** EncodeX 自动在体积和画质之间取得平衡——你可以选择压缩的力度，并能在保存前预览结果。
@@ -51,3 +59,4 @@ EncodeX 使用现代编解码器（如 **H.265/HEVC 或 AV1**）以经过调校�
 - [压缩 MP4 文件](/zh/compress/mp4)
 - [试试 AV1，获得最小文件](/zh/codecs/av1)
 - [查看所有转换和功能](/zh/features)
+- [压缩视频文件](/zh/video-compressor)

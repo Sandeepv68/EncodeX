@@ -76,6 +76,55 @@ function unsafeOutputDefinition(): WorkflowDefinition {
   });
 }
 
+/** A definition where an image input is transcoded to video before an image-only operation. */
+function incompatibleImageChainDefinition(): WorkflowDefinition {
+  return createWorkflowDefinition('a', 'Alpha', 1, {
+    graph: {
+      nodes: [
+        createWorkflowNode(
+          'n1',
+          WORKFLOW_KIND.INPUT,
+          { x: 0, y: 0 },
+          { data: { kind: WORKFLOW_KIND.INPUT, path: '/in.png', mediaKind: 'image' } },
+        ),
+        createWorkflowNode(
+          'op1',
+          WORKFLOW_KIND.TRANSCODE,
+          { x: 2, y: 0 },
+          { data: { kind: WORKFLOW_KIND.TRANSCODE, backend: 'FFMPEG', options: { videoCodec: 'libx264' } } },
+        ),
+        createWorkflowNode(
+          'op2',
+          WORKFLOW_KIND.COMPRESS_IMAGE,
+          { x: 4, y: 0 },
+          { data: { kind: WORKFLOW_KIND.COMPRESS_IMAGE, backend: 'FFMPEG', options: {} } },
+        ),
+        createWorkflowNode('n2', WORKFLOW_KIND.OUTPUT, { x: 6, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.mp4' } }),
+      ],
+      edges: [createWorkflowEdge('n1', 'op1'), createWorkflowEdge('op1', 'op2'), createWorkflowEdge('op2', 'n2')],
+    },
+  });
+}
+
+/** A definition with an empty input feeding compressImage. */
+function emptyInputImageChainDefinition(): WorkflowDefinition {
+  return createWorkflowDefinition('a', 'Alpha', 1, {
+    graph: {
+      nodes: [
+        createWorkflowNode('n1', WORKFLOW_KIND.INPUT, { x: 0, y: 0 }, { data: { kind: WORKFLOW_KIND.INPUT, path: '' } }),
+        createWorkflowNode(
+          'op1',
+          WORKFLOW_KIND.COMPRESS_IMAGE,
+          { x: 2, y: 0 },
+          { data: { kind: WORKFLOW_KIND.COMPRESS_IMAGE, backend: 'FFMPEG', options: {} } },
+        ),
+        createWorkflowNode('n2', WORKFLOW_KIND.OUTPUT, { x: 3, y: 0 }, { data: { kind: WORKFLOW_KIND.OUTPUT, path: '/out.png' } }),
+      ],
+      edges: [createWorkflowEdge('n1', 'op1'), createWorkflowEdge('op1', 'n2')],
+    },
+  });
+}
+
 /** Captures the progress listener the hook registers so a test can push events. */
 function captureProgressListener(): { listeners: Array<(event: WorkflowProgressEvent) => void> } {
   const state = { listeners: [] as Array<(event: WorkflowProgressEvent) => void> };
@@ -188,5 +237,36 @@ describe('Workflows user flow', () => {
     expect(useWorkflowStore.getState().validationIssues).toEqual(
       expect.arrayContaining([expect.objectContaining({ code: 'invalid_output_path_template', nodeId: 'n2' })]),
     );
+  });
+
+  it('shows a readable incompatibility message on the node card and blocks the run', async () => {
+    const start = bridge().workflowStart as ReturnType<typeof vi.fn>;
+    useWorkflowStore.setState({ activeDefinition: incompatibleImageChainDefinition() });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
+
+    fireEvent.click(screen.getByTestId('workflow-run'));
+
+    await waitFor(() => expect(screen.getByTestId('workflow-issue-incompatible_node_input')).toBeInTheDocument());
+    expect(screen.getByTestId('workflow-canvas-node-op2').textContent).toContain(
+      'Node "op2" (compressImage) does not support the video output produced by "op1" (transcode).',
+    );
+    expect(useWorkflowStore.getState().validationIssues).toEqual([
+      expect.objectContaining({ code: 'incompatible_node_input', nodeId: 'op2' }),
+    ]);
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it('does not flag compressImage as incompatible when the input has no file or media kind', async () => {
+    const start = bridge().workflowStart as ReturnType<typeof vi.fn>;
+    useWorkflowStore.setState({ activeDefinition: emptyInputImageChainDefinition() });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
+
+    fireEvent.click(screen.getByTestId('workflow-run'));
+
+    await waitFor(() => expect(start).toHaveBeenCalledTimes(1));
+    expect(useWorkflowStore.getState().validationIssues).toEqual([]);
+    expect(screen.queryByTestId('workflow-node-issue')).toBeNull();
   });
 });

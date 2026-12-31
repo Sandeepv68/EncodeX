@@ -46,9 +46,18 @@ Você pode até **converter em lote** uma pasta inteira de arquivos MP4 para MKV
 
 <RelatedConversions slug="convert/mp4-to-mkv" />
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída MKV pode conter vídeo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Predefinições prontas** — O EncodeX inclui 8 perfis de conversão integrados que geram MKV.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## Comece
 
 - [Baixe o EncodeX grátis](/pt/download)
 - [Converta MKV para MP4](/pt/convert/mkv-to-mp4)
 - [Comprima vídeos para reduzir o tamanho](/pt/video-compressor)
 - [Veja todas as conversões e funcionalidades](/pt/features)
+- [Converta qualquer formato de vídeo](/pt/video-converter)

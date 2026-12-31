@@ -1,5 +1,5 @@
 ---
-title: "How to Convert Video for WhatsApp: Send Sharp, Not Squashed"
+title: "How to Convert Video for WhatsApp"
 description: "WhatsApp compresses everything you send — unless you take control first. How to pick a size and codec that stays clear on phones, with a simple offline EncodeX workflow."
 date: 2026-09-19
 tags:

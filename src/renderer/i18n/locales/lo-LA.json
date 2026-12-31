@@ -1466,7 +1466,6 @@
     "runPanelTitle": "ຄອນໂສໂນນ",
     "noIssues": "ບໍ່ມີບົນບາດການຢືນຢັນ.",
     "libraryTitle": "ຂະບົນຕົນນຳທີ່ບັນທຶກແລ້ວ",
-    "libraryVersion": "ເວີເຊັນ {{version}}",
     "fields": {
       "name": "ຊື່ຂະບົນຕົນນຳ",
       "label": "ປ້າກຳກັບ",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "ໄຟລ໌ພາດບົດ",
       "copyChapters": "ສຳເນົາພາດບົດ",
       "additionalInputs": "ອິນພຸດເພີ່ມເຕີມ"
+    },
+    "settingsHints": {
+      "defaultBackend": "ເຄື່ອງຈັກທີ່ໃຊ້ສຳລັບໂນດປະຕິບັດການທີ່ບໍ່ໄດ້ກຳນົດເຄື່ອງຈັກຂອງຕົນເອງ.",
+      "tempDirectoryMode": "ບ່ອນທີ່ໄຟລ໌ຊົ່ວຄາວຖືກຂຽນລົງ ໃນຂະນະທີ່ຂະບົນຕົນນຳກຳລັງແລ່ນ.",
+      "conflictPolicy": "ວິທີຈັດການໄຟລ໌ທີ່ມີຢູ່ແລ້ວໃນເສັ້ນທາງຜົນລັບ ເມື່ອຂະບົນຕົນນຳກຳລັງແລ່ນ.",
+      "keepIntermediateFiles": "ເກັບໄຟລ໌ທີ່ເກີດຂຶ້ນລະຫວ່າງຂັ້ນຕອນໄວ້ ຫຼັງຈາກການແລ່ນສຳເລັດ ເພື່ອກວດສອບ."
     },
     "node": {
       "input": "ອິນພຸດ",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "ປ່ຽນໄປຫູ່ການຈັດວາງແນວນຕັ້ງ",
     "switchToVerticalLayout": "ປ່ຽນໄປຫູ່ການຈັດວາງແນວຕັ້ງ",
     "minimizeDetails": "ຫຼຸກຄູນລາຍລະອຽດ",
-    "restoreDetails": "ຄືນຄູນລາຍລະອຽດ"
+    "restoreDetails": "ຄືນຄູນລາຍລະອຽດ",
+    "confirmNewTitle": "ເລີ່ມຂະບົນຕົນນຳໃໝ່ບໍ່?",
+    "confirmNewMessage": "ການນີ້ຈະຕັ້ງຜ້າສະພາບຮູບຄືນໃໝ່ ແລະ ລຶບການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຖິ້ມ.",
+    "confirmNewConfirm": "ຂະບົນຕົນນຳໃໝ່",
+    "libraryUpdated": "ອັບເດດ {{time}}"
   },
   "quickLinks": {
     "title": "ລິ້ງດ່ວນ",

@@ -259,6 +259,35 @@ jobs:
       - name: Blocking audit gate (new high/critical fails)
         run: npm run audit:gate
 
+  site-seo:
+    name: Check - Site SEO (build, gate, rendered crawl)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # The conversion pages carry a generated "Technical notes" block whose
+      # numbers come from the app source tree; this check fails when the
+      # committed pages no longer match that source.
+      - name: Check generated conversion notes
+        run: npm run docs:notes:check
+      # `docs:build:gh` runs the SEO gate (scripts/check-site-seo.mjs) after the
+      # build, so a metadata, canonical, sitemap or JSON-LD regression fails here
+      # before the site workflow can publish it.
+      - name: Build site and run the SEO gate
+        run: npm run docs:build:gh
+      - name: Install Chromium for the rendered crawl
+        run: npx playwright install --with-deps chromium
+      # Full rendered crawl: every built page is loaded in headless Chromium and
+      # checked for status, canonical, headings, alt text, robots policy and
+      # internal links (scripts/crawl-site.mjs).
+      - name: Crawl the built site
+        run: npm run docs:crawl
+
   actionlint:
     name: Check - GitHub Actions workflow lint
     runs-on: ubuntu-latest

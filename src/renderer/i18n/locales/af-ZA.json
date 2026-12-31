@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsole",
     "noIssues": "Geen validasieprobleme nie.",
     "libraryTitle": "Gestoorde outomatiserings",
-    "libraryVersion": "Weergawe {{version}}",
     "fields": {
       "name": "Outomatiseringsnaam",
       "label": "Etiket",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Hoofstuklêer",
       "copyChapters": "Kopieer hoofstukke",
       "additionalInputs": "Bykomende insette"
+    },
+    "settingsHints": {
+      "defaultBackend": "Enjin wat gebruik word vir bewerkingsknooppunte wat nie hul eie enjin stel nie.",
+      "tempDirectoryMode": "Waar tydelike lêers geskryf word terwyl 'n outomatisering loop.",
+      "conflictPolicy": "Hoe om 'n bestaande lêer by die uitvoerpad te hanteer wanneer 'n outomatisering loop.",
+      "keepIntermediateFiles": "Hou lêers wat tussen stappe geproduseer word ná die uitvoering vir inspeksie."
     },
     "node": {
       "input": "Invoer",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Wissel na horisontale uitleg",
     "switchToVerticalLayout": "Wissel na vertikale uitleg",
     "minimizeDetails": "Minimeer besonderhede",
-    "restoreDetails": "Herstel besonderhede"
+    "restoreDetails": "Herstel besonderhede",
+    "confirmNewTitle": "Nuwe outomatisering begin?",
+    "confirmNewMessage": "Hierdie sal die doek terugstel en onbespaarde veranderinge weggooi.",
+    "confirmNewConfirm": "Nuwe outomatisering",
+    "libraryUpdated": "Opgedateer {{time}}"
   },
   "quickLinks": {
     "title": "Vinnige skakels",

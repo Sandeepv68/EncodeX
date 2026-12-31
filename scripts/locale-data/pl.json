@@ -813,7 +813,7 @@
   "workflows.inspectorTitle": "Właściwości",
   "workflows.libraryPanelLabel": "Biblioteka węzłów i etapów",
   "workflows.libraryTitle": "Zapisane automatyzacje",
-  "workflows.libraryVersion": "Wersja {{version}}",
+  "workflows.libraryUpdated": "Zaktualizowano {{time}}",
   "workflows.loadFailed": "Nie udało się wczytać automatyzacji",
   "workflows.loadSuccess": "Wczytano {{name}}",
   "workflows.mediaKind.audio": "Audio",

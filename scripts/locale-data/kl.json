@@ -815,7 +815,7 @@
   "workflows.inspectorTitle": "Piginnaasat",
   "workflows.libraryPanelLabel": "Nodit aamma killiffiit ammaruk",
   "workflows.libraryTitle": "Nammineersinnaasut toqqorneqarsimasut",
-  "workflows.libraryVersion": "Sanngussuseq {{version}}",
+  "workflows.libraryUpdated": "Nuler-figet {{time}}",
   "workflows.loadFailed": "Nammineersinnaasoq aalaarsinnaanngilaq",
   "workflows.mediaKind.audio": "Nipi",
   "workflows.mediaKind.image": "Assiliaq",

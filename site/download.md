@@ -1,6 +1,6 @@
 ﻿---
-title: "Download EncodeX — Free FFmpeg GUI for Windows, Mac & Linux"
-description: "Download EncodeX for free — a free, open-source FFmpeg GUI for Windows, macOS and Linux, available as a direct download or from the Microsoft Store. Convert videos, extract audio, trim clips, and compress photos. No signup, no watermarks."
+title: "Download EncodeX for Windows, Mac & Linux"
+description: "Download EncodeX free for Windows, macOS, and Linux — direct installer or the Microsoft Store. No signup, no watermarks, no file-size limits."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 ---
 

@@ -8,6 +8,9 @@
   --vp-c-brand-2: #0f66c0;
   --vp-c-brand-3: #1a6cc0;
   --vp-c-brand-soft: rgba(3, 89, 173, 0.14);
+  /* Surfaces that carry white text: darkened in dark mode so the 4.5:1 ratio holds */
+  --vp-c-brand-contrast: #0359ad;
+  --vp-c-brand-contrast-hover: #0f66c0;
 
   /* Hero name gradient */
   --vp-home-hero-name-color: transparent;
@@ -27,6 +30,10 @@
   --vp-c-brand-2: #22a9dd;
   --vp-c-brand-3: #0561b4;
   --vp-c-brand-soft: rgba(69, 200, 234, 0.16);
+  --vp-c-brand-contrast: #0a7599;
+  /* Code-block language badge: text-3 is too dim on the dark code background */
+  --vp-code-lang-color: var(--vp-c-text-2);
+  --vp-c-brand-contrast-hover: #095f7d;
 
   --vp-home-hero-name-background: linear-gradient(120deg, #7fd4f5 25%, #00cce4);
   --vp-home-hero-image-background-image: linear-gradient(
@@ -34,6 +41,11 @@
     rgba(69, 200, 234, 0.32) 45%,
     rgba(3, 89, 173, 0.32) 55%
   );
+}
+
+/* Dark mode only: the muted release date needs text-2 on the dark card background */
+.dark .dl-date {
+  color: var(--vp-c-text-2);
 }
 
 /* ---------- Base polish ---------- */

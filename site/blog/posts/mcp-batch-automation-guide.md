@@ -1,6 +1,6 @@
 ---
-title: "MCP Batch Automation: Queue Dozens of Media Jobs in One Prompt"
-description: "Use EncodeX's MCP server to queue an entire folder of videos with a single prompt — async jobs, progress tracking, and structured results via batch_convert, list_jobs, and get_job."
+title: "MCP Batch Automation in One Prompt"
+description: "Queue a folder of videos with one prompt using EncodeX's MCP server — async jobs, progress tracking, and structured results."
 date: 2026-09-22
 tags:
   - guide

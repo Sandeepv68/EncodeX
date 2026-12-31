@@ -1,6 +1,6 @@
 ---
-title: "MCP Privacy and Security: Why EncodeX Keeps Your Media Local"
-description: "The EncodeX MCP server runs entirely on your machine — loopback binding, Origin validation, optional bearer token, and an offline-first design. No uploads, no cloud, no account."
+title: "MCP Privacy & Security: Local Media"
+description: "EncodeX's MCP server runs on your machine — loopback binding, Origin validation, optional bearer token. No uploads, no cloud, no account."
 date: 2026-09-24
 tags:
   - guide

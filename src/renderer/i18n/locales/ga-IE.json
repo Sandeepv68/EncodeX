@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Consól",
     "noIssues": "Gan fhadhbanna bailíochtaithe.",
     "libraryTitle": "Uathoibríochtaí sábháilte",
-    "libraryVersion": "Leagan {{version}}",
     "fields": {
       "name": "Ainm na huathoibríochta",
       "label": "Lipéad",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Comhad chaibidlí",
       "copyChapters": "Cóipeáil caibidlí",
       "additionalInputs": "Ionchuir bhreise"
+    },
+    "settingsHints": {
+      "defaultBackend": "Inneall a úsáideann nóid oibríochta nach bhfuil a n-inneall féin socraithe acu.",
+      "tempDirectoryMode": "Áit a scríobhtar comhaid shealadacha agus uathoibríocht ag rith.",
+      "conflictPolicy": "Conas comhad atá ann cheana ag an gcosán aschuir a láimhseáil nuair a bhíonn uathoibríocht ag rith.",
+      "keepIntermediateFiles": "Coinnigh comhaid a chruthaítear idir céimeanna tar éis don rith críochnú lena n-iniúchadh."
     },
     "node": {
       "input": "Ionchur",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Tearg go leagan cothrománach",
     "switchToVerticalLayout": "Tearg go leagan hingearach",
     "minimizeDetails": "Lag aige na sonraí",
-    "restoreDetails": "Athshocraigh na sonraí"
+    "restoreDetails": "Athshocraigh na sonraí",
+    "confirmNewTitle": "Tosaigh uathoibríocht nua?",
+    "confirmNewMessage": "Athróidh sé seo an chanbhás agus caitheann sé athruithe gan sábháil ar lár.",
+    "confirmNewConfirm": "Uathoibríocht nua",
+    "libraryUpdated": "Nuashonraithe {{time}}"
   },
   "quickLinks": {
     "title": "Naisc thapa",

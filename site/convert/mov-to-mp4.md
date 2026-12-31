@@ -38,9 +38,18 @@ You can convert a single clip or **batch-convert** whole folders of MOV files at
 
 <RelatedConversions slug="convert/mov-to-mp4" />
 
+<!-- conversion-notes:start -->
+## Technical notes
+
+- **Container support** — MP4 output can carry H.264, H.265, VP9, AV1, MPEG-4 video.
+- **Ready-made presets** — EncodeX ships 51 built-in conversion profiles that output MP4.
+- **Quality** — EncodeX re-encodes by default; a lossless stream copy is only possible when the source codecs already fit the target container.
+<!-- conversion-notes:end -->
+
 ## Get Started
 
 - [Download EncodeX for free](/download)
 - [Convert MKV to MP4](/convert/mkv-to-mp4)
 - [Convert AVI to MP4](/convert/avi-to-mp4)
 - [See all conversion and features](/features)
+- [Convert any video format](/video-converter)

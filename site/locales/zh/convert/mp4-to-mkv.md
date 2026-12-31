@@ -36,6 +36,14 @@ ogImage: "https://encodex.in/images/convert.webp"
 - **无水印**，永久免费
 - 适用于 **Windows、Mac 和 Linux**
 
+<!-- conversion-notes:start -->
+## 技术说明
+
+- **容器支持** — MKV 输出可以承载 H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG 视频。
+- **预设配置** — EncodeX 内置 8 个输出 MKV 的转换预设。
+- **画质** — EncodeX 默认重新编码；只有当源编码已经适配目标容器时，才可能进行无损流复制。
+<!-- conversion-notes:end -->
+
 ## 常见问题
 
 **将 MP4 转换为 MKV 会损失质量吗？** 这取决于模式。流复制在编解码器适配 MKV 时可保持视频和音频完全相同。默认的重新编码会保持高画质，但与源文件并不完全相同。
@@ -52,3 +60,4 @@ ogImage: "https://encodex.in/images/convert.webp"
 - [将 MKV 转换为 MP4](/zh/convert/mkv-to-mp4)
 - [压缩视频以减小文件大小](/zh/video-compressor)
 - [查看所有转换和功能](/zh/features)
+- [转换任意视频格式](/zh/video-converter)

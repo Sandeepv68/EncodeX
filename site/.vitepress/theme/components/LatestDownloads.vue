@@ -916,7 +916,7 @@ function toggleFull(key) {
   justify-content: center;
   padding: 8px 22px;
   border-radius: 8px;
-  background: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-contrast);
   color: #fff !important;
   font-size: 14px;
   font-weight: 600;
@@ -930,7 +930,7 @@ function toggleFull(key) {
 }
 
 .dl-btn:hover {
-  background: var(--vp-c-brand-2);
+  background: var(--vp-c-brand-contrast-hover);
   transform: translateY(-1px);
 }
 

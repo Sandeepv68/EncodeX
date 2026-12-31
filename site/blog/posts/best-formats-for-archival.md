@@ -1,5 +1,5 @@
 ---
-title: "Best Formats for Archival Video: Preserving Your Media for Decades"
+title: "Best Formats for Archival Video"
 description: "A practical guide to archival video codecs — FFV1, ProRes, HuffYUV, lossless copy — and how EncodeX helps you future-proof your media."
 date: 2026-09-13
 tags:

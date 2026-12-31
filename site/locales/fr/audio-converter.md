@@ -47,6 +47,8 @@ EncodeX est disponible sur tous les grands systèmes de bureau :
 
 **Puis-je convertir tout un dossier de fichiers audio ?** Oui. EncodeX est un convertisseur audio par lots : déposez de nombreux fichiers et il les traite automatiquement.
 
+<RelatedConversions slug="audio-converter" />
+
 ## Commencer
 
 - [Téléchargez EncodeX gratuitement](/fr/download)

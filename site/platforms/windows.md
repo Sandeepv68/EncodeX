@@ -1,6 +1,6 @@
 ---
-title: "EncodeX for Windows – Free FFmpeg GUI for Windows 10/11 | EncodeX"
-description: "Download EncodeX for Windows 10 and 11 — a free, open-source FFmpeg GUI. Convert video, compress files, and extract audio on Windows. No command line, no uploads."
+title: "EncodeX for Windows 10/11 — Install & Features"
+description: "EncodeX on Windows 10 and 11: one-click .exe installer, NVENC/Quick Sync/AMF hardware acceleration, batch conversion, and fully offline encoding."
 ogImage: "https://encodex.in/images/home_dashboard.webp"
 ---
 
@@ -46,7 +46,7 @@ Windows users love EncodeX because it just works:
 
 ## Get Started
 
-- [Download EncodeX for Windows](/download)
+- [Get the Windows installer](/download)
 - [See EncodeX on macOS](/platforms/mac)
 - [See EncodeX on Linux](/platforms/linux)
-- [Guides for Windows users](/ffmpeg-gui/windows)
+- [How the FFmpeg frontend works on Windows](/ffmpeg-gui/windows)

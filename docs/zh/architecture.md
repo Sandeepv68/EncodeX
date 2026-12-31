@@ -1,6 +1,6 @@
 # 架构
 
-<!-- drift:error-codes=29 mcp-tools=36 mcp-registrations=37 renderer-pages=15 renderer-stores=25 renderer-components=106 ipc-channels=136 test-files=423 e2e-specs=35 -->
+<!-- drift:error-codes=29 mcp-tools=36 mcp-registrations=37 renderer-pages=15 renderer-stores=25 renderer-components=106 ipc-channels=136 test-files=424 e2e-specs=35 -->
 
 EncodeX 是一款基于 FFmpeg、React、TypeScript 和 Electron 构建的跨平台多媒体转换工具。它面向希望在参与贡献之前先了解各部分如何协同工作的开发者。
 

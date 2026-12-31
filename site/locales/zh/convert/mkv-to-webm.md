@@ -36,6 +36,14 @@ WebM 基于 **VP9** 和更新的 **AV1** 编码，设计上可在画质相近时
 - **无水印**且永久免费
 - 支持 **Windows、Mac 和 Linux**
 
+<!-- conversion-notes:start -->
+## 技术说明
+
+- **容器支持** — WebM 输出可以承载 VP8, VP9, AV1 视频。
+- **预设配置** — EncodeX 内置 5 个输出 WebM 的转换预设。
+- **画质** — EncodeX 默认重新编码；只有当源编码已经适配目标容器时，才可能进行无损流复制。
+<!-- conversion-notes:end -->
+
 ## 常见问题
 
 **为什么要把 MKV 转成 WebM？** WebM 是 Chrome、Firefox 和 YouTube 使用的开放网页格式。在画质相近时，它比 MKV 更小，尤其在使用 VP9 或 AV1 编码时。
@@ -52,3 +60,4 @@ WebM 基于 **VP9** 和更新的 **AV1** 编码，设计上可在画质相近时
 - [将 MOV 转为 MKV](/zh/convert/mov-to-mkv)
 - [将 WebM 转为 MKV](/zh/convert/webm-to-mkv)
 - [查看所有转换和功能](/zh/features)
+- [转换任意视频格式](/zh/video-converter)

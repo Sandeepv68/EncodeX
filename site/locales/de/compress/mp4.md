@@ -36,6 +36,14 @@ Ein bestimmtes Zielformat – etwa „unter 10 MB"? EncodeX hat dafür Presets. 
 - **Keine Dateigrößenbegrenzung**
 - Funktioniert unter **Windows, Mac und Linux**
 
+<!-- conversion-notes:start -->
+## Technische Hinweise
+
+- **Container-Support** — MP4-Ausgabe kann H.264, H.265, VP9, AV1, MPEG-4-Video enthalten.
+- **Fertige Profile** — EncodeX bringt 51 integrierte Konvertierungsprofile mit, die MP4 ausgeben.
+- **Qualität** — EncodeX kodiert standardmäßig neu; ein verlustfreier Stream-Kopiervorgang ist nur möglich, wenn die Quellcodecs bereits in den Zielcontainer passen.
+<!-- conversion-notes:end -->
+
 ## Häufig gestellte Fragen
 
 **Wie klein können komprimierte MP4-Dateien werden?** Das hängt von Quelle und Einstellungen ab. EncodeX versucht, die visuelle Qualität nahe am Original zu halten und gleichzeitig die Dateigröße zu reduzieren.

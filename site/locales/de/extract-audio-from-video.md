@@ -47,6 +47,8 @@ Ganz einfach. Sie können sogar **einen ganzen Ordner Videos auf einmal** als Au
 
 **Ist das Extrahieren von Audio aus Video kostenlos?** Ja. Die Extraktion ist kostenlos, offline und ohne Wasserzeichen, und Sie können auch einen ganzen Ordner Videos auf einmal extrahieren.
 
+<RelatedConversions slug="extract-audio-from-video" />
+
 ## Bereit zum Ausprobieren?
 
 - [EncodeX kostenlos herunterladen](/de/download)

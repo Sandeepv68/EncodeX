@@ -47,6 +47,8 @@ Vraiment simple. Vous pouvez même **extraire par lots** tout un dossier de vid�
 
 **Extraire l\u2019audio d\u2019une vidéo est-il gratuit ?** Oui. L\u2019extraction est gratuite, hors ligne et sans filigrane, et vous pouvez aussi extraire tout un dossier de vidéos en une fois.
 
+<RelatedConversions slug="extract-audio-from-video" />
+
 ## Prêt à essayer ?
 
 - [Téléchargez EncodeX gratuitement](/fr/download)

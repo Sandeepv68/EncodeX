@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsol",
     "noIssues": "Walang isyu sa validation.",
     "libraryTitle": "Mga naka-save na awtomasyon",
-    "libraryVersion": "Bersyon {{version}}",
     "fields": {
       "name": "Pangalan ng awtomasyon",
       "label": "Label",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "File ng kabanata",
       "copyChapters": "Kopyahin ang mga kabanata",
       "additionalInputs": "Mga karagdagang input"
+    },
+    "settingsHints": {
+      "defaultBackend": "Makina na ginagamit ng mga node ng operasyon na walang sariling makina.",
+      "tempDirectoryMode": "Kung saan isinusulat ang mga pansamantalang file habang tumatakbo ang awtomasyon.",
+      "conflictPolicy": "Paano hahandle ang umiiral na file sa daan ng output kapag tumatakbo ang awtomasyon.",
+      "keepIntermediateFiles": "Panatilihin ang mga file na nagawa sa pagitan ng mga hakbang pagkatapos matapos ang takbo para sa pagsusuri."
     },
     "node": {
       "input": "Input",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Lumipat sa pahalang na layout",
     "switchToVerticalLayout": "Lumipat sa patayong layout",
     "minimizeDetails": "I-minimize ang detalye",
-    "restoreDetails": "I-restore ang detalye"
+    "restoreDetails": "I-restore ang detalye",
+    "confirmNewTitle": "Magsimula ng bagong awtomasyon?",
+    "confirmNewMessage": "Ire-reset nito ang lugar ng pagtatrabaho at itatapon ang mga hindi na-save na pagbabago.",
+    "confirmNewConfirm": "Bagong awtomasyon",
+    "libraryUpdated": "Na-update {{time}}"
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

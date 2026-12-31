@@ -35,6 +35,14 @@ Você pode **comprimir uma pasta inteira de arquivos MKV em lote** de uma vez, e
 - **Sem marcas d'água** e grátis para sempre
 - Funciona no **Windows, Mac e Linux**
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída MKV pode conter vídeo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Predefinições prontas** — O EncodeX inclui 8 perfis de conversão integrados que geram MKV.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## FAQ
 
 **Comprimir MKV perde qualidade?** O EncodeX equilibra tamanho e qualidade automaticamente — você escolhe o quão agressivo quer ser e pode visualizar o resultado antes de salvar.
@@ -51,3 +59,4 @@ Você pode **comprimir uma pasta inteira de arquivos MKV em lote** de uma vez, e
 - [Comprimir arquivos MP4](/pt/compress/mp4)
 - [Experimente o AV1 para os menores arquivos](/pt/codecs/av1)
 - [Veja todas as conversões e recursos](/pt/features)
+- [Comprima arquivos de vídeo](/pt/video-compressor)

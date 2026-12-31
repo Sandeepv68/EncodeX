@@ -20,10 +20,9 @@ import {
   DialogContent,
   DialogTitle,
   FormControl,
-  FormControlLabel,
-  InputLabel,
   MenuItem,
   Select,
+  Stack,
   Switch,
   TextField,
 } from '@mui/material';
@@ -32,6 +31,8 @@ import { WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
 import type { WorkflowBackend, WorkflowSettings } from '../../shared/workflows/types';
 import { DEFAULT_WORKFLOW_SETTINGS, WORKFLOW_BACKENDS } from '../../shared/workflows/defaults';
 import PageContainer from '../components/PageContainer';
+import ConfirmDialog from '../components/ConfirmDialog';
+import FormField from '../components/FormField';
 import WorkflowCanvas from '../components/workflows/WorkflowCanvas';
 import WorkflowDetailPanel from '../components/workflows/WorkflowDetailPanel';
 import WorkflowLibraryDrawer from '../components/workflows/WorkflowLibraryDrawer';
@@ -53,6 +54,7 @@ export default function Workflows() {
   const [saveOpen, setSaveOpen] = useState(false);
   const [saveAsOpen, setSaveAsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [confirmNewOpen, setConfirmNewOpen] = useState(false);
   const [saveName, setSaveName] = useState('');
   const [saveAsName, setSaveAsName] = useState('');
   const {
@@ -119,6 +121,21 @@ export default function Workflows() {
     if (saved) setSaveAsOpen(false);
   };
 
+  const handleNew = () => {
+    if (isDirty) {
+      setConfirmNewOpen(true);
+      return;
+    }
+    newWorkflow();
+    setLibraryOpen(false);
+  };
+
+  const confirmNew = () => {
+    newWorkflow();
+    setLibraryOpen(false);
+    setConfirmNewOpen(false);
+  };
+
   return (
     <PageContainer title={t('workflows.title')} icon={<FontAwesomeIcon icon={faDiagramProject} />} paper={false} fill>
       <EditorLayout>
@@ -126,10 +143,7 @@ export default function Workflows() {
           issueCount={validationIssues.length}
           isDirty={isDirty}
           hasDefinition={!!activeDefinition}
-          onNew={() => {
-            newWorkflow();
-            setLibraryOpen(false);
-          }}
+          onNew={handleNew}
           onOpenLibrary={() => setLibraryOpen(true)}
           onSave={openSave}
           onSaveAs={openSaveAs}
@@ -164,6 +178,15 @@ export default function Workflows() {
         />
       </EditorLayout>
       <WorkflowLibraryDrawer open={libraryOpen} onClose={() => setLibraryOpen(false)} />
+      <ConfirmDialog
+        open={confirmNewOpen}
+        title={t('workflows.confirmNewTitle')}
+        message={t('workflows.confirmNewMessage')}
+        confirmLabel={t('workflows.confirmNewConfirm')}
+        cancelLabel={t('workflows.cancel')}
+        onClose={() => setConfirmNewOpen(false)}
+        onConfirm={confirmNew}
+      />
       <Dialog
         data-testid="workflow-save-dialog"
         open={saveOpen}
@@ -235,63 +258,70 @@ export default function Workflows() {
       >
         <DialogTitle id="workflow-settings-title">{t('workflows.settingsTitle')}</DialogTitle>
         <DialogContent>
-          <FormControl size="small" fullWidth>
-            <InputLabel id="workflow-settings-backend-label">{t('workflows.fields.defaultBackend')}</InputLabel>
-            <Select
-              data-testid="workflow-settings-backend"
-              labelId="workflow-settings-backend-label"
-              label={t('workflows.fields.defaultBackend')}
-              value={settings.defaultBackend}
-              onChange={(event: SelectChangeEvent) => updateSettings({ defaultBackend: event.target.value as WorkflowBackend })}
-            >
-              {WORKFLOW_BACKENDS.map((backend) => (
-                <MenuItem key={backend} value={backend}>
-                  {backend}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-          <FormControl size="small" fullWidth>
-            <InputLabel id="workflow-settings-temp-label">{t('workflows.fields.tempDirectoryMode')}</InputLabel>
-            <Select
-              data-testid="workflow-settings-temp-mode"
-              labelId="workflow-settings-temp-label"
-              label={t('workflows.fields.tempDirectoryMode')}
-              value={settings.tempDirectoryMode}
-              onChange={(event: SelectChangeEvent) =>
-                updateSettings({ tempDirectoryMode: event.target.value as WorkflowSettings['tempDirectoryMode'] })
-              }
-            >
-              <MenuItem value="app-data">{t('workflows.tempDirectoryOption.appData')}</MenuItem>
-              <MenuItem value="system-temp">{t('workflows.tempDirectoryOption.systemTemp')}</MenuItem>
-            </Select>
-          </FormControl>
-          <FormControl size="small" fullWidth>
-            <InputLabel id="workflow-settings-conflict-label">{t('workflows.fields.conflictPolicy')}</InputLabel>
-            <Select
-              data-testid="workflow-settings-conflict-policy"
-              labelId="workflow-settings-conflict-label"
-              label={t('workflows.fields.conflictPolicy')}
-              value={settings.conflictPolicy}
-              onChange={(event: SelectChangeEvent) =>
-                updateSettings({ conflictPolicy: event.target.value as WorkflowSettings['conflictPolicy'] })
-              }
-            >
-              <MenuItem value="overwrite">{t('workflows.conflictPolicyOption.overwrite')}</MenuItem>
-              <MenuItem value="unique-suffix">{t('workflows.conflictPolicyOption.uniqueSuffix')}</MenuItem>
-              <MenuItem value="prompt">{t('workflows.conflictPolicyOption.prompt')}</MenuItem>
-            </Select>
-          </FormControl>
-          <FormControlLabel
-            control={
-              <Switch
-                data-testid="workflow-settings-keep-intermediate"
-                checked={settings.keepIntermediateFiles}
-                onChange={(event) => updateSettings({ keepIntermediateFiles: event.target.checked })}
-              />
-            }
-            label={t('workflows.fields.keepIntermediateFiles')}
-          />
+          <Stack spacing={2} useFlexGap>
+            <FormField label={t('workflows.fields.defaultBackend')} helperText={t('workflows.settingsHints.defaultBackend')}>
+              {(id) => (
+                <FormControl size="small" fullWidth>
+                  <Select
+                    id={id}
+                    data-testid="workflow-settings-backend"
+                    value={settings.defaultBackend}
+                    onChange={(event: SelectChangeEvent) => updateSettings({ defaultBackend: event.target.value as WorkflowBackend })}
+                  >
+                    {WORKFLOW_BACKENDS.map((backend) => (
+                      <MenuItem key={backend} value={backend}>
+                        {backend}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              )}
+            </FormField>
+            <FormField label={t('workflows.fields.tempDirectoryMode')} helperText={t('workflows.settingsHints.tempDirectoryMode')}>
+              {(id) => (
+                <FormControl size="small" fullWidth>
+                  <Select
+                    id={id}
+                    data-testid="workflow-settings-temp-mode"
+                    value={settings.tempDirectoryMode}
+                    onChange={(event: SelectChangeEvent) =>
+                      updateSettings({ tempDirectoryMode: event.target.value as WorkflowSettings['tempDirectoryMode'] })
+                    }
+                  >
+                    <MenuItem value="app-data">{t('workflows.tempDirectoryOption.appData')}</MenuItem>
+                    <MenuItem value="system-temp">{t('workflows.tempDirectoryOption.systemTemp')}</MenuItem>
+                  </Select>
+                </FormControl>
+              )}
+            </FormField>
+            <FormField label={t('workflows.fields.conflictPolicy')} helperText={t('workflows.settingsHints.conflictPolicy')}>
+              {(id) => (
+                <FormControl size="small" fullWidth>
+                  <Select
+                    id={id}
+                    data-testid="workflow-settings-conflict-policy"
+                    value={settings.conflictPolicy}
+                    onChange={(event: SelectChangeEvent) =>
+                      updateSettings({ conflictPolicy: event.target.value as WorkflowSettings['conflictPolicy'] })
+                    }
+                  >
+                    <MenuItem value="overwrite">{t('workflows.conflictPolicyOption.overwrite')}</MenuItem>
+                    <MenuItem value="unique-suffix">{t('workflows.conflictPolicyOption.uniqueSuffix')}</MenuItem>
+                    <MenuItem value="prompt">{t('workflows.conflictPolicyOption.prompt')}</MenuItem>
+                  </Select>
+                </FormControl>
+              )}
+            </FormField>
+            <FormField label={t('workflows.fields.keepIntermediateFiles')} helperText={t('workflows.settingsHints.keepIntermediateFiles')}>
+              {(id) => (
+                <Switch
+                  checked={settings.keepIntermediateFiles}
+                  onChange={(event) => updateSettings({ keepIntermediateFiles: event.target.checked })}
+                  slotProps={{ input: { id, 'data-testid': 'workflow-settings-keep-intermediate' } }}
+                />
+              )}
+            </FormField>
+          </Stack>
         </DialogContent>
         <DialogActions>
           <Button data-testid="workflow-settings-close" onClick={() => setSettingsOpen(false)}>

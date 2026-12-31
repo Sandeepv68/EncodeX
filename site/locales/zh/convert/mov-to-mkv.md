@@ -35,6 +35,14 @@ EncodeX 快速将你的 **MOV 转为 MKV**，同时保持你的**视频画质**�
 - **无水印**且永久免费
 - 支持 **Windows、Mac 和 Linux**
 
+<!-- conversion-notes:start -->
+## 技术说明
+
+- **容器支持** — MKV 输出可以承载 H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG 视频。
+- **预设配置** — EncodeX 内置 8 个输出 MKV 的转换预设。
+- **画质** — EncodeX 默认重新编码；只有当源编码已经适配目标容器时，才可能进行无损流复制。
+<!-- conversion-notes:end -->
+
 ## 常见问题
 
 **为什么要把 MOV 转成 MKV？** MKV 支持多条音轨、内嵌字幕和章节，非常适合在 Plex、Kodi 或其他开源软件中搭建个人媒体库。
@@ -51,3 +59,4 @@ EncodeX 快速将你的 **MOV 转为 MKV**，同时保持你的**视频画质**�
 - [将 MKV 转为 WebM](/zh/convert/mkv-to-webm)
 - [将 WebM 转为 MKV](/zh/convert/webm-to-mkv)
 - [查看所有转换和功能](/zh/features)
+- [转换任意视频格式](/zh/video-converter)

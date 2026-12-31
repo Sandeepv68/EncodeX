@@ -812,7 +812,7 @@
   "workflows.inspectorTitle": "?huatanga",
   "workflows.libraryPanelLabel": "Whare pukapuka o ngā kōpuku me ngā wāhanga",
   "workflows.libraryTitle": "Ng? aunoatanga kua tiakina",
-  "workflows.libraryVersion": "Putanga {{version}}",
+  "workflows.libraryUpdated": "Whakamōhio {{time}}",
   "workflows.loadFailed": "K?ore i taea te uta i te aunoatanga",
   "workflows.loadSuccess": "Kua utaina a {{name}}",
   "workflows.mediaKind.audio": "Ororongo",

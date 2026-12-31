@@ -191,3 +191,5 @@ EncodeX funciona con [FFmpeg](https://ffmpeg.org), el motor probado detrás de m
 - Copia de flujos sin pérdida para cambiar contenedores sin recodificar
 
 Los desarrolladores pueden consultar la [documentación técnica](/es/docs/architecture) o el código fuente en [GitHub](https://github.com/Sandeepv68/EncodeX).
+
+<RelatedConversions slug="features" />

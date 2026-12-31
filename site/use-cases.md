@@ -1,9 +1,9 @@
 ---
-title: "Use Cases — What Can EncodeX Do?"
-description: "Discover how to compress video, extract audio, convert formats, and automate media workflows with EncodeX."
+title: "Use Cases — Real Media Workflows"
+description: "Real EncodeX workflows: compress video for sharing, extract audio from recordings, convert between formats, trim clips, and batch-process folders."
 ---
 
-# Use Cases — What Can EncodeX Do?
+# EncodeX Use Cases: Real Media Workflows
 
 EncodeX is a free, open-source FFmpeg GUI built for real-world media tasks — whether you're compressing a video for upload, extracting audio from a podcast, or converting a batch of files overnight.
 

@@ -1466,7 +1466,6 @@
     "runPanelTitle": "主控台",
     "noIssues": "沒有驗證問題。",
     "libraryTitle": "已儲存的自動化",
-    "libraryVersion": "版本 {{version}}",
     "fields": {
       "name": "自動化名稱",
       "label": "標籤",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "章節檔案",
       "copyChapters": "複製章節",
       "additionalInputs": "額外輸入"
+    },
+    "settingsHints": {
+      "defaultBackend": "供未單獨設定後端的運算節點使用的引擎。",
+      "tempDirectoryMode": "自動化執行時暫存檔案的寫入位置。",
+      "conflictPolicy": "自動化執行時如何處理輸出路徑中已存在的檔案。",
+      "keepIntermediateFiles": "執行完成後保留各步驟之間產生的檔案以供檢查。"
     },
     "node": {
       "input": "輸入",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "切換至水平版面配置",
     "switchToVerticalLayout": "切換至垂直版面配置",
     "minimizeDetails": "最小化詳細資訊",
-    "restoreDetails": "還原詳細資訊"
+    "restoreDetails": "還原詳細資訊",
+    "confirmNewTitle": "開始新增自動化？",
+    "confirmNewMessage": "這將重設畫布並捨棄未儲存的變更。",
+    "confirmNewConfirm": "新增自動化",
+    "libraryUpdated": "更新於 {{time}}"
   },
   "quickLinks": {
     "title": "快速連結",

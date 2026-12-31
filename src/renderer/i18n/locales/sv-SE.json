@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Konsol",
     "noIssues": "Inga valideringsproblem.",
     "libraryTitle": "Sparade automatiseringar",
-    "libraryVersion": "Version {{version}}",
     "fields": {
       "name": "Namn på automatisering",
       "label": "Etikett",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Kapitelfil",
       "copyChapters": "Kopiera kapitel",
       "additionalInputs": "Ytterligare indata"
+    },
+    "settingsHints": {
+      "defaultBackend": "Motor som används av åtgärdsnoder som inte anger en egen motor.",
+      "tempDirectoryMode": "Var tillfälliga filer skrivs medan en automatisering körs.",
+      "conflictPolicy": "Hur en befintlig fil på utdatasökvägen hanteras när en automatisering körs.",
+      "keepIntermediateFiles": "Behåll filer som skapas mellan steg efter att körningen är klar för granskning."
     },
     "node": {
       "input": "Indata",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Byt till horisontell layout",
     "switchToVerticalLayout": "Byt till vertikal layout",
     "minimizeDetails": "Minimera detaljer",
-    "restoreDetails": "Återställ detaljer"
+    "restoreDetails": "Återställ detaljer",
+    "confirmNewTitle": "Starta en ny automatisering?",
+    "confirmNewMessage": "Detta återställer arbetsytan och kasserar osparade ändringar.",
+    "confirmNewConfirm": "Ny automatisering",
+    "libraryUpdated": "Uppdaterad {{time}}"
   },
   "quickLinks": {
     "title": "Snabblänkar",

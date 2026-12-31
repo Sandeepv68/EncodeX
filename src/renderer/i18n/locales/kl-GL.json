@@ -1466,7 +1466,6 @@
     "runPanelTitle": "Aqutsisoq",
     "noIssues": "Uppernarsaanermut ajornartorsiuteqanngilaq.",
     "libraryTitle": "Nammineersinnaasut toqqorneqarsimasut",
-    "libraryVersion": "Sanngussuseq {{version}}",
     "fields": {
       "name": "Nammineersinnaasup aqqa",
       "label": "Taaguut",
@@ -1504,6 +1503,12 @@
       "chaptersFile": "Kapitalit fil",
       "copyChapters": "Kapitalit kopiiguk",
       "additionalInputs": "Ilanerit ilanngukkit"
+    },
+    "settingsHints": {
+      "defaultBackend": "Injin, ingerlataqanut nodes-i nutaaq backend-imik nalilersimangitsunut atorneqartoq.",
+      "tempDirectoryMode": "Sumi akilineqartut fiilat allattarfiusut, nammineersinnaasoq ingerlaarnerani.",
+      "conflictPolicy": "Anisarfimmi fiila atoqqaartoq qanoq ingerlatarineqartoq, nammineersinnaasoq ingerlaarnerani.",
+      "keepIntermediateFiles": "Igerlaanermut qaqqortillugu, qulaapput akornanni pilersimasut fiilat uppernarsaarnermut tiguakkit."
     },
     "node": {
       "input": "Isissutissaq",
@@ -1613,7 +1618,11 @@
     "switchToHorizontalLayout": "Horizontal-mik leaganamut nuunneq",
     "switchToVerticalLayout": "Vertical-imik leaganamut nuunneq",
     "minimizeDetails": "Oonerpoq kiisitsortigut",
-    "restoreDetails": "Oonerpoq utsusartigut"
+    "restoreDetails": "Oonerpoq utsusartigut",
+    "confirmNewTitle": "Nutaaq nammineersinnaasoq aallartissavaatit?",
+    "confirmNewMessage": "Tamaani sanaakkit uteriinnaq pivoq, aamma sanaaqutinik utaqqisaasunik allanngortitsinermut peerussaaput.",
+    "confirmNewConfirm": "Nutaaq nammineersinnaasoq",
+    "libraryUpdated": "Nuler-figet {{time}}"
   },
   "quickLinks": {
     "title": "Attaveqaat akikkaartut",

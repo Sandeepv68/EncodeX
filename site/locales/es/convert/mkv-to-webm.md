@@ -36,6 +36,14 @@ WebM es la opción correcta cuando el tamaño importa más que la compatibilidad
 - **Sin marcas de agua** y gratis para siempre
 - Funciona en **Windows, Mac y Linux**
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidad del contenedor** — La salida WebM admite vídeo VP8, VP9, AV1.
+- **Perfiles listos** — EncodeX incluye 5 perfiles de conversión integrados que generan WebM.
+- **Calidad** — EncodeX vuelve a codificar por defecto; una copia de flujo sin pérdida solo es posible cuando los códecs de origen ya encajan en el contenedor de destino.
+<!-- conversion-notes:end -->
+
 ## Preguntas frecuentes
 
 **¿Por qué debería convertir MKV a WebM?** WebM es el formato web abierto usado por Chrome, Firefox y YouTube. Ofrece archivos más pequeños que MKV con calidad similar, especialmente con codificación VP9 o AV1.
@@ -52,3 +60,4 @@ WebM es la opción correcta cuando el tamaño importa más que la compatibilidad
 - [Convierte MOV a MKV](/es/convert/mov-to-mkv)
 - [Convierte WebM a MKV](/es/convert/webm-to-mkv)
 - [Mira todas las conversiones y funciones](/es/features)
+- [Convierte cualquier formato de vídeo](/es/video-converter)

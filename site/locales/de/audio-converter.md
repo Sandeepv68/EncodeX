@@ -47,6 +47,8 @@ EncodeX ist auf jedem wichtigen Desktop-Betriebssystem verfügbar:
 
 **Kann ich einen ganzen Ordner mit Audiodateien konvertieren?** Ja. EncodeX ist ein Stapel-Audiokonverter: Sie können viele Dateien hineinziehen und es verarbeitet sie automatisch.
 
+<RelatedConversions slug="audio-converter" />
+
 ## Loslegen
 
 - [EncodeX kostenlos herunterladen](/de/download)

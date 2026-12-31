@@ -203,13 +203,13 @@ const t = computed(() => {
 
 .mcp-msg-user {
   align-self: flex-end;
-  background: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-contrast);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
 
 .mcp-msg-user code {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .mcp-msg-assistant {

@@ -45,9 +45,18 @@ Como WebM e MKV aceitam codecs como **VP9** e **AV1**, uma cópia de streams pod
 
 <RelatedConversions slug="convert/webm-to-mkv" />
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída MKV pode conter vídeo H.264, H.265, VP8, VP9, AV1, Theora, ProRes, DNxHD, MPEG-4, MJPEG.
+- **Predefinições prontas** — O EncodeX inclui 8 perfis de conversão integrados que geram MKV.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## Comece agora
 
 - [Baixe o EncodeX gratuitamente](/pt/download)
 - [Converta MOV para MKV](/pt/convert/mov-to-mkv)
 - [Converta MKV para WebM](/pt/convert/mkv-to-webm)
 - [Veja todas as conversões e recursos](/pt/features)
+- [Converta qualquer formato de vídeo](/pt/video-converter)

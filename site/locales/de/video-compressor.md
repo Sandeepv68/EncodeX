@@ -49,6 +49,8 @@ EncodeX übernimmt die technischen Details für Sie.
 
 **Komprimiert EncodeX Videos offline?** Ja. Die Komprimierung findet vollständig auf Ihrem Computer statt, ohne Uploads, ist also privat und funktioniert auch ohne Internet.
 
+<RelatedConversions slug="video-compressor" />
+
 ## Loslegen
 
 - [EncodeX kostenlos herunterladen](/de/download)

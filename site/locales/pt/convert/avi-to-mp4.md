@@ -38,9 +38,18 @@ O EncodeX re-codifica o vídeo com eficiência para que seu **MP4 seja bem menor
 
 <RelatedConversions slug="convert/avi-to-mp4" />
 
+<!-- conversion-notes:start -->
+## Notas técnicas
+
+- **Compatibilidade do contêiner** — A saída MP4 pode conter vídeo H.264, H.265, VP9, AV1, MPEG-4.
+- **Predefinições prontas** — O EncodeX inclui 51 perfis de conversão integrados que geram MP4.
+- **Qualidade** — O EncodeX recodifica por padrão; uma cópia de stream sem perdas só é possível quando os codecs de origem já cabem no contêiner de destino.
+<!-- conversion-notes:end -->
+
 ## Comece agora
 
 - [Baixe o EncodeX gratuitamente](/pt/download)
 - [Converta MKV para MP4](/pt/convert/mkv-to-mp4)
 - [Converta MOV para MP4](/pt/convert/mov-to-mp4)
 - [Veja todas as conversões e recursos](/pt/features)
+- [Converta qualquer formato de vídeo](/pt/video-converter)

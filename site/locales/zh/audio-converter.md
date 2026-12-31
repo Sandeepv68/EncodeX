@@ -47,6 +47,8 @@ EncodeX 可用于所有主流桌面操作系统：
 
 **我可以转换整个文件夹的音频文件吗？** 可以。EncodeX 是批量音频转换器，您可以拖入许多文件，它会自动处理。
 
+<RelatedConversions slug="audio-converter" />
+
 ## 立即开始
 
 - [免费下载 EncodeX](/zh/download)

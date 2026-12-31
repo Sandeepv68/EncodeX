@@ -816,7 +816,7 @@
   "workflows.inspectorTitle": "Egenskaper",
   "workflows.libraryPanelLabel": "Bibliotek för noder och steg",
   "workflows.libraryTitle": "Sparade automatiseringar",
-  "workflows.libraryVersion": "Version {{version}}",
+  "workflows.libraryUpdated": "Uppdaterad {{time}}",
   "workflows.loadFailed": "Kunde inte ladda in automatiseringen",
   "workflows.mediaKind.audio": "Ljud",
   "workflows.mediaKind.image": "Bild",
