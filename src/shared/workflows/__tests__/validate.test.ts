@@ -100,6 +100,25 @@ describe('validateWorkflow', () => {
     );
   });
 
+  it('reports the first executable node when it cannot consume the runtime media kind', () => {
+    const definition = createWorkflowDefinition('no-input', 'NoInput', 1, {
+      graph: {
+        nodes: [createWorkflowNode('op-1', 'compressImage', { x: 0, y: 0 }, { data: { kind: 'compressImage', options: {} } })],
+        edges: [],
+      },
+    });
+
+    const issue = validateWorkflow(definition, { mediaKind: 'video' }).find(
+      (entry) => entry.code === 'unsupported_operation_for_media_kind',
+    );
+    expect(issue).toEqual(
+      expect.objectContaining({
+        nodeId: 'op-1',
+        message: expect.stringContaining('does not support the video input'),
+      }),
+    );
+  });
+
   it('rejects invalid references and unsafe output templates', () => {
     const definition = validDefinition();
     definition.graph.nodes[1].data = {

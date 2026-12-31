@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { ThemeProvider } from '@mui/material/styles';
 import type { ComponentProps } from 'react';
 import { WORKFLOW_BACKENDS, createWorkflowDefinition, createWorkflowEdge, createWorkflowNode } from '../../../../shared/workflows/defaults';
@@ -581,6 +581,22 @@ describe('workflow component branches', () => {
       dataTransfer: { setData, effectAllowed: 'none' },
     });
     expect(setData).toHaveBeenCalledWith('application/x-encodex-workflow-node', 'transcode');
+  });
+
+  it('confirms before discarding unsaved changes when a new workflow is started', async () => {
+    useWorkflowStore.setState({ isDirty: true });
+    const onClose = vi.fn();
+    render(<WorkflowLibraryDrawer open onClose={onClose} />);
+
+    fireEvent.click(screen.getByText('workflows.new'));
+    expect(screen.getByTestId('confirm-dialog')).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId('confirm-cancel'));
+    await waitFor(() => expect(screen.queryByTestId('confirm-dialog')).toBeNull());
+
+    fireEvent.click(screen.getByText('workflows.new'));
+    fireEvent.click(screen.getByTestId('confirm-confirm'));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
   });
 
   it('selects, cancels, and edits runtime input in the run panel', async () => {
