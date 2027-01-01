@@ -26,7 +26,8 @@
       "cutting": "Découpage vidéo",
       "paused": "En pause",
       "starting": "Démarrage",
-      "parallel": "{{count}} en parallèle"
+      "parallel": "{{count}} en parallèle",
+      "workflowRunning": "Exécution de l'automatisation en cours"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Démarrer une nouvelle automatisation ?",
     "confirmNewMessage": "Cela réinitialisera le canevas et supprimera les modifications non enregistrées.",
     "confirmNewConfirm": "Nouvelle automatisation",
-    "libraryUpdated": "Mis à jour {{time}}"
+    "libraryUpdated": "Mis à jour {{time}}",
+    "runInProgress": "Une exécution de l'automatisation est déjà en cours. Annulez-la avant d'en lancer une autre."
   },
   "quickLinks": {
     "title": "Liens rapides",

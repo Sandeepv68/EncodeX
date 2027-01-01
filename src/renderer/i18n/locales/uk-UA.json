@@ -26,7 +26,8 @@
       "cutting": "Обрізання відео",
       "paused": "На паузі",
       "starting": "Запуск",
-      "parallel": "{{count}} паралельно"
+      "parallel": "{{count}} паралельно",
+      "workflowRunning": "Виконується автоматизація"
     },
     "remux": "Ремукс",
     "demux": "Демукс",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Розпочати нову автоматизацію?",
     "confirmNewMessage": "Це скине полотно та видалить незбережені зміни.",
     "confirmNewConfirm": "Нова автоматизація",
-    "libraryUpdated": "Оновлено {{time}}"
+    "libraryUpdated": "Оновлено {{time}}",
+    "runInProgress": "Виконання автоматизації вже триває. Скасуйте його перед запуском нового."
   },
   "quickLinks": {
     "title": "Швидкі посилання",

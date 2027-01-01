@@ -26,7 +26,8 @@
       "cutting": "Ke tapahi ataata",
       "paused": "Kua tārea",
       "starting": "Ke tīmata",
-      "parallel": "{{count}} tūtahi"
+      "parallel": "{{count}} tūtahi",
+      "workflowRunning": "Ke te whakahaere"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Tīmatahia he aunoatanga hōu?",
     "confirmNewMessage": "Ka tautuhi anō tēnei i te kēhi whakaahua, ka mukua hoki ngā panonitanga kāore i tiakina.",
     "confirmNewConfirm": "Aunoatanga hōu",
-    "libraryUpdated": "Whakamōhio {{time}}"
+    "libraryUpdated": "Whakamōhio {{time}}",
+    "runInProgress": "Ke te whakahaere tētahi whakahaere kua timata. Whakakore ia i mua i te timatanga o tētahi."
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",

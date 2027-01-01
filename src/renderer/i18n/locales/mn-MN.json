@@ -26,7 +26,8 @@
       "cutting": "Видео тайрч байна",
       "paused": "Түр зогссон",
       "starting": "Эхэлж байна",
-      "parallel": "{{count}} зэрэгцээ"
+      "parallel": "{{count}} зэрэгцээ",
+      "workflowRunning": "Автоматжуулалт ажиллаж байна"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Шинэ автоматжуулалт эхлүүлэх үү?",
     "confirmNewMessage": "Энэ нь канвасыг анхны байдалд буцааж, хадгалаагүй өөрчлөлтүүдийг устгана.",
     "confirmNewConfirm": "Шинэ автоматжуулалт",
-    "libraryUpdated": "Шинэчлэгдсэн {{time}}"
+    "libraryUpdated": "Шинэчлэгдсэн {{time}}",
+    "runInProgress": "Автоматжуулалтын гүйцэтгэл аль хэдийн эхэлсэн. Шинээр эхлэхээс өмнө түүнийг цуцалъя."
   },
   "quickLinks": {
     "title": "Түргэн холбоос",

@@ -26,7 +26,8 @@
       "cutting": "正在剪切视频",
       "paused": "已暂停",
       "starting": "正在开始",
-      "parallel": "{{count}} 并行"
+      "parallel": "{{count}} 并行",
+      "workflowRunning": "正在執行工作流程"
     },
     "remux": "封装",
     "demux": "解复用",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "开始新建自动化？",
     "confirmNewMessage": "这将重置画布并放弃未保存的更改。",
     "confirmNewConfirm": "新建自动化",
-    "libraryUpdated": "更新于 {{time}}"
+    "libraryUpdated": "更新于 {{time}}",
+    "runInProgress": "工作流程已在运行中。请先取消，然后再开始新的运行。"
   },
   "quickLinks": {
     "title": "快捷链接",

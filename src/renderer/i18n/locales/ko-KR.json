@@ -26,7 +26,8 @@
       "cutting": "비디오 자르는 중",
       "paused": "일시 중지됨",
       "starting": "시작 중",
-      "parallel": "{{count}} 병렬"
+      "parallel": "{{count}} 병렬",
+      "workflowRunning": "워크플로 실행 중"
     },
     "remux": "리멀텍스",
     "demux": "디멀텍스",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "새 자동화를 시작할까요?",
     "confirmNewMessage": "캔버스가 초기화되고 저장하지 않은 변경 사항이 삭제됩니다.",
     "confirmNewConfirm": "새 자동화",
-    "libraryUpdated": "업데이트 {{time}}"
+    "libraryUpdated": "업데이트 {{time}}",
+    "runInProgress": "워크플로가 이미 실행 중입니다. 다른 것을 시작하기 전에 취소하세요."
   },
   "quickLinks": {
     "title": "빠른 링크",

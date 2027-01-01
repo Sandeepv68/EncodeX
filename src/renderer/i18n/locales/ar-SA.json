@@ -26,7 +26,8 @@
       "cutting": "قص الفيديو",
       "paused": "متوقف مؤقتًا",
       "starting": "جارٍ البدء",
-      "parallel": "{{count}} متزامن"
+      "parallel": "{{count}} متزامن",
+      "workflowRunning": "جارٍ تشغيل سير العمل"
     },
     "remux": "إعادة التغليف",
     "demux": "فك التدفقات",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "بدء سير عمل جديد؟",
     "confirmNewMessage": "سيؤدي هذا إلى إعادة ضبط اللوحة والتخلص من التغييرات غير المحفوظة.",
     "confirmNewConfirm": "سير عمل جديد",
-    "libraryUpdated": "تم التحديث {{time}}"
+    "libraryUpdated": "تم التحديث {{time}}",
+    "runInProgress": "هناك تشغيل سير عمل بالفعل. ألغِه قبل بدء تشغيل آخر."
   },
   "quickLinks": {
     "title": "روابط سريعة",

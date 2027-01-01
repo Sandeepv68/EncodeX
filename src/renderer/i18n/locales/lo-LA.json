@@ -26,7 +26,8 @@
       "cutting": "ກຳລັງຕັດວິດີໂອ",
       "paused": "ຖືກຢຸດຊົ່ວຄາວ",
       "starting": "ກຳລັງເລີ່ມຕົ້ນ",
-      "parallel": "{{count}} ໃນລະບຽບ"
+      "parallel": "{{count}} ໃນລະບຽບ",
+      "workflowRunning": "ກຳລັງດຳເນີນສະຫຼາຍ"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "ເລີ່ມຂະບົນຕົນນຳໃໝ່ບໍ່?",
     "confirmNewMessage": "ການນີ້ຈະຕັ້ງຜ້າສະພາບຮູບຄືນໃໝ່ ແລະ ລຶບການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກຖິ້ມ.",
     "confirmNewConfirm": "ຂະບົນຕົນນຳໃໝ່",
-    "libraryUpdated": "ອັບເດດ {{time}}"
+    "libraryUpdated": "ອັບເດດ {{time}}",
+    "runInProgress": "ມີການເຮັດວຽກລະບົບອັດຕະໂນມັດຢູ່ແລ້ວ. ກະລຸການມັນກ່ອນຈະເລີ່ມການເຮັດວຽກອື່ນ."
   },
   "quickLinks": {
     "title": "ລິ້ງດ່ວນ",

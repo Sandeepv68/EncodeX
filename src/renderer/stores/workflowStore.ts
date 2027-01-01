@@ -193,6 +193,30 @@ export function currentWorkflowRun(state: WorkflowState): WorkflowRunState | und
   return latestWorkflowRun(state);
 }
 
+/**
+ * Resolves the run that is queued or running right now.
+ *
+ * Actions that steer a live run (cancel) must target this run, not
+ * {@link latestWorkflowRun}: the latest run by `updatedAt` is whichever run
+ * reported last, so a run that keeps emitting progress stays the "latest" even
+ * after a newer run has been started. Cancelling that one leaves the actual
+ * run going.
+ *
+ * @param state - Current workflow store state.
+ * @returns The active run, or `undefined` when no run is queued or running.
+ */
+export function activeWorkflowRun(state: WorkflowState): WorkflowRunState | undefined {
+  let active: WorkflowRunState | undefined;
+  for (const id of Object.keys(state.runs)) {
+    const run = state.runs[id];
+    if (!isActiveWorkflowRun(run)) continue;
+    if (!active || run.updatedAt > active.updatedAt || (run.updatedAt === active.updatedAt && run.startedAt >= active.startedAt)) {
+      active = run;
+    }
+  }
+  return active;
+}
+
 let initialization: Promise<WorkflowDefinition[]> | null = null;
 
 /** Produces the state patch shared by all graph mutations. */

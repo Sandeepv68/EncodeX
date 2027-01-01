@@ -9,7 +9,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWorkflowStore } from '../stores/workflowStore';
+import { activeWorkflowRun, useWorkflowStore } from '../stores/workflowStore';
 import { useErrorStore } from '../stores/errorStore';
 import { notify } from '../utils/notify';
 import { bridgePromise } from '../utils/bridge-call';
@@ -265,6 +265,12 @@ export function useWorkflows(): UseWorkflowsResult {
       const definition = current.activeDefinition;
       if (!definition) {
         notify.warning('workflows.runNoDefinition');
+        return null;
+      }
+      if (activeWorkflowRun(current)) {
+        // Two concurrent runs make "cancel" ambiguous: the buttons target the
+        // run that is actually active, so the second run would keep going.
+        notify.warning('workflows.runInProgress');
         return null;
       }
       const input = definition.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);

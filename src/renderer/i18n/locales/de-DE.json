@@ -26,7 +26,8 @@
       "cutting": "Video schneiden",
       "paused": "Pausiert",
       "starting": "Starte",
-      "parallel": "{{count}} parallel"
+      "parallel": "{{count}} parallel",
+      "workflowRunning": "Automatisierung läuft"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Neue Automatisierung starten?",
     "confirmNewMessage": "Dadurch wird die Arbeitsfläche zurückgesetzt und ungespeicherte Änderungen werden verworfen.",
     "confirmNewConfirm": "Neue Automatisierung",
-    "libraryUpdated": "Aktualisiert {{time}}"
+    "libraryUpdated": "Aktualisiert {{time}}",
+    "runInProgress": "Ein Automatisierungslauf läuft bereits. Brechen Sie ihn ab, bevor Sie einen neuen starten."
   },
   "quickLinks": {
     "title": "Schnellzugriff",

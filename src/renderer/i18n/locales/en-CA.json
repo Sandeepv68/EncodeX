@@ -26,7 +26,8 @@
       "cutting": "Cutting video",
       "paused": "Paused",
       "starting": "Starting",
-      "parallel": "{{count}} parallel"
+      "parallel": "{{count}} parallel",
+      "workflowRunning": "Running workflow"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "switchToVerticalLayout": "Switch to vertical layout",
     "minimizeDetails": "Minimize details",
     "restoreDetails": "Restore details",
-    "libraryUpdated": "Updated {{time}}"
+    "libraryUpdated": "Updated {{time}}",
+    "runInProgress": "A workflow run is already in progress. Cancel it before starting another."
   },
   "quickLinks": {
     "title": "Quick Links",

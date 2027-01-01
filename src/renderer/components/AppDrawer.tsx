@@ -41,6 +41,8 @@ import { useVideoCutStore } from '../stores/videoCutStore';
 import { useQueueStore } from '../stores/queueStore';
 import { useMuxQueueStore } from '../stores/muxQueueStore';
 import { useSettingsStore } from '../stores/settingsStore';
+import { useWorkflowStore } from '../stores/workflowStore';
+import { WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
 import LanguageMenu from './LanguageMenu';
 import NavJobPopover from './NavJobPopover';
 import { recordAnalyticsEvent, setAnalyticsContext } from '../../shared/analytics/AnalyticsService';
@@ -154,6 +156,9 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
   const isCutting = useVideoCutStore((s) => s.isCutting);
   const cutInput = useVideoCutStore((s) => s.input);
   const cutProgress = useVideoCutStore((s) => s.progress);
+  const activeRun = useWorkflowStore((s) =>
+    Object.values(s.runs).find((run) => run.status === WORKFLOW_RUN_STATUS.QUEUED || run.status === WORKFLOW_RUN_STATUS.RUNNING),
+  );
   const queueJobs = useQueueStore((s) => s.jobs);
   const muxQueueJobs = useMuxQueueStore((s) => s.jobs);
   const muxQueueConcurrency = useMuxQueueStore((s) => s.concurrency);
@@ -306,6 +311,8 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
         return isExtractingAudio ? 'audio' : null;
       case '/video-cut':
         return isCutting ? 'cut' : null;
+      case '/workflows':
+        return activeRun ? 'workflow' : null;
       case '/batch':
         return batchJobCount > 0 ? 'batch' : null;
       default:
@@ -385,6 +392,22 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
               input: cutInput ?? '',
             }
           : null;
+      case 'workflow':
+        return activeRun
+          ? {
+              title: t('nav.workflows'),
+              status: t('nav.blip.workflowRunning'),
+              fileName: basenameOf(activeRun.runtimeInputPath ?? ''),
+              progress: {
+                percent: activeRun.progress ?? 0,
+                time: '',
+                speed: '',
+                eta: '',
+              },
+              input: activeRun.runtimeInputPath ?? '',
+              jobId: activeRun.runId,
+            }
+          : null;
       case 'batch':
         return null;
       default:
@@ -450,6 +473,14 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
                           $condensed={condensed}
                           aria-hidden="true"
                           data-testid="nav-video-cut-blip"
+                          onMouseEnter={(e) => openPopover(e, item.to)}
+                        />
+                      )}
+                      {item.to === '/workflows' && activeRun && (
+                        <NavBlip
+                          $condensed={condensed}
+                          aria-hidden="true"
+                          data-testid="nav-workflows-blip"
                           onMouseEnter={(e) => openPopover(e, item.to)}
                         />
                       )}

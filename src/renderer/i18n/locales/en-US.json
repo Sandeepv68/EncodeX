@@ -83,6 +83,7 @@
       "converting": "Converting",
       "extracting": "Extracting audio",
       "cutting": "Cutting video",
+      "workflowRunning": "Running workflow",
       "paused": "Paused",
       "starting": "Starting",
       "parallel": "{{count}} parallel"
@@ -1627,6 +1628,7 @@
     "validationFailed": "Fix {{count}} validation issues before running",
     "runQueued": "Workflow run queued",
     "runNoDefinition": "Select an workflow to run",
+    "runInProgress": "A workflow run is already in progress. Cancel it before starting another.",
     "runUnavailable": "Workflow execution is not available in this build",
     "runFailed": "Could not start the workflow run",
     "cancelUnavailable": "Workflow cancellation is not available in this build",

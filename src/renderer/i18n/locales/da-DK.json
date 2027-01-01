@@ -26,7 +26,8 @@
       "cutting": "Klipper video",
       "paused": "Pause",
       "starting": "Starter",
-      "parallel": "{{count}} parallelt"
+      "parallel": "{{count}} parallelt",
+      "workflowRunning": "Kører automatisering"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Starte en ny automatisering?",
     "confirmNewMessage": "Dette nulstiller lærredet og kasserer ulagrede ændringer.",
     "confirmNewConfirm": "Ny automatisering",
-    "libraryUpdated": "Opdateret {{time}}"
+    "libraryUpdated": "Opdateret {{time}}",
+    "runInProgress": "En automatiseringskørsel er allerede i gang. Annuller den, før du starter en ny."
   },
   "quickLinks": {
     "title": "Hurtige links",

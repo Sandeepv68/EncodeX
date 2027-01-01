@@ -26,7 +26,8 @@
       "cutting": "Kinukut ang video",
       "paused": "Naka-pause",
       "starting": "Sinisimulan",
-      "parallel": "{{count}} sabay-sabay"
+      "parallel": "{{count}} sabay-sabay",
+      "workflowRunning": "Tumatakbo ang awtomasyon"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Magsimula ng bagong awtomasyon?",
     "confirmNewMessage": "Ire-reset nito ang lugar ng pagtatrabaho at itatapon ang mga hindi na-save na pagbabago.",
     "confirmNewConfirm": "Bagong awtomasyon",
-    "libraryUpdated": "Na-update {{time}}"
+    "libraryUpdated": "Na-update {{time}}",
+    "runInProgress": "Mayroon nang tumatakbong pagpapatakbo ng awtomasyon. Kanselahin ito bago magsimula ng isa pang."
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

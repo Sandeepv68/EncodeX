@@ -26,7 +26,8 @@
       "cutting": "កំពុងកាត់វីដេអូ",
       "paused": "បានផ្អាក",
       "starting": "កំពុងចាប់ផ្តើម",
-      "parallel": "{{count}} ស្របគ្នា"
+      "parallel": "{{count}} ស្របគ្នា",
+      "workflowRunning": "កំពុងដំណើរការស្វ័យប្រវត្តិ"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "ចាប់ផ្តើមដំណើរការថ្មីមែនទេ?",
     "confirmNewMessage": "នេះនឹងកំណត់ក្រង់ឡើងវិញ ហើយលុបចោលការផ្លាស់ប្តូរដែលមិនទាន់រក្សាទុក។",
     "confirmNewConfirm": "ដំណើរការថ្មី",
-    "libraryUpdated": "បានផ្លាស់ប្តូរ {{time}}"
+    "libraryUpdated": "បានផ្លាស់ប្តូរ {{time}}",
+    "runInProgress": "ការស្វ័យប្រវត្តិមួយកំពុងដំណើរការហើយ។ សូមបោះបង់វា មុនពេលចាប់ផ្តើមដំណើរការថ្មី។"
   },
   "quickLinks": {
     "title": "តំណភ្ជាប់រហ័ស",

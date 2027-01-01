@@ -26,7 +26,8 @@
       "cutting": "Klippi myndband",
       "paused": "Í bið",
       "starting": "Byrjar",
-      "parallel": "{{count}} samtímis"
+      "parallel": "{{count}} samtímis",
+      "workflowRunning": "Keyrsla sjálfvirk"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Byrja nýja sjálfvirkni?",
     "confirmNewMessage": "Þetta endurstillir vinnusvæðið og hendir óvistaðar breytingar.",
     "confirmNewConfirm": "Ný sjálfvirkni",
-    "libraryUpdated": "Uppfært {{time}}"
+    "libraryUpdated": "Uppfært {{time}}",
+    "runInProgress": "Keyrsla sjálfvirk er þegar í gangi. Aflystu hana áður en þú byrjar á nýrri."
   },
   "quickLinks": {
     "title": "Flýtileiðir",

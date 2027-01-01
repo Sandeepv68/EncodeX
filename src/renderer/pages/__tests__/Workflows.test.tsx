@@ -414,6 +414,69 @@ describe('Workflows page', () => {
     await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
   });
 
+  it('cancels the run that is actually running when another run reported last', async () => {
+    const cancel = vi.fn().mockResolvedValue(true);
+    bridge().workflowCancel = cancel;
+    useWorkflowStore.setState({
+      activeDefinition: runnableDefinition(),
+      runs: {
+        'run-active': {
+          runId: 'run-active',
+          workflowId: 'a',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.RUNNING,
+          progress: 40,
+          startedAt: 1,
+          updatedAt: 5,
+          nodeStatuses: {},
+          events: [],
+        },
+        'run-finished': {
+          runId: 'run-finished',
+          workflowId: 'a',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.SUCCEEDED,
+          progress: 100,
+          startedAt: 2,
+          updatedAt: 9,
+          nodeStatuses: {},
+          events: [],
+        },
+      },
+    });
+    renderPage('Workflows');
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'workflows.cancelRun' })[0]);
+
+    await waitFor(() => expect(cancel).toHaveBeenCalledWith('run-active'));
+    expect(cancel).not.toHaveBeenCalledWith('run-finished');
+  });
+
+  it('blocks a second run while one is already running', async () => {
+    const start = vi.fn().mockResolvedValue('run-page');
+    bridge().workflowStart = start;
+    useWorkflowStore.setState({
+      activeDefinition: runnableDefinition(),
+      runs: {
+        'run-active': {
+          runId: 'run-active',
+          workflowId: 'a',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.RUNNING,
+          progress: 10,
+          startedAt: 1,
+          updatedAt: 2,
+          nodeStatuses: {},
+          events: [],
+        },
+      },
+    });
+    renderPage('Workflows');
+    await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
+
+    expect(screen.getByTestId('workflow-run')).toBeDisabled();
+  });
+
   it('probes the runtime input from the run console', async () => {
     const info: MediaInfo = {
       file: '/override.mov',

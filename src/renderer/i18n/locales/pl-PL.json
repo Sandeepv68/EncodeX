@@ -26,7 +26,8 @@
       "cutting": "Przycinanie wideo",
       "paused": "Wstrzymano",
       "starting": "Uruchamianie",
-      "parallel": "{{count}} równolegle"
+      "parallel": "{{count}} równolegle",
+      "workflowRunning": "Uruchamianie automatyzacji"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Rozpocząć nową automatyzację?",
     "confirmNewMessage": "Spowoduje to zresetowanie płótna i odrzucenie niezapisanych zmian.",
     "confirmNewConfirm": "Nowa automatyzacja",
-    "libraryUpdated": "Zaktualizowano {{time}}"
+    "libraryUpdated": "Zaktualizowano {{time}}",
+    "runInProgress": "Uruchomienie automatyzacji jest już w toku. Anuluj je przed rozpoczęciem kolejnego."
   },
   "quickLinks": {
     "title": "Szybkie linki",

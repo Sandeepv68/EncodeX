@@ -26,7 +26,8 @@
       "cutting": "Klipper video",
       "paused": "Pauset",
       "starting": "Starter",
-      "parallel": "{{count}} parallelt"
+      "parallel": "{{count}} parallelt",
+      "workflowRunning": "Kjører automatisering"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Starte en ny automatisering?",
     "confirmNewMessage": "Dette tilbakestiller lerretet og kaster ulagrede endringer.",
     "confirmNewConfirm": "Ny automatisering",
-    "libraryUpdated": "Oppdatert {{time}}"
+    "libraryUpdated": "Oppdatert {{time}}",
+    "runInProgress": "En automatiseringskjøring er allerede i gang. Avbryt den før du starter en ny."
   },
   "quickLinks": {
     "title": "Hurtiglenker",

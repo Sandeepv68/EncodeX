@@ -26,7 +26,8 @@
       "cutting": "Cortando video",
       "paused": "En pausa",
       "starting": "Iniciando",
-      "parallel": "{{count}} en paralelo"
+      "parallel": "{{count}} en paralelo",
+      "workflowRunning": "Ejecutando automatización"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "¿Iniciar una nueva automatización?",
     "confirmNewMessage": "Esto restablecerá el lienzo y descartará los cambios sin guardar.",
     "confirmNewConfirm": "Nueva automatización",
-    "libraryUpdated": "Actualizado {{time}}"
+    "libraryUpdated": "Actualizado {{time}}",
+    "runInProgress": "Ya hay una ejecución de la automatización en curso. Cancélala antes de iniciar otra."
   },
   "quickLinks": {
     "title": "Accesos rápidos",

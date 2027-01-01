@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { currentWorkflowRun, latestWorkflowRun, useWorkflowStore } from '../workflowStore';
+import { activeWorkflowRun, currentWorkflowRun, latestWorkflowRun, useWorkflowStore } from '../workflowStore';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 import type { WorkflowDefinition, WorkflowProgressEvent } from '../../../shared/workflows/types';
 import { WORKFLOW_BACKENDS, createWorkflowDefinition } from '../../../shared/workflows/defaults';
@@ -160,6 +160,35 @@ describe('workflowStore', () => {
 
     expect(currentWorkflowRun(state)?.runId).toBe('run-old');
     expect(latestWorkflowRun(state)?.runId).toBe('run-new');
+  });
+
+  it('resolves the run that is queued or running regardless of update order', () => {
+    useWorkflowStore.getState().startRun('run-running');
+    useWorkflowStore.getState().startRun('run-finished');
+    useWorkflowStore.getState().updateRun({
+      runId: 'run-finished',
+      workflowId: 'auto-1',
+      nodeId: '',
+      status: WORKFLOW_RUN_STATUS.SUCCEEDED,
+    });
+    const state = useWorkflowStore.getState();
+
+    // The finished run reported last, so it is the "latest" run, but the
+    // running one is the only run that can be cancelled.
+    expect(latestWorkflowRun(state)?.runId).toBe('run-finished');
+    expect(activeWorkflowRun(state)?.runId).toBe('run-running');
+  });
+
+  it('reports no active run when every run reached a terminal state', () => {
+    useWorkflowStore.getState().startRun('run-done');
+    useWorkflowStore.getState().updateRun({
+      runId: 'run-done',
+      workflowId: 'auto-1',
+      nodeId: '',
+      status: WORKFLOW_RUN_STATUS.CANCELLED,
+    });
+
+    expect(activeWorkflowRun(useWorkflowStore.getState())).toBeUndefined();
   });
 
   it('keeps active runs when clearing history', () => {

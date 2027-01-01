@@ -26,7 +26,8 @@
       "cutting": "Memotong video",
       "paused": "Dijeda",
       "starting": "Memulai",
-      "parallel": "{{count}} paralel"
+      "parallel": "{{count}} paralel",
+      "workflowRunning": "Menjalankan otomatisasi"
     },
     "remux": "Remuks",
     "demux": "Demuks",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Mulai otomatisasi baru?",
     "confirmNewMessage": "Ini akan mengatur ulang kanvas dan membuang perubahan yang belum disimpan.",
     "confirmNewConfirm": "Otomatisasi baru",
-    "libraryUpdated": "Diperbarui {{time}}"
+    "libraryUpdated": "Diperbarui {{time}}",
+    "runInProgress": "Eksekusi otomatisasi sudah berjalan. Batalkan sebelum memulai yang lain."
   },
   "quickLinks": {
     "title": "Tautan cepat",

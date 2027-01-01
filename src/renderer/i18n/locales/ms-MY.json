@@ -26,7 +26,8 @@
       "cutting": "Memotong video",
       "paused": "Dijeda",
       "starting": "Bermula",
-      "parallel": "{{count}} selari"
+      "parallel": "{{count}} selari",
+      "workflowRunning": "Menjalankan automasi"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Mulakan automasi baharu?",
     "confirmNewMessage": "Ini akan menetapkan semula kanvas dan membuang perubahan yang belum disimpan.",
     "confirmNewConfirm": "Automasi baharu",
-    "libraryUpdated": "Dikemas kini {{time}}"
+    "libraryUpdated": "Dikemas kini {{time}}",
+    "runInProgress": "Satu larian automasi sudah berjalan. Batalkan sebelum memulakan yang lain."
   },
   "quickLinks": {
     "title": "Pautan pantas",

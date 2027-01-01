@@ -26,7 +26,8 @@
       "cutting": "Ulluliorneq (video)",
       "paused": "Unnerseqsimavoq",
       "starting": "Aallartippoq",
-      "parallel": "{{count}} paasisuutigalugu"
+      "parallel": "{{count}} paasisuutigalugu",
+      "workflowRunning": "Nammineersinnaasup ingerlatinneqartoq"
     },
     "remux": "Remux",
     "demux": "Demux",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "Nutaaq nammineersinnaasoq aallartissavaatit?",
     "confirmNewMessage": "Tamaani sanaakkit uteriinnaq pivoq, aamma sanaaqutinik utaqqisaasunik allanngortitsinermut peerussaaput.",
     "confirmNewConfirm": "Nutaaq nammineersinnaasoq",
-    "libraryUpdated": "Nuler-figet {{time}}"
+    "libraryUpdated": "Nuler-figet {{time}}",
+    "runInProgress": "Nammineersinnaasup ingerlatinneqartoq utaqillugu. Atorunnaarsiguk taama sanngunerarpoq."
   },
   "quickLinks": {
     "title": "Attaveqaat akikkaartut",

@@ -1,18 +1,22 @@
 ﻿/** Validation console and interactive local run console for Workflows. */
 
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { observeElementRect, useVirtualizer } from '@tanstack/react-virtual';
 import { Button, FormControl, MenuItem, Select, Typography } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass, faRotateRight, faTrashCan, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 import type { WorkflowRunLogEntry } from '../../../shared/workflows/types';
-import { currentWorkflowRun, latestWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
+import { activeWorkflowRun, currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
 import {
   ConsoleSection,
   EditorPanel,
+  EventCanvas,
+  EventList,
   EventRow,
+  EventSlot,
   EventTime,
   IssueCode,
   IssueRow,
@@ -26,6 +30,9 @@ import {
 } from '../../styles/Workflows.styles';
 import { FieldLabel } from '../../styles/form.styles';
 import type { WorkflowRunPanelProps } from './Workflow.types';
+
+/** Viewport height used when the event list has not been laid out yet. */
+const FALLBACK_VIEWPORT_HEIGHT = 240;
 
 /** Formats a run-log timestamp for the event console. */
 function eventTime(entry: WorkflowRunLogEntry): string {
@@ -49,14 +56,32 @@ export default function WorkflowRunPanel({
   const selectRun = useWorkflowStore((state) => state.selectRun);
   const clearRuns = useWorkflowStore((state) => state.clearRuns);
   const currentRun = useWorkflowStore(currentWorkflowRun);
-  const latestRun = useWorkflowStore(latestWorkflowRun);
+  const activeRun = useWorkflowStore(activeWorkflowRun);
 
   const runHistory = Object.values(runs).sort((left, right) => (right.startedAt ?? 0) - (left.startedAt ?? 0));
   const inputNode = activeDefinition?.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
   const inputPath = inputNode?.data.kind === WORKFLOW_KIND.INPUT ? inputNode.data.path : undefined;
   const probePath = runtimeInputPath ?? inputPath;
   const runEvents = currentRun?.events ?? [];
-  const isActive = latestRun?.status === WORKFLOW_RUN_STATUS.QUEUED || latestRun?.status === WORKFLOW_RUN_STATUS.RUNNING;
+  const isActive = !!activeRun;
+  const eventListRef = useRef<HTMLDivElement | null>(null);
+  const eventVirtualizer = useVirtualizer({
+    count: runEvents.length,
+    getScrollElement: () => eventListRef.current,
+    estimateSize: () => 36,
+    overscan: 8,
+    // A container that has not been laid out yet (or never will be, in a
+    // headless DOM) measures as zero-height, which would hide every event.
+    // The fallback keeps the first screenful rendered.
+    observeElementRect: (instance, callback) =>
+      observeElementRect(instance, (rect) => callback({ ...rect, height: rect.height || FALLBACK_VIEWPORT_HEIGHT })),
+  });
+  const scrollToIndex = eventVirtualizer.scrollToIndex;
+
+  useEffect(() => {
+    if (runEvents.length === 0) return;
+    scrollToIndex(runEvents.length - 1, { align: 'end' });
+  }, [runEvents.length, scrollToIndex, currentRun?.runId]);
 
   const handleSelectRun = (event: SelectChangeEvent) => selectRun(event.target.value);
 
@@ -101,7 +126,7 @@ export default function WorkflowRunPanel({
             variant="outlined"
             color="error"
             startIcon={<FontAwesomeIcon icon={faXmark} />}
-            onClick={() => latestRun && onCancel(latestRun.runId)}
+            onClick={() => activeRun && onCancel(activeRun.runId)}
             disabled={!isActive}
           >
             {t('workflows.cancelRun')}
@@ -112,7 +137,7 @@ export default function WorkflowRunPanel({
             variant="outlined"
             startIcon={<FontAwesomeIcon icon={faRotateRight} />}
             onClick={onRerun}
-            disabled={!activeDefinition}
+            disabled={!activeDefinition || isActive}
           >
             {t('workflows.rerun')}
           </Button>
@@ -157,13 +182,30 @@ export default function WorkflowRunPanel({
         <ConsoleSection data-testid="workflow-run-events">
           <PanelTitle variant="body2">{t('workflows.runEvents')}</PanelTitle>
           {runEvents.length === 0 && <PanelHint>{t('workflows.noRunEvents')}</PanelHint>}
-          {runEvents.map((event, index) => (
-            <EventRow key={`${eventTime(event)}-${index}`} data-testid={`workflow-event-${index}`}>
-              <EventTime>{eventTime(event)}</EventTime>
-              <StatusChip label={t(`workflows.status.${event.status}`)} $status={event.status} variant="outlined" />
-              <Typography variant="body2">{event.message ?? ''}</Typography>
-            </EventRow>
-          ))}
+          {runEvents.length > 0 && (
+            <EventList ref={eventListRef} data-testid="workflow-run-events-list">
+              <EventCanvas $height={eventVirtualizer.getTotalSize()}>
+                {eventVirtualizer.getVirtualItems().map((virtualRow) => {
+                  const event = runEvents[virtualRow.index];
+                  if (!event) return null;
+                  return (
+                    <EventSlot
+                      key={virtualRow.key}
+                      data-index={virtualRow.index}
+                      ref={eventVirtualizer.measureElement}
+                      $offset={virtualRow.start}
+                    >
+                      <EventRow data-testid={`workflow-event-${virtualRow.index}`}>
+                        <EventTime>{eventTime(event)}</EventTime>
+                        <StatusChip label={t(`workflows.status.${event.status}`)} $status={event.status} variant="outlined" />
+                        <Typography variant="body2">{event.message ?? ''}</Typography>
+                      </EventRow>
+                    </EventSlot>
+                  );
+                })}
+              </EventCanvas>
+            </EventList>
+          )}
         </ConsoleSection>
       )}
 

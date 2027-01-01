@@ -26,7 +26,8 @@
       "cutting": "חיתוך וידאו",
       "paused": "הושהה",
       "starting": "מתחיל",
-      "parallel": "{{count}} מקבילים"
+      "parallel": "{{count}} מקבילים",
+      "workflowRunning": "הרצת תהליך אוטומציה"
     },
     "remux": "אריזה מחדש",
     "demux": "פיצול זרמים",
@@ -1622,7 +1623,8 @@
     "confirmNewTitle": "להתחיל זרימת עבודה חדשה?",
     "confirmNewMessage": "פעולה זו תאפס את הקנבס ותמחק שינויים שלא נשמרו.",
     "confirmNewConfirm": "זרימת עבודה חדשה",
-    "libraryUpdated": "עודכן {{time}}"
+    "libraryUpdated": "עודכן {{time}}",
+    "runInProgress": "כבר רץ תהליך אוטומציה. בטל אותו לפני הפעלת תהליך נוסף."
   },
   "quickLinks": {
     "title": "קישורים מהירים",
