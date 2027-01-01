@@ -197,14 +197,18 @@ export default function Workflows() {
       >
         <DialogTitle id="workflow-save-title">{t('workflows.saveTitle')}</DialogTitle>
         <DialogContent>
-          <TextField
-            fullWidth
-            size="small"
-            label={t('workflows.fields.name')}
-            value={saveName}
-            onChange={(event) => setSaveName(event.target.value)}
-            slotProps={{ htmlInput: { 'data-testid': 'workflow-save-name' } }}
-          />
+          <FormField label={t('workflows.fields.name')}>
+            {(id) => (
+              <TextField
+                id={id}
+                fullWidth
+                size="small"
+                value={saveName}
+                onChange={(event) => setSaveName(event.target.value)}
+                slotProps={{ htmlInput: { 'data-testid': 'workflow-save-name' } }}
+              />
+            )}
+          </FormField>
         </DialogContent>
         <DialogActions>
           <Button data-testid="workflow-save-cancel" onClick={() => setSaveOpen(false)}>
@@ -225,14 +229,18 @@ export default function Workflows() {
       >
         <DialogTitle id="workflow-save-as-title">{t('workflows.saveAsTitle')}</DialogTitle>
         <DialogContent>
-          <TextField
-            fullWidth
-            size="small"
-            label={t('workflows.fields.name')}
-            value={saveAsName}
-            onChange={(event) => setSaveAsName(event.target.value)}
-            slotProps={{ htmlInput: { 'data-testid': 'workflow-save-as-name' } }}
-          />
+          <FormField label={t('workflows.fields.name')}>
+            {(id) => (
+              <TextField
+                id={id}
+                fullWidth
+                size="small"
+                value={saveAsName}
+                onChange={(event) => setSaveAsName(event.target.value)}
+                slotProps={{ htmlInput: { 'data-testid': 'workflow-save-as-name' } }}
+              />
+            )}
+          </FormField>
         </DialogContent>
         <DialogActions>
           <Button data-testid="workflow-save-as-cancel" onClick={() => setSaveAsOpen(false)}>
