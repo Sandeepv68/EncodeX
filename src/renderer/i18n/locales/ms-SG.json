@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Mulakan automasi baharu?",
     "confirmNewMessage": "Ini akan menetapkan semula kanvas dan membuang perubahan yang belum disimpan.",
     "confirmNewConfirm": "Automasi baharu",
-    "libraryUpdated": "Dikemas kini {{time}}",
-    "runInProgress": "Satu larian automasi sudah berjalan. Batalkan sebelum memulakan yang lain."
+    "libraryUpdated": "Dikemas kini {{time}}"
   },
   "quickLinks": {
     "title": "Pautan Pantas",

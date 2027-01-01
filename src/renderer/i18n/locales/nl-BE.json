@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Een nieuwe automatisering starten?",
     "confirmNewMessage": "Hiermee wordt het canvas gereset en worden niet-opgeslagen wijzigingen verworpen.",
     "confirmNewConfirm": "Nieuwe automatisering",
-    "libraryUpdated": "Bijgewerkt {{time}}",
-    "runInProgress": "Er wordt al een automatiseringsrun uitgevoerd. Annuleer deze voordat u een nieuwe start."
+    "libraryUpdated": "Bijgewerkt {{time}}"
   },
   "quickLinks": {
     "title": "Snelkoppelingen",

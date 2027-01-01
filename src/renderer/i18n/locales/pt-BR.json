@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Iniciar uma nova automação?",
     "confirmNewMessage": "Isso redefinirá a tela e descartará as alterações não salvas.",
     "confirmNewConfirm": "Nova automação",
-    "libraryUpdated": "Atualizado {{time}}",
-    "runInProgress": "Já existe uma execução da automação em andamento. Cancele-a antes de iniciar outra."
+    "libraryUpdated": "Atualizado {{time}}"
   },
   "quickLinks": {
     "title": "Links rápidos",

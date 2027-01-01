@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Mulai otomatisasi baru?",
     "confirmNewMessage": "Ini akan mengatur ulang kanvas dan membuang perubahan yang belum disimpan.",
     "confirmNewConfirm": "Otomatisasi baru",
-    "libraryUpdated": "Diperbarui {{time}}",
-    "runInProgress": "Eksekusi otomatisasi sudah berjalan. Batalkan sebelum memulai yang lain."
+    "libraryUpdated": "Diperbarui {{time}}"
   },
   "quickLinks": {
     "title": "Tautan cepat",

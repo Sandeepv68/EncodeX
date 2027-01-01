@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Byrja nýja sjálfvirkni?",
     "confirmNewMessage": "Þetta endurstillir vinnusvæðið og hendir óvistaðar breytingar.",
     "confirmNewConfirm": "Ný sjálfvirkni",
-    "libraryUpdated": "Uppfært {{time}}",
-    "runInProgress": "Keyrsla sjálfvirk er þegar í gangi. Aflystu hana áður en þú byrjar á nýrri."
+    "libraryUpdated": "Uppfært {{time}}"
   },
   "quickLinks": {
     "title": "Flýtileiðir",

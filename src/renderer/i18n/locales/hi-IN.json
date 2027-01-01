@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "नया ऑटोमेशन शुरू करें?",
     "confirmNewMessage": "इससे कैनवास रीसेट हो जाएगा और असहेजे गए परिवर्तन हट जाएँगे।",
     "confirmNewConfirm": "नया ऑटोमेशन",
-    "libraryUpdated": "अद्यतन {{time}}",
-    "runInProgress": "एक वर्कफ़्लो पहले से चल रहा है। नया शुरू करने से पहले उसे रोकें।"
+    "libraryUpdated": "अद्यतन {{time}}"
   },
   "quickLinks": {
     "title": "त्वरित लिंक",

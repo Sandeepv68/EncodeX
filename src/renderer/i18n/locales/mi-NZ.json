@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Tīmatahia he aunoatanga hōu?",
     "confirmNewMessage": "Ka tautuhi anō tēnei i te kēhi whakaahua, ka mukua hoki ngā panonitanga kāore i tiakina.",
     "confirmNewConfirm": "Aunoatanga hōu",
-    "libraryUpdated": "Whakamōhio {{time}}",
-    "runInProgress": "Ke te whakahaere tētahi whakahaere kua timata. Whakakore ia i mua i te timatanga o tētahi."
+    "libraryUpdated": "Whakamōhio {{time}}"
   },
   "quickLinks": {
     "title": "Ngā Hononga Tere",

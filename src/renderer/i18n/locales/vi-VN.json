@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Bắt đầu một tự động hóa mới?",
     "confirmNewMessage": "Thao tác này sẽ đặt lại khung vẽ và xóa các thay đổi chưa được lưu.",
     "confirmNewConfirm": "Tự động hóa mới",
-    "libraryUpdated": "Đã cập nhật {{time}}",
-    "runInProgress": "Đã có một lần chạy quy trình đang diễn ra. Hãy hủy nó trước khi bắt đầu lần chạy khác."
+    "libraryUpdated": "Đã cập nhật {{time}}"
   },
   "quickLinks": {
     "title": "Liên kết nhanh",

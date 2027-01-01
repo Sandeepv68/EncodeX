@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "開始新增自動化？",
     "confirmNewMessage": "這將重設畫布並捨棄未儲存的變更。",
     "confirmNewConfirm": "新增自動化",
-    "libraryUpdated": "更新於 {{time}}",
-    "runInProgress": "工作流程已在執行中。請先取消，再開始新的執行。"
+    "libraryUpdated": "更新於 {{time}}"
   },
   "quickLinks": {
     "title": "快速連結",

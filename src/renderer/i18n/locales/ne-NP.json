@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "नयाँ अटोमेशन सुरु गर्ने?",
     "confirmNewMessage": "यसले क्यानभास रिसेट गर्ने र सुरक्षित नगरिएका परिवर्तनहरू हटाउनेछ।",
     "confirmNewConfirm": "नयाँ अटोमेशन",
-    "libraryUpdated": "अद्यावधिक {{time}}",
-    "runInProgress": "वर्कफ्लो पहिले नै चलिरहेको छ। अर्को सुरु गर्नुअघि त्यसलाई रोक्नुहोस्।"
+    "libraryUpdated": "अद्यावधिक {{time}}"
   },
   "quickLinks": {
     "title": "द्रुत लिङ्कहरू",

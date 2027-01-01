@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Neue Automatisierung starten?",
     "confirmNewMessage": "Dadurch wird die Arbeitsfläche zurückgesetzt und ungespeicherte Änderungen werden verworfen.",
     "confirmNewConfirm": "Neue Automatisierung",
-    "libraryUpdated": "Aktualisiert {{time}}",
-    "runInProgress": "Ein Automatisierungslauf läuft bereits. Brechen Sie ihn ab, bevor Sie einen neuen starten."
+    "libraryUpdated": "Aktualisiert {{time}}"
   },
   "quickLinks": {
     "title": "Schnellzugriff",

@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Rozpocząć nową automatyzację?",
     "confirmNewMessage": "Spowoduje to zresetowanie płótna i odrzucenie niezapisanych zmian.",
     "confirmNewConfirm": "Nowa automatyzacja",
-    "libraryUpdated": "Zaktualizowano {{time}}",
-    "runInProgress": "Uruchomienie automatyzacji jest już w toku. Anuluj je przed rozpoczęciem kolejnego."
+    "libraryUpdated": "Zaktualizowano {{time}}"
   },
   "quickLinks": {
     "title": "Szybkie linki",

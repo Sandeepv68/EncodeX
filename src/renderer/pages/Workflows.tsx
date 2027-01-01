@@ -78,6 +78,7 @@ export default function Workflows() {
     probeInput,
     selectRuntimeInput,
     cancel,
+    cancelActiveRuns,
   } = useWorkflows();
   const activeRun = useWorkflowStore(activeWorkflowRun);
   const isRunning = !!activeRun;
@@ -154,7 +155,7 @@ export default function Workflows() {
           onSettings={() => setSettingsOpen(true)}
           onRun={run}
           isRunning={isRunning}
-          onCancel={() => activeRun && void cancel(activeRun.runId)}
+          onCancel={() => void cancelActiveRuns()}
         />
         <EditorGrid $collapsed={libraryLayout === 'vertical' && libraryCollapsed.vertical} $layout={libraryLayout}>
           <WorkflowNodeLibrary

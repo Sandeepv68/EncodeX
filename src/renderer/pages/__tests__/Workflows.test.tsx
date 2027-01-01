@@ -414,7 +414,7 @@ describe('Workflows page', () => {
     await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
   });
 
-  it('cancels the run that is actually running when another run reported last', async () => {
+  it('cancels every running workflow from the toolbar', async () => {
     const cancel = vi.fn().mockResolvedValue(true);
     bridge().workflowCancel = cancel;
     useWorkflowStore.setState({
@@ -431,12 +431,12 @@ describe('Workflows page', () => {
           nodeStatuses: {},
           events: [],
         },
-        'run-finished': {
-          runId: 'run-finished',
+        'run-newer': {
+          runId: 'run-newer',
           workflowId: 'a',
           workflowName: 'Alpha',
-          status: WORKFLOW_RUN_STATUS.SUCCEEDED,
-          progress: 100,
+          status: WORKFLOW_RUN_STATUS.QUEUED,
+          progress: 0,
           startedAt: 2,
           updatedAt: 9,
           nodeStatuses: {},
@@ -448,33 +448,9 @@ describe('Workflows page', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: 'workflows.cancelRun' })[0]);
 
-    await waitFor(() => expect(cancel).toHaveBeenCalledWith('run-active'));
-    expect(cancel).not.toHaveBeenCalledWith('run-finished');
-  });
-
-  it('blocks a second run while one is already running', async () => {
-    const start = vi.fn().mockResolvedValue('run-page');
-    bridge().workflowStart = start;
-    useWorkflowStore.setState({
-      activeDefinition: runnableDefinition(),
-      runs: {
-        'run-active': {
-          runId: 'run-active',
-          workflowId: 'a',
-          workflowName: 'Alpha',
-          status: WORKFLOW_RUN_STATUS.RUNNING,
-          progress: 10,
-          startedAt: 1,
-          updatedAt: 2,
-          nodeStatuses: {},
-          events: [],
-        },
-      },
-    });
-    renderPage('Workflows');
-    await waitFor(() => expect(useWorkflowStore.getState().isInitialized).toBe(true));
-
-    expect(screen.getByTestId('workflow-run')).toBeDisabled();
+    await waitFor(() => expect(cancel).toHaveBeenCalledTimes(2));
+    expect(cancel).toHaveBeenCalledWith('run-active');
+    expect(cancel).toHaveBeenCalledWith('run-newer');
   });
 
   it('probes the runtime input from the run console', async () => {

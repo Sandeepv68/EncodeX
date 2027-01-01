@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Nuwe outomatisering begin?",
     "confirmNewMessage": "Hierdie sal die doek terugstel en onbespaarde veranderinge weggooi.",
     "confirmNewConfirm": "Nuwe outomatisering",
-    "libraryUpdated": "Opgedateer {{time}}",
-    "runInProgress": "'n Outomatiseringuitvoering is reeds besig. Kanselleer dit voordat jy 'n nuwe een begin."
+    "libraryUpdated": "Opgedateer {{time}}"
   },
   "quickLinks": {
     "title": "Vinnige skakels",

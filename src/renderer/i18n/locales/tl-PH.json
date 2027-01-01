@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Magsimula ng bagong awtomasyon?",
     "confirmNewMessage": "Ire-reset nito ang lugar ng pagtatrabaho at itatapon ang mga hindi na-save na pagbabago.",
     "confirmNewConfirm": "Bagong awtomasyon",
-    "libraryUpdated": "Na-update {{time}}",
-    "runInProgress": "Mayroon nang tumatakbong pagpapatakbo ng awtomasyon. Kanselahin ito bago magsimula ng isa pang."
+    "libraryUpdated": "Na-update {{time}}"
   },
   "quickLinks": {
     "title": "Mga Mabilisang Link",

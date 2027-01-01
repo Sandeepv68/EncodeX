@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "开始新建自动化？",
     "confirmNewMessage": "这将重置画布并放弃未保存的更改。",
     "confirmNewConfirm": "新建自动化",
-    "libraryUpdated": "更新于 {{time}}",
-    "runInProgress": "工作流程已在运行中。请先取消，然后再开始新的运行。"
+    "libraryUpdated": "更新于 {{time}}"
   },
   "quickLinks": {
     "title": "快捷链接",

@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Aloitetaanko uusi automaatio?",
     "confirmNewMessage": "Tämä palauttaa työalueen ja hylkää tallentamattomat muutokset.",
     "confirmNewConfirm": "Uusi automaatio",
-    "libraryUpdated": "Päivitetty {{time}}",
-    "runInProgress": "Automaation suoritus on jo käynnissä. Peruuta se ennen uuden käynnistämistä."
+    "libraryUpdated": "Päivitetty {{time}}"
   },
   "quickLinks": {
     "title": "Pikalinkit",

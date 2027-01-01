@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "להתחיל זרימת עבודה חדשה?",
     "confirmNewMessage": "פעולה זו תאפס את הקנבס ותמחק שינויים שלא נשמרו.",
     "confirmNewConfirm": "זרימת עבודה חדשה",
-    "libraryUpdated": "עודכן {{time}}",
-    "runInProgress": "כבר רץ תהליך אוטומציה. בטל אותו לפני הפעלת תהליך נוסף."
+    "libraryUpdated": "עודכן {{time}}"
   },
   "quickLinks": {
     "title": "קישורים מהירים",

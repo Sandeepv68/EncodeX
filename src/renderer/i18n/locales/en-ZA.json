@@ -1623,8 +1623,7 @@
     "switchToVerticalLayout": "Switch to vertical layout",
     "minimizeDetails": "Minimize details",
     "restoreDetails": "Restore details",
-    "libraryUpdated": "Updated {{time}}",
-    "runInProgress": "A workflow run is already in progress. Cancel it before starting another."
+    "libraryUpdated": "Updated {{time}}"
   },
   "quickLinks": {
     "title": "Quick Links",

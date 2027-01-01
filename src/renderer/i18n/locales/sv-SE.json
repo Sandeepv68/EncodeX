@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Starta en ny automatisering?",
     "confirmNewMessage": "Detta återställer arbetsytan och kasserar osparade ändringar.",
     "confirmNewConfirm": "Ny automatisering",
-    "libraryUpdated": "Uppdaterad {{time}}",
-    "runInProgress": "En automatiseringskörning pågår redan. Avbryt den innan du startar en ny."
+    "libraryUpdated": "Uppdaterad {{time}}"
   },
   "quickLinks": {
     "title": "Snabblänkar",

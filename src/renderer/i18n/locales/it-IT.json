@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Avviare una nuova automazione?",
     "confirmNewMessage": "Questo ripristinerà l'area di lavoro e scarterà le modifiche non salvate.",
     "confirmNewConfirm": "Nuova automazione",
-    "libraryUpdated": "Aggiornato {{time}}",
-    "runInProgress": "Un'esecuzione dell'automazione è già in corso. Annullala prima di avviarne un'altra."
+    "libraryUpdated": "Aggiornato {{time}}"
   },
   "quickLinks": {
     "title": "Collegamenti rapidi",

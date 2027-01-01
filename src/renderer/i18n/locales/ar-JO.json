@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "بدء سير عمل جديد؟",
     "confirmNewMessage": "سيؤدي هذا إلى إعادة ضبط اللوحة والتخلص من التغييرات غير المحفوظة.",
     "confirmNewConfirm": "سير عمل جديد",
-    "libraryUpdated": "تم التحديث {{time}}",
-    "runInProgress": "هناك تشغيل سير عمل بالفعل. ألغِه قبل بدء تشغيل آخر."
+    "libraryUpdated": "تم التحديث {{time}}"
   },
   "quickLinks": {
     "title": "روابط سريعة",

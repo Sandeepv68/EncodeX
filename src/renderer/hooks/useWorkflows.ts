@@ -9,7 +9,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { activeWorkflowRun, useWorkflowStore } from '../stores/workflowStore';
+import { activeWorkflowRuns, useWorkflowStore } from '../stores/workflowStore';
 import { useErrorStore } from '../stores/errorStore';
 import { notify } from '../utils/notify';
 import { bridgePromise } from '../utils/bridge-call';
@@ -267,12 +267,6 @@ export function useWorkflows(): UseWorkflowsResult {
         notify.warning('workflows.runNoDefinition');
         return null;
       }
-      if (activeWorkflowRun(current)) {
-        // Two concurrent runs make "cancel" ambiguous: the buttons target the
-        // run that is actually active, so the second run would keep going.
-        notify.warning('workflows.runInProgress');
-        return null;
-      }
       const input = definition.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
       const output = definition.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.OUTPUT);
       const nodeMediaKind = input?.data.kind === WORKFLOW_KIND.INPUT ? input.data.mediaKind : undefined;
@@ -351,6 +345,21 @@ export function useWorkflows(): UseWorkflowsResult {
     [recordError, t],
   );
 
+  /**
+   * Cancels every run that is queued or running.
+   *
+   * Several runs can be alive at once (a rerun starts a second run while the
+   * first is still going), so the toolbar's "cancel run" has to stop all of
+   * them - cancelling only the newest would leave the other one encoding to
+   * completion.
+   */
+  const cancelActiveRuns = useCallback(async () => {
+    const runs = activeWorkflowRuns(useWorkflowStore.getState());
+    if (runs.length === 0) return false;
+    const results = await Promise.all(runs.map((run) => cancel(run.runId)));
+    return results.some(Boolean);
+  }, [cancel]);
+
   return {
     ...store,
     initialize,
@@ -370,5 +379,6 @@ export function useWorkflows(): UseWorkflowsResult {
     run,
     rerun,
     cancel,
+    cancelActiveRuns,
   };
 }

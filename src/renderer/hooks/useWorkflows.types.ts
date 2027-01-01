@@ -29,4 +29,5 @@ export type UseWorkflowsResult = Omit<
   run: (override?: Partial<WorkflowRuntime>) => Promise<string | null>;
   rerun: () => Promise<string | null>;
   cancel: (runId: string) => Promise<boolean>;
+  cancelActiveRuns: () => Promise<boolean>;
 };

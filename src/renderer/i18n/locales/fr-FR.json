@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Démarrer une nouvelle automatisation ?",
     "confirmNewMessage": "Cela réinitialisera le canevas et supprimera les modifications non enregistrées.",
     "confirmNewConfirm": "Nouvelle automatisation",
-    "libraryUpdated": "Mis à jour {{time}}",
-    "runInProgress": "Une exécution de l'automatisation est déjà en cours. Annulez-la avant d'en lancer une autre."
+    "libraryUpdated": "Mis à jour {{time}}"
   },
   "quickLinks": {
     "title": "Liens rapides",

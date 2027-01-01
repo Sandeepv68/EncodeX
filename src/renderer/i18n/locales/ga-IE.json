@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Tosaigh uathoibríocht nua?",
     "confirmNewMessage": "Athróidh sé seo an chanbhás agus caitheann sé athruithe gan sábháil ar lár.",
     "confirmNewConfirm": "Uathoibríocht nua",
-    "libraryUpdated": "Nuashonraithe {{time}}",
-    "runInProgress": "Tá rith uathoibríochta ar siúl cheana féin. Cealaigh é sula ndéanann rith eile."
+    "libraryUpdated": "Nuashonraithe {{time}}"
   },
   "quickLinks": {
     "title": "Naisc thapa",

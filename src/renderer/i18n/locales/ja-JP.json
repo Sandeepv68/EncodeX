@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "新しいオートメーションを開始しますか？",
     "confirmNewMessage": "キャンバスがリセットされ、保存されていない変更は破棄されます。",
     "confirmNewConfirm": "新しいオートメーション",
-    "libraryUpdated": "更新 {{time}}",
-    "runInProgress": "ワークフローはすでに実行中です。別の実行を開始する前に中止してください。"
+    "libraryUpdated": "更新 {{time}}"
   },
   "quickLinks": {
     "title": "クイックリンク",

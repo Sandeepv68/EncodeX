@@ -140,7 +140,7 @@ export default function WorkflowToolbar({
           size="small"
           aria-label={t('workflows.run')}
           onClick={() => onRun()}
-          disabled={!hasDefinition || isRunning}
+          disabled={!hasDefinition}
         >
           <FontAwesomeIcon icon={faPlay} />
         </ToolbarIconButton>

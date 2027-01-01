@@ -9,7 +9,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass, faRotateRight, faTrashCan, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { WORKFLOW_KIND, WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 import type { WorkflowRunLogEntry } from '../../../shared/workflows/types';
-import { activeWorkflowRun, currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
+import { currentWorkflowRun, useWorkflowStore } from '../../stores/workflowStore';
 import {
   ConsoleSection,
   EditorPanel,
@@ -56,14 +56,14 @@ export default function WorkflowRunPanel({
   const selectRun = useWorkflowStore((state) => state.selectRun);
   const clearRuns = useWorkflowStore((state) => state.clearRuns);
   const currentRun = useWorkflowStore(currentWorkflowRun);
-  const activeRun = useWorkflowStore(activeWorkflowRun);
-
   const runHistory = Object.values(runs).sort((left, right) => (right.startedAt ?? 0) - (left.startedAt ?? 0));
   const inputNode = activeDefinition?.graph.nodes.find((node) => node.kind === WORKFLOW_KIND.INPUT);
   const inputPath = inputNode?.data.kind === WORKFLOW_KIND.INPUT ? inputNode.data.path : undefined;
   const probePath = runtimeInputPath ?? inputPath;
   const runEvents = currentRun?.events ?? [];
-  const isActive = !!activeRun;
+  // The console shows one run at a time, so its cancel button acts on that
+  // run - not on whichever run reported last.
+  const isActive = currentRun?.status === WORKFLOW_RUN_STATUS.QUEUED || currentRun?.status === WORKFLOW_RUN_STATUS.RUNNING;
   const eventListRef = useRef<HTMLDivElement | null>(null);
   const eventVirtualizer = useVirtualizer({
     count: runEvents.length,
@@ -126,7 +126,7 @@ export default function WorkflowRunPanel({
             variant="outlined"
             color="error"
             startIcon={<FontAwesomeIcon icon={faXmark} />}
-            onClick={() => activeRun && onCancel(activeRun.runId)}
+            onClick={() => currentRun && onCancel(currentRun.runId)}
             disabled={!isActive}
           >
             {t('workflows.cancelRun')}
@@ -137,7 +137,7 @@ export default function WorkflowRunPanel({
             variant="outlined"
             startIcon={<FontAwesomeIcon icon={faRotateRight} />}
             onClick={onRerun}
-            disabled={!activeDefinition || isActive}
+            disabled={!activeDefinition}
           >
             {t('workflows.rerun')}
           </Button>
@@ -185,24 +185,26 @@ export default function WorkflowRunPanel({
           {runEvents.length > 0 && (
             <EventList ref={eventListRef} data-testid="workflow-run-events-list">
               <EventCanvas $height={eventVirtualizer.getTotalSize()}>
-                {eventVirtualizer.getVirtualItems().map((virtualRow) => {
-                  const event = runEvents[virtualRow.index];
-                  if (!event) return null;
-                  return (
-                    <EventSlot
-                      key={virtualRow.key}
-                      data-index={virtualRow.index}
-                      ref={eventVirtualizer.measureElement}
-                      $offset={virtualRow.start}
-                    >
-                      <EventRow data-testid={`workflow-event-${virtualRow.index}`}>
-                        <EventTime>{eventTime(event)}</EventTime>
-                        <StatusChip label={t(`workflows.status.${event.status}`)} $status={event.status} variant="outlined" />
-                        <Typography variant="body2">{event.message ?? ''}</Typography>
-                      </EventRow>
-                    </EventSlot>
-                  );
-                })}
+                {eventVirtualizer
+                  .getVirtualItems()
+                  .filter((virtualRow) => runEvents[virtualRow.index] !== undefined)
+                  .map((virtualRow) => {
+                    const event = runEvents[virtualRow.index];
+                    return (
+                      <EventSlot
+                        key={virtualRow.key}
+                        data-index={virtualRow.index}
+                        ref={eventVirtualizer.measureElement}
+                        $offset={virtualRow.start}
+                      >
+                        <EventRow data-testid={`workflow-event-${virtualRow.index}`}>
+                          <EventTime>{eventTime(event)}</EventTime>
+                          <StatusChip label={t(`workflows.status.${event.status}`)} $status={event.status} variant="outlined" />
+                          <Typography variant="body2">{event.message ?? ''}</Typography>
+                        </EventRow>
+                      </EventSlot>
+                    );
+                  })}
               </EventCanvas>
             </EventList>
           )}

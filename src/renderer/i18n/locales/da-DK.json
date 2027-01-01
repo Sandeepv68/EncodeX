@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Starte en ny automatisering?",
     "confirmNewMessage": "Dette nulstiller lærredet og kasserer ulagrede ændringer.",
     "confirmNewConfirm": "Ny automatisering",
-    "libraryUpdated": "Opdateret {{time}}",
-    "runInProgress": "En automatiseringskørsel er allerede i gang. Annuller den, før du starter en ny."
+    "libraryUpdated": "Opdateret {{time}}"
   },
   "quickLinks": {
     "title": "Hurtige links",

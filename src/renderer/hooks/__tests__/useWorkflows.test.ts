@@ -138,7 +138,7 @@ describe('useWorkflows runtime bridge', () => {
     });
   });
 
-  it('refuses to start a second run while one is already active', async () => {
+  it('cancels every run that is still going', async () => {
     useWorkflowStore.setState({
       activeDefinition: validDefinition(),
       runs: {
@@ -149,22 +149,61 @@ describe('useWorkflows runtime bridge', () => {
           status: WORKFLOW_RUN_STATUS.RUNNING,
           progress: 20,
           startedAt: 1,
-          updatedAt: 2,
+          updatedAt: 5,
+          nodeStatuses: {},
+          events: [],
+        },
+        'run-newer': {
+          runId: 'run-newer',
+          workflowId: 'auto-1',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.QUEUED,
+          progress: 0,
+          startedAt: 2,
+          updatedAt: 9,
+          nodeStatuses: {},
+          events: [],
+        },
+        'run-done': {
+          runId: 'run-done',
+          workflowId: 'auto-1',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.SUCCEEDED,
+          progress: 100,
+          startedAt: 0,
+          updatedAt: 3,
           nodeStatuses: {},
           events: [],
         },
       },
     });
     const { result } = renderHook(() => useWorkflows());
-    const ids: (string | null)[] = [];
+    let cancelled = false;
 
     await act(async () => {
-      ids.push(await result.current.run());
+      cancelled = await result.current.cancelActiveRuns();
     });
 
-    expect(ids).toEqual([null]);
-    expect(workflowStartMock).not.toHaveBeenCalled();
-    expect(hasToast('workflows.runInProgress')).toBe(true);
+    expect(cancelled).toBe(true);
+    expect(workflowCancelMock).toHaveBeenCalledTimes(2);
+    expect(workflowCancelMock).toHaveBeenCalledWith('run-active');
+    expect(workflowCancelMock).toHaveBeenCalledWith('run-newer');
+    expect(workflowCancelMock).not.toHaveBeenCalledWith('run-done');
+    expect(useWorkflowStore.getState().runs['run-active']?.status).toBe(WORKFLOW_RUN_STATUS.CANCELLED);
+    expect(useWorkflowStore.getState().runs['run-newer']?.status).toBe(WORKFLOW_RUN_STATUS.CANCELLED);
+    expect(useWorkflowStore.getState().runs['run-done']?.status).toBe(WORKFLOW_RUN_STATUS.SUCCEEDED);
+  });
+
+  it('does nothing when no run is going', async () => {
+    const { result } = renderHook(() => useWorkflows());
+    let cancelled = true;
+
+    await act(async () => {
+      cancelled = await result.current.cancelActiveRuns();
+    });
+
+    expect(cancelled).toBe(false);
+    expect(workflowCancelMock).not.toHaveBeenCalled();
   });
 
   it('starts a run with the active definition and resolved runtime', async () => {

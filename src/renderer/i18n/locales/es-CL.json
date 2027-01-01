@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "¿Iniciar una nueva automatización?",
     "confirmNewMessage": "Esto restablecerá el lienzo y descartará los cambios sin guardar.",
     "confirmNewConfirm": "Nueva automatización",
-    "libraryUpdated": "Actualizado {{time}}",
-    "runInProgress": "Ya hay una ejecución de la automatización en curso. Cancélala antes de iniciar otra."
+    "libraryUpdated": "Actualizado {{time}}"
   },
   "quickLinks": {
     "title": "Accesos rápidos",

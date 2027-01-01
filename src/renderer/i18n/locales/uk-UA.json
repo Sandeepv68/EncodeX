@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Розпочати нову автоматизацію?",
     "confirmNewMessage": "Це скине полотно та видалить незбережені зміни.",
     "confirmNewConfirm": "Нова автоматизація",
-    "libraryUpdated": "Оновлено {{time}}",
-    "runInProgress": "Виконання автоматизації вже триває. Скасуйте його перед запуском нового."
+    "libraryUpdated": "Оновлено {{time}}"
   },
   "quickLinks": {
     "title": "Швидкі посилання",

@@ -1623,8 +1623,7 @@
     "confirmNewTitle": "Начать новую автоматизацию?",
     "confirmNewMessage": "Это сбросит холст и удалит несохранённые изменения.",
     "confirmNewConfirm": "Новая автоматизация",
-    "libraryUpdated": "Обновлено {{time}}",
-    "runInProgress": "Запуск автоматизации уже выполняется. Отмените его перед запуском нового."
+    "libraryUpdated": "Обновлено {{time}}"
   },
   "quickLinks": {
     "title": "Быстрые ссылки",
