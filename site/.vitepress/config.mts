@@ -211,6 +211,14 @@ function isUntranslatedLocalePage(relativePath: string): boolean {
   return localeHash === englishHash;
 }
 
+function localeSourceExists(localePrefix: string, slug: string): boolean {
+  if (!slug) return existsSync(join(SITE_DIR, 'locales', localePrefix, 'index.md'));
+  return (
+    existsSync(join(SITE_DIR, 'locales', localePrefix, `${slug}.md`)) ||
+    existsSync(join(SITE_DIR, 'locales', localePrefix, slug, 'index.md'))
+  );
+}
+
 /**
  * Checks whether the locale counterpart of a page slug is an untranslated
  * duplicate of the English page.
@@ -239,7 +247,9 @@ function sitemapSourceLastmod(url: string, lastmodMap: Map<string, string>): str
       : `locales/${prefixMatch[1]}/index`
     : clean || 'index';
   for (const candidate of [join(SITE_DIR, `${rel}.md`), join(SITE_DIR, rel, 'index.md')]) {
-    if (existsSync(candidate)) return lastmodMap.get(candidate);
+    if (existsSync(candidate)) {
+      return lastmodMap.get(candidate) ?? statSync(candidate).mtime.toISOString();
+    }
   }
   return undefined;
 }
@@ -5186,30 +5196,33 @@ export default defineConfig({
       };
       return items
         .filter((item) => item.url !== '404' && !noIndexLocaleDocs.test(item.url) && !isUntranslatedUrl(item.url))
-        .map((item) => {
-          const path = item.url.replace(/^\/+/, '').replace(/\/+$/, '');
-          const lastmod = sitemapSourceLastmod(path, lastmodMap);
-          const isDocs = path === 'docs' || path.startsWith('docs/');
-          const links = isDocs
-            ? []
-            : item.links
-                ?.filter((link) => !isNoIndexLocaleDoc(link.url))
-                .map((link) => ({ ...link, url: withTrailingSlash(link.url) }));
-          const enLink = links?.find((link) => link.lang === 'en' || link.hreflang === 'en');
-          if (
-            links &&
-            enLink &&
-            !links.some((link) => link.lang === 'x-default' || link.hreflang === 'x-default')
-          ) {
-            links.push({ ...enLink, url: withTrailingSlash(enLink.url), lang: 'x-default' });
-          }
-          return {
-            ...item,
-            url: withTrailingSlash(item.url),
-            ...(lastmod ? { lastmod } : {}),
-            links,
-          };
-        });
+          .map((item) => {
+            const path = item.url.replace(/^\/+/, '').replace(/\/+$/, '');
+            const lastmod = sitemapSourceLastmod(path, lastmodMap);
+            const isDocs = path === 'docs' || path.startsWith('docs/');
+            const links = isDocs
+              ? []
+              : (item.links ?? [])
+                  .filter((link) => !isNoIndexLocaleDoc(link.url))
+                  .filter((link) => {
+                    const clean = link.url.replace(/^\/+/, '').replace(/\/+$/, '');
+                    const match = clean.match(/^(de|es|fr|hi|pt|zh)(?:\/(.*))?$/);
+                    if (!match) return true;
+                    return localeSourceExists(match[1], match[2] ?? '') && !isUntranslatedLocaleSlug(match[1], match[2] ?? '');
+                  })
+                  .map((link) => ({ ...link, url: withTrailingSlash(link.url) }));
+            const enLink = links.find((link) => link.lang === 'en' || link.hreflang === 'en');
+            const enHref = enLink?.url ? withTrailingSlash(enLink.url) : `${SITE_URL}${withTrailingSlash(item.url)}`;
+            if (!links.some((link) => link.lang === 'x-default' || link.hreflang === 'x-default')) {
+              links.push({ url: enHref, lang: 'x-default', hreflang: 'x-default' });
+            }
+            return {
+              ...item,
+              url: withTrailingSlash(item.url),
+              ...(lastmod ? { lastmod } : {}),
+              links,
+            };
+          });
     },
   },
   head: [
@@ -5319,16 +5332,16 @@ gtag('config', 'G-SM28DL4DYR');`,
     head.push(['meta', { name: 'twitter:description', content: pageDescription }]);
     head.push(['meta', { name: 'twitter:image', content: pageOgImage }]);
 
-    if (!pageSlug.startsWith('docs/') && !untranslated) {
-      const localeEntries = Object.entries(localeLangMap);
-      for (const [prefix, hreflang] of localeEntries) {
-        if (prefix && isUntranslatedLocaleSlug(prefix, pageSlug)) continue;
-        const base = prefix ? `${prefix}/` : '';
-        const href = pageSlug ? `${SITE_URL}/${base}${pageSlug}/` : `${SITE_URL}/${base}`;
-        head.push(['link', { rel: 'alternate', hreflang, href }]);
+      if (!pageSlug.startsWith('docs/') && !untranslated) {
+        const localeEntries = Object.entries(localeLangMap);
+        for (const [prefix, hreflang] of localeEntries) {
+          if (prefix && (!localeSourceExists(prefix, pageSlug) || isUntranslatedLocaleSlug(prefix, pageSlug))) continue;
+          const base = prefix ? `${prefix}/` : '';
+          const href = pageSlug ? `${SITE_URL}/${base}${pageSlug}/` : `${SITE_URL}/${base}`;
+          head.push(['link', { rel: 'alternate', hreflang, href }]);
+        }
+        head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: pageSlug ? `${SITE_URL}/${pageSlug}/` : `${SITE_URL}/` }]);
       }
-      head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: pageSlug ? `${SITE_URL}/${pageSlug}/` : `${SITE_URL}/` }]);
-    }
 
     if (pageSlug === '' || pageSlug === 'index') {
       const jsonLd = {
