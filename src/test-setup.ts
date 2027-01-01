@@ -111,6 +111,7 @@ vi.mock('react-i18next', () => ({
         'nav.blip.converting': 'Converting',
         'nav.blip.extracting': 'Extracting audio',
         'nav.blip.cutting': 'Cutting video',
+        'nav.blip.workflowRunning': 'Running workflow',
         'nav.blip.paused': 'Paused',
         'nav.blip.starting': 'Starting',
         'footer.downloading': 'Downloading v{{version}} — {{percent}}%',

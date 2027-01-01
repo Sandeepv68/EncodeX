@@ -138,6 +138,35 @@ describe('useWorkflows runtime bridge', () => {
     });
   });
 
+  it('refuses to start a second run while one is already active', async () => {
+    useWorkflowStore.setState({
+      activeDefinition: validDefinition(),
+      runs: {
+        'run-active': {
+          runId: 'run-active',
+          workflowId: 'auto-1',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.RUNNING,
+          progress: 20,
+          startedAt: 1,
+          updatedAt: 2,
+          nodeStatuses: {},
+          events: [],
+        },
+      },
+    });
+    const { result } = renderHook(() => useWorkflows());
+    const ids: (string | null)[] = [];
+
+    await act(async () => {
+      ids.push(await result.current.run());
+    });
+
+    expect(ids).toEqual([null]);
+    expect(workflowStartMock).not.toHaveBeenCalled();
+    expect(hasToast('workflows.runInProgress')).toBe(true);
+  });
+
   it('starts a run with the active definition and resolved runtime', async () => {
     useWorkflowStore.setState({ activeDefinition: validDefinition() });
     const { result } = renderHook(() => useWorkflows());

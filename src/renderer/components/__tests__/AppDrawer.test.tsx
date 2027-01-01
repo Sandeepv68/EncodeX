@@ -16,6 +16,8 @@ import { useAudioExtractStore } from '../../stores/audioExtractStore';
 import { useVideoCutStore } from '../../stores/videoCutStore';
 import { useQueueStore } from '../../stores/queueStore';
 import { useMuxQueueStore } from '../../stores/muxQueueStore';
+import { useWorkflowStore } from '../../stores/workflowStore';
+import { WORKFLOW_RUN_STATUS } from '../../../shared/workflows/types';
 import type { MuxQueueJob } from '../../../shared/types';
 import { QUEUE_STATUS } from '../../../shared/media-options';
 
@@ -158,6 +160,7 @@ describe('AppDrawer', () => {
     useVideoCutStore.getState().setIsCutting(false);
     useQueueStore.getState().setJobs([]);
     useMuxQueueStore.getState().setJobs([]);
+    useWorkflowStore.setState({ runs: {} });
   });
 
   it('renders the nav items', () => {
@@ -535,6 +538,31 @@ describe('AppDrawer', () => {
     expect(popover).toHaveTextContent('nav.convert');
     expect(popover).toHaveTextContent('Converting');
     expect(popover).toHaveTextContent('video.mp4');
+    expect(within(popover).getByRole('progressbar')).toBeInTheDocument();
+  });
+
+  it('opens the workflow job popover on hover of its blip with status and progress', () => {
+    useWorkflowStore.setState({
+      runs: {
+        'run-1': {
+          runId: 'run-1',
+          workflowId: 'auto-1',
+          workflowName: 'Pipeline',
+          status: WORKFLOW_RUN_STATUS.RUNNING,
+          progress: 42,
+          startedAt: 1,
+          updatedAt: 2,
+          nodeStatuses: {},
+          events: [],
+        },
+      },
+    });
+    renderDrawer();
+    fireEvent.mouseEnter(screen.getByTestId('nav-workflows-blip'));
+    const popover = screen.getByTestId('nav-job-popover');
+    expect(popover).toBeInTheDocument();
+    expect(popover).toHaveTextContent('nav.workflows');
+    expect(popover).toHaveTextContent('Running workflow');
     expect(within(popover).getByRole('progressbar')).toBeInTheDocument();
   });
 
