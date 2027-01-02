@@ -87,6 +87,8 @@ import {
   QueueTabs,
   TabLabelRow,
   TabCountChip,
+  QueueVirtualCanvas,
+  QueueVirtualRow,
 } from '../styles/BatchQueue.styles';
 import { TitleIcon } from '../styles/PageContainer.styles';
 import { pageIcons } from '../pageIcons';
@@ -1384,14 +1386,24 @@ export default function BatchQueue() {
    */
   const visibleJobs = queueFacts.visible;
 
+  const batchScrollMargin = listParentRef.current?.offsetTop ?? 0;
   const batchVirtualizer = useWindowVirtualizer({
     count: visibleJobs.length,
     estimateSize: () => BATCH_QUEUE_ROW_ESTIMATE,
     overscan: 6,
     gap: BATCH_QUEUE_ROW_GAP,
     getItemKey: (index) => visibleJobs[index]?.id ?? index,
-    scrollMargin: listParentRef.current?.offsetTop ?? 0,
+    scrollMargin: batchScrollMargin,
   });
+  const batchVirtualItems = batchVirtualizer.getVirtualItems();
+  const batchVirtualRows =
+    batchVirtualItems.length > 0
+      ? batchVirtualItems
+      : visibleJobs.map((job: QueueJob, index) => ({ index, key: job.id, start: index * (BATCH_QUEUE_ROW_ESTIMATE + BATCH_QUEUE_ROW_GAP) }));
+  const batchTotalSize =
+    batchVirtualItems.length > 0
+      ? batchVirtualizer.getTotalSize()
+      : visibleJobs.length * (BATCH_QUEUE_ROW_ESTIMATE + BATCH_QUEUE_ROW_GAP);
 
   /**
    * Records which job is being dragged so the DragOverlay can preview it.
@@ -1647,21 +1659,33 @@ export default function BatchQueue() {
               >
                 <SortableContext items={visibleJobs.map((job: QueueJob) => job.id)} strategy={verticalListSortingStrategy}>
                   <QueueDropArea>
-                    <Stack spacing={2}>
-                      {visibleJobs.map((job: QueueJob) => (
-                        <QueueJobCard
-                          key={job.id}
-                          job={job}
-                          progress={progress[job.id]}
-                          onRemove={handleRemoveJob}
-                          onRetry={handleRetry}
-                          onEditOptions={handleEditOptions}
-                          editLocked={batchStarted}
-                          customized={customizedIds.has(job.id)}
-                          dragActive={dragActive}
-                        />
-                      ))}
-                    </Stack>
+                    <Box ref={listParentRef} data-testid="batch-queue-list-scroll">
+                      <QueueVirtualCanvas $height={batchTotalSize}>
+                        {batchVirtualRows.map((virtualRow) => {
+                          const job = visibleJobs[virtualRow.index];
+                          if (!job) return null;
+                          return (
+                            <QueueVirtualRow
+                              key={virtualRow.key}
+                              data-index={virtualRow.index}
+                              ref={batchVirtualizer.measureElement}
+                              $offset={virtualRow.start - batchScrollMargin}
+                            >
+                              <QueueJobCard
+                                job={job}
+                                progress={progress[job.id]}
+                                onRemove={handleRemoveJob}
+                                onRetry={handleRetry}
+                                onEditOptions={handleEditOptions}
+                                editLocked={batchStarted}
+                                customized={customizedIds.has(job.id)}
+                                dragActive={dragActive}
+                              />
+                            </QueueVirtualRow>
+                          );
+                        })}
+                      </QueueVirtualCanvas>
+                    </Box>
                   </QueueDropArea>
                 </SortableContext>
                 <DragOverlay

@@ -55,10 +55,11 @@ import {
   FilterRow,
   FilterChip,
   SearchField,
+  QueueVirtualCanvas,
+  QueueVirtualRow,
 } from '../styles/BatchQueue.styles';
 import TooltipIfEnabled from './TooltipIfEnabled';
 
-const FALLBACK_VIEWPORT_HEIGHT = 640;
 const MUX_QUEUE_ROW_ESTIMATE = 132;
 const MUX_QUEUE_ROW_GAP = 16;
 
@@ -340,16 +341,16 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
               <SortableContext items={visibleJobs.map((job: MuxQueueJob) => job.id)} strategy={verticalListSortingStrategy}>
                 <QueueDropArea>
                   <Box ref={listParentRef} data-testid="mux-queue-list-scroll">
-                    <Box sx={{ position: 'relative', height: totalSize }}>
+                    <QueueVirtualCanvas $height={totalSize}>
                       {virtualRows.map((virtualRow) => {
                         const job = visibleJobs[virtualRow.index];
                         if (!job) return null;
                         return (
-                          <Box
+                          <QueueVirtualRow
                             key={virtualRow.key}
                             data-index={virtualRow.index}
                             ref={virtualizer.measureElement}
-                            sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${virtualRow.start - scrollMargin}px)` }}
+                            $offset={virtualRow.start - scrollMargin}
                           >
                             <MuxQueueJobCard
                               job={job}
@@ -357,10 +358,10 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
                               onRemove={(id) => fireAndForgetBridge(() => window.electronAPI.muxQueueRemove(id), 'muxQueueRemove')}
                               onRetry={handleRetry}
                             />
-                          </Box>
+                          </QueueVirtualRow>
                         );
                       })}
-                    </Box>
+                    </QueueVirtualCanvas>
                   </Box>
                 </QueueDropArea>
               </SortableContext>

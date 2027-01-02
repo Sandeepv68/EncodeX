@@ -223,3 +223,22 @@ export const TabCountChip = styled(Chip)(({ theme }) => ({
   backgroundColor: alpha(theme.palette.text.secondary, 0.12),
   '& .MuiChip-label': { paddingInline: theme.spacing(1) },
 }));
+
+/** Positioning context for measured virtual queue rows. @const QueueVirtualCanvas */
+export const QueueVirtualCanvas = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$height',
+})<{ $height: number }>(({ $height }) => ({
+  position: 'relative',
+  height: $height,
+}));
+
+/** Absolutely positioned window of queue rows. @const QueueVirtualRow */
+export const QueueVirtualRow = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$offset',
+})<{ $offset: number }>(({ $offset }) => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  width: '100%',
+  transform: `translateY(${$offset}px)`,
+}));

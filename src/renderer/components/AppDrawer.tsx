@@ -531,6 +531,8 @@ export default function AppDrawer({ isMobile, condensed, onToggleCondense, onNav
         defaultTab={batchDefaultTab}
         onMouseEnter={cancelPendingClose}
         onMouseLeave={scheduleClose}
+        onFocus={cancelPendingClose}
+        onClick={cancelPendingClose}
       />
     </>
   );
