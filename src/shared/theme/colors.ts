@@ -572,7 +572,8 @@ export const PROFILE_ICON_COLORS = {
  * Factory for shared CSS box-shadow strings on elevated surfaces, sized with
  * `theme.typography.pxToRem()` so they scale with the root font size.
  * SOFT_* are used for resting cards and panels, SOFT_HOVER_* for their hover
- * state, INSET_* for inner recessed surfaces, and MENU_* for dropdown menus.
+ * state, INSET_* for inner recessed surfaces, MENU_* for dropdown menus, and
+ * POPOVER_* for floating popovers that need a soft drop shadow.
  * Light variants target light-mode surfaces, dark variants dark-mode surfaces.
  * @function SHADOWS
  * @param {Theme} theme - The MUI theme used to convert px to rem.
@@ -585,6 +586,8 @@ export const PROFILE_ICON_COLORS = {
  * @property {string} INSET_DARK - Inner recessed shadow for dark surfaces.
  * @property {string} MENU_LIGHT - Dropdown menu shadow for light themes.
  * @property {string} MENU_DARK - Dropdown menu shadow for dark themes.
+ * @property {string} POPOVER_LIGHT - Soft floating shadow for light-mode popovers.
+ * @property {string} POPOVER_DARK - Soft floating shadow for dark-mode popovers.
  */
 export const SHADOWS = (theme: Theme) => ({
   SOFT_LIGHT: `${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(1)} ${theme.typography.pxToRem(2)} rgba(0, 0, 0, 0.04), ${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(2)} ${theme.typography.pxToRem(10)} rgba(0, 0, 0, 0.05)`,
@@ -595,4 +598,6 @@ export const SHADOWS = (theme: Theme) => ({
   INSET_DARK: `inset ${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(6)} ${theme.typography.pxToRem(4)} ${theme.typography.pxToRem(-2)} rgba(0, 0, 0, 0.35)`,
   MENU_LIGHT: `${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(6)} ${theme.typography.pxToRem(24)} rgba(0, 0, 0, 0.12)`,
   MENU_DARK: `${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(8)} ${theme.typography.pxToRem(28)} rgba(0, 0, 0, 0.5)`,
+  POPOVER_LIGHT: `${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(6)} ${theme.typography.pxToRem(20)} ${theme.typography.pxToRem(-4)} rgba(0, 0, 0, 0.12), ${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(1)} ${theme.typography.pxToRem(3)} rgba(0, 0, 0, 0.06)`,
+  POPOVER_DARK: `${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(8)} ${theme.typography.pxToRem(24)} ${theme.typography.pxToRem(-4)} rgba(0, 0, 0, 0.55), ${theme.typography.pxToRem(0)} ${theme.typography.pxToRem(1)} ${theme.typography.pxToRem(3)} rgba(0, 0, 0, 0.3)`,
 });

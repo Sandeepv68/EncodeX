@@ -130,7 +130,8 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
     virtualItems.length > 0
       ? virtualItems
       : visibleJobs.map((job, index) => ({ index, key: job.id, start: index * (MUX_QUEUE_ROW_ESTIMATE + MUX_QUEUE_ROW_GAP) }));
-  const totalSize = virtualItems.length > 0 ? virtualizer.getTotalSize() : visibleJobs.length * (MUX_QUEUE_ROW_ESTIMATE + MUX_QUEUE_ROW_GAP);
+  const totalSize =
+    virtualItems.length > 0 ? virtualizer.getTotalSize() : visibleJobs.length * (MUX_QUEUE_ROW_ESTIMATE + MUX_QUEUE_ROW_GAP);
 
   /**
    * Records which job is being dragged so the overlay can preview it.

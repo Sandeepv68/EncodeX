@@ -1399,11 +1399,13 @@ export default function BatchQueue() {
   const batchVirtualRows =
     batchVirtualItems.length > 0
       ? batchVirtualItems
-      : visibleJobs.map((job: QueueJob, index) => ({ index, key: job.id, start: index * (BATCH_QUEUE_ROW_ESTIMATE + BATCH_QUEUE_ROW_GAP) }));
+      : visibleJobs.map((job: QueueJob, index) => ({
+          index,
+          key: job.id,
+          start: index * (BATCH_QUEUE_ROW_ESTIMATE + BATCH_QUEUE_ROW_GAP),
+        }));
   const batchTotalSize =
-    batchVirtualItems.length > 0
-      ? batchVirtualizer.getTotalSize()
-      : visibleJobs.length * (BATCH_QUEUE_ROW_ESTIMATE + BATCH_QUEUE_ROW_GAP);
+    batchVirtualItems.length > 0 ? batchVirtualizer.getTotalSize() : visibleJobs.length * (BATCH_QUEUE_ROW_ESTIMATE + BATCH_QUEUE_ROW_GAP);
 
   /**
    * Records which job is being dragged so the DragOverlay can preview it.
