@@ -28,7 +28,7 @@ import { Box, Button, Collapse, MenuItem, Stack } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlay, faPause, faBroom, faCheckDouble } from '@fortawesome/free-solid-svg-icons';
 import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core';
-import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
+import type { DragEndEvent, DragStartEvent, Modifier } from '@dnd-kit/core';
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { useMuxQueueStore } from '../stores/muxQueueStore';
@@ -39,6 +39,7 @@ import { notify } from '../utils/notify';
 import { formatError } from '../../shared/errors';
 import { basename } from '../utils/path-utils';
 import MuxQueueJobCard from './MuxQueueJobCard';
+import QueueDropArea from './QueueDropArea';
 import { QUEUE_STATUS } from '../../shared/media-options';
 import { MAX_QUEUE_CONCURRENCY } from '../../shared/constants';
 import type { MuxQueueJob } from '../../shared/types';
@@ -60,6 +61,9 @@ import TooltipIfEnabled from './TooltipIfEnabled';
 const FALLBACK_VIEWPORT_HEIGHT = 640;
 const MUX_QUEUE_ROW_ESTIMATE = 132;
 const MUX_QUEUE_ROW_GAP = 16;
+
+/** Locks drag movement to the vertical axis so the overlay never drifts sideways. */
+const restrictToVerticalAxis: Modifier = ({ transform }) => ({ ...transform, x: 0 });
 
 /**
  * Renders the mux queue panel: controls, filters, search, and the job list.
@@ -111,13 +115,14 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
+  const scrollMargin = listParentRef.current?.offsetTop ?? 0;
   const virtualizer = useWindowVirtualizer({
     count: visibleJobs.length,
     estimateSize: () => MUX_QUEUE_ROW_ESTIMATE,
     overscan: 6,
     gap: MUX_QUEUE_ROW_GAP,
     getItemKey: (index) => visibleJobs[index]?.id ?? index,
-    scrollMargin: listParentRef.current?.offsetTop ?? 0,
+    scrollMargin,
   });
   const virtualItems = virtualizer.getVirtualItems();
   const virtualRows =
@@ -327,34 +332,37 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
             <DndContext
               sensors={sensors}
               collisionDetection={closestCenter}
+              modifiers={[restrictToVerticalAxis]}
               onDragStart={handleDragStart}
               onDragEnd={handleDragEnd}
               onDragCancel={() => setActiveDragId(null)}
             >
               <SortableContext items={visibleJobs.map((job: MuxQueueJob) => job.id)} strategy={verticalListSortingStrategy}>
-                <Box ref={listParentRef} data-testid="mux-queue-list-scroll">
-                  <Box sx={{ position: 'relative', height: totalSize }}>
-                    {virtualRows.map((virtualRow) => {
-                      const job = visibleJobs[virtualRow.index];
-                      if (!job) return null;
-                      return (
-                        <Box
-                          key={virtualRow.key}
-                          data-index={virtualRow.index}
-                          ref={virtualizer.measureElement}
-                          sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${virtualRow.start}px)` }}
-                        >
-                          <MuxQueueJobCard
-                            job={job}
-                            progress={progress[job.id]}
-                            onRemove={(id) => fireAndForgetBridge(() => window.electronAPI.muxQueueRemove(id), 'muxQueueRemove')}
-                            onRetry={handleRetry}
-                          />
-                        </Box>
-                      );
-                    })}
+                <QueueDropArea>
+                  <Box ref={listParentRef} data-testid="mux-queue-list-scroll">
+                    <Box sx={{ position: 'relative', height: totalSize }}>
+                      {virtualRows.map((virtualRow) => {
+                        const job = visibleJobs[virtualRow.index];
+                        if (!job) return null;
+                        return (
+                          <Box
+                            key={virtualRow.key}
+                            data-index={virtualRow.index}
+                            ref={virtualizer.measureElement}
+                            sx={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${virtualRow.start - scrollMargin}px)` }}
+                          >
+                            <MuxQueueJobCard
+                              job={job}
+                              progress={progress[job.id]}
+                              onRemove={(id) => fireAndForgetBridge(() => window.electronAPI.muxQueueRemove(id), 'muxQueueRemove')}
+                              onRetry={handleRetry}
+                            />
+                          </Box>
+                        );
+                      })}
+                    </Box>
                   </Box>
-                </Box>
+                </QueueDropArea>
               </SortableContext>
               <DragOverlay
                 dropAnimation={{
