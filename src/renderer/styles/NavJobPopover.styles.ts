@@ -36,7 +36,9 @@ export const NavJobPopoverRoot = styled(Popover)(({ theme }) => ({
   '& .MuiBackdrop-root': {
     pointerEvents: 'none',
   },
-  '& .MuiPopover-paper': {
+  // `&&&` outranks the paper's own elevation shadow so the soft drop shadow
+  // below is the one that shows, whichever order the styles are injected in.
+  '&&& .MuiPopover-paper': {
     width: theme.typography.pxToRem(POPOVER_PAPER_WIDTH),
     maxWidth: `calc(100vw - ${theme.typography.pxToRem(32)})`,
     padding: theme.spacing(POPOVER_PAPER_PADDING),
@@ -45,7 +47,8 @@ export const NavJobPopoverRoot = styled(Popover)(({ theme }) => ({
     borderRadius: theme.typography.pxToRem(16),
     pointerEvents: 'auto',
     overflow: 'visible',
-    boxShadow: theme.palette.mode === 'dark' ? SHADOWS(theme).SOFT_DARK : SHADOWS(theme).SOFT_LIGHT,
+    // Soft drop shadow so the floating preview card lifts off the page.
+    boxShadow: theme.palette.mode === 'dark' ? SHADOWS(theme).POPOVER_DARK : SHADOWS(theme).POPOVER_LIGHT,
   },
 }));
 

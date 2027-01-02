@@ -754,6 +754,45 @@ describe('AppDrawer', () => {
     expect(within(pile).getAllByTestId('nav-job-popover-pile-thumb')[0]).toHaveAttribute('title', 'mux-queued.mkv');
   });
 
+  it('keeps the batch popover open when tabs are clicked after a nav row blurs', async () => {
+    useQueueStore.getState().setJobs([
+      {
+        id: 'general-running',
+        input: '/in/general-run.mp4',
+        output: '/out/general-run.mp4',
+        options: {},
+        transcoder: 'FFMPEG',
+        status: QUEUE_STATUS.RUNNING,
+        progress: 60,
+        createdAt: 1,
+      },
+    ]);
+    useMuxQueueStore.getState().setJobs([
+      {
+        id: 'mux-running',
+        kind: 'remux',
+        input: '/in/mux-run.mkv',
+        output: '/out/mux-run.mkv',
+        targets: [{ output: '/out/mux-run.mkv', options: {} }],
+        transcoder: 'FFMPEG',
+        status: QUEUE_STATUS.RUNNING,
+        progress: 35,
+        createdAt: 1,
+      },
+    ]);
+    renderDrawer();
+    const navItem = screen.getByTestId('nav-item-batch');
+    fireEvent.mouseEnter(screen.getByTestId('nav-batch-blip'));
+    await act(async () => {
+      fireEvent.blur(navItem);
+      fireEvent.focus(screen.getByTestId('nav-job-popover-tab-mux'));
+      fireEvent.click(screen.getByTestId('nav-job-popover-tab-mux'));
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    });
+    expect(screen.getByTestId('nav-job-popover')).toHaveTextContent('mux-run.mkv');
+    expect(screen.getByTestId('nav-job-popover')).not.toHaveTextContent('general-run.mp4');
+  });
+
   it('opens the mux queue tab by default when no general jobs are active', () => {
     useMuxQueueStore.getState().setJobs([
       {

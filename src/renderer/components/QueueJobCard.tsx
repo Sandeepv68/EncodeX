@@ -277,6 +277,9 @@ export function QueueJobCardContent({
               />
             </ErrorBoundary>
           )}
+          <Typography variant="caption" color="text.secondary" data-testid="queue-job-output-summary">
+            {`${t('batchQueue.detailsOutput')}: ${basename(job.output)}`}
+          </Typography>
           {job.error && !expanded && (
             <Typography variant="caption" color="error">
               {job.error}

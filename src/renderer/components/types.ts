@@ -132,6 +132,10 @@ export interface NavJobQueueJob {
  *   host uses it to cancel a pending close while the cursor rests on the card.
  * @property {() => void} [onMouseLeave] - Forwarded to the popover paper; the
  *   host uses it to schedule a close when the cursor leaves the card.
+ * @property {() => void} [onFocus] - Forwarded to the popover paper; the host
+ *   uses it to cancel a pending close when focus moves into the card.
+ * @property {() => void} [onClick] - Forwarded to the popover paper; the host
+ *   uses it to cancel a pending close when a non-focusable part is clicked.
  */
 export interface NavJobPopoverProps {
   active: NavBlipId;
@@ -142,6 +146,8 @@ export interface NavJobPopoverProps {
   defaultTab?: NavJobPopoverTabId;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
+  onFocus?: () => void;
+  onClick?: () => void;
 }
 
 /**

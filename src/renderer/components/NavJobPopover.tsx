@@ -243,6 +243,8 @@ export default function NavJobPopover({
   defaultTab,
   onMouseEnter,
   onMouseLeave,
+  onFocus,
+  onClick,
 }: NavJobPopoverProps) {
   const { t } = useTranslation();
   const initialTab = defaultTab ?? tabs?.[0]?.id ?? 'general';
@@ -271,6 +273,8 @@ export default function NavJobPopover({
         paper: {
           onMouseEnter,
           onMouseLeave,
+          onFocus,
+          onClick,
           'data-testid': 'nav-job-popover',
         },
       }}

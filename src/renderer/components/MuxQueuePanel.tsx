@@ -21,15 +21,16 @@
  * so the queue stays searchable while condensed.
  */
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Button, Collapse, MenuItem, Stack } from '@mui/material';
+import { Box, Button, Collapse, MenuItem, Stack } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlay, faPause, faBroom, faCheckDouble } from '@fortawesome/free-solid-svg-icons';
 import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core';
-import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
+import type { DragEndEvent, DragStartEvent, Modifier } from '@dnd-kit/core';
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { useMuxQueueStore } from '../stores/muxQueueStore';
 import { useMuxQueueStatus } from '../hooks/useMuxQueueStatus';
 import { computeQueuedTargetPosition, reorderJob } from '../utils/queue-reorder';
@@ -38,6 +39,7 @@ import { notify } from '../utils/notify';
 import { formatError } from '../../shared/errors';
 import { basename } from '../utils/path-utils';
 import MuxQueueJobCard from './MuxQueueJobCard';
+import QueueDropArea from './QueueDropArea';
 import { QUEUE_STATUS } from '../../shared/media-options';
 import { MAX_QUEUE_CONCURRENCY } from '../../shared/constants';
 import type { MuxQueueJob } from '../../shared/types';
@@ -53,8 +55,16 @@ import {
   FilterRow,
   FilterChip,
   SearchField,
+  QueueVirtualCanvas,
+  QueueVirtualRow,
 } from '../styles/BatchQueue.styles';
 import TooltipIfEnabled from './TooltipIfEnabled';
+
+const MUX_QUEUE_ROW_ESTIMATE = 132;
+const MUX_QUEUE_ROW_GAP = 16;
+
+/** Locks drag movement to the vertical axis so the overlay never drifts sideways. */
+const restrictToVerticalAxis: Modifier = ({ transform }) => ({ ...transform, x: 0 });
 
 /**
  * Renders the mux queue panel: controls, filters, search, and the job list.
@@ -74,6 +84,7 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
   const status = useMuxQueueStatus();
   const [activeDragId, setActiveDragId] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | (typeof QUEUE_STATUS)[keyof typeof QUEUE_STATUS]>('all');
+  const listParentRef = useRef<HTMLDivElement | null>(null);
 
   /**
    * Filename search term; jobs whose input basename includes it
@@ -104,6 +115,23 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
     useSensor(PointerSensor, { activationConstraint: { distance: 2 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
+
+  const scrollMargin = listParentRef.current?.offsetTop ?? 0;
+  const virtualizer = useWindowVirtualizer({
+    count: visibleJobs.length,
+    estimateSize: () => MUX_QUEUE_ROW_ESTIMATE,
+    overscan: 6,
+    gap: MUX_QUEUE_ROW_GAP,
+    getItemKey: (index) => visibleJobs[index]?.id ?? index,
+    scrollMargin,
+  });
+  const virtualItems = virtualizer.getVirtualItems();
+  const virtualRows =
+    virtualItems.length > 0
+      ? virtualItems
+      : visibleJobs.map((job, index) => ({ index, key: job.id, start: index * (MUX_QUEUE_ROW_ESTIMATE + MUX_QUEUE_ROW_GAP) }));
+  const totalSize =
+    virtualItems.length > 0 ? virtualizer.getTotalSize() : visibleJobs.length * (MUX_QUEUE_ROW_ESTIMATE + MUX_QUEUE_ROW_GAP);
 
   /**
    * Records which job is being dragged so the overlay can preview it.
@@ -306,25 +334,45 @@ export default function MuxQueuePanel({ searchRef, condensed = false }: MuxQueue
             <DndContext
               sensors={sensors}
               collisionDetection={closestCenter}
+              modifiers={[restrictToVerticalAxis]}
               onDragStart={handleDragStart}
               onDragEnd={handleDragEnd}
               onDragCancel={() => setActiveDragId(null)}
             >
               <SortableContext items={visibleJobs.map((job: MuxQueueJob) => job.id)} strategy={verticalListSortingStrategy}>
-                <Stack spacing={2}>
-                  {visibleJobs.map((job: MuxQueueJob) => (
-                    <MuxQueueJobCard
-                      key={job.id}
-                      job={job}
-                      progress={progress[job.id]}
-                      onRemove={(id) => fireAndForgetBridge(() => window.electronAPI.muxQueueRemove(id), 'muxQueueRemove')}
-                      onRetry={handleRetry}
-                    />
-                  ))}
-                </Stack>
+                <QueueDropArea>
+                  <Box ref={listParentRef} data-testid="mux-queue-list-scroll">
+                    <QueueVirtualCanvas $height={totalSize}>
+                      {virtualRows.map((virtualRow) => {
+                        const job = visibleJobs[virtualRow.index];
+                        if (!job) return null;
+                        return (
+                          <QueueVirtualRow
+                            key={virtualRow.key}
+                            data-index={virtualRow.index}
+                            ref={virtualizer.measureElement}
+                            $offset={virtualRow.start - scrollMargin}
+                          >
+                            <MuxQueueJobCard
+                              job={job}
+                              progress={progress[job.id]}
+                              onRemove={(id) => fireAndForgetBridge(() => window.electronAPI.muxQueueRemove(id), 'muxQueueRemove')}
+                              onRetry={handleRetry}
+                            />
+                          </QueueVirtualRow>
+                        );
+                      })}
+                    </QueueVirtualCanvas>
+                  </Box>
+                </QueueDropArea>
               </SortableContext>
-              <DragOverlay dropAnimation={{ duration: 200, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }}>
-                {activeJob ? <MuxQueueJobCard job={activeJob} onRemove={() => {}} /> : null}
+              <DragOverlay
+                dropAnimation={{
+                  duration: 200,
+                  easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+                }}
+              >
+                {activeJob ? <MuxQueueJobCard job={activeJob} progress={progress[activeJob.id]} onRemove={() => {}} /> : null}
               </DragOverlay>
             </DndContext>
           )}

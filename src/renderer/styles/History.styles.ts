@@ -93,6 +93,25 @@ export const HistoryList = styled(Box)(({ theme }) => ({
   padding: theme.spacing(0.5),
 }));
 
+/** Positioning context for measured virtual history rows. @const HistoryVirtualCanvas */
+export const HistoryVirtualCanvas = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$height',
+})<{ $height: number }>(({ $height }) => ({
+  position: 'relative',
+  height: $height,
+}));
+
+/** Absolutely positioned window of history rows. @const HistoryVirtualRow */
+export const HistoryVirtualRow = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$offset',
+})<{ $offset: number }>(({ $offset }) => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  width: '100%',
+  transform: `translateY(${$offset}px)`,
+}));
+
 export const HistoryRowCard = styled(Paper, {
   shouldForwardProp: (prop) => prop !== '$selected',
 })<{ $selected?: boolean }>(({ theme, $selected }) => ({
