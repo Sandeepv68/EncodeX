@@ -26,7 +26,8 @@
       "cutting": "Ulluliorneq (video)",
       "paused": "Unnerseqsimavoq",
       "starting": "Aallartippoq",
-      "parallel": "{{count}} paasisuutigalugu"
+      "parallel": "{{count}} paasisuutigalugu",
+      "workflowRunning": "Nammineersinnaasup ingerlatinneqartoq"
     },
     "remux": "Remux",
     "demux": "Demux",

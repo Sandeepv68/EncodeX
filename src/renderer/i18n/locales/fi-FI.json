@@ -26,7 +26,8 @@
       "cutting": "Leikataan videota",
       "paused": "Keskeytetty",
       "starting": "Käynnistetään",
-      "parallel": "{{count}} rinnakkain"
+      "parallel": "{{count}} rinnakkain",
+      "workflowRunning": "Suoritetaan automaatiota"
     },
     "remux": "Remux",
     "demux": "Demux",

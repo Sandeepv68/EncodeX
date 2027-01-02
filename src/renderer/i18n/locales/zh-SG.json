@@ -26,7 +26,8 @@
       "cutting": "正在剪切视频",
       "paused": "已暂停",
       "starting": "正在开始",
-      "parallel": "{{count}} 并行"
+      "parallel": "{{count}} 并行",
+      "workflowRunning": "正在執行工作流程"
     },
     "remux": "封装",
     "demux": "解复用",

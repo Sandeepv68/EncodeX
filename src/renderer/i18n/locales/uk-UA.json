@@ -26,7 +26,8 @@
       "cutting": "Обрізання відео",
       "paused": "На паузі",
       "starting": "Запуск",
-      "parallel": "{{count}} паралельно"
+      "parallel": "{{count}} паралельно",
+      "workflowRunning": "Виконується автоматизація"
     },
     "remux": "Ремукс",
     "demux": "Демукс",

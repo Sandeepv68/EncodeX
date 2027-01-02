@@ -26,7 +26,8 @@
       "cutting": "비디오 자르는 중",
       "paused": "일시 중지됨",
       "starting": "시작 중",
-      "parallel": "{{count}} 병렬"
+      "parallel": "{{count}} 병렬",
+      "workflowRunning": "워크플로 실행 중"
     },
     "remux": "리멀텍스",
     "demux": "디멀텍스",

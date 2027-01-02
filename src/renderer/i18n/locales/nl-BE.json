@@ -26,7 +26,8 @@
       "cutting": "Video knippen",
       "paused": "Gepauzeerd",
       "starting": "Starten",
-      "parallel": "{{count}} parallel"
+      "parallel": "{{count}} parallel",
+      "workflowRunning": "Bezig met automatiseringsrun"
     },
     "remux": "Remux",
     "demux": "Demux",

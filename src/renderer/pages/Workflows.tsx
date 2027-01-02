@@ -27,7 +27,6 @@ import {
   TextField,
 } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
-import { WORKFLOW_RUN_STATUS } from '../../shared/workflows/types';
 import type { WorkflowBackend, WorkflowSettings } from '../../shared/workflows/types';
 import { DEFAULT_WORKFLOW_SETTINGS, WORKFLOW_BACKENDS } from '../../shared/workflows/defaults';
 import PageContainer from '../components/PageContainer';
@@ -40,7 +39,7 @@ import WorkflowNodeLibrary from '../components/workflows/WorkflowNodeLibrary';
 import WorkflowToolbar from '../components/workflows/WorkflowToolbar';
 import { useWorkflows } from '../hooks/useWorkflows';
 import { Logger } from '../../shared/logger';
-import { latestWorkflowRun, useWorkflowStore } from '../stores/workflowStore';
+import { activeWorkflowRun, useWorkflowStore } from '../stores/workflowStore';
 import { EditorGrid, EditorLayout } from '../styles/Workflows.styles';
 
 const log = new Logger('renderer/pages/Workflows');
@@ -79,9 +78,10 @@ export default function Workflows() {
     probeInput,
     selectRuntimeInput,
     cancel,
+    cancelActiveRuns,
   } = useWorkflows();
-  const latestRun = useWorkflowStore(latestWorkflowRun);
-  const isRunning = latestRun?.status === WORKFLOW_RUN_STATUS.RUNNING || latestRun?.status === WORKFLOW_RUN_STATUS.QUEUED;
+  const activeRun = useWorkflowStore(activeWorkflowRun);
+  const isRunning = !!activeRun;
 
   useEffect(() => {
     let cancelled = false;
@@ -155,7 +155,7 @@ export default function Workflows() {
           onSettings={() => setSettingsOpen(true)}
           onRun={run}
           isRunning={isRunning}
-          onCancel={() => latestRun && void cancel(latestRun.runId)}
+          onCancel={() => void cancelActiveRuns()}
         />
         <EditorGrid $collapsed={libraryLayout === 'vertical' && libraryCollapsed.vertical} $layout={libraryLayout}>
           <WorkflowNodeLibrary
@@ -197,14 +197,18 @@ export default function Workflows() {
       >
         <DialogTitle id="workflow-save-title">{t('workflows.saveTitle')}</DialogTitle>
         <DialogContent>
-          <TextField
-            fullWidth
-            size="small"
-            label={t('workflows.fields.name')}
-            value={saveName}
-            onChange={(event) => setSaveName(event.target.value)}
-            slotProps={{ htmlInput: { 'data-testid': 'workflow-save-name' } }}
-          />
+          <FormField label={t('workflows.fields.name')}>
+            {(id) => (
+              <TextField
+                id={id}
+                fullWidth
+                size="small"
+                value={saveName}
+                onChange={(event) => setSaveName(event.target.value)}
+                slotProps={{ htmlInput: { 'data-testid': 'workflow-save-name' } }}
+              />
+            )}
+          </FormField>
         </DialogContent>
         <DialogActions>
           <Button data-testid="workflow-save-cancel" onClick={() => setSaveOpen(false)}>
@@ -225,14 +229,18 @@ export default function Workflows() {
       >
         <DialogTitle id="workflow-save-as-title">{t('workflows.saveAsTitle')}</DialogTitle>
         <DialogContent>
-          <TextField
-            fullWidth
-            size="small"
-            label={t('workflows.fields.name')}
-            value={saveAsName}
-            onChange={(event) => setSaveAsName(event.target.value)}
-            slotProps={{ htmlInput: { 'data-testid': 'workflow-save-as-name' } }}
-          />
+          <FormField label={t('workflows.fields.name')}>
+            {(id) => (
+              <TextField
+                id={id}
+                fullWidth
+                size="small"
+                value={saveAsName}
+                onChange={(event) => setSaveAsName(event.target.value)}
+                slotProps={{ htmlInput: { 'data-testid': 'workflow-save-as-name' } }}
+              />
+            )}
+          </FormField>
         </DialogContent>
         <DialogActions>
           <Button data-testid="workflow-save-as-cancel" onClick={() => setSaveAsOpen(false)}>

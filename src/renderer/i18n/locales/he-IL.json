@@ -26,7 +26,8 @@
       "cutting": "חיתוך וידאו",
       "paused": "הושהה",
       "starting": "מתחיל",
-      "parallel": "{{count}} מקבילים"
+      "parallel": "{{count}} מקבילים",
+      "workflowRunning": "הרצת תהליך אוטומציה"
     },
     "remux": "אריזה מחדש",
     "demux": "פיצול זרמים",

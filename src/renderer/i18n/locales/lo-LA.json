@@ -26,7 +26,8 @@
       "cutting": "ກຳລັງຕັດວິດີໂອ",
       "paused": "ຖືກຢຸດຊົ່ວຄາວ",
       "starting": "ກຳລັງເລີ່ມຕົ້ນ",
-      "parallel": "{{count}} ໃນລະບຽບ"
+      "parallel": "{{count}} ໃນລະບຽບ",
+      "workflowRunning": "ກຳລັງດຳເນີນສະຫຼາຍ"
     },
     "remux": "Remux",
     "demux": "Demux",

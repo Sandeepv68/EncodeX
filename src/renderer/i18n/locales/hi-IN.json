@@ -26,7 +26,8 @@
       "cutting": "वीडियो काटा जा रहा है",
       "paused": "विराम दिया गया",
       "starting": "शुरू हो रहा है",
-      "parallel": "{{count}} समानांतर"
+      "parallel": "{{count}} समानांतर",
+      "workflowRunning": "वर्कफ़्लो चल रहा है"
     },
     "remux": "रिमक्स",
     "demux": "डीमक्स",

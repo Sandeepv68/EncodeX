@@ -26,7 +26,8 @@
       "cutting": "Sny video",
       "paused": "Gepauseer",
       "starting": "Begin",
-      "parallel": "{{count}} gelyktydig"
+      "parallel": "{{count}} gelyktydig",
+      "workflowRunning": "Uitvoering loop"
     },
     "remux": "Remux",
     "demux": "Demux",

@@ -26,7 +26,8 @@
       "cutting": "Ke tapahi ataata",
       "paused": "Kua tārea",
       "starting": "Ke tīmata",
-      "parallel": "{{count}} tūtahi"
+      "parallel": "{{count}} tūtahi",
+      "workflowRunning": "Ke te whakahaere"
     },
     "remux": "Remux",
     "demux": "Demux",

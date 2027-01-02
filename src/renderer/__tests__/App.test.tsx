@@ -344,6 +344,70 @@ describe('App', () => {
     expect(screen.queryByTestId('nav-video-cut-blip')).not.toBeInTheDocument();
   });
 
+  it('shows a red blip on the workflows nav item while a run is active', async () => {
+    const { useWorkflowStore } = await import('../stores/workflowStore');
+    const { WORKFLOW_RUN_STATUS } = await import('../../shared/workflows/types');
+    act(() => {
+      useWorkflowStore.setState({
+        runs: {
+          'run-1': {
+            runId: 'run-1',
+            status: WORKFLOW_RUN_STATUS.RUNNING,
+            progress: 25,
+            workflowId: 'wf-1',
+            workflowName: 'Pipeline',
+            startedAt: 1,
+            updatedAt: 2,
+            nodeStatuses: {},
+            nodeProgress: {},
+            events: [],
+          },
+        },
+      });
+    });
+    try {
+      renderApp();
+      await screen.findByTestId('nav-item-workflows', {}, { timeout: 10000 });
+      expect(screen.getByTestId('nav-workflows-blip')).toBeInTheDocument();
+    } finally {
+      act(() => {
+        useWorkflowStore.setState({ runs: {} });
+      });
+    }
+  });
+
+  it('hides the workflows blip when no run is active', async () => {
+    const { useWorkflowStore } = await import('../stores/workflowStore');
+    const { WORKFLOW_RUN_STATUS } = await import('../../shared/workflows/types');
+    act(() => {
+      useWorkflowStore.setState({
+        runs: {
+          'run-1': {
+            runId: 'run-1',
+            status: WORKFLOW_RUN_STATUS.SUCCEEDED,
+            progress: 100,
+            workflowId: 'wf-1',
+            workflowName: 'Pipeline',
+            startedAt: 1,
+            updatedAt: 2,
+            nodeStatuses: {},
+            nodeProgress: {},
+            events: [],
+          },
+        },
+      });
+    });
+    try {
+      renderApp();
+      await screen.findByTestId('nav-item-workflows', {}, { timeout: 10000 });
+      expect(screen.queryByTestId('nav-workflows-blip')).not.toBeInTheDocument();
+    } finally {
+      act(() => {
+        useWorkflowStore.setState({ runs: {} });
+      });
+    }
+  });
+
   it('records a root page view when the location has no pathname', async () => {
     expectCrash('consoleWarn', /relative pathnames are not supported in memory history/);
     render(

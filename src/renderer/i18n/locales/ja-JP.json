@@ -26,7 +26,8 @@
       "cutting": "動画をカット中",
       "paused": "一時停止中",
       "starting": "開始中",
-      "parallel": "{{count}} 並列"
+      "parallel": "{{count}} 並列",
+      "workflowRunning": "ワークフローを実行中"
     },
     "remux": "Remux",
     "demux": "Demux",

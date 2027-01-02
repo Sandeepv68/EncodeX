@@ -26,7 +26,8 @@
       "cutting": "Memotong video",
       "paused": "Dijeda",
       "starting": "Memulai",
-      "parallel": "{{count}} paralel"
+      "parallel": "{{count}} paralel",
+      "workflowRunning": "Menjalankan otomatisasi"
     },
     "remux": "Remuks",
     "demux": "Demuks",

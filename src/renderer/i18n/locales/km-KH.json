@@ -26,7 +26,8 @@
       "cutting": "កំពុងកាត់វីដេអូ",
       "paused": "បានផ្អាក",
       "starting": "កំពុងចាប់ផ្តើម",
-      "parallel": "{{count}} ស្របគ្នា"
+      "parallel": "{{count}} ស្របគ្នា",
+      "workflowRunning": "កំពុងដំណើរការស្វ័យប្រវត្តិ"
     },
     "remux": "Remux",
     "demux": "Demux",

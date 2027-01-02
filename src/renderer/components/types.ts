@@ -34,9 +34,9 @@ import type { DashboardCardSpec } from '../pages/types';
 
 /**
  * Which navigation blip the job popover currently describes.
- * @typedef {null | 'convert' | 'audio' | 'cut' | 'batch'} NavBlipId
+ * @typedef {null | 'convert' | 'audio' | 'cut' | 'batch' | 'workflow'} NavBlipId
  */
-export type NavBlipId = null | 'convert' | 'audio' | 'cut' | 'batch';
+export type NavBlipId = null | 'convert' | 'audio' | 'cut' | 'batch' | 'workflow';
 
 /**
  * Progress subset rendered inside the navigation job popover, matching the

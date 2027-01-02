@@ -26,7 +26,8 @@
       "cutting": "قص الفيديو",
       "paused": "متوقف مؤقتًا",
       "starting": "جارٍ البدء",
-      "parallel": "{{count}} متزامن"
+      "parallel": "{{count}} متزامن",
+      "workflowRunning": "جارٍ تشغيل سير العمل"
     },
     "remux": "إعادة التغليف",
     "demux": "فك التدفقات",

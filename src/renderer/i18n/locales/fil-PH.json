@@ -26,7 +26,8 @@
       "cutting": "Kinukut ang video",
       "paused": "Naka-pause",
       "starting": "Sinisimulan",
-      "parallel": "{{count}} sabay-sabay"
+      "parallel": "{{count}} sabay-sabay",
+      "workflowRunning": "Tumatakbo ang awtomasyon"
     },
     "remux": "Remux",
     "demux": "Demux",

@@ -26,7 +26,8 @@
       "cutting": "Đang cắt video",
       "paused": "Tạm dừng",
       "starting": "Đang bắt đầu",
-      "parallel": "{{count}} song song"
+      "parallel": "{{count}} song song",
+      "workflowRunning": "Đang chạy quy trình"
     },
     "remux": "Đóng gói lại",
     "demux": "Tách luồng",

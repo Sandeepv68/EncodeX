@@ -1390,6 +1390,14 @@ export const DetailRow = styled(Stack, {
   fontSize: theme.typography.pxToRem(12),
 }));
 
+/** Scroll container for the run event log. */
+export const EventList = styled(Box)(({ theme }) => ({
+  height: theme.spacing(30),
+  overflowY: 'auto',
+  overflowX: 'hidden',
+  paddingRight: theme.spacing(0.5),
+}));
+
 /** One timestamped entry in the run event log. */
 export const EventRow = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
@@ -1397,6 +1405,27 @@ export const EventRow = styled(Stack)(({ theme }) => ({
   gap: theme.spacing(1),
   paddingBlock: theme.spacing(0.5),
   borderBottom: `${theme.typography.pxToRem(1)} solid ${theme.palette.divider}`,
+  minHeight: theme.spacing(4),
+}));
+
+/** Sizing box that gives the virtualized event list its scrollable height. */
+export const EventCanvas = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$height',
+})<{ $height: number }>(({ $height }) => ({
+  position: 'relative',
+  width: '100%',
+  height: $height,
+}));
+
+/** Absolutely positioned slot that holds one virtualized event row. */
+export const EventSlot = styled(Box, {
+  shouldForwardProp: (prop) => prop !== '$offset',
+})<{ $offset: number }>(({ $offset }) => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  width: '100%',
+  transform: `translateY(${$offset}px)`,
 }));
 
 /** Monospaced timestamp column in the event log. */

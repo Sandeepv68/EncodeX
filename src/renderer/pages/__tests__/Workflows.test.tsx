@@ -414,6 +414,45 @@ describe('Workflows page', () => {
     await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
   });
 
+  it('cancels every running workflow from the toolbar', async () => {
+    const cancel = vi.fn().mockResolvedValue(true);
+    bridge().workflowCancel = cancel;
+    useWorkflowStore.setState({
+      activeDefinition: runnableDefinition(),
+      runs: {
+        'run-active': {
+          runId: 'run-active',
+          workflowId: 'a',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.RUNNING,
+          progress: 40,
+          startedAt: 1,
+          updatedAt: 5,
+          nodeStatuses: {},
+          events: [],
+        },
+        'run-newer': {
+          runId: 'run-newer',
+          workflowId: 'a',
+          workflowName: 'Alpha',
+          status: WORKFLOW_RUN_STATUS.QUEUED,
+          progress: 0,
+          startedAt: 2,
+          updatedAt: 9,
+          nodeStatuses: {},
+          events: [],
+        },
+      },
+    });
+    renderPage('Workflows');
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'workflows.cancelRun' })[0]);
+
+    await waitFor(() => expect(cancel).toHaveBeenCalledTimes(2));
+    expect(cancel).toHaveBeenCalledWith('run-active');
+    expect(cancel).toHaveBeenCalledWith('run-newer');
+  });
+
   it('probes the runtime input from the run console', async () => {
     const info: MediaInfo = {
       file: '/override.mov',

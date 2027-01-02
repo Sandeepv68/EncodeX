@@ -83,6 +83,7 @@
       "converting": "Converting",
       "extracting": "Extracting audio",
       "cutting": "Cutting video",
+      "workflowRunning": "Running workflow",
       "paused": "Paused",
       "starting": "Starting",
       "parallel": "{{count}} parallel"

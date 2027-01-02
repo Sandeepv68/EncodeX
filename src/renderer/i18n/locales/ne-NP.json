@@ -26,7 +26,8 @@
       "cutting": "भिडियो काट्दै",
       "paused": "रोकिएको",
       "starting": "सुरु हुँदै",
-      "parallel": "{{count}} समानान्तर"
+      "parallel": "{{count}} समानान्तर",
+      "workflowRunning": "वर्कफ्लो चलिरहेको छ"
     },
     "remux": "Remux",
     "demux": "Demux",

@@ -26,7 +26,8 @@
       "cutting": "Taglio video",
       "paused": "In pausa",
       "starting": "Avvio",
-      "parallel": "{{count}} in parallelo"
+      "parallel": "{{count}} in parallelo",
+      "workflowRunning": "Esecuzione automazione in corso"
     },
     "remux": "Remux",
     "demux": "Demux",

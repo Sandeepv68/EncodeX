@@ -26,7 +26,8 @@
       "cutting": "Przycinanie wideo",
       "paused": "Wstrzymano",
       "starting": "Uruchamianie",
-      "parallel": "{{count}} równolegle"
+      "parallel": "{{count}} równolegle",
+      "workflowRunning": "Uruchamianie automatyzacji"
     },
     "remux": "Remux",
     "demux": "Demux",

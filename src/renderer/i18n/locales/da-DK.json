@@ -26,7 +26,8 @@
       "cutting": "Klipper video",
       "paused": "Pause",
       "starting": "Starter",
-      "parallel": "{{count}} parallelt"
+      "parallel": "{{count}} parallelt",
+      "workflowRunning": "Kører automatisering"
     },
     "remux": "Remux",
     "demux": "Demux",

@@ -26,7 +26,8 @@
       "cutting": "Klippi myndband",
       "paused": "Í bið",
       "starting": "Byrjar",
-      "parallel": "{{count}} samtímis"
+      "parallel": "{{count}} samtímis",
+      "workflowRunning": "Keyrsla sjálfvirk"
     },
     "remux": "Remux",
     "demux": "Demux",

@@ -26,7 +26,8 @@
       "cutting": "Memotong video",
       "paused": "Dijeda",
       "starting": "Bermula",
-      "parallel": "{{count}} selari"
+      "parallel": "{{count}} selari",
+      "workflowRunning": "Menjalankan automasi"
     },
     "remux": "Remux",
     "demux": "Demux",
