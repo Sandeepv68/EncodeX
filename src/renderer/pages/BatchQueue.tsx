@@ -37,6 +37,10 @@ import { faListOl, faLayerGroup, faTrashCan } from '@fortawesome/free-solid-svg-
 import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core';
 import type { DragEndEvent, DragStartEvent, Modifier } from '@dnd-kit/core';
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { useWindowVirtualizer } from '@tanstack/react-virtual';
+
+const BATCH_QUEUE_ROW_ESTIMATE = 132;
+const BATCH_QUEUE_ROW_GAP = 16;
 import BatchControls from '../components/BatchControls';
 import BatchEncodingPanel from '../components/BatchEncodingPanel';
 import GlobalQueueOptions from '../components/GlobalQueueOptions';
@@ -312,6 +316,9 @@ export default function BatchQueue() {
    * @type {React.MutableRefObject<HTMLInputElement | null>}
    */
   const muxSearchRef = useRef<HTMLInputElement>(null);
+
+  /** Scroll anchor for the virtualized general queue list. */
+  const listParentRef = useRef<HTMLDivElement | null>(null);
 
   /**
    * True while the user is dragging files over the window; shows the drop overlay.
@@ -1376,6 +1383,15 @@ export default function BatchQueue() {
    * @type {QueueJob[]}
    */
   const visibleJobs = queueFacts.visible;
+
+  const batchVirtualizer = useWindowVirtualizer({
+    count: visibleJobs.length,
+    estimateSize: () => BATCH_QUEUE_ROW_ESTIMATE,
+    overscan: 6,
+    gap: BATCH_QUEUE_ROW_GAP,
+    getItemKey: (index) => visibleJobs[index]?.id ?? index,
+    scrollMargin: listParentRef.current?.offsetTop ?? 0,
+  });
 
   /**
    * Records which job is being dragged so the DragOverlay can preview it.

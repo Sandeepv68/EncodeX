@@ -38,7 +38,10 @@ export default function HistoryList({
   });
 
   const virtualItems = virtualizer.getVirtualItems();
-  const rows = virtualItems.length > 0 ? virtualItems : entries.map((_, index) => ({ index, key: entries[index]?.id ?? index, start: index * (HISTORY_ROW_ESTIMATE + HISTORY_ROW_GAP) }));
+  const rows =
+    virtualItems.length > 0
+      ? virtualItems
+      : entries.map((_, index) => ({ index, key: entries[index]?.id ?? index, start: index * (HISTORY_ROW_ESTIMATE + HISTORY_ROW_GAP) }));
   const totalSize = virtualItems.length > 0 ? virtualizer.getTotalSize() : entries.length * (HISTORY_ROW_ESTIMATE + HISTORY_ROW_GAP);
 
   return (
